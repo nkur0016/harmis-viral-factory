@@ -196,14 +196,15 @@ def _snap_ranges_to_pauses(wav_path: Path, beats: list[dict]) -> list[list[float
         return est
 
 
-def _try_gemini_tts(beats: list[dict], work: Path):
+def _try_gemini_tts(beats: list[dict], work: Path, lang: str = "hi"):
     """Single-call continuous studio take via Gemini Flash TTS v1beta REST (1 RPD = 1 full Reel!).
     Auto-fails over across gemini-3.8-flash-tts -> gemini-3.1-flash-tts-preview -> gemini-2.5-flash-preview-tts.
     """
     key = os.getenv("GEMINI_API_KEY")
     if not key:
         return None
-    voice_name = os.getenv("GEMINI_TTS_VOICE", "Charon")
+    default_voice = "Charon" if str(lang).lower().startswith("hi") else "Puck"
+    voice_name = os.getenv("GEMINI_TTS_VOICE", default_voice)
     pref_model = os.getenv("GEMINI_TTS_MODEL", "")
     models = [m for m in [pref_model, "gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"] if m]
     seen, ordered = set(), []
@@ -214,15 +215,25 @@ def _try_gemini_tts(beats: list[dict], work: Path):
 
     script_lines = "\n".join(b["voice"].strip() for b in beats)
     exp_dur = max(4.0, len(script_lines) / 14.5)
-    prompt = (
-        "Read the following Hindi/Hinglish Instagram Reel script verbatim in ONE natural, continuous studio take.\n"
-        "Voice persona: Warm, confident, friendly 25-year-old Indian male tech creator from Mumbai/Delhi explaining "
-        "a cool hack to a close friend. Authentic native Indian accent, warm baritone chest tone, conversational smile, "
-        "brisk engaging Reel pacing (crisp rhythm, never slow or sleepy), crisp Hinglish pronunciation of English tech terms. "
-        "Leave a brief natural human breath between each line. ZERO Western accent, ZERO robotic newsreader cadence. "
-        "Do NOT add, translate, or skip any words:\n\n"
-        f"{script_lines}"
-    )
+    if str(lang).lower().startswith("hi"):
+        prompt = (
+            "Read the following Hindi/Hinglish Reel script verbatim in ONE natural, high-retention continuous studio take.\n"
+            "Voice persona: Warm, confident, energetic 25-year-old Indian male tech creator from Mumbai/Delhi explaining "
+            "a game-changing secret to a close friend. Authentic native Indian accent, warm baritone chest tone, "
+            "punchy hook inflection on every new 3-second line, crisp Hinglish pronunciation of English terms, "
+            "and a natural ~0.18s human breath pause between lines so every 3-second visual cut lands dead-on. "
+            "ZERO Western accent, ZERO robotic newsreader cadence. Do NOT add, translate, or skip any words:\n\n"
+            f"{script_lines}"
+        )
+    else:
+        prompt = (
+            "Read the following YouTube Short / Instagram Reel script verbatim in ONE natural, high-retention continuous studio take.\n"
+            "Voice persona: Sharp, charismatic 27-year-old American documentary & tech creator (Veritasium / Fireship energy). "
+            "Crisp storytelling pacing, subtle vocal hook emphasis at the start of every 3-second line, warm chest resonance, "
+            "and a clean ~0.18s human breath pause between lines so every 3-second visual cut lands dead-on. "
+            "ZERO robotic TTS cadence. Do NOT add or skip any words:\n\n"
+            f"{script_lines}"
+        )
     last_err = None
     for model in ordered:
         try:
@@ -347,19 +358,21 @@ def synthesize_human_voice(
     speed: float = 1.04,
     f5_preset: str = "friendly",
     preferred: str | None = None,
+    lang: str = "hi",
 ):
-    """Generate natural human-grade Hindi voiceover + mastered 48kHz stereo WAV + exact beat ranges."""
+    """Generate natural human-grade voiceover + mastered 48kHz stereo WAV + exact beat ranges."""
     work.mkdir(parents=True, exist_ok=True)
     preferred = (preferred or os.getenv("VOICE_PROVIDER", "")).strip().lower()
+    is_hi = str(lang).lower().startswith("hi")
 
     providers = [
         ("voicestudio", lambda: _try_voicestudio_local(beats, work)),
-        ("sarvam", lambda: _try_sarvam(beats, work, speed)),
+        *([("sarvam", lambda: _try_sarvam(beats, work, speed))] if is_hi else []),
         ("elevenlabs", lambda: _try_elevenlabs(beats, work)),
-        ("gemini", lambda: _try_gemini_tts(beats, work)),
+        ("gemini", lambda: _try_gemini_tts(beats, work, lang=lang)),
         ("openai", lambda: _try_openai_tts(beats, work)),
         ("cartesia", lambda: _try_cartesia(beats, work, voice_id, speed)),
-        ("f5-hindi", lambda: _try_local_f5_hindi(beats, work, preset=f5_preset, speed=speed)),
+        *([("f5-hindi", lambda: _try_local_f5_hindi(beats, work, preset=f5_preset, speed=speed))] if is_hi else []),
     ]
     if preferred:
         providers.sort(key=lambda x: 0 if x[0] == preferred else 1)

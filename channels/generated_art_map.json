@@ -1,0 +1,46 @@
+{
+  "in1": {
+    "avatar": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\in1_avatar_1795960671000.jpg",
+    "banner_bg": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\in1_banner_bg_1795960851306.jpg"
+  },
+  "in2": {
+    "avatar": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\in2_avatar_1795960688877.jpg",
+    "banner_bg": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\in2_banner_bg_1795960875012.jpg"
+  },
+  "in3": {
+    "avatar": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\in3_avatar_1795960704084.jpg",
+    "banner_bg": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\in3_banner_bg_1795960759089.jpg"
+  },
+  "in4": {
+    "avatar": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\in4_avatar_1795960724076.jpg",
+    "banner_bg": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\in4_banner_bg_1795960780415.jpg"
+  },
+  "in5": {
+    "avatar": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\in5_avatar_1795960817112.jpg",
+    "banner_bg": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\in5_banner_bg_1795960803549.jpg"
+  },
+  "us1": {
+    "avatar": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\us1_avatar_1795960688919.jpg",
+    "banner_bg": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\us1_banner_bg_1795960996002.jpg"
+  },
+  "us2": {
+    "avatar": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\us2_avatar_1795960704084.jpg",
+    "banner_bg": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\us2_banner_bg_1795960785366.jpg"
+  },
+  "us3": {
+    "avatar": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\us3_avatar_1795960722683.jpg",
+    "banner_bg": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\us3_banner_bg_1795960807003.jpg"
+  },
+  "us4": {
+    "avatar": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\us4_avatar_1795960737866.jpg",
+    "banner_bg": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\us4_banner_bg_1795960907530.jpg"
+  },
+  "us5": {
+    "avatar": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\us5_avatar_1795960755431.jpg",
+    "banner_bg": "C:\\Users\\kurve\\.gemini\\antigravity\\brain\\de1dca81-cb70-40bb-930b-376444798f34\\us5_banner_bg_1795960837761.jpg"
+  },
+  "livecut": {
+    "avatar": "D:\\stream-clip-factory\\brand\\logo.png",
+    "prebuilt_banner": "D:\\stream-clip-factory\\brand\\banner.png"
+  }
+}

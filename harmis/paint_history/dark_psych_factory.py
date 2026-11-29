@@ -1,17 +1,11 @@
-"""Autonomous 30-Day Dual-Language (Hindi + English) Dark Psychology 2D Factory.
+"""Autonomous 30-Day Dual-Language (Hindi + English) Dark Psychology 2D V3 Factory.
 
-Reads the next 'queued' topic from:
-  - channels/darkpsych_hi/topics_30day.json (MindDecode Hindi)
-  - channels/darkpsych_en/topics_30day.json (MindDecode 2D)
-
-Generates a fresh original 14-beat 16:9 DarkPsych2D script + 7-beat 9:16 Short script
-using Gemini 2.5 Flash (JSON-validated with deterministic fallback), renders both videos
-+ high-CTR thumbnail + 9:16 cover + SRT captions + QA stills, and optionally publishes
-directly to the isolated Hindi & English YouTube channels.
-
-Usage:
-  python -m harmis.paint_history.dark_psych_factory --lang both --dry-script
-  python -m harmis.paint_history.dark_psych_factory --lang both --publish
+Uses:
+  - Gemini 2.5 Flash for original multi-layer 2D script generation (Devanagari Hindi + US English)
+  - Gemini 2.5 Flash Native Human Studio Audio (`Charon`) + Cartesia `sonic-latest` failover (ZERO robotic edge-tts!)
+  - <=1.72s automatic subShots + 2-panel graphic-novel split screens (`_inject_subshots_and_sfx`)
+  - 100% ears-verified dark piano + sub-drone + studio cinema SFX (`mix_dark_cinema_master`)
+  - 'SHIELD' conversion CTA + Drive_Vault sync
 """
 from __future__ import annotations
 
@@ -21,7 +15,6 @@ import json
 import os
 import re
 import shutil
-import sys
 from pathlib import Path
 
 import requests
@@ -31,18 +24,20 @@ from .dark_psych_2d import (
     PUB_DIR,
     STUDIO_DIR,
     _dur,
-    _mix_thriller_audio,
+    _inject_subshots_and_sfx,
     _render_thumbnail,
     _run,
-    _synth_beat,
+    _sync_drive_vault,
     _write_srt,
+    mix_dark_cinema_master,
+    synthesize_human_acts,
 )
 from .dark_psych_publisher import publish_lang
 from .dark_psych_short import _render_vertical_cover
 
 CHANNELS_ROOT = ROOT / "channels"
 EPISODES_ROOT = OUTPUT_DIR / "rea_darkpsych" / "episodes"
-VALID_IMAGES = [f"dark_psych_2d/dp_{i:02d}.jpg" for i in range(1, 17)]
+VALID_IMAGES = [f"dark_psych_2d/dp_{i:02d}.jpg" for i in range(1, 25)]
 
 
 def _slugify(text: str) -> str:
@@ -55,7 +50,6 @@ def _next_topic(lang: str) -> tuple[Path, list[dict], dict]:
     for t in topics:
         if t.get("status", "queued") == "queued":
             return qpath, topics, t
-    # Auto-recycle queue cleanly when all 30 are completed
     for t in topics:
         t["status"] = "queued"
     return qpath, topics, topics[0]
@@ -67,33 +61,35 @@ def _gemini_generate_episode(lang: str, topic: dict) -> dict:
         raise RuntimeError("GEMINI_API_KEY not set")
 
     lang_note = (
-        "Natural conversational Indian Hinglish/Hindi narration (Roman script for VO so hi-IN-MadhurNeural pronounces smoothly; punchy Hinglish captions)."
+        "100% authentic natural conversational Devanagari Hindi addressing 'तुम' (like Core Mind 2.65M views) for BOTH vo and caption."
         if lang == "hi"
-        else "Punchy cinematic US English narration (for en-US-ChristopherNeural; crisp English captions)."
+        else "Cold, razor-sharp US documentary English (like EverythingProfessor & Lemmino) for BOTH vo and caption."
     )
-    prompt = f"""You are the showrunner of a 3M-view anime-noir 2D Dark Psychology YouTube channel (like Core Mind & EverythingProfessor).
-Write a 100% original, high-retention 10-beat 16:9 script for this topic:
+    prompt = f"""You are the showrunner of a 3M-view anime-noir 2D Dark Psychology YouTube channel.
+Write a 100% original, high-retention 12-beat 16:9 script for this topic:
 TITLE: {topic['title']}
 LANGUAGE STYLE: {lang_note}
 
-Return STRICT JSON ONLY (no markdown fences) matching this exact schema:
+Return STRICT JSON ONLY matching this exact schema:
 {{
   "tags": ["8 SEO tags"],
-  "pinned_comment": "1 engaging question asking viewers to comment their experience",
+  "pinned_comment": "Comment 'SHIELD' for the counter-script sheet + 1 engaging viewer question",
   "beats": [
-    {{"id": 1, "mode": "badge_wheel", "image": "dark_psych_2d/dp_14.jpg", "camera": "snap_zoom", "glitchIn": true, "kicker": "DARK PSYCHOLOGY EXPOSED", "headline": "SHORT UPPERCASE HOOK", "badges": ["#1 ...", "#2 ...", "#3 ...", "#4 ...", "#5 ..."], "chapter": "Hook", "vo": "...", "caption": "..."}},
-    {{"id": 2, "mode": "word_flash_drama", "image": "dark_psych_2d/dp_01.jpg", "camera": "push_in", "headline": "...", "subline": "...", "flashWords": ["WORD1", "WORD2", "WORD3"], "vo": "...", "caption": "..."}},
-    {{"id": 3, "mode": "trick_card", "image": "dark_psych_2d/dp_04.jpg", "camera": "whip_shake", "glitchIn": true, "trickNum": "TRICK #01", "trickName": "...", "trickTag": "...", "chapter": "Trick #1", "vo": "...", "caption": "..."}},
-    {{"id": 4, "mode": "dialogue_drama", "image": "dark_psych_2d/dp_05.jpg", "camera": "push_in", "leftBubble": "...", "rightBubble": "...", "rightDelay": 2.2, "vo": "...", "caption": "..."}},
-    {{"id": 5, "mode": "choice_trap_ui", "image": "dark_psych_2d/dp_04.jpg", "camera": "pull_out", "choiceA": "...", "choiceB": "...", "trapFooter": "...", "vo": "...", "caption": "..."}},
-    {{"id": 6, "mode": "trio_escalator", "image": "dark_psych_2d/dp_07.jpg", "camera": "push_in", "trioWords": ["STEP 1", "STEP 2", "STEP 3"], "chapter": "The Mind Loop", "vo": "...", "caption": "..."}},
-    {{"id": 7, "mode": "interactive_trap", "image": "dark_psych_2d/dp_06.jpg", "camera": "snap_zoom", "question": "Live 3-second quiz question", "options": ["Wrong A", "Correct Trick B", "Wrong C"], "correctIdx": 1, "stampText": "EXPOSED!", "chapter": "Live 3-Second Test", "vo": "... include word 'B' ...", "caption": "..."}},
-    {{"id": 8, "mode": "silence_timer", "image": "dark_psych_2d/dp_08.jpg", "camera": "push_in", "timerLabel": "SILENCE PRESSURE", "chapter": "Counter Weapon", "vo": "...", "caption": "..."}},
-    {{"id": 9, "mode": "power_flip", "image": "dark_psych_2d/dp_13.jpg", "camera": "snap_zoom", "glitchIn": true, "beforeLabel": "COUNTER-MOVE", "afterLabel": "STRINGS CUT: 100%", "counterPhrase": "Exact calm boundary sentence", "chapter": "Break Free", "vo": "...", "caption": "..."}},
-    {{"id": 10, "mode": "kinetic_noir", "image": "dark_psych_2d/dp_15.jpg", "camera": "pull_out", "kicker": "PROTECT YOUR MIND", "headline": "NEVER FALL AGAIN", "subline": "SUBSCRIBE FOR DAILY 2D BREAKDOWNS", "vo": "...", "caption": "..."}}
+    {{"id": 1, "mode": "word_flash_drama", "image": "dark_psych_2d/dp_01.jpg", "glitchIn": true, "kicker": "PROOF-FIRST PSYCHOLOGY", "headline": "...", "subline": "...", "flashWords": ["TRAP 1", "TRAP 2", "EXPOSED"], "chapter": "Cold Open", "vo": "...", "caption": "..."}},
+    {{"id": 2, "mode": "badge_wheel", "image": "dark_psych_2d/dp_14.jpg", "glitchIn": true, "kicker": "DARK PSYCHOLOGY DECODED", "headline": "...", "badges": ["#1 ...", "#2 ...", "#3 ...", "#4 ...", "#5 ..."], "vo": "...", "caption": "..."}},
+    {{"id": 3, "mode": "trick_card", "image": "dark_psych_2d/dp_04.jpg", "glitchIn": true, "trickNum": "TRICK #01", "trickName": "...", "trickTag": "...", "chapter": "Trick #1", "vo": "...", "caption": "..."}},
+    {{"id": 4, "mode": "dialogue_drama", "image": "dark_psych_2d/dp_05.jpg", "leftBubble": "...", "rightBubble": "...", "rightDelay": 2.1, "vo": "...", "caption": "..."}},
+    {{"id": 5, "mode": "choice_trap_ui", "image": "dark_psych_2d/dp_04.jpg", "glitchIn": true, "choiceA": "...", "choiceB": "...", "trapFooter": "...", "vo": "...", "caption": "..."}},
+    {{"id": 6, "mode": "power_flip", "image": "dark_psych_2d/dp_13.jpg", "glitchIn": true, "kicker": "COUNTER-MOVE #01", "afterLabel": "CONTROL", "counterPhrase": "...", "vo": "...", "caption": "..."}},
+    {{"id": 7, "mode": "trio_escalator", "image": "dark_psych_2d/dp_07.jpg", "trioWords": ["STEP 1", "STEP 2", "STEP 3"], "chapter": "The Mind Loop", "vo": "...", "caption": "..."}},
+    {{"id": 8, "mode": "word_flash_drama", "image": "dark_psych_2d/dp_21.jpg", "glitchIn": true, "kicker": "WAIT • OPEN LOOP", "headline": "...", "subline": "...", "flashWords": ["INNER CIRCLE", "DANGER", "WATCH"], "vo": "...", "caption": "..."}},
+    {{"id": 9, "mode": "interactive_trap", "image": "dark_psych_2d/dp_19.jpg", "question": "...", "options": ["Wrong A", "Correct Trick B", "Wrong C"], "correctIdx": 1, "stampText": "EXPOSED!", "chapter": "Live 3-Second Test", "vo": "...", "caption": "..."}},
+    {{"id": 10, "mode": "silence_timer", "image": "dark_psych_2d/dp_08.jpg", "timerLabel": "SILENCE PRESSURE", "chapter": "Counter Weapon", "vo": "...", "caption": "..."}},
+    {{"id": 11, "mode": "power_flip", "image": "dark_psych_2d/dp_23.jpg", "glitchIn": true, "kicker": "FINAL SHIELD", "afterLabel": "STRINGS CUT", "counterPhrase": "...", "vo": "...", "caption": "..."}},
+    {{"id": 12, "mode": "badge_wheel", "image": "dark_psych_2d/dp_24.jpg", "glitchIn": true, "kicker": "COMMENT 'SHIELD'", "headline": "...", "badges": ["PAUSE 3s", "WRITE FACTS", "HOLD STARE", "GUARD NO", "WATCH ACTIONS"], "chapter": "Mental Shield", "vo": "... ask viewers to comment SHIELD and subscribe ...", "caption": "..."}}
   ]
 }}
-Rules: Keep VO concise (18-32 words per beat), educational self-defense tone, NEVER use < or > characters."""
+Rules: Keep VO crisp (18-32 words per beat), educational self-defense tone, NEVER use < or > characters."""
 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     resp = requests.post(
@@ -105,57 +101,44 @@ Rules: Keep VO concise (18-32 words per beat), educational self-defense tone, NE
         timeout=90,
     )
     resp.raise_for_status()
-    raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-    data = json.loads(raw)
+    data = json.loads(resp.json()["candidates"][0]["content"]["parts"][0]["text"])
     if not isinstance(data.get("beats"), list) or len(data["beats"]) < 8:
         raise ValueError("Invalid beat list from Gemini")
     for idx, b in enumerate(data["beats"], 1):
         b["id"] = idx
         if b.get("image") not in VALID_IMAGES:
             b["image"] = VALID_IMAGES[(idx - 1) % len(VALID_IMAGES)]
-        b.setdefault("gap", 0.14)
-        b.setdefault("sfx", [("pro_impact_cine.mp3", 0.0, 0.85)] if b.get("glitchIn") else [("pro_whoosh_deep.mp3", 0.0, 0.65)])
+        b["panelPool"] = [
+            b["image"],
+            VALID_IMAGES[(idx * 3) % len(VALID_IMAGES)],
+            VALID_IMAGES[(idx * 5 + 2) % len(VALID_IMAGES)],
+        ]
     return data
 
 
 def produce_daily_episode(lang: str, publish: bool = False, dry_script: bool = False) -> Path:
     qpath, topics, topic = _next_topic(lang)
-    print(f"[FACTORY:{lang.upper()}] Day {topic['day']:02d}: {topic['title']}", flush=True)
+    print(f"[FACTORY-V3:{lang.upper()}] Day {topic['day']:02d}: {topic['title']}", flush=True)
     ep = _gemini_generate_episode(lang, topic)
 
     out_dir = EPISODES_ROOT / f"day_{topic['day']:02d}_{lang}_{_slugify(topic['title'])}"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "generated_script.json").write_text(json.dumps(ep, indent=2, ensure_ascii=False), encoding="utf-8")
     if dry_script:
-        print(f"[FACTORY:{lang.upper()}] Dry script verified ({len(ep['beats'])} beats) -> {out_dir / 'generated_script.json'}")
+        print(f"[FACTORY-V3:{lang.upper()}] Dry script verified ({len(ep['beats'])} beats) -> {out_dir / 'generated_script.json'}")
         return out_dir
 
-    voice = "hi-IN-MadhurNeural" if lang == "hi" else "en-US-ChristopherNeural"
-    rate = "+9%" if lang == "hi" else "+7%"
-    work = out_dir / "audio_work"
+    work = out_dir / "audio_v3"
     work.mkdir(parents=True, exist_ok=True)
+    narration_wav, ranges = synthesize_human_acts(ep["beats"], work, lang=lang)
+    total_dur = round(_dur(narration_wav), 2)
 
-    cursor = 0.22
-    beats_timed, sfx_events, chapters = [], [], []
-    for b in ep["beats"]:
-        wav = work / f"beat_{b['id']:02d}.wav"
-        d = _synth_beat(b["vo"], wav, voice=voice, rate=rate)
-        t0, t1 = round(cursor, 3), round(cursor + d, 3)
-        if b.get("chapter"):
-            chapters.append(f"{int(t0)//60:02d}:{int(t0)%60:02d} {b['chapter']}")
-        bt = {k: v for k, v in b.items() if k not in ("sfx", "chapter")}
-        bt["start"], bt["end"], bt["_wav"] = t0, round(t1 + b.get("gap", 0.14), 3), str(wav)
-        if b["mode"] == "interactive_trap":
-            bt["revealOffset"] = round(d * 0.62, 2)
-        for sf, off, g in b.get("sfx", []):
-            sfx_events.append((sf, t0 + off, g))
-        beats_timed.append(bt)
-        cursor = bt["end"]
-
-    total_dur = round(cursor + 0.65, 2)
+    chapters = [f"{int(t0)//60:02d}:{int(t0)%60:02d} {b['chapter']}" for b, (t0, _) in zip(ep["beats"], ranges) if b.get("chapter")]
+    beats_timed, sfx_events = _inject_subshots_and_sfx(ep["beats"], ranges)
     beats_timed[-1]["end"] = total_dur
-    master = _mix_thriller_audio(work, beats_timed, total_dur, sfx_events)
-    audio_pub = f"ep_day{topic['day']:02d}_{lang}.m4a"
+
+    master = mix_dark_cinema_master(work, narration_wav, total_dur, sfx_events)
+    audio_pub = f"ep_v3_day{topic['day']:02d}_{lang}.m4a"
     shutil.copy2(master, PUB_DIR / audio_pub)
 
     props = {
@@ -163,7 +146,7 @@ def produce_daily_episode(lang: str, publish: bool = False, dry_script: bool = F
         "lang": lang,
         "duration": total_dur,
         "audioFile": f"dark_psych_2d/{audio_pub}",
-        "beats": [{k: v for k, v in bt.items() if k != "_wav"} for bt in beats_timed],
+        "beats": beats_timed,
     }
     props_path = out_dir / "props.json"
     props_path.write_text(json.dumps(props, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -204,6 +187,8 @@ def produce_daily_episode(lang: str, publish: bool = False, dry_script: bool = F
     )
 
     desc = "\n".join([
+        'Comment "SHIELD" below for the Anti-Manipulation Counter-Script Cheat-Sheet!',
+        "",
         topic["title"],
         "",
         "Chapters:",
@@ -215,7 +200,9 @@ def produce_daily_episode(lang: str, publish: bool = False, dry_script: bool = F
     ])
     meta = {
         "lang": lang,
+        "version": "v3_perfectionist",
         "day": topic["day"],
+        "cta_keyword": "SHIELD",
         "title": topic["title"],
         "description": desc,
         "tags": ep["tags"],
@@ -227,18 +214,19 @@ def produce_daily_episode(lang: str, publish: bool = False, dry_script: bool = F
         "created_at": dt.datetime.now(dt.timezone.utc).isoformat(),
     }
     (out_dir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    _sync_drive_vault(lang, out_dir)
 
     topic["status"] = "rendered"
     if publish:
         publish_lang(lang, work_dir=out_dir, privacy="public", interactive=False)
         topic["status"] = "published"
     qpath.write_text(json.dumps(topics, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"[FACTORY:{lang.upper()} DONE] {final_mp4} ({meta['duration_sec']}s)", flush=True)
+    print(f"[FACTORY-V3:{lang.upper()} DONE] {final_mp4} ({meta['duration_sec']}s)", flush=True)
     return out_dir
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Autonomous 30-Day DarkPsych2D Dual-Language Factory")
+    ap = argparse.ArgumentParser(description="Autonomous 30-Day DarkPsych2D V3 Dual-Language Factory")
     ap.add_argument("--lang", choices=["hi", "en", "both"], default="both")
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--dry-script", action="store_true")

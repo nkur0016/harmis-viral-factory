@@ -25,12 +25,22 @@ jobs:
           YT_IN3: ${{ secrets.YT_TOKEN_IN3 }}
           YT_IN4: ${{ secrets.YT_TOKEN_IN4 }}
           YT_IN5: ${{ secrets.YT_TOKEN_IN5 }}
+          YT_IN6: ${{ secrets.YT_TOKEN_IN6 }}
+          YT_IN7: ${{ secrets.YT_TOKEN_IN7 }}
+          YT_IN8: ${{ secrets.YT_TOKEN_IN8 }}
+          YT_US6: ${{ secrets.YT_TOKEN_US6 }}
+          YT_US7: ${{ secrets.YT_TOKEN_US7 }}
           IG_US5: ${{ secrets.IG_TOKEN_US5 }}
+          IG_US6: ${{ secrets.IG_TOKEN_US6 }}
+          IG_US7: ${{ secrets.IG_TOKEN_US7 }}
           IG_IN1: ${{ secrets.IG_TOKEN_IN1 }}
           IG_IN2: ${{ secrets.IG_TOKEN_IN2 }}
           IG_IN3: ${{ secrets.IG_TOKEN_IN3 }}
           IG_IN4: ${{ secrets.IG_TOKEN_IN4 }}
           IG_IN5: ${{ secrets.IG_TOKEN_IN5 }}
+          IG_IN6: ${{ secrets.IG_TOKEN_IN6 }}
+          IG_IN7: ${{ secrets.IG_TOKEN_IN7 }}
+          IG_IN8: ${{ secrets.IG_TOKEN_IN8 }}
         run: |
           mkdir -p secrets
           [ -n "$YT_TOKEN" ] && printf '%s' "$YT_TOKEN" > secrets/youtube_token.json || true
@@ -39,17 +49,27 @@ jobs:
           [ -n "$YT_US3" ] && printf '%s' "$YT_US3" > secrets/yt_ch3_deep_blueprint.json || true
           [ -n "$YT_US4" ] && printf '%s' "$YT_US4" > secrets/yt_ch4_abyss_cosmos.json || true
           [ -n "$YT_US5" ] && printf '%s' "$YT_US5" > secrets/yt_ch5_ai_saas_lab.json || true
+          [ -n "$YT_US6" ] && printf '%s' "$YT_US6" > secrets/yt_darkpsych_en.json || true
+          [ -n "$YT_US7" ] && printf '%s' "$YT_US7" > secrets/yt_ch7_autonomous_wealth.json || true
           [ -n "$YT_IN1" ] && printf '%s' "$YT_IN1" > secrets/yt_in1_neuralvortex_ai.json || true
           [ -n "$YT_IN2" ] && printf '%s' "$YT_IN2" > secrets/yt_in2_cyber_shield.json || true
           [ -n "$YT_IN3" ] && printf '%s' "$YT_IN3" > secrets/yt_in3_paisa_blueprint.json || true
           [ -n "$YT_IN4" ] && printf '%s' "$YT_IN4" > secrets/yt_in4_bharat_itihas.json || true
           [ -n "$YT_IN5" ] && printf '%s' "$YT_IN5" > secrets/yt_in5_3d_vigyan.json || true
+          [ -n "$YT_IN6" ] && printf '%s' "$YT_IN6" > secrets/yt_darkpsych_hi.json || true
+          [ -n "$YT_IN7" ] && printf '%s' "$YT_IN7" > secrets/yt_in7_smart_gadget_deals.json || true
+          [ -n "$YT_IN8" ] && printf '%s' "$YT_IN8" > secrets/yt_in8_ai_builder_playbook.json || true
           [ -n "$IG_US5" ] && printf '%s' "$IG_US5" > secrets/ig_ch5_ai_saas_lab.json || true
+          [ -n "$IG_US6" ] && printf '%s' "$IG_US6" > secrets/ig_darkpsych_en.json || true
+          [ -n "$IG_US7" ] && printf '%s' "$IG_US7" > secrets/ig_ch7_autonomous_wealth.json || true
           [ -n "$IG_IN1" ] && printf '%s' "$IG_IN1" > secrets/ig_in1_neuralvortex_ai.json || true
           [ -n "$IG_IN2" ] && printf '%s' "$IG_IN2" > secrets/ig_in2_cyber_shield.json || true
           [ -n "$IG_IN3" ] && printf '%s' "$IG_IN3" > secrets/ig_in3_paisa_blueprint.json || true
           [ -n "$IG_IN4" ] && printf '%s' "$IG_IN4" > secrets/ig_in4_bharat_itihas.json || true
           [ -n "$IG_IN5" ] && printf '%s' "$IG_IN5" > secrets/ig_in5_3d_vigyan.json || true
+          [ -n "$IG_IN6" ] && printf '%s' "$IG_IN6" > secrets/ig_darkpsych_hi.json || true
+          [ -n "$IG_IN7" ] && printf '%s' "$IG_IN7" > secrets/ig_in7_smart_gadget_deals.json || true
+          [ -n "$IG_IN8" ] && printf '%s' "$IG_IN8" > secrets/ig_in8_ai_builder_playbook.json || true
       - name: Refresh All Tokens & Send Telegram Health Report
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}

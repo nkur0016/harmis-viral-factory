@@ -206,8 +206,9 @@ def sync_tokens_to_cloudflare_worker(bootstrap_nonce: str | None = None) -> dict
         except Exception:
             continue
 
-    # Collect per-video mappings from SQLite posts table
+    # Collect per-video mappings from SQLite posts table + Master Hub 11-channel receipts
     mappings: list[dict[str, str]] = []
+    seen_vids: set[str] = set()
     dbp = ROOT / "production_log.db"
     if dbp.exists():
         with sqlite3.connect(dbp) as con:
@@ -220,14 +221,41 @@ def sync_tokens_to_cloudflare_worker(bootstrap_nonce: str | None = None) -> dict
                         title = json.loads(meta).get("title") or title
                     except Exception:
                         pass
+                vid_s = str(rid).strip()
+                if vid_s:
+                    seen_vids.add(vid_s)
                 mappings.append({
                     "platform": str(plat),
-                    "video_id": str(rid),
+                    "video_id": vid_s,
                     "title": str(title),
                     "keyword": str(kw or ""),
                     "link": str(lnk or ""),
                     "details": str(dm or "").replace("{link}", str(lnk or ""))[:240],
                 })
+
+    rec_path = ROOT / "output" / "master_upload_receipts.json"
+    if rec_path.exists():
+        try:
+            from harmis.video_detail_resolver import resolve_for_video
+            rec_uploads = (json.loads(rec_path.read_text(encoding="utf-8")).get("uploads") or {}).values()
+            for r in rec_uploads:
+                vid_s = str(r.get("video_id") or r.get("media_id") or "").strip()
+                if not vid_s or vid_s in seen_vids:
+                    continue
+                seen_vids.add(vid_s)
+                plat = "instagram" if r.get("slot_id") == "instagram_trial" else "youtube"
+                title = str(r.get("title") or "")
+                det = resolve_for_video(title=title)
+                mappings.append({
+                    "platform": plat,
+                    "video_id": vid_s,
+                    "title": title,
+                    "keyword": str(det.get("cta_keyword") or ""),
+                    "link": str(det.get("link") or ""),
+                    "details": str(det.get("details") or "")[:240],
+                })
+        except Exception as e:
+            print("[receipts-map] note:", str(e)[:140])
 
     payload = {
         "config": {

@@ -32,7 +32,9 @@ from .channels import (
 
 def print_status(notify: bool = False) -> None:
     rows = network_status()
-    print("\n=== 10-CHANNEL MULTI-REGION VIRAL NETWORK STATUS (50 VIDEOS/DAY) ===")
+    n_total = len(rows)
+    daily_target = n_total * 5
+    print(f"\n=== {n_total}-CHANNEL MULTI-REGION VIRAL NETWORK STATUS ({daily_target}+ VIDEOS/DAY) ===")
     print(f"{'SLOT':<5} {'REG':<4} {'ALIAS':<6} {'BRAND':<20} {'DAILY':<7} {'YT OAUTH':<9} {'IG GRAPH':<9} {'LINKED CHANNEL / IG'}")
     print("-" * 116)
     yt_linked = 0
@@ -55,14 +57,14 @@ def print_status(notify: bool = False) -> None:
             f"{r['format']:<7} {yt_st:<9} {ig_st:<9} {info_str}"
         )
     print("-" * 116)
-    print(f"Summary: YouTube {yt_linked}/10 linked | Instagram {ig_linked}/10 linked | Target Daily Output: 50 videos/day\n")
+    print(f"Summary: YouTube {yt_linked}/{n_total} linked (+ LiveCut = 16 total) | Instagram {ig_linked}/{n_total} linked | Target Daily Output: {daily_target}+ videos/day\n")
     if notify:
         from .. import store
         linked = [f"{r['alias']}({r['youtube_title'].strip() or r['brand']})" for r in rows if r["connected"]]
         pending = [r["alias"] for r in rows if not r["connected"]]
         msg = (
             f"📊 Harmis Cloud Network Status\n"
-            f"YouTube Linked ({len(linked)}/10): {', '.join(linked) if linked else 'none'}\n"
+            f"YouTube Linked ({len(linked)}/{n_total} + LiveCut): {', '.join(linked) if linked else 'none'}\n"
             f"Pending OAuth: {', '.join(pending) if pending else 'none'}"
         )
         store.telegram(msg)
@@ -238,12 +240,17 @@ def run_daily_wave(
                     s_entry["yt_uploaded"] = True
                     s_entry["yt_url"] = rec["url"]
                     s_entry["publish_at_utc"] = rec.get("publish_at_utc")
+                    ig_mir = rec.get("instagram_mirror") or {}
+                    if ig_mir.get("ok"):
+                        s_entry["ig_uploaded"] = True
+                        s_entry["ig_media_id"] = ig_mir.get("media_id")
+                        s_entry["trial_reel"] = ig_mir.get("trial_reel", True)
                 except Exception as exc:
                     print(f"[daily:{ch['alias']}] YT Short #{idx+1} upload skipped: {exc}")
                     s_entry["yt_error"] = str(exc)
 
-                # Instagram Trial Reel (especially all India Auto-DM channels + US-5 AI Systems Lab)
-                if post_instagram:
+                # Instagram Trial Reel fallback if YT upload didn't already auto-mirror it
+                if post_instagram and not s_entry["ig_uploaded"]:
                     meta = json.loads((s_dir / "meta.json").read_text(encoding="utf-8"))
                     try:
                         ig_rec = publish_channel_reel(

@@ -109,26 +109,28 @@ def plan_short_script(ch: dict, topic: str, slot_index: int = 0) -> dict:
     hook_style = HOOK_MODES[slot_index % len(HOOK_MODES)]
     is_in = ch["region"] == "IN"
     lang_rule = (
-        "Write voiceover in crisp, bright conversational Roman Hinglish (easy Indian spoken Hinglish using Latin alphabet, "
-        "natural punctuation, 10-18 words per beat). Keep headlines punchy English/Hinglish (3-6 words)."
+        "Write voiceover in crisp, natural Indian Hinglish (Hindi words in Devanagari or natural spoken Hinglish, English terms in Latin, "
+        "STRICTLY 8-12 words per beat so every beat is 2.4s-3.0s!). Keep headlines punchy 3-5 words."
         if is_in
-        else "Write voiceover in sharp, authoritative American English (11-19 words per beat, punchy rhythm, zero fluff). "
+        else "Write voiceover in sharp, charismatic American English (STRICTLY 8-12 words per beat so every beat is 2.4s-3.0s, zero fluff). "
              "Keep headlines 3-5 bold words."
     )
     visual_types = _allowed_visual_types(ch)
     mesh_default = _pick_default_3d_mesh(ch)
     cta_instruction = (
-        f"Beat 6 MUST use visual.type='dm_cta' with keyword='{ch['dm_keyword']}', offering our FREE 4-page PDF checklist/setup kit."
+        f"Final beat MUST use visual.type='dm_cta' with keyword='{ch['dm_keyword']}', offering our FREE 4-page PDF checklist/setup kit."
         if ch.get("auto_dm")
-        else "Beat 6 MUST use visual.type='hero_stat' or 'dm_cta' with a sharp retention loop / question to drive comments & full-doc clicks."
+        else "Final beat MUST use visual.type='hero_stat' or 'dm_cta' with a sharp retention loop / question to drive comments & full-doc clicks."
     )
 
     system = (
-        f"You are a senior viral short-form director for '{ch['name']}' ({ch['region']} region, niche: {ch['niche']}). "
-        f"Current year is 2026: use up-to-date 2026 tool/product names (e.g. Google AI Studio, Gemini, NotebookLM, Gemini CLI — NEVER outdated names like Bard). "
-        f"Return ONLY valid JSON with real, verifiable facts. Never invent fake statistics, fake news, or personalized financial/medical advice."
+        f"You are a senior viral short-form reverse-engineering director for '{ch['name']}' ({ch['region']} region, niche: {ch['niche']}). "
+        f"Current year is 2026: use up-to-date 2026 tool/product names. "
+        f"CRITICAL ORIGINALITY & 3-SECOND RULE: Every single beat MUST be 2.4s-3.0s (8-12 spoken words) and its `visual` object MUST 100% literally depict "
+        f"the exact real-world number, company, mechanism, comparison, or step spoken in THAT exact 3-second line — NEVER output generic labels like 'Standard 1x / Optimized 4x'. "
+        f"Return ONLY valid JSON with real, verifiable facts."
     )
-    prompt = f"""Create a viral 38-second 7-beat YouTube Short & Instagram Reel script.
+    prompt = f"""Reverse-engineer top viral Reels in this niche and create a 33-second 11-beat YouTube Short & Instagram Reel script (~2.8s per beat!).
 TOPIC: {topic}
 HOOK STYLE FOR THIS SLOT: {hook_style}
 LANGUAGE RULE: {lang_rule}
@@ -136,14 +138,18 @@ ALLOWED VISUAL TYPES: {visual_types}
 DEFAULT 3D MESH (when using mesh_3d): "{mesh_default}"
 CTA RULE: {cta_instruction}
 
-BEAT ARCHITECTURE (exactly 7 beats, ~5s each = ~35-42s total):
-- Beat 0: Pattern-Interrupt Hook (specific number or surprising contrast)
-- Beat 1: Curiosity Lock-In (why 99% miss this / the real mechanism)
-- Beat 2: Core Proof / Step 1 (visual.type = "{visual_types[1]}")
-- Beat 3: Rehook Twist / Data Split (use canvas "grid" or "light" for pattern interrupt, visual.type = "vs_split" or "bar_chart")
-- Beat 4: Deep Mechanism / Step 2-3 (visual.type = "steps_card" with 3 concise items)
-- Beat 5: Concrete Payoff / Takeaway (visual.type = "{visual_types[0]}" or "browser_cam")
-- Beat 6: Value-Ramp CTA & Comment Trigger (keyword "{ch['dm_keyword']}")
+BEAT ARCHITECTURE (11 rapid <= 3.0s beats, alternating dark/light/grid canvases & distinct visual types):
+- Beat 0 (0-2.8s): Proof-First Visual Hook — shocking real number or finished outcome FIRST
+- Beat 1 (2.8-5.6s): Contrast / Trap Flip (visual.type = "vs_split" showing exact old trap vs real mechanism)
+- Beat 2 (5.6-8.4s): Curiosity Lock-In — why 99% miss this exact detail
+- Beat 3 (8.4-11.2s): Core Mechanism Part 1 (visual.type = "{visual_types[1]}")
+- Beat 4 (11.2-14.0s): Concrete Real-World Number / Proof (visual.type = "hero_stat" or "archival_photo")
+- Beat 5 (14.0-16.8s): Mid-Video Rehook Twist ('Lekin asli game yahan badalta hai...' / 'Here is the hidden twist...')
+- Beat 6 (16.8-19.6s): Data Comparison with REAL topic metrics (visual.type = "bar_chart" with exact real names & numbers)
+- Beat 7 (19.6-22.4s): Actionable 3-Part Breakdown (visual.type = "steps_card" with 3 literal topic-specific items)
+- Beat 8 (22.4-25.2s): Counter-Intuitive Edge / Safeguard (visual.type = "vs_split" or "{visual_types[0]}")
+- Beat 9 (25.2-28.5s): Concrete Payoff / Takeaway
+- Beat 10 (28.5-32.0s): Value-Ramp CTA & Comment Trigger (keyword "{ch['dm_keyword']}")
 
 JSON SCHEMA:
 {{
@@ -317,121 +323,160 @@ async def _synth_edge_clip(text: str, out_mp3: Path, voice: str, rate: str, pitc
     await comm.save(str(out_mp3))
 
 
+def _enforce_3s_beats(beats: list[dict]) -> list[dict]:
+    """Guarantee <= 3.0s scene/hook/SFX cadence: split any multi-sentence >13-word beat into two crisp literal beats."""
+    out: list[dict] = []
+    canvases = ("dark", "grid", "light")
+    sfx_cycle = ("whoosh", "impact", "pop", "tick", "paper", "ping")
+    for b in beats:
+        spoken = re.sub(r"\s+", " ", str(b.get("voice", "")).strip())
+        words = spoken.split()
+        vtype = (b.get("visual") or {}).get("type", "")
+        if len(words) <= 14 or vtype == "dm_cta":
+            out.append(dict(b))
+            continue
+        # Try splitting cleanly on sentence punctuation (?, !, ., —) near the middle
+        parts = [p.strip() for p in re.split(r"(?<=[.?!।])\s+|\s+—\s+", spoken) if p.strip()]
+        if len(parts) >= 2:
+            mid = max(1, len(parts) // 2)
+            s1 = " ".join(parts[:mid]).strip()
+            s2 = " ".join(parts[mid:]).strip()
+        else:
+            mid_w = len(words) // 2
+            s1 = " ".join(words[:mid_w])
+            s2 = " ".join(words[mid_w:])
+        b1 = dict(b)
+        b1["voice"] = s1
+        out.append(b1)
+
+        b2 = dict(b)
+        b2["voice"] = s2
+        b2["canvas"] = canvases[(len(out)) % len(canvases)]
+        b2["sfx"] = sfx_cycle[(len(out)) % len(sfx_cycle)]
+        # Give second half a distinct zoomed/flipped literal headline & visual state
+        hl_words = [w.strip(",.:;!?—").upper() for w in s2.split() if len(w.strip(",.:;!?—")) >= 3][:4]
+        if hl_words:
+            b2["headline"] = " ".join(hl_words)
+            b2["accent_word"] = hl_words[-1]
+        vis2 = dict(b.get("visual") or {})
+        if vis2.get("type") == "browser_cam":
+            vis2["zoom"] = 1.18
+            vis2["badge"] = "LIVE PROOF"
+        b2["visual"] = vis2
+        out.append(b2)
+    return out
+
+
 def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tuple[Path, list[dict], list[dict]]:
-    """Synthesize per-beat bright mastered voice + exact beat timings + word-chunk captions + SFX events."""
+    """Synthesize 100% HUMAN voice (via harmis.voice_router: Gemini 3.8 Charon/Puck -> Sarvam -> ElevenLabs)
+    + Opus-grade warm acoustic Mixkit groove (bgm_walking_963.mp3 w/ 0.45s hero silence dip)
+    + Rich layered `pro_*.mp3` SFX on EVERY <= 3s cut & mid-beat hook (-13.6 LUFS broadcast master!)."""
+    from ..voice_router import synthesize_human_voice
+
     audio_dir = work_dir / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
-    voice = ch.get("short_voice") or ch["voice"]
-    rate = "+12%" if ch["region"] == "IN" else "+8%"
-    pitch = "+1Hz" if ch["region"] == "IN" else "+0Hz"
+    lang = "hi" if ch["region"] == "IN" else "en"
 
-    beat_wavs: list[Path] = []
+    norm_beats = []
+    for b in beats:
+        spoken = re.sub(r"\s+", " ", str(b.get("voice", "")).strip()) or str(b.get("headline", "Watch closely."))
+        nb = dict(b)
+        nb["voice"] = spoken
+        norm_beats.append(nb)
+
+    voice_master, ranges, used_provider = synthesize_human_voice(norm_beats, audio_dir, speed=1.06, lang=lang)
+    total_dur = _ffprobe_duration(voice_master) + 0.35
+    print(f"[shorts_audio:{ch['alias']}] human voice via {used_provider} ({total_dur:.2f}s across {len(norm_beats)} beats)", flush=True)
+
     timed_beats: list[dict] = []
     caption_chunks: list[dict] = []
     sfx_events: list[tuple[float, str, float]] = []
-    cursor = 0.0
 
     sfx_map = {
-        "impact": ("pro_hit_exciting.mp3", 0.36),
-        "whoosh": ("pro_air_whoosh.mp3", 0.32),
-        "pop": ("pro_ui_pop.mp3", 0.36),
-        "type": ("pro_type_hard.mp3", 0.34),
-        "paper": ("pro_paper_slide.mp3", 0.34),
-        "tick": ("pro_clock_tick.mp3", 0.36),
-        "ping": ("cinema_ping.wav", 0.34),
+        "impact": [("pro_sweep_short.mp3", 0.34, 0.0), ("pro_hit_exciting.mp3", 0.40, 0.22)],
+        "whoosh": [("pro_air_whoosh.mp3", 0.38, 0.0), ("pro_shimmer.mp3", 0.26, 0.20)],
+        "pop": [("pro_ui_pop.mp3", 0.36, 0.02), ("pro_paper_turn.mp3", 0.34, 0.36)],
+        "type": [("pro_paper_slide.mp3", 0.32, 0.0), ("pro_type_soft.mp3", 0.26, 0.26), ("pro_type_hard.mp3", 0.26, 0.40), ("pro_switch_tap.mp3", 0.38, 0.72)],
+        "paper": [("pro_paper_turn.mp3", 0.38, 0.0), ("pro_marker_line.mp3", 0.38, 0.32)],
+        "tick": [("pro_zoom_swipe.mp3", 0.36, 0.0), ("pro_shutter.mp3", 0.32, 0.34)],
+        "ping": [("pro_ui_success.mp3", 0.38, 0.04), ("pro_chime.mp3", 0.30, 0.35)],
     }
 
-    for idx, b in enumerate(beats):
-        raw_mp3 = audio_dir / f"beat_{idx:02d}.mp3"
-        clean_wav = audio_dir / f"beat_{idx:02d}.wav"
-        spoken = re.sub(r"\s+", " ", str(b.get("voice", "")).strip())
-        if not spoken:
-            spoken = str(b.get("headline", "Watch closely."))
-        fallback_voice = "hi-IN-MadhurNeural" if ch["region"] == "IN" else "en-US-ChristopherNeural"
-        for v_try in (voice, fallback_voice):
-            try:
-                asyncio.run(_synth_edge_clip(spoken, raw_mp3, v_try, rate, pitch))
-                if raw_mp3.exists() and raw_mp3.stat().st_size > 600:
-                    break
-            except Exception:
-                continue
-        if not raw_mp3.exists() or raw_mp3.stat().st_size <= 600:
-            raise RuntimeError(f"TTS failed on beat {idx} for {ch['id']}")
-
-        # Crisp broadcast EQ + dead-air trim (>0.14s) + gentle pad of 0.10s for tight rapid-cut pacing
-        _run([
-            "ffmpeg", "-y", "-v", "error", "-i", str(raw_mp3),
-            "-af",
-            "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-42dB:"
-            "stop_periods=-1:stop_duration=0.15:stop_threshold=-40dB,"
-            "highpass=f=80,equalizer=f=170:t=q:w=1.0:g=2.0,equalizer=f=420:t=q:w=1.2:g=-1.8,"
-            "equalizer=f=3200:t=q:w=1.1:g=2.8,acompressor=threshold=-16dB:ratio=3:attack=8:release=110:makeup=2.2,"
-            "apad=pad_dur=0.12",
-            "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(clean_wav),
-        ])
-        raw_mp3.unlink(missing_ok=True)
-        d = _ffprobe_duration(clean_wav)
-        beat_wavs.append(clean_wav)
+    for idx, (b, (st, en)) in enumerate(zip(norm_beats, ranges)):
+        start = 0.0 if idx == 0 else round(max(0.0, st - 0.03), 3)
+        end = round(ranges[idx + 1][0] - 0.03, 3) if idx + 1 < len(norm_beats) else round(total_dur, 3)
+        if end <= start + 0.35:
+            end = round(start + 0.35, 3)
+        d = end - start
 
         tb = dict(b)
-        tb["start"] = round(cursor, 3)
-        tb["end"] = round(cursor + d, 3)
+        tb["start"] = start
+        tb["end"] = end
         timed_beats.append(tb)
 
-        # Action-matched SFX on beat onset (+ typing ticks for dm_cta)
+        # Rich Opus-style layered SFX per <= 3s beat + automatic mid-beat micro-hook pop if > 2.85s
         sf_key = str(b.get("sfx", "whoosh")).lower()
-        sf_file, sf_vol = sfx_map.get(sf_key, ("pro_air_whoosh.mp3", 0.30))
-        if (AUDIO_ROOT / sf_file).exists():
-            sfx_events.append((max(0.0, cursor + 0.02), sf_file, sf_vol))
-        if (b.get("visual") or {}).get("type") == "dm_cta" and (AUDIO_ROOT / "click.mp3").exists():
-            for k in range(4):
-                sfx_events.append((cursor + 0.22 + k * 0.12, "click.mp3", 0.28))
+        vtype = (b.get("visual") or {}).get("type", "")
+        if idx == 0:
+            layers = [("pro_air_whoosh.mp3", 0.42, 0.0), ("pro_shimmer.mp3", 0.28, 0.24)]
+        elif vtype == "vs_split":
+            layers = [("pro_sweep_short.mp3", 0.34, 0.0), ("pro_marker_line.mp3", 0.44, 0.30), ("pro_hit_exciting.mp3", 0.38, 0.62)]
+        elif vtype == "dm_cta":
+            layers = [("pro_paper_slide.mp3", 0.32, 0.0), ("pro_type_soft.mp3", 0.26, 0.28), ("pro_type_hard.mp3", 0.26, 0.42), ("pro_type_soft.mp3", 0.26, 0.56), ("pro_chime.mp3", 0.36, 0.88)]
+        else:
+            layers = sfx_map.get(sf_key, sfx_map["whoosh"])
 
-        # Word-chunk captions (3 words per chunk for instant mobile readability)
+        for s_file, s_vol, offset in layers:
+            if (AUDIO_ROOT / s_file).exists() and start + offset < total_dur - 0.1:
+                sfx_events.append((round(start + offset, 3), s_file, s_vol))
+        if d > 2.85 and vtype != "dm_cta" and (AUDIO_ROOT / "pro_ui_pop.mp3").exists():
+            sfx_events.append((round(start + d * 0.52, 3), "pro_ui_pop.mp3", 0.26))
+
+        # Word-chunk captions (2-3 words per chunk for crisp 3s Reel rhythm)
+        spoken = b["voice"]
         words = spoken.split()
-        chunk_size = 3
+        chunk_size = 2 if len(words) <= 10 else 3
         chunks = [" ".join(words[i:i + chunk_size]) for i in range(0, len(words), chunk_size)] or [spoken]
         weights = [max(3, len(c)) for c in chunks]
         tot_w = sum(weights)
         acc = 0.0
         for c_txt, w in zip(chunks, weights):
-            c0 = cursor + (d * acc / tot_w)
+            c0 = start + (d * acc / tot_w)
             acc += w
-            c1 = cursor + (d * acc / tot_w)
+            c1 = start + (d * acc / tot_w)
             caption_chunks.append({"start": round(c0, 3), "end": round(c1, 3), "text": c_txt})
 
-        cursor += d
-
-    # Concat voice beats losslessly
-    vlist = audio_dir / "voice_concat.txt"
-    vlist.write_text("".join(f"file '{p.resolve().as_posix()}'\n" for p in beat_wavs), encoding="utf-8")
-    voice_master = audio_dir / "voice_master.wav"
-    _run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(vlist), "-c", "copy", str(voice_master)])
-    total_dur = _ffprobe_duration(voice_master)
-
-    # Mix voice + sidechain-ducked Mixkit BGM + action-matched SFX -> broadcast -13.5 LUFS
+    # Prefer user-approved 10/10 warm acoustic studio groove (bgm_walking_963.mp3) across all Reels/Shorts!
     final_mix = audio_dir / "final_mix.m4a"
-    bgm = bgm_path_for(ch["id"], is_short=True)
+    opus_bgm = ROOT / "studio" / "public" / "audio" / "bgm_walking_963.mp3"
+    bgm = opus_bgm if opus_bgm.exists() else bgm_path_for(ch["id"], is_short=True)
 
     inputs = ["-i", str(voice_master)]
-    f_parts = []
-    mix_labels = ["[0:a]"]
+    f_parts = [f"[0:a]apad=whole_dur={total_dur:.2f}[vpad]"]
+    mix_labels = ["[vpad]"]
     idx_in = 1
 
     if bgm and bgm.exists():
-        inputs += ["-stream_loop", "-1", "-i", str(bgm)]
-        bgm_vol = 0.19 if ch["region"] == "IN" else 0.15
+        ss_opts = ["-ss", "4.0"] if "walking_963" in bgm.name else []
+        inputs += [*ss_opts, "-stream_loop", "-1", "-i", str(bgm)]
+        bgm_vol = 0.22 if ch["region"] == "IN" else 0.19
+        reveal_idx = min(len(timed_beats) - 1, max(1, len(timed_beats) // 2))
+        rev_t = timed_beats[reveal_idx]["start"]
+        d0, d1 = max(0.4, rev_t - 0.46), max(0.5, rev_t - 0.04)
+        dip = f",volume='if(between(t,{d0:.2f},{d1:.2f}),0.08,1.0)':eval=frame"
         f_parts.append(
-            f"[{idx_in}:a]atrim=0:{total_dur:.2f},highpass=f=45,equalizer=f=2400:t=q:w=1.3:g=-4.2,"
-            f"volume={bgm_vol},afade=t=in:d=0.2,afade=t=out:st={max(0, total_dur - 0.9):.2f}:d=0.9[bgm_raw];"
-            f"[bgm_raw][0:a]sidechaincompress=threshold=0.025:ratio=3.2:attack=12:release=180[bgm_duck]"
+            f"[{idx_in}:a]atrim=0:{total_dur:.2f},highpass=f=45,equalizer=f=2400:t=q:w=1.3:g=-4.5,"
+            f"volume={bgm_vol}{dip},afade=t=in:d=0.3,afade=t=out:st={max(0, total_dur - 1.0):.2f}:d=1.0[bgm_raw];"
+            f"[bgm_raw][vpad]sidechaincompress=threshold=0.024:ratio=3.0:attack=12:release=180[bgm_duck]"
         )
         mix_labels.append("[bgm_duck]")
         idx_in += 1
 
-    # Add up to 14 timed SFX inputs
-    for s_time, s_name, s_vol in sfx_events[:14]:
+    # Add up to 28 timed studio SFX cues
+    for s_time, s_name, s_vol in sfx_events[:28]:
         sp = AUDIO_ROOT / s_name
+        if not sp.exists():
+            sp = ROOT / "studio" / "public" / "audio" / s_name
         if not sp.exists():
             continue
         ms = max(0, int(round(s_time * 1000)))
@@ -443,12 +488,12 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
 
     f_parts.append(
         f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0,"
-        f"loudnorm=I=-13.5:TP=-1.2:LRA=5[out]"
+        f"loudnorm=I=-13.6:TP=-1.5:LRA=4.5[out]"
     )
     _run([
         "ffmpeg", "-y", "-v", "error", *inputs,
         "-filter_complex", ";".join(f_parts),
-        "-map", "[out]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(final_mix),
+        "-map", "[out]", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", str(final_mix),
     ])
     return final_mix, timed_beats, caption_chunks
 
@@ -657,7 +702,7 @@ def produce_short(
     work_dir = shorts_output_root_for(ch["id"]) / f"{date_tag}_{slug}"
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    beats = [dict(b) for b in plan["beats"]]
+    beats = _enforce_3s_beats([dict(b) for b in plan["beats"]])
     if preview_max_sec and preview_max_sec > 0:
         beats = beats[:4]
 

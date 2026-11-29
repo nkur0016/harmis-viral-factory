@@ -167,10 +167,12 @@ def publish_video_smart(
         "errors": [],
     }
 
-    # 1. Try Official YouTube Data API v3
+    # 1. Try Official YouTube Data API v3 (also triggers on_youtube_uploaded -> IG mirror + <5s Auto-DM!)
     try:
         yt_rec = upload_episode(ch["id"], work_dir, privacy=privacy, interactive=False)
         result["youtube"] = {"method": "youtube_api_v3", **yt_rec}
+        if (yt_rec.get("instagram_mirror") or {}).get("ok"):
+            result["instagram"] = yt_rec["instagram_mirror"]
     except Exception as api_err:
         result["errors"].append(f"yt_api: {api_err}")
 
@@ -211,6 +213,24 @@ def publish_video_smart(
                 )
                 (work_dir / "upload_receipt.json").write_text(json.dumps(cdp_res, indent=2), encoding="utf-8")
                 result["youtube"] = cdp_res
+                try:
+                    from .yt_ig_autosync_bridge import on_youtube_uploaded
+                    yt_u = str(cdp_res.get("url") or "")
+                    vid = yt_u.rstrip("/").split("/")[-1] if ("youtu.be/" in yt_u or "/shorts/" in yt_u) else f"cdp_{work_dir.name}"
+                    sync_res = on_youtube_uploaded(
+                        slot_alias=ch["alias"],
+                        channel_id=ch["id"],
+                        yt_video_id=vid,
+                        yt_url=yt_u,
+                        mp4_path=mp4,
+                        title=title,
+                        description=desc,
+                        ig_caption_override=str(meta.get("ig_caption") or ""),
+                    )
+                    if (sync_res.get("instagram") or {}).get("ok"):
+                        result["instagram"] = sync_res["instagram"]
+                except Exception as b_err:
+                    result["errors"].append(f"autosync_bridge: {b_err}")
             except Exception as cdp_err:
                 result["errors"].append(f"chrome_cdp: {cdp_err}")
 

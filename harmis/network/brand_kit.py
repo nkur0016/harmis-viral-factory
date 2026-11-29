@@ -112,7 +112,42 @@ def _emblem_svg(ch_id: str, accent: str, highlight: str, ink: str) -> str:
           <path d="M120 74 L120 166 M74 120 L166 120 M88 88 L152 152 M152 88 L88 152" stroke="{accent}" stroke-width="5"/>
           <circle cx="120" cy="120" r="14" fill="{highlight}"/>
         </svg>"""
-    # in5_3d_vigyan
+    if ch_id in ("darkpsych_hi", "darkpsych_en"):
+        return f"""
+        <svg viewBox="0 0 240 240" width="240" height="240">
+          <circle cx="120" cy="120" r="96" fill="none" stroke="{accent}" stroke-width="6" stroke-dasharray="12 8"/>
+          <path d="M36 120 Q120 44 204 120 Q120 196 36 120 Z" fill="none" stroke="{ink}" stroke-width="10" stroke-linejoin="round"/>
+          <circle cx="120" cy="120" r="36" fill="{accent}"/>
+          <circle cx="120" cy="120" r="15" fill="{highlight}"/>
+          <circle cx="132" cy="108" r="6" fill="#FFFFFF"/>
+        </svg>"""
+    if ch_id == "in7_smart_gadget_deals":
+        return f"""
+        <svg viewBox="0 0 240 240" width="240" height="240">
+          <rect x="44" y="64" width="152" height="124" rx="22" fill="none" stroke="{accent}" stroke-width="10"/>
+          <path d="M84 64 L84 44 C84 30 156 30 156 44 L156 64" fill="none" stroke="{ink}" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="120" cy="126" r="34" fill="{highlight}" stroke="{ink}" stroke-width="6"/>
+          <path d="M106 126 L116 136 L136 114" fill="none" stroke="{ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>"""
+    if ch_id == "in8_ai_builder_playbook":
+        return f"""
+        <svg viewBox="0 0 240 240" width="240" height="240">
+          <rect x="34" y="46" width="172" height="148" rx="20" fill="none" stroke="{ink}" stroke-width="9"/>
+          <line x1="34" y1="82" x2="206" y2="82" stroke="{ink}" stroke-width="7"/>
+          <polyline points="72,114 98,138 72,162" fill="none" stroke="{accent}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="114" y1="162" x2="164" y2="162" stroke="{highlight}" stroke-width="11" stroke-linecap="round"/>
+        </svg>"""
+    if ch_id == "ch7_autonomous_wealth":
+        return f"""
+        <svg viewBox="0 0 240 240" width="240" height="240">
+          <circle cx="120" cy="60" r="24" fill="{accent}"/>
+          <circle cx="62" cy="168" r="22" fill="{highlight}"/>
+          <circle cx="178" cy="168" r="22" fill="{highlight}"/>
+          <line x1="120" y1="84" x2="68" y2="148" stroke="{ink}" stroke-width="9"/>
+          <line x1="120" y1="84" x2="172" y2="148" stroke="{ink}" stroke-width="9"/>
+          <line x1="84" y1="168" x2="156" y2="168" stroke="{accent}" stroke-width="7" stroke-dasharray="10 6"/>
+        </svg>"""
+    # in5_3d_vigyan / default
     return f"""
     <svg viewBox="0 0 240 240" width="240" height="240">
       <polygon points="120,30 198,74 198,166 120,210 42,166 42,74" fill="none" stroke="{accent}" stroke-width="8" stroke-linejoin="round"/>

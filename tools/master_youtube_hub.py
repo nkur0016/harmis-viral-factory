@@ -628,19 +628,23 @@ def build_queue_for_slot(slot_id: str) -> list[dict[str, Any]]:
     return items
 
 
-def next_publish_slots_utc(tz_name: str, slots_local: list[str], count: int) -> list[str]:
+def next_publish_slots_utc(tz_name: str, slots_local: list[str], count: int, taken_utc: set[str] | None = None) -> list[str]:
     tz = get_tz(tz_name)
     now = dt.datetime.now(tz)
+    taken = {t[:16] for t in (taken_utc or set()) if t}
     out: list[str] = []
-    for day_off in range(0, 14):
+    for day_off in range(0, 21):
         d = (now + dt.timedelta(days=day_off)).date()
         for hhmm in slots_local:
             hh, mm = map(int, hhmm.split(":"))
             cand = dt.datetime(d.year, d.month, d.day, hh, mm, tzinfo=tz)
             if cand > now + dt.timedelta(minutes=20):
-                out.append(cand.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
-                if len(out) >= count:
-                    return out
+                iso_utc = cand.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+                if iso_utc[:16] not in taken:
+                    taken.add(iso_utc[:16])
+                    out.append(iso_utc)
+                    if len(out) >= count:
+                        return out
     return out
 
 
@@ -838,8 +842,15 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
             log_msg(f"[{slot_id}] All {len(queue)} queued videos are already uploaded!")
             return []
 
+        # Prioritize 9:16 vertical Reels/Shorts first as requested!
+        pending.sort(key=lambda it: (0 if it.get("is_short", True) else 1))
         batch = pending[:limit]
-        sched_slots = next_publish_slots_utc(cfg["tz"], cfg["slots_local"], len(batch))
+        taken_for_slot = {
+            r.get("publish_at", "")
+            for r in receipts.values()
+            if r.get("slot_id") in (slot_id, "neuralvortex" if slot_id == "in1" else slot_id) and r.get("publish_at")
+        }
+        sched_slots = next_publish_slots_utc(cfg["tz"], cfg["slots_local"], len(batch), taken_utc=taken_for_slot)
         already_has_live = any(
             (r.get("slot_id") in (slot_id, "neuralvortex" if slot_id == "in1" else slot_id))
             for r in receipts.values()

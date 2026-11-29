@@ -205,6 +205,11 @@ def authorize_channel(ch_id: str, force: bool = False) -> dict:
         "authorized_at": dt.datetime.now(dt.timezone.utc).isoformat(),
     }
     _meta_path(ch["id"]).write_text(json.dumps(info, indent=2), encoding="utf-8")
+    try:
+        from ..env_channel_sync import sync_channels_to_dotenv
+        sync_channels_to_dotenv()
+    except Exception as env_exc:
+        print(f"[YouTube OAuth] .env auto-sync warn: {env_exc}")
     print(f"[YouTube OAuth] Connected {ch['alias']} ({ch['id']}) -> {info['youtube_title']} ({info['youtube_channel_id']})")
     return info
 
@@ -283,6 +288,13 @@ def authorize_instagram(
         "authorized_at": dt.datetime.now(dt.timezone.utc).isoformat(),
     }
     _ig_meta_path(ch["id"]).write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    try:
+        from ..env_channel_sync import sync_channels_to_dotenv
+        from ..yt_ig_autosync_bridge import drain_pending_ig_mirrors
+        sync_channels_to_dotenv()
+        drain_pending_ig_mirrors(max_items=5)
+    except Exception as sync_exc:
+        print(f"[Instagram Graph] .env / mirror queue sync warn: {sync_exc}")
     print(f"[Instagram Graph] Connected {ch['alias']} -> @{meta['username']} ({meta['followers_count']} followers)")
     return meta
 
@@ -587,15 +599,39 @@ def upload_episode(
     }
     (work_dir / "upload_receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
     try:
+        from ..yt_ig_autosync_bridge import on_youtube_uploaded
+        sync_res = on_youtube_uploaded(
+            slot_alias=ch["alias"],
+            channel_id=ch["id"],
+            yt_video_id=vid,
+            yt_url=url,
+            mp4_path=mp4,
+            title=title,
+            description=desc,
+            ig_caption_override=str(meta.get("ig_caption") or ""),
+            notify_telegram=False,
+        )
+        receipt["cta_keyword"] = sync_res.get("cta_keyword")
+        receipt["instagram_mirror"] = sync_res.get("instagram")
+        (work_dir / "upload_receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+    except Exception as bridge_exc:
+        print(f"[upload:{ch['alias']}] YT->IG auto-sync bridge warn: {bridge_exc}")
+    try:
         from .. import store as _store
 
         kind_lbl = "9:16 Short" if is_short else "16:9 Documentary"
         sched_line = f"\nScheduled UTC: {receipt['publish_at_utc']}" if receipt.get("publish_at_utc") else ""
+        ig_st = (receipt.get("instagram_mirror") or {})
+        ig_line = (
+            f"\nIG Mirror: LIVE (media_id={ig_st.get('media_id')})"
+            if ig_st.get("ok")
+            else "\nIG Mirror: Queued (auto-publishes on IG token)"
+        )
         msg = (
-            f"🎬 YouTube Upload Done! [{ch['alias'].upper()} | {ch['name']}]\n"
+            f"🎬 YouTube + IG Auto-Sync Done! [{ch['alias'].upper()} | {ch['name']}]\n"
             f"Type: {kind_lbl}\n"
             f"Title: {title[:95]}\n"
-            f"Privacy: {actual_privacy} (requested: {status['privacyStatus']}){sched_line}\n"
+            f"Privacy: {actual_privacy} (requested: {status['privacyStatus']}){sched_line}{ig_line}\n"
             f"Link: {url}"
         )
         _store.telegram(msg)

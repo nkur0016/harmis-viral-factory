@@ -2,7 +2,7 @@
 
 - **Region / Timezone:** `US` (`America/New_York`)
 - **Daily Schedule (10:00, 13:00, 14:30, 18:00, 21:30 local):** **US Hybrid (5 videos/day):** 1 Flagship Long-Form (10 min) + 4 Staggered Shorts/Reels
-- **Skill Engine Stack:** `motionmaxxing, video-shotcraft, cinematic-film` (Short Style: `motionmaxxing_shotcraft`, Look: `studio`)
+- **Skill Engine Stack:** `motionmaxxing, video-shotcraft, cinematic-film` (Short Style: `motionmaxxing_shotcraft`, Look: `charcoal`)
 - **Auto-DM Keyword:** `STACK` (PDF Lead Magnet: `True`)
 
 ## 1. YouTube Channel Setup (15 Seconds — Official Flow)

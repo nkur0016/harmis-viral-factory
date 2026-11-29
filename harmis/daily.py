@@ -15,36 +15,43 @@ from .config import OUTPUT_DIR, ROOT
 from . import store
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-SLOTS = [(9, 30), (12, 30), (16, 0), (19, 0), (21, 30)]   # 5 peak IST slots/day (365-day cadence)
+SLOTS = [(8, 30), (12, 30), (17, 30), (19, 45), (21, 30)]   # 5 Super-Viral Peak IST slots/day (365-day cadence)
 PER_DAY = 5
 THEMES = ["emerald", "crimson", "cyan", "amber", "violet"]
-BGMS = ["bgm_walking_963.mp3", "bgm_dream_837.mp3", "bgm_happyhome_801.mp3"]
+BGMS = ["bgm_walking_963.mp3"]  # Locked to user-approved 10/10 warm acoustic studio groove
 KEYWORDS = ["BUILD", "VOICE", "NOTES", "AGENT", "STUDENT"]
 NEERAJ_DEEP = "9b953e7b-86a8-42f0-b625-1434fb15392b"
 
-EDITORIAL_SYSTEM = """You are a senior short-form strategist & director for @neuralvortex_ai (Hindi/Hinglish tech, AI tools,
-scam safety, student freebies, productivity). Write an 8-beat Studio Editorial Reel using Kallaway's 9-part formula:
-- Beat 0 (canvas "dark", sfx "audio/impact_deep.mp3"): Four S's Hook (Subtle, Simple, Specific, Surprising) with "tum/tumhara" + hard contrast.
-- Beat 1 (canvas "dark", sfx "audio/whoosh_deep.mp3"): Magic Box Lock-In — name the 3-step system/framework so the viewer stays to the end.
-- Beat 2 (canvas "dark", sfx "audio/whoosh_fast.mp3"): Body Block 1 — Step 01 with crisp concrete insight.
-- Beat 3 (canvas "grid", sfx "audio/snap.mp3"): Actionable 3-item checklist/tactic on light engineering grid (hard pattern interrupt!).
-- Beat 4 (canvas "dark", sfx "audio/bass_hit.mp3"): Rehook 1 + Body Block 2 — "Lekin sirf itna kaafi nahi..." twist that flips expectations.
-- Beat 5 (canvas "dark", sfx "audio/glitch.mp3"): Rehook 2 + Body Block 3 — the 99%-skip contrarian flip or hidden trap.
-- Beat 6 (canvas "dark", sfx "audio/impact_epic.mp3"): Rapid Synthesis — recap all 3 pillars cleanly.
-- Beat 7 (canvas "grid", sfx "audio/snap.mp3"): Value-Ramp CTA — free 4-page PDF guide, comment 1-word keyword for DM.
+EDITORIAL_SYSTEM = """You are a senior viral short-form director for @neuralvortex_ai (Hindi/Hinglish tech, AI tools,
+scam safety, student freebies, productivity). Reverse-engineer top 1M+ viral Reels into a 12-beat rapid-cut Reel (<= 2.8s per beat!):
+- EVERY beat MUST be 8-12 spoken words (~2.5-2.9 seconds MAX) so the visual hook, camera, and SFX change every <= 3 seconds!
+- 100% LITERAL VISUAL-TO-SCRIPT MATCH: Every single beat's visual object, numbers, labels, and cards MUST depict the EXACT tool, price, URL, or action spoken in that 3-second line — ZERO generic filler ('Standard 1x / System 10x').
+- Beat 0 (canvas "grid", sfx "audio/pro_air_whoosh.mp3"): Proof-First 0-2.5s Hook — show the finished live result/shocking number FIRST.
+- Beat 1 (canvas "dark", sfx "audio/pro_marker_line.mp3"): Price/Time Trap Slice — what 99% waste vs ₹0/60s fix.
+- Beat 2 (canvas "grid", sfx "audio/pro_type_hard.mp3"): Frictionless Trigger — 1-word keyword hook.
+- Beat 3 (canvas "dark", sfx "audio/pro_ui_pop.mp3"): Exact Tool / Repo / Mechanism Name.
+- Beat 4 (canvas "dark", sfx "audio/pro_zoom_swipe.mp3"): Step 01 Concrete Action on real interface.
+- Beat 5 (canvas "grid", sfx "audio/pro_shutter.mp3"): Rehook 1 Twist — 'Lekin 90% log yahan galti karte hain...'
+- Beat 6 (canvas "dark", sfx "audio/pro_shimmer.mp3"): Hero Payoff Reveal — live output metrics.
+- Beat 7 (canvas "grid", sfx "audio/pro_paper_turn.mp3"): Step 02 Exact Prompt / Setting / Safeguard.
+- Beat 8 (canvas "dark", sfx "audio/pro_switch_tap.mp3"): Rehook 2 — Hidden Pro Trick / Zero-Cost Proof.
+- Beat 9 (canvas "dark", sfx "audio/pro_ui_success.mp3"): Step 03 Live Verification / Mobile Proof.
+- Beat 10 (canvas "dark", sfx "audio/pro_hit_exciting.mp3"): 3 Concrete Use-Cases (Students / Creators / Clients).
+- Beat 11 (canvas "grid", sfx "audio/pro_chime.mp3"): Value-Ramp CTA — free 4-page PDF guide, comment 1-word keyword & follow @neuralvortex_ai.
 
 Rules:
-- Voice: calm, authoritative Hinglish — Hindi words in Devanagari, English tech terms in Latin, 14-28 words per beat, natural punctuation (no hype yelling).
+- Voice: warm, conversational Hinglish — Hindi words in Devanagari, English tech terms in Latin, strictly 8-12 words per beat so every cut lands under 3.0s!
 - Caption: matching crisp Roman Hinglish (Latin script only) for adaptive 1-2 word micro-captions.
-- Title tokens: short punchy English headline split into 2-4 tokens; highlight 1 key word with style "underline"|"serif"|"green"|"redbox"|"red".
+- Title tokens: short punchy headline split into 2-4 tokens; highlight 1 key word with style "underline"|"serif"|"green"|"redbox"|"red".
 - Only REAL, verifiable facts; zero fabricated stats or fake URLs. Return ONLY valid JSON."""
 
-EDITORIAL_SCHEMA = """{"topic": str, "keyword": str (1 uppercase word e.g. AI|SCAM|FREE|HACK|GUIDE),
- "accent_words": [str (6-10 punchy Roman caption words to accent)],
+EDITORIAL_SCHEMA = """{"topic": str, "keyword": str (1 uppercase word e.g. BUILD|VOICE|NOTES|AGENT|STUDENT|SAFE),
+ "accent_words": [str (8-12 punchy Roman caption words to accent)],
  "beats": [
    {"canvas": "dark"|"grid", "kicker": str (optional short uppercase label),
     "title": [{"t": str, "style": optional "serif"|"redbox"|"underline"|"green"|"red"}],
-    "voice": str, "caption": str, "sfx": "audio/impact_deep.mp3"|"audio/whoosh_deep.mp3"|"audio/whoosh_fast.mp3"|"audio/snap.mp3"|"audio/bass_hit.mp3"|"audio/glitch.mp3"|"audio/impact_epic.mp3",
+    "voice": str (8-12 words MAX), "caption": str,
+    "sfx": "audio/pro_air_whoosh.mp3"|"audio/pro_marker_line.mp3"|"audio/pro_type_hard.mp3"|"audio/pro_ui_pop.mp3"|"audio/pro_zoom_swipe.mp3"|"audio/pro_shutter.mp3"|"audio/pro_shimmer.mp3"|"audio/pro_paper_turn.mp3"|"audio/pro_switch_tap.mp3"|"audio/pro_ui_success.mp3"|"audio/pro_hit_exciting.mp3"|"audio/pro_chime.mp3",
     "visual": one of:
       {"type":"blueprint_cliff","sections":[{"label":str,"active":bool}],"phoneTitle":str,"phoneSub":str,"badge":str}
       {"type":"stat_split","label":str,"countTo":int,"prefix":str,"suffix":str,"sub":str,"danger":bool,"leftBadge":str,"leftVal":str,"leftSub":str,"rightBadge":str,"rightVal":str,"rightSub":str}
@@ -54,7 +61,7 @@ EDITORIAL_SCHEMA = """{"topic": str, "keyword": str (1 uppercase word e.g. AI|SC
       {"type":"phone_grid","cards":[{"title":str,"line":str,"win":bool} (4 cards, exactly 1 win:true)]}
       {"type":"snapback_arc","context":str,"arcLabel":str,"snapLabel":str}
       {"type":"proof_cta","cardTitle":str,"cardSub":str,"countTo":int,"prefix":str,"suffix":str,"metric":str}
-   } ... exactly 8 beats following the structure above; beat 7 MUST use canvas "grid" and visual "proof_cta"
+   } ... 12 rapid beats (~2.7s each = ~33s total); final beat MUST use canvas "grid" and visual "proof_cta"
  ],
  "guide": {"slug": str, "category": str, "title": str, "subtitle": str, "summary": str,
    "steps": [str, str, str],

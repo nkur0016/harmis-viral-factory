@@ -1,5 +1,5 @@
 [DONE] Jet Engine Ke Andar Hawa Ko 1,500°C Par Kaise Burn Kiya Jata Hai (3D Cutaway)
-Bullet Train 320 km/h Par Bhi Patari Se Kyun Nahi Utarti (Conical Wheel Physics)
+[DONE] Bullet Train 320 km/h Par Bhi Patari Se Kyun Nahi Utarti (Conical Wheel Physics)
 MRI Machine Ke Andar Giant Magnet Bina X-Ray Body Scan Kaise Karta Hai
 Touchscreen Kaise Samajhta Hai Ki Ungli Lagayi Hai Ya Pen (Capacitive Grid 3D)
 Airplane Cabin 35,000 Feet Par Oxygen Aur Pressure Kaise Maintain Karta Hai

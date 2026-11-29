@@ -118,7 +118,7 @@ def fetch_commons_photos(query: str, dst_dir: Path, limit: int = 3) -> list[dict
     return saved
 
 
-# ------------------------------------------------------------------ TTS Synthesis (Channel-Specific Voice)
+# ------------------------------------------------------------------ TTS Synthesis (Human Studio First -> Edge Fallback)
 async def _tts_edge(text: str, out_mp3: Path, voice: str) -> None:
     import edge_tts
     comm = edge_tts.Communicate(text, voice=voice, rate="+5%")
@@ -126,7 +126,22 @@ async def _tts_edge(text: str, out_mp3: Path, voice: str) -> None:
 
 
 def synthesize_beat_wav(text: str, out_wav: Path, voice: str) -> float:
-    """Synthesize one beat to 48kHz mono WAV using channel voice (automatic fallback to ChristopherNeural)."""
+    """Synthesize one beat to 48kHz mono WAV (Gemini Native Human Studio TTS first, Edge fallback only if API unavailable)."""
+    tmp_wav = out_wav.with_suffix(".raw.wav")
+    try:
+        from ..paint_history.dark_psych_2d import _gemini_act_take
+        lang = "hi" if str(voice).lower().startswith("hi") else "en"
+        if _gemini_act_take([text], tmp_wav, lang=lang, voice_name="Charon"):
+            _run([
+                "ffmpeg", "-y", "-v", "error", "-i", str(tmp_wav),
+                "-af", "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_duration=0.04:start_threshold=-42dB,areverse",
+                "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(out_wav),
+            ])
+            tmp_wav.unlink(missing_ok=True)
+            return _ffprobe_duration(out_wav)
+    except Exception:
+        pass
+
     tmp_mp3 = out_wav.with_suffix(".mp3")
     voices = [voice, "en-US-ChristopherNeural"] if voice != "en-US-ChristopherNeural" else [voice]
     last_err = None

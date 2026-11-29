@@ -9,11 +9,17 @@ const VALID_TARGETS = new Set([
 	"us3",
 	"us4",
 	"us5",
+	"us6",
+	"us7",
 	"in1",
 	"in2",
 	"in3",
 	"in4",
 	"in5",
+	"in6",
+	"in7",
+	"in8",
+	"livecut",
 ]);
 
 const VALID_ACTIONS = new Set([
@@ -547,16 +553,22 @@ function renderDashboardHtml(): string {
         <label>Channel</label>
         <select id="channel">
           <option value="in1">in1 — NeuralVortex AI</option>
-          <option value="us5">us5 — AI Systems Lab</option>
-          <option value="us1">us1 — Ancient Human Lab</option>
           <option value="in2">in2 — Cyber Shield</option>
           <option value="in3">in3 — Paisa Blueprint</option>
           <option value="in4">in4 — Bharat Itihas</option>
           <option value="in5">in5 — 3D Vigyan</option>
+          <option value="in6">in6 — Core Mind Hindi</option>
+          <option value="in7">in7 — Smart Gadget Lab</option>
+          <option value="in8">in8 — AI Builder Playbook</option>
+          <option value="livecut">livecut — LiveCut Verdict</option>
+          <option value="us1">us1 — Ancient Human Lab</option>
           <option value="us2">us2 — Evidence Wall</option>
           <option value="us3">us3 — Deep Blueprint</option>
           <option value="us4">us4 — Abyss Cosmos</option>
-          <option value="all">all — All 10 Channels</option>
+          <option value="us5">us5 — AI Systems Lab</option>
+          <option value="us6">us6 — Mind Forensics</option>
+          <option value="us7">us7 — Autonomous Leverage</option>
+          <option value="all">all — All 16 Channels</option>
         </select>
       </div>
     </div>

@@ -1,5 +1,5 @@
 {
-  "count": 128,
+  "count": 129,
   "default_vault_url": "https://nkur0016.github.io/vault/",
   "entries": [
     {
@@ -136,6 +136,15 @@
       "primary_url": "https://nkur0016.github.io/vault/guides/student-free-stack-2026.pdf",
       "details": "Includes GitHub Student Developer Pack, Copilot Pro, JetBrains, Cloud credits & Gemini workflow prompts.",
       "channel": "in1"
+    },
+    {
+      "key": "drop:in3-s3_quick-commerce-10-minute-delivery",
+      "slug": "in3-s3_quick-commerce-10-minute-delivery",
+      "title": "Quick Commerce 10-Minute Delivery Dark Stores Ka Real Unit Economics Math (PDF)",
+      "cta_keyword": "CASE",
+      "primary_url": "https://nkur0016.github.io/vault/guides/in3_s3_quick-commerce-10-minute-delivery.pdf",
+      "details": "Verified 4-Page Quick-Action Blueprint — Paisa Blueprint — 1) Audit your current setup | 2) Apply the 3-step mechanism | 3) Verify & automate daily",
+      "channel": "Paisa Blueprint"
     },
     {
       "key": "drop:in3-s2_amul-cooperative-model-kaise-ek-ch",
@@ -509,10 +518,10 @@
     {
       "key": "meta:hindi_master",
       "slug": "hindi_master",
-      "title": "5 Dark Psychology Tricks Jinse Log Aapko Control Karte Hain (Aur Unhe Kaise Todein!)",
-      "cta_keyword": "MEIN",
+      "title": "5 Dark Psychology Tricks जिनसे लोग चुपचाप आपका दिमाग़ कंट्रोल करते हैं (2D Breakdown)",
+      "cta_keyword": "SHIELD",
       "primary_url": "",
-      "details": "5 Dark Psychology Tricks Jinse Log Aapko Control Karte Hain (Aur Unhe Kaise Todein!)",
+      "details": "5 Dark Psychology Tricks जिनसे लोग चुपचाप आपका दिमाग़ कंट्रोल करते हैं (2D Breakdown)",
       "channel": "network"
     },
     {

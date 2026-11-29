@@ -9,7 +9,10 @@ import requests
 
 from .config import IG_ACCESS_TOKEN, IG_GRAPH, IG_USER_ID
 
-BASE = f"https://graph.facebook.com/{IG_GRAPH}"
+def _base() -> str:
+    tok = (IG_ACCESS_TOKEN or "").strip()
+    host = "https://graph.instagram.com" if tok.startswith("IG") else "https://graph.facebook.com"
+    return f"{host}/{IG_GRAPH}"
 
 
 def _check():
@@ -19,14 +22,14 @@ def _check():
 
 def _get(path, **params):
     params["access_token"] = IG_ACCESS_TOKEN
-    r = requests.get(f"{BASE}/{path}", params=params, timeout=60)
+    r = requests.get(f"{_base()}/{path}", params=params, timeout=60)
     r.raise_for_status()
     return r.json()
 
 
 def _post(path, **data):
     data["access_token"] = IG_ACCESS_TOKEN
-    r = requests.post(f"{BASE}/{path}", data=data, timeout=120)
+    r = requests.post(f"{_base()}/{path}", data=data, timeout=120)
     if not r.ok:
         raise RuntimeError(f"IG API {r.status_code}: {r.text}")
     return r.json()
@@ -86,7 +89,7 @@ def reply(comment_id, text):
 def private_reply(comment_id, text):
     """Sends ONE DM to the commenter (Meta 'private replies' — allowed within 7 days of the comment)."""
     _check()
-    r = requests.post(f"{BASE}/{IG_USER_ID}/messages", params={"access_token": IG_ACCESS_TOKEN},
+    r = requests.post(f"{_base()}/{IG_USER_ID}/messages", params={"access_token": IG_ACCESS_TOKEN},
                       json={"recipient": {"comment_id": comment_id}, "message": {"text": text}}, timeout=60)
     if not r.ok:
         raise RuntimeError(f"IG DM {r.status_code}: {r.text}")

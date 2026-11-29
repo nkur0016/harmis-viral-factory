@@ -168,6 +168,44 @@ def _ollama_models() -> list[str]:
 
 def generate(prompt: str, system: str = "", json_mode: bool = False, temperature: float = 0.8) -> str:
     errors = []
+    # 0. Direct Google Gemini 3 / 3.5 Flash v1beta REST (Fastest, 100% Free AI Studio Key, Live 200 OK!)
+    gkey = os.getenv("GEMINI_API_KEY")
+    if gkey:
+        gem_models = [
+            os.getenv("GEMINI_MODEL", "gemini-3-flash-preview"),
+            "gemini-3.1-flash-lite-preview",
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash",
+            "gemini-flash-latest",
+        ]
+        seen_m = set()
+        for m in gem_models:
+            if not m or m in seen_m:
+                continue
+            seen_m.add(m)
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={gkey}"
+                gen_cfg: dict = {"temperature": temperature, "maxOutputTokens": 8192}
+                if json_mode:
+                    gen_cfg["responseMimeType"] = "application/json"
+                body: dict = {
+                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                    "generationConfig": gen_cfg,
+                }
+                if system:
+                    body["systemInstruction"] = {"parts": [{"text": system}]}
+                r = requests.post(url, json=body, timeout=(8, 75))
+                if not r.ok:
+                    raise RuntimeError(f"HTTP {r.status_code}: {r.text[:160]}")
+                cand = r.json()["candidates"][0]["content"]["parts"]
+                txt = "".join(p.get("text", "") for p in cand if "text" in p).strip()
+                if json_mode:
+                    txt = _extract_json(txt)
+                print(f"[llm] ok via gemini-rest ({m})", flush=True)
+                return txt
+            except Exception as e:
+                errors.append(f"gemini-rest/{m}: {str(e)[:110]}")
+
     # 1-3. OpenAI-compatible routers & free APIs
     for name, base_url, key, models in _providers():
         for m in models:

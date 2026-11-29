@@ -28,17 +28,21 @@ def build(script_path: Path):
     )
     total = dur(mastered) + 0.55
 
-    # Mix with REAL studio Mixkit Hip-Hop BGM (commercial-free, sidechain-ducked, -15 LUFS)
-    bgm_name = s.get("bgm", "bgm_hiphop.mp3")
+    # Mix with Opus-grade warm acoustic Mixkit groove (bgm_walking_963.mp3 at 4.0s + 0.45s reveal breath dip + -13.6 LUFS)
+    bgm_name = s.get("bgm", "bgm_walking_963.mp3")
     bgm = STUDIO / "public" / "audio" / bgm_name
     if bgm.exists():
         mixed = work / "mix.wav"
-        run(["ffmpeg", "-y", "-v", "error", "-i", mastered, "-stream_loop", "-1", "-i", bgm,
+        rev_t = max(1.2, total * 0.48)
+        d0, d1 = max(0.4, rev_t - 0.48), max(0.5, rev_t - 0.04)
+        dip = f",volume='if(between(t,{d0:.2f},{d1:.2f}),0.08,1.0)':eval=frame"
+        ss_arg = ["-ss", "4.0"] if "walking_963" in bgm_name else []
+        run(["ffmpeg", "-y", "-v", "error", "-i", mastered, *ss_arg, "-stream_loop", "-1", "-i", bgm,
              "-filter_complex",
-             f"[1:a]atrim=0:{total:.2f},volume=0.09,highpass=f=45,"
-             f"equalizer=f=2400:t=q:w=1.4:g=-4.5,afade=t=in:d=0.4,afade=t=out:st={max(0, total - 1.0):.2f}:d=1.0[m];"
-             "[m][0:a]sidechaincompress=threshold=0.025:ratio=3.5:attack=18:release=320[md];"
-             "[0:a][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=8[a]",
+             f"[1:a]atrim=0:{total:.2f},highpass=f=45,equalizer=f=2400:t=q:w=1.3:g=-4.5,"
+             f"volume=0.22{dip},afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.1):.2f}:d=1.1[m];"
+             "[m][0:a]sidechaincompress=threshold=0.024:ratio=3.0:attack=12:release=180[md];"
+             "[0:a][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-13.6:TP=-1.8:LRA=4.5[a]",
              "-map", "[a]", "-ar", "48000", "-ac", "2", mixed])
         mastered = mixed
 

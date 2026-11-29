@@ -97,6 +97,13 @@ def _build_sfx_cues(shots: list[dict]) -> list[dict]:
                      {"at": t + 0.35, "file": "audio/pro_marker_line.mp3", "vol": 0.34}]
         elif kind == "calm_close":
             cues.append({"at": t + 0.06, "file": "audio/pro_chime.mp3", "vol": 0.34})
+
+        # Enforce <= 3.0s Reverse-Engineered Micro-Hook SFX Rule:
+        # Any beat lasting > 2.85s automatically fires a mid-beat visual punch + subtle tactile SFX!
+        dur_s = sh["end"] - t
+        if dur_s > 2.85 and kind not in ("comment_macro", "prompt_darkroom", "calm_close"):
+            mid_t = round(t + dur_s * 0.52, 2)
+            cues.append({"at": mid_t, "file": "audio/pro_ui_pop.mp3" if kind != "code_stream" else "audio/pro_type_bell.mp3", "vol": 0.28})
     return cues
 
 
