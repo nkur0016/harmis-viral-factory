@@ -15,9 +15,18 @@ import json
 import os
 import random
 import re
+import sys
 import time
 from pathlib import Path
 from typing import Any
+
+# Prevent Windows Task Scheduler cp1252 crashes when printing ₹ / Hinglish / emojis
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
 
 import requests
 from google.auth.transport.requests import Request
@@ -321,6 +330,100 @@ def _fetch_yt_video_context(yt, video_id: str) -> tuple[str, str]:
     return "", ""
 
 
+def ensure_youtube_starter_comments(yt, my_cid: str, catalog: dict[str, Any], dry_run: bool = False) -> int:
+    """Post starter CTA + direct PDF guide comment once any scheduled Harmis YouTube video flips to public."""
+    with store.db() as c:
+        c.execute(
+            """CREATE TABLE IF NOT EXISTS starter_comments (
+                video_id TEXT PRIMARY KEY,
+                comment_id TEXT,
+                created DATETIME DEFAULT CURRENT_TIMESTAMP
+            )"""
+        )
+        done_vids = {r[0] for r in c.execute("SELECT video_id FROM starter_comments").fetchall()}
+        rows = c.execute(
+            "SELECT DISTINCT remote_id, cta_keyword, dm_message, link, meta FROM posts WHERE platform='youtube' AND remote_id IS NOT NULL"
+        ).fetchall()
+
+    pending = [r for r in rows if r[0] and r[0] not in done_vids]
+    if not pending:
+        return 0
+
+    vid_map = {str(r[0]): r for r in pending[:45]}
+    try:
+        v_resp = yt.videos().list(part="snippet,status", id=",".join(vid_map.keys())).execute()
+    except Exception:
+        return 0
+
+    posted = 0
+    for item in v_resp.get("items") or []:
+        vid = str(item["id"])
+        st = item.get("status") or {}
+        if st.get("privacyStatus") != "public":
+            continue
+        sn = item.get("snippet") or {}
+        v_title = str(sn.get("title") or "")
+        v_desc = str(sn.get("description") or "")
+
+        # Check if our channel already posted a top-level comment on this video
+        already_has_own = False
+        try:
+            existing = (
+                yt.commentThreads()
+                .list(part="snippet", videoId=vid, maxResults=20, textFormat="plainText")
+                .execute()
+                .get("items", [])
+            )
+            for th in existing:
+                top_sn = th["snippet"]["topLevelComment"]["snippet"]
+                if (top_sn.get("authorChannelId") or {}).get("value") == my_cid:
+                    already_has_own = True
+                    break
+        except Exception:
+            continue
+
+        if already_has_own:
+            if not dry_run:
+                with store.db() as c:
+                    c.execute("INSERT OR IGNORE INTO starter_comments(video_id, comment_id) VALUES(?, ?)", (vid, "existing"))
+            continue
+
+        row = vid_map[vid]
+        resolved = resolve_for_video(
+            title=v_title,
+            description_or_caption=v_desc,
+            comment_text="",
+            db_row=(row[1], row[2], row[3], row[4]),
+            catalog=catalog,
+        )
+        kw = resolved["cta_keyword"] or "GUIDE"
+        link = resolved["link"]
+        starter_txt = (
+            f'🔥 Free Step-by-Step Guide (PDF): {link}\n'
+            f'💬 Neeche "{kw}" comment karo direct details ke liye — aur roz ₹0 AI workflows ke liye Subscribe karo! 🚀'
+        )
+        if dry_run:
+            print(f"[DRY-RUN YT-STARTER] {vid} ({v_title[:40]}): {starter_txt}")
+            posted += 1
+        else:
+            try:
+                ins = (
+                    yt.commentThreads()
+                    .insert(
+                        part="snippet",
+                        body={"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": starter_txt}}}},
+                    )
+                    .execute()
+                )
+                with store.db() as c:
+                    c.execute("INSERT OR IGNORE INTO starter_comments(video_id, comment_id) VALUES(?, ?)", (vid, str(ins.get("id", ""))))
+                posted += 1
+                time.sleep(random.uniform(2, 5))
+            except Exception as e:
+                print(f"[youtube:starter:{vid}] skipped: {e}")
+    return posted
+
+
 def run_youtube_channel(label: str, token_file: Path, catalog: dict[str, Any], max_replies: int = 20, dry_run: bool = False) -> int:
     yt = _yt_service_from_file(token_file)
     ch_resp = yt.channels().list(part="id,snippet", mine=True).execute()
@@ -328,6 +431,8 @@ def run_youtube_channel(label: str, token_file: Path, catalog: dict[str, Any], m
     if not items:
         return 0
     my_cid = items[0]["id"]
+
+    ensure_youtube_starter_comments(yt, my_cid, catalog, dry_run=dry_run)
 
     threads = (
         yt.commentThreads()

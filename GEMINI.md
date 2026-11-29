@@ -56,3 +56,11 @@ Load when complexity requires:
 - `skills/gravitas/resources/adversarial-critique.md` — attack your own plan
 - `skills/gravitas/resources/tool-orchestration.md` — tool patterns
 - `skills/gravitas/resources/gemini-native.md` — Gemini optimizations
+
+---
+
+## Mandatory Continuous Conversion Self-Upgrade (Active Across All Harmis Chats)
+
+1. Always consult `LIVE_UPGRADE_DIRECTIVES.md` (auto-evolved by `python -m harmis.self_upgrader`) before generating scripts, videos, Shorts, Reels, Auto-DM packs, or Flipkart listings.
+2. Every output must upgrade conversion over prior runs: `0–2.2s` proof-first hook, `<= 1.8s` visual state changes, 100% human voiceover (`harmis.voice_router`), per-video Auto-Comment + Follow-Gated Auto-DM (`harmis.video_detail_resolver` + `ig-bot`), up to `15` staggered slots/day/channel (`harmis.network`), and `D:\Harmis-Autonomous-OS\Drive_Vault` sync.
+3. Live 24/7 Cloud Control: `https://harmis-cloud-hub.nkur-harmis.workers.dev` + `@hnehalbot` (`TELEGRAM_CHAT_ID=2106633781`).

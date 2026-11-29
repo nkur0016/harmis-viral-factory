@@ -47,6 +47,14 @@ def run_closing_statement(notify: bool = True, run_comment_sweep: bool = True) -
     except Exception as e:
         healed_actions.append(f"Token Guard check note: {e}")
 
+    # 1b. Evolve Self-Upgrade Conversion Genome & broadcast LIVE_UPGRADE_DIRECTIVES.md across all workspaces
+    try:
+        from .self_upgrader import run_self_upgrade
+        up_res = run_self_upgrade(notify=False)
+        healed_actions.append(f"Self-Upgrader evolved to Generation v{up_res['generation']}")
+    except Exception as e:
+        healed_actions.append(f"Self-Upgrader note: {e}")
+
     # 2. Rebuild Video-Specific Detail Catalog + optional Comment/DM sweep
     from .video_detail_resolver import build_and_save_catalog
     cat = build_and_save_catalog()

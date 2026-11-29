@@ -377,10 +377,15 @@ def resolve_for_video(
         f"Koi bhi step atke toh yahin reply kar dena 🚀"
     ).strip()
 
-    short_detail = f" ({res_details[:110]})" if res_details else ""
-    yt_reply = f"Ye rahi is video ki poori detail{short_detail} 👉 {res_link} 🔥 (Description/Pinned comment mein bhi save hai!)"
+    # Clean newlines and stray URLs out of inline summary so YouTube replies never cut a URL in half
+    clean_inline = re.sub(r"https?://\S+", "", res_details or "")
+    clean_inline = re.sub(r"\s+", " ", clean_inline).strip(" -|•:🎁🔗")
+    if clean_inline.lower().startswith(res_title[:30].lower()):
+        clean_inline = clean_inline[len(res_title):].strip(" -|•:🎁🔗")
+    short_detail = f" ({clean_inline[:95].rstrip()})" if clean_inline else ""
+    yt_reply = f"Ye rahi is video ki poori detail{short_detail} 👉 {res_link} 🔥 (Pinned comment/Description mein bhi save hai!)"
     if len(yt_reply) > 280:
-        yt_reply = f"Ye rahi is video ki exact detail & guide 👉 {res_link} 🔥 ({res_title[:70]})"
+        yt_reply = f"Ye rahi is video ki exact Free PDF Guide & steps 👉 {res_link} 🔥"
 
     return {
         "title": res_title,
