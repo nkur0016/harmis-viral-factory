@@ -105,7 +105,7 @@ def main() -> None:
         build_all_brand_kits()
         print_status()
     elif args.cmd == "status":
-        print_status(notify=args.notify)
+        print_status()
         if getattr(args, "notify", False):
             from .. import store as _store
             from .auth import network_status

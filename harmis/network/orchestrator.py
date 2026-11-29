@@ -33,7 +33,7 @@ from .shorts_producer import produce_short, run_video_qa
 from .skia_producer import produce_episode
 
 
-def print_status() -> None:
+def print_status(notify: bool = False) -> None:
     rows = network_status()
     print("\n=== 10-CHANNEL MULTI-REGION VIRAL NETWORK STATUS (50 VIDEOS/DAY) ===")
     print(f"{'SLOT':<5} {'REG':<4} {'ALIAS':<6} {'BRAND':<20} {'DAILY':<7} {'YT OAUTH':<9} {'IG GRAPH':<9} {'LINKED CHANNEL / IG'}")
@@ -59,6 +59,16 @@ def print_status() -> None:
         )
     print("-" * 116)
     print(f"Summary: YouTube {yt_linked}/10 linked | Instagram {ig_linked}/10 linked | Target Daily Output: 50 videos/day\n")
+    if notify:
+        from .. import store
+        linked = [f"{r['alias']}({r['youtube_title'].strip() or r['brand']})" for r in rows if r["connected"]]
+        pending = [r["alias"] for r in rows if not r["connected"]]
+        msg = (
+            f"📊 Harmis Cloud Network Status\n"
+            f"YouTube Linked ({len(linked)}/10): {', '.join(linked) if linked else 'none'}\n"
+            f"Pending OAuth: {', '.join(pending) if pending else 'none'}"
+        )
+        store.telegram(msg)
 
 
 def auth_target(target: str, force: bool = False) -> None:
