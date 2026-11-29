@@ -75,10 +75,10 @@ jobs:
     if: >-
       ${{
         github.event_name == 'schedule' ||
-        inputs.target == 'all' ||
-        (inputs.target == 'us' && matrix.region == 'US') ||
-        (inputs.target == 'in' && matrix.region == 'IN') ||
-        inputs.target == matrix.alias
+        github.event.inputs.target == 'all' ||
+        (github.event.inputs.target == 'us' && matrix.region == 'US') ||
+        (github.event.inputs.target == 'in' && matrix.region == 'IN') ||
+        github.event.inputs.target == matrix.alias
       }}
 
     steps:

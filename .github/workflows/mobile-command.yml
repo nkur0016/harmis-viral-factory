@@ -70,7 +70,7 @@ jobs:
         run: |
           pip install -q --upgrade pip
           if [ "${{ inputs.action }}" = "status" ] || [ "${{ inputs.action }}" = "refresh_tokens" ]; then
-            pip install -q python-dotenv requests google-auth google-auth-oauthlib google-api-python-client
+            pip install -q python-dotenv requests pyyaml google-auth google-auth-oauthlib google-api-python-client
           else
             pip install -q skia-python numpy pillow scipy edge-tts requests pyyaml playwright google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv google-genai
             playwright install chromium --with-deps
@@ -179,7 +179,7 @@ jobs:
         run: |
           set -e
           if [ "$CMD_ACTION" = "status" ]; then
-            python -c 'from harmis.network.auth import network_status; from harmis import store; rows = network_status(); linked = [f"{r[\"alias\"]}({r[\"brand\"]})" for r in rows if r["connected"]]; pending = [r["alias"] for r in rows if not r["connected"]]; msg = f"📊 Harmis Cloud Network Status\nYouTube Linked ({len(linked)}/10): {\", \".join(linked) if linked else \"none\"}\nPending OAuth: {\", \".join(pending) if pending else \"none\"}"; print(msg); store.telegram(msg)'
+            python -u -m harmis.network status --notify
             exit 0
           fi
 

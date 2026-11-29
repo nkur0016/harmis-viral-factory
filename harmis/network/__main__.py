@@ -38,7 +38,8 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("setup-brands", help="Generate avatars, banners, setup guides & 150 topics for all 10 channels")
-    sub.add_parser("status", help="Show YouTube OAuth & Instagram Graph connection status for all 10 channels")
+    p_st = sub.add_parser("status", help="Show YouTube OAuth & Instagram Graph connection status for all 10 channels")
+    p_st.add_argument("--notify", action="store_true", help="Also push network status summary to Telegram mobile")
 
     p_auth = sub.add_parser("auth", help="Connect YouTube channels via official Google OAuth (select account + Allow)")
     p_auth.add_argument("target", help="Channel ID, alias (us1..us5, in1..in5), region (us, in), or all")
@@ -104,7 +105,18 @@ def main() -> None:
         build_all_brand_kits()
         print_status()
     elif args.cmd == "status":
-        print_status()
+        print_status(notify=args.notify)
+        if getattr(args, "notify", False):
+            from .. import store as _store
+            from .auth import network_status
+            rows = network_status()
+            linked = [f"{r['alias']}({r['brand']})" for r in rows if r["connected"]]
+            pending = [r["alias"] for r in rows if not r["connected"]]
+            _store.telegram(
+                f"📊 Harmis 24/7 Cloud Network Status\n"
+                f"• YouTube Linked ({len(linked)}/10): {', '.join(linked) if linked else 'Pending 1-Click Allow'}\n"
+                f"• Pending Slots: {', '.join(pending) if pending else 'None'}"
+            )
     elif args.cmd == "auth":
         auth_target(args.target, force=args.force)
     elif args.cmd == "auth-ig":

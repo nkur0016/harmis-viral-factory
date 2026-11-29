@@ -57,10 +57,10 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m harmis.token_guard
       - name: Persist Refreshed IG Tokens to GitHub Secrets (when GH_PAT configured)
-        if: ${{ secrets.GH_PAT != '' }}
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
+          if [ -z "$GH_TOKEN" ]; then exit 0; fi
           if [ -n "$NEW_IG_ACCESS_TOKEN" ]; then gh secret set IG_ACCESS_TOKEN --body "$NEW_IG_ACCESS_TOKEN"; fi
           for pair in "IG_TOKEN_US5:secrets/ig_ch5_ai_saas_lab.json" "IG_TOKEN_IN1:secrets/ig_in1_neuralvortex_ai.json" "IG_TOKEN_IN2:secrets/ig_in2_cyber_shield.json" "IG_TOKEN_IN3:secrets/ig_in3_paisa_blueprint.json" "IG_TOKEN_IN4:secrets/ig_in4_bharat_itihas.json" "IG_TOKEN_IN5:secrets/ig_in5_3d_vigyan.json"; do
             sec="${pair%%:*}"; fp="${pair#*:}"
