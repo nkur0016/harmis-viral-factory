@@ -66,8 +66,11 @@ IG_PUBLIC_ACKS = [
     "Bhej diya! Inbox kholo, poora blueprint wahan mil jayega 🔥",
 ]
 
-# Persistent HTTP keep-alive session + in-memory catalog cache for sub-second response
+# Persistent HTTP keep-alive session (32-socket pool) + in-memory catalog cache for sub-second response
 _HTTP = requests.Session()
+_ADAPTER = requests.adapters.HTTPAdapter(pool_connections=32, pool_maxsize=32)
+_HTTP.mount("https://", _ADAPTER)
+_HTTP.mount("http://", _ADAPTER)
 _CATALOG_CACHE: dict[str, Any] | None = None
 _CATALOG_TS: float = 0.0
 
@@ -198,7 +201,7 @@ def craft_reply(
     video_title: str = "",
     video_details: str = "",
     video_link: str = "",
-    max_sla_sec: float = 1.4,
+    max_sla_sec: float = 0.95,
 ) -> str | None:
     """Sub-1.4s fast-path AI reply generator with instant 0.5ms contextual fallback."""
     if not comment or SPAM.search(comment):

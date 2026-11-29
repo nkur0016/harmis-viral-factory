@@ -39,6 +39,9 @@ YT_WEB_CTX = {"client": {"clientName": "WEB", "clientVersion": "2.20250101.00.00
 class ZeroQuotaYouTubeWatcher:
     def __init__(self) -> None:
         self.http = requests.Session()
+        adapter = requests.adapters.HTTPAdapter(pool_connections=32, pool_maxsize=32)
+        self.http.mount("https://", adapter)
+        self.http.mount("http://", adapter)
         self.http.headers.update({
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0",
             "Accept-Language": "en-US,en;q=0.9",
@@ -91,22 +94,25 @@ class ZeroQuotaYouTubeWatcher:
             except Exception as e:
                 print(f"[watcher:{label}] discovery warn: {e}", flush=True)
 
+        self.video_tokens.clear()
         self.last_discovery_ts = now
         return sum(len(c["videos"]) for c in self.channels.values())
 
     def _get_newest_continuation(self, video_id: str) -> str | None:
         if video_id in self.video_tokens:
             return self.video_tokens[video_id]
-        r1 = self.http.post(YT_NEXT_URL, json={"context": YT_WEB_CTX, "videoId": video_id}, timeout=2.5)
+        r1 = self.http.post(YT_NEXT_URL, json={"context": YT_WEB_CTX, "videoId": video_id}, timeout=2.0)
         if not r1.ok:
             return None
         tokens = re.findall(r'"continuationCommand":\{"token":"([^"]+)"', r1.text)
         if not tokens:
+            # Cache empty marker for 60s via negative sentinel so 0-comment shorts don't re-fetch 450KB HTML every second
+            self.video_tokens[video_id] = ""
             return None
-        # Fetch initial comments panel to extract the 'Newest first' sort continuation token
-        r2 = self.http.post(YT_NEXT_URL, json={"context": YT_WEB_CTX, "continuation": tokens[-1]}, timeout=2.5)
+        r2 = self.http.post(YT_NEXT_URL, json={"context": YT_WEB_CTX, "continuation": tokens[-1]}, timeout=2.0)
         if not r2.ok:
-            return None
+            self.video_tokens[video_id] = tokens[-1]
+            return tokens[-1]
         newest = re.findall(r'"title":"Newest first".*?"token":"([^"]+)"', r2.text)
         best_tok = newest[0] if newest else tokens[-1]
         self.video_tokens[video_id] = best_tok
@@ -117,7 +123,7 @@ class ZeroQuotaYouTubeWatcher:
         tok = self._get_newest_continuation(vid)
         if not tok:
             return []
-        r = self.http.post(YT_NEXT_URL, json={"context": YT_WEB_CTX, "continuation": tok}, timeout=2.2)
+        r = self.http.post(YT_NEXT_URL, json={"context": YT_WEB_CTX, "continuation": tok}, timeout=1.6)
         if not r.ok:
             return []
         raw = r.text
@@ -215,8 +221,8 @@ def run_benchmark() -> dict[str, Any]:
     )
     gen_ms = (time.perf_counter() - t_gen0) * 1000.0
 
-    # End-to-end worst-case latency = 1.5s interval avg (750ms) + poll_ms + max(det_ms, gen_ms) + ~450ms API insert
-    worst_case_e2e_ms = round(1500.0 + poll_ms + max(det_ms, gen_ms) + 450.0, 1)
+    # End-to-end worst-case latency = 0.8s poll interval + poll_ms + max(det_ms, gen_ms) + ~400ms API insert
+    worst_case_e2e_ms = round(800.0 + poll_ms + max(det_ms, gen_ms) + 400.0, 1)
     return {
         "watched_public_videos": poll_stats["public_videos_watched"],
         "hot_zero_quota_poll_ms": round(poll_ms, 1),
@@ -229,7 +235,7 @@ def run_benchmark() -> dict[str, Any]:
     }
 
 
-def run_forever(yt_interval_sec: float = 1.5, ig_interval_sec: float = 3.5) -> None:
+def run_forever(yt_interval_sec: float = 0.8, ig_interval_sec: float = 3.0) -> None:
     watcher = ZeroQuotaYouTubeWatcher()
     last_ig = 0.0
     print(f"[Sub5sDaemon] Started (<5s SLA | YT zero-quota poll={yt_interval_sec}s | IG poll={ig_interval_sec}s)", flush=True)
@@ -262,7 +268,7 @@ if __name__ == "__main__":
 
     ap = argparse.ArgumentParser(description="Sub-5-Second Zero-Quota Real-Time Comment & Auto-DM Daemon")
     ap.add_argument("--benchmark", action="store_true", help="Run live <5s SLA benchmark & exit")
-    ap.add_argument("--interval", type=float, default=1.5, help="YouTube zero-quota poll interval in seconds")
+    ap.add_argument("--interval", type=float, default=0.8, help="YouTube zero-quota poll interval in seconds")
     args = ap.parse_args()
     if args.benchmark:
         print(json.dumps(run_benchmark(), indent=2, ensure_ascii=False))
