@@ -293,9 +293,10 @@ def publish_channel_reel(
     caption: str,
     first_comment: str = "",
     trial: bool = True,
-    graduation_strategy: str = "SS_PERFORMANCE",
+    graduation_strategy: str = "MANUAL",
+    strict_trial_only: bool = True,
 ) -> dict:
-    """Publish a 9:16 Reel to the channel's isolated Instagram account (Trial Reel with graceful fallback)."""
+    """Publish a 9:16 Reel to the channel's isolated Instagram account (Trial Reel ONLY first -> 1K views + 35 likes gate)."""
     ch = get_channel(ch_id)
     ig_file = ig_token_path_for(ch["id"])
     if not ig_file.exists():
@@ -311,7 +312,7 @@ def publish_channel_reel(
         "media_type": "REELS",
         "upload_type": "resumable",
         "caption": caption[:2150],
-        "share_to_feed": "true",
+        "share_to_feed": "false" if trial else "true",
         "access_token": tok,
     }
     if trial:
@@ -319,7 +320,7 @@ def publish_channel_reel(
 
     r = requests.post(f"{IG_BASE}/{uid}/media", data=params, timeout=120)
     used_trial = trial
-    if not r.ok and trial and any(k in r.text.lower() for k in ("trial", "eligib", "100")):
+    if not r.ok and trial and not strict_trial_only and any(k in r.text.lower() for k in ("trial", "eligib", "100")):
         print(f"[ig:{ch['alias']}] Trial Reels not yet unlocked -> falling back to standard Reel")
         params.pop("trial_params", None)
         used_trial = False

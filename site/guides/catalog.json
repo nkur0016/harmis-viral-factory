@@ -1,13 +1,13 @@
 {
-  "count": 120,
-  "default_vault_url": "https://neuralvortex-ai.github.io/vault/",
+  "count": 124,
+  "default_vault_url": "https://nkur0016.github.io/vault/",
   "entries": [
     {
       "key": "pack:BUILD",
       "slug": "build",
       "title": "Free AI Live Website 5-Min Blueprint",
       "cta_keyword": "BUILD",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-website-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/free-ai-website-kit.pdf",
       "details": "Steps: 1) Prompt layout in Google AI Studio / Bolt  2) Export clean HTML/React  3) Free 1-click live deploy on Cloudflare Pages / GitHub Pages.",
       "channel": "in1"
     },
@@ -16,7 +16,7 @@
       "slug": "voice",
       "title": "Free Open-Source Human AI Voice Studio Kit",
       "cta_keyword": "VOICE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/voicestudio-free-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/voicestudio-free-kit.pdf",
       "details": "Steps: 1) Use Gemini Flash TTS (Charon) or Sarvam Bulbul  2) Apply studio EQ (-14 LUFS)  3) Snap cuts to natural breath pauses.",
       "channel": "in1"
     },
@@ -25,7 +25,7 @@
       "slug": "notes",
       "title": "Google NotebookLM Interactive Podcast & Mind-Map Kit",
       "cta_keyword": "NOTES",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/notebooklm-study-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/notebooklm-study-kit.pdf",
       "details": "Steps: 1) Upload PDF/YouTube URL in NotebookLM  2) Generate Mind-Map + Study Guide  3) Create interactive Hindi/English Audio Overview.",
       "channel": "in1"
     },
@@ -34,7 +34,7 @@
       "slug": "agent",
       "title": "24/7 Free Autonomous AI Agent Starter Kit",
       "cta_keyword": "AGENT",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-agent-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/free-ai-agent-kit.pdf",
       "details": "Steps: 1) Connect Gemini free API + GitHub Actions cron  2) Wire Cloudflare Worker webhook  3) Receive live outputs on Telegram.",
       "channel": "in1"
     },
@@ -43,7 +43,7 @@
       "slug": "student",
       "title": "Rs 1L+ Free Verified Student AI & Dev Stack",
       "cta_keyword": "STUDENT",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/student-free-stack-2026.pdf",
       "details": "Includes GitHub Student Developer Pack, Copilot Pro, JetBrains, Cloud credits & Gemini workflow prompts.",
       "channel": "in1"
     },
@@ -52,7 +52,7 @@
       "slug": "deepfake",
       "title": "AI Deepfake & Voice Scam Defense Playbook",
       "cta_keyword": "DEEPFAKE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/deepfake-heist-defense.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/deepfake-heist-defense.pdf",
       "details": "3-Lock Protection: 1) Family secret safe-word  2) SIM PIN + call-forwarding check (*#21#)  3) Never approve unknown collect/screen-share.",
       "channel": "in1"
     },
@@ -61,7 +61,7 @@
       "slug": "ai",
       "title": "25 High-Leverage AI Builder Prompts Playbook",
       "cta_keyword": "AI",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/mirror-prompts-playbook.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/mirror-prompts-playbook.pdf",
       "details": "25 copy-paste system prompts for research, coding, automation, and viral content creation.",
       "channel": "in1"
     },
@@ -70,7 +70,7 @@
       "slug": "scam",
       "title": "3-Second UPI & Cyber Scam Shield",
       "cta_keyword": "SCAM",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/upi-scam-shield.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/upi-scam-shield.pdf",
       "details": "Remember: UPI PIN sirf paise BHEJNE ke liye lagta hai, receive karne ke liye kabhi nahi. Cyber helpline: 1930.",
       "channel": "in1"
     },
@@ -79,7 +79,7 @@
       "slug": "safe",
       "title": "AI Voice Clone Scam Shield",
       "cta_keyword": "SAFE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/ai-voice-scam-shield.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/ai-voice-scam-shield.pdf",
       "details": "Verify urgent money calls by calling back on the real saved number + asking your family safe-word.",
       "channel": "in1"
     },
@@ -88,7 +88,7 @@
       "slug": "hack",
       "title": "Phone & SIM 3-Lock Security Shield",
       "cta_keyword": "HACK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/phone-sim-shield-2026.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/phone-sim-shield-2026.pdf",
       "details": "Enable SIM Lock, Google Advanced Protection / 2FA Authenticator, and check linked devices weekly.",
       "channel": "in1"
     },
@@ -97,7 +97,7 @@
       "slug": "google",
       "title": "4 Official FREE Google AI Tools Setup Kit",
       "cta_keyword": "GOOGLE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/google-ai-plus-students.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/google-ai-plus-students.pdf",
       "details": "1) Google AI Studio (aistudio.google.com)  2) NotebookLM  3) Google Labs  4) Gemini CLI + 1-Yr Student Plan (gemini.google/students).",
       "channel": "in1"
     },
@@ -106,7 +106,7 @@
       "slug": "oracle",
       "title": "Oracle Always Free Cloud VPS 2026 Setup Guide",
       "cta_keyword": "ORACLE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/oracle-free-tier-2026.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/oracle-free-tier-2026.pdf",
       "details": "2 OCPU + 12 GB Ampere A1 + 2 AMD Micro VMs + 200 GB Block Storage FREE (keep >20% active to avoid 7-day idle reclaim).",
       "channel": "in1"
     },
@@ -115,7 +115,7 @@
       "slug": "yuva",
       "title": "YUVA AI for ALL — Free Govt Certificate Guide",
       "cta_keyword": "YUVA",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/yuva-ai-certificate.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/yuva-ai-certificate.pdf",
       "details": "Official IndiaAI Mission (MeitY) 4.5-hr self-paced course on FutureSkills Prime / iGOT Karmayogi — ₹0 official certificate.",
       "channel": "in1"
     },
@@ -124,7 +124,7 @@
       "slug": "android",
       "title": "Android Anti-Theft 3-Lock Protection Checklist",
       "cta_keyword": "ANDROID",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/android-theft-protection.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/android-theft-protection.pdf",
       "details": "Settings -> Google -> All services -> Theft protection -> ON (Theft Detection Lock, Offline Lock, Remote Lock at android.com/lock).",
       "channel": "in1"
     },
@@ -133,16 +133,52 @@
       "slug": "anything",
       "title": "Rs 1L+ Free Verified Student AI & Dev Stack",
       "cta_keyword": "ANYTHING",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/student-free-stack-2026.pdf",
       "details": "Includes GitHub Student Developer Pack, Copilot Pro, JetBrains, Cloud credits & Gemini workflow prompts.",
       "channel": "in1"
+    },
+    {
+      "key": "drop:in3-s2_amul-cooperative-model-kaise-ek-ch",
+      "slug": "in3-s2_amul-cooperative-model-kaise-ek-ch",
+      "title": "Amul Cooperative Model: Kaise Ek Chhote Gaon Ne World's Largest Dairy Brand Banaya (PDF)",
+      "cta_keyword": "CASE",
+      "primary_url": "https://nkur0016.github.io/vault/guides/in3_s2_amul-cooperative-model-kaise-ek-ch.pdf",
+      "details": "Verified 4-Page Quick-Action Blueprint — Paisa Blueprint — 1) Audit your current setup | 2) Apply the 3-step mechanism | 3) Verify & automate daily",
+      "channel": "Paisa Blueprint"
+    },
+    {
+      "key": "drop:in5-s2_bullet-train-320-km-h-par-bhi-pata",
+      "slug": "in5-s2_bullet-train-320-km-h-par-bhi-pata",
+      "title": "Bullet Train 320 km/h Par Bhi Patari Se Kyun Nahi Utarti (Conical Wheel Physics) (PDF)",
+      "cta_keyword": "3D",
+      "primary_url": "https://nkur0016.github.io/vault/guides/in5_s2_bullet-train-320-km-h-par-bhi-pata.pdf",
+      "details": "Verified 4-Page Quick-Action Blueprint — 3D Vigyan Lab — 1) Audit your current setup | 2) Apply the 3-step mechanism | 3) Verify & automate daily",
+      "channel": "3D Vigyan Lab"
+    },
+    {
+      "key": "drop:in4-s1_4-500-saal-pehle-indus-valley-mein",
+      "slug": "in4-s1_4-500-saal-pehle-indus-valley-mein",
+      "title": "4,500 Saal Pehle Indus Valley Mein Underground Flush Drainage Kaise Bana Tha (PDF)",
+      "cta_keyword": "HISTORY",
+      "primary_url": "https://nkur0016.github.io/vault/guides/in4_s1_4-500-saal-pehle-indus-valley-mein.pdf",
+      "details": "Verified 4-Page Quick-Action Blueprint — Bharat Itihas Lab — 1) Audit your current setup | 2) Apply the 3-step mechanism | 3) Verify & automate daily",
+      "channel": "Bharat Itihas Lab"
+    },
+    {
+      "key": "drop:in3-s1_dmart-bina-heavy-ads-ke-har-produc",
+      "slug": "in3-s1_dmart-bina-heavy-ads-ke-har-produc",
+      "title": "DMart Bina Heavy Ads Ke Har Product Sabse Sasta Kaise Bechta Hai (3 Business Secrets) (PDF)",
+      "cta_keyword": "CASE",
+      "primary_url": "https://nkur0016.github.io/vault/guides/in3_s1_dmart-bina-heavy-ads-ke-har-produc.pdf",
+      "details": "Verified 4-Page Quick-Action Blueprint — Paisa Blueprint — 1) Audit your current setup | 2) Apply the 3-step mechanism | 3) Verify & automate daily",
+      "channel": "Paisa Blueprint"
     },
     {
       "key": "drop:in2-s1_3-second-ki-voice-clip-se-ai-clone",
       "slug": "in2-s1_3-second-ki-voice-clip-se-ai-clone",
       "title": "3 Second Ki Voice Clip Se AI Clone Call Scam Kaise Hota Hai — 3 Instant Checks (PDF)",
       "cta_keyword": "SAFE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in2_s1_3-second-ki-voice-clip-se-ai-clone.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/in2_s1_3-second-ki-voice-clip-se-ai-clone.pdf",
       "details": "Verified 4-Page Quick-Action Blueprint — Cyber Shield India — 1) Audit your current setup | 2) Apply the 3-step mechanism | 3) Verify & automate daily",
       "channel": "Cyber Shield India"
     },
@@ -151,7 +187,7 @@
       "slug": "us5-s4_why-context-engineering-beats-prom",
       "title": "3-Layer Context Engineering Production Blueprint (PDF)",
       "cta_keyword": "STACK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/us5_s4_why-context-engineering-beats-prom.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/us5_s4_why-context-engineering-beats-prom.pdf",
       "details": "Ship reliable AI workflows with grounded context, typed schemas & code QA gates — 1) Replace generic roleplay fluff with retrieved ground-truth facts | 2) Attach strict JSON schema + 1 golden example | 3) Validate every output deterministically before publishing",
       "channel": "AI Systems Lab"
     },
@@ -160,7 +196,7 @@
       "slug": "us5-s3_inside-the-free-cloudflare-github",
       "title": "The $0 Production Cloud Stack (Cloudflare + GitHub) (PDF)",
       "cta_keyword": "STACK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/us5_s3_inside-the-free-cloudflare-github.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/us5_s3_inside-the-free-cloudflare-github.pdf",
       "details": "Deploy static sites, edge APIs, SQL databases & 24/7 crons with zero server bills — 1) Deploy frontend to Cloudflare Pages or GitHub Pages | 2) Deploy webhooks/APIs to Cloudflare Workers (100k/day free) | 3) Run scheduled jobs on GitHub Actions with Encrypted Secrets",
       "channel": "AI Systems Lab"
     },
@@ -169,7 +205,7 @@
       "slug": "us5-s2_why-most-ai-startups-die-in-month",
       "title": "AI Startup Unit Economics & Token Routing Playbook (PDF)",
       "cta_keyword": "STACK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/us5_s2_why-most-ai-startups-die-in-month.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/us5_s2_why-most-ai-startups-die-in-month.pdf",
       "details": "How to move from 30% wrapper margins back to 75%+ software margins — 1) Audit per-user token spend by percentile (p50 vs p99) | 2) Route classification/extraction to flash/local models | 3) Enable prompt caching + credit-based pricing tiers",
       "channel": "AI Systems Lab"
     },
@@ -178,7 +214,7 @@
       "slug": "free-ai-agent-kit",
       "title": "Build a 24/7 Personal AI Agent (₹0 Forever) (PDF)",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-agent-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/free-ai-agent-kit.pdf",
       "details": "Stop paying ₹2,500/month for Zapier or Make. Self-host open-source n8n locally or on a free cloud tier and pair it with Google AI Studio's free Gemini API key to build 24/7 personal AI agents. — 1) Run n8n free locally with 1 command: npx n8n (or Docker / free Render & HuggingFac",
       "channel": "in1"
     },
@@ -187,7 +223,7 @@
       "slug": "notebooklm-study-kit",
       "title": "Google NotebookLM Mastery Kit (₹0 Forever) (PDF)",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/notebooklm-study-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/notebooklm-study-kit.pdf",
       "details": "Use Google's official free NotebookLM (notebooklm.google.com) to upload up to 50 sources per notebook, generate two-host Audio Overviews, visual Mind-Maps, exam flashcards, and zero-hallucination cited answers. — 1) Open https://notebooklm.google.com (100% free with any Google ac",
       "channel": "in1"
     },
@@ -196,7 +232,7 @@
       "slug": "in1-s5_students-ke-liye-5-hidden-free-clo",
       "title": "₹80,000+ Official Student Developer Perks Vault (PDF)",
       "cta_keyword": "AI",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in1_s5_students-ke-liye-5-hidden-free-clo.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/in1_s5_students-ke-liye-5-hidden-free-clo.pdf",
       "details": "Direct verified links + rejection-free GitHub Education approval guide — 1) Enable 2FA on GitHub & add real full name | 2) Submit college email or dated ID card at education.github.com | 3) Activate Copilot, JetBrains, free domain & Cloudflare Pages",
       "channel": "NeuralVortex AI"
     },
@@ -205,7 +241,7 @@
       "slug": "in1-s4_laptop-par-100-free-offline-ai-age",
       "title": "24/7 Offline Local AI Agent Guide (Ollama) (PDF)",
       "cta_keyword": "AI",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in1_s4_laptop-par-100-free-offline-ai-age.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/in1_s4_laptop-par-100-free-offline-ai-age.pdf",
       "details": "Exact RAM-to-model chart & localhost OpenAI API setup for ₹0 — 1) Download Ollama from ollama.com | 2) Pull RAM-matched model (qwen3:4b for 8GB, qwen2.5:7b for 16GB) | 3) Point Python/n8n scripts to http://127.0.0.1:11434/v1",
       "channel": "NeuralVortex AI"
     },
@@ -214,7 +250,7 @@
       "slug": "in1-s3_pdf-ya-youtube-lecture-ko-2-host-h",
       "title": "NotebookLM Mastery: 10x Faster Study & Research Kit (PDF)",
       "cta_keyword": "AI",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in1_s3_pdf-ya-youtube-lecture-ko-2-host-h.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/in1_s3_pdf-ya-youtube-lecture-ko-2-host-h.pdf",
       "details": "Turn PDFs, textbooks & YouTube lectures into podcasts, quizzes & mind-maps — 1) Create topic notebook at notebooklm.google.com | 2) Upload PDFs + YouTube URLs together | 3) Use Customize Audio + FAQ generator for active recall",
       "channel": "NeuralVortex AI"
     },
@@ -223,7 +259,7 @@
       "slug": "in1-s2_bina-coding-5-minute-mein-live-web",
       "title": "5-Minute Zero-Cost AI Website Blueprint (PDF)",
       "cta_keyword": "AI",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in1_s2_bina-coding-5-minute-mein-live-web.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/in1_s2_bina-coding-5-minute-mein-live-web.pdf",
       "details": "Design, customize & host a fast portfolio or agency site for ₹0/month — 1) Draft UI sections in Google Stitch | 2) Refine copy & links in Firebase Studio | 3) Deploy permanently free on Cloudflare Pages / GitHub Pages",
       "channel": "NeuralVortex AI"
     },
@@ -232,7 +268,7 @@
       "slug": "voicestudio-free-kit",
       "title": "VoiceStudio Open-Source Kit (₹0 Local ElevenLabs) (PDF)",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/voicestudio-free-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/voicestudio-free-kit.pdf",
       "details": "Clone voices from 5–15 seconds of speech, dub videos, and generate studio audio in 646 languages locally with zero monthly subscription using VoiceStudio. — 1) Download the 1-click installer from github.com/debpalash/VoiceStudio/releases/latest | 2) Open Settings -> Models -> TTS",
       "channel": "in1"
     },
@@ -241,7 +277,7 @@
       "slug": "in5-s1_jet-engine-ke-andar-hawa-ko-1-500",
       "title": "Jet Engine Ke Andar Hawa Ko 1,500°C Par Kaise Burn Kiya Jata Hai (3D Cutaway) (PDF)",
       "cta_keyword": "3D",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in5_s1_jet-engine-ke-andar-hawa-ko-1-500.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/in5_s1_jet-engine-ke-andar-hawa-ko-1-500.pdf",
       "details": "Verified 4-Page Quick-Action Blueprint — 3D Vigyan Lab — 1) Audit your current setup | 2) Apply the 3-step mechanism | 3) Verify & automate daily",
       "channel": "3D Vigyan Lab"
     },
@@ -250,7 +286,7 @@
       "slug": "in1-s1_10-000-ka-ai-bill-0-kaise-karein-4",
       "title": "₹10,000 Ka AI Bill ₹0 Kaise Karein — 4 Official Free Google AI Tools (PDF)",
       "cta_keyword": "AI",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in1_s1_10-000-ka-ai-bill-0-kaise-karein-4.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/in1_s1_10-000-ka-ai-bill-0-kaise-karein-4.pdf",
       "details": "Verified 4-Page Quick-Action Blueprint — NeuralVortex AI — 1) Audit your current setup | 2) Apply the 3-step mechanism | 3) Verify & automate daily",
       "channel": "NeuralVortex AI"
     },
@@ -259,7 +295,7 @@
       "slug": "us5-s1_how-4-official-free-google-ai-tool",
       "title": "4‑Page Mini‑Guide: Replace $150 Stack with Free Google AI (PDF)",
       "cta_keyword": "STACK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/us5_s1_how-4-official-free-google-ai-tool.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/us5_s1_how-4-official-free-google-ai-tool.pdf",
       "details": "Step‑by‑step verified blueprint by AI Systems Lab — 1) Identify paid tools | 2) Map to free Google alternatives | 3) Implement workflow",
       "channel": "AI Systems Lab"
     },
@@ -268,7 +304,7 @@
       "slug": "free-ai-website-kit",
       "title": "Free AI Website Starter Kit (₹0 Forever) (PDF)",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-website-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/free-ai-website-kit.pdf",
       "details": "Build a sharp, mobile-responsive portfolio or business landing page in 5 minutes using free Gemini/Claude and host it free forever with HTTPS on Cloudflare Pages. — 1) Copy the Master Prompt from Page 1 and fill in your name, skills & links | 2) Paste into free Gemini (gemini.goo",
       "channel": "in1"
     },
@@ -277,7 +313,7 @@
       "slug": "deepfake-heist-defense",
       "title": "The AI Deepfake Defense Playbook (PDF)",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/deepfake-heist-defense.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/deepfake-heist-defense.pdf",
       "details": "How scammers faked an entire executive Zoom room to steal $25.6M without hacking a firewall — and the exact 3-step defense for families & teams in India. — 1) Set an offline 2-word Family / Team Safe Word never typed online | 2) On any urgent video/voice money request: cut the ca",
       "channel": "in1"
     },
@@ -286,7 +322,7 @@
       "slug": "phone-sim-shield-2026",
       "title": "The 60-Second 3-Lock Phone & SIM Shield (PDF)",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/phone-sim-shield-2026.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/phone-sim-shield-2026.pdf",
       "details": "Lock down your smartphone in 60 seconds using official built-in WhatsApp privacy toggles, Android Theft Detection Lock, and the govt Sanchar Saathi portal. — 1) WhatsApp Privacy -> Silence Unknown Callers + Advanced -> Protect IP Address in Calls | 2) Android Settings -> Google -",
       "channel": "in1"
     },
@@ -295,7 +331,7 @@
       "slug": "student-free-stack-2026",
       "title": "₹1,00,000+ Free Student AI & Dev Stack (2026) (PDF)",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/student-free-stack-2026.pdf",
       "details": "Claim GitHub Student Developer Pack (Copilot, JetBrains, domain, $100 Azure), Google AI Plus 1-year student offer, and MeitY YUVA AI free certificate safely. — 1) Verify student status at education.github.com/pack for Copilot, JetBrains & $100 Azure | 2) Claim Google AI Plus 1-ye",
       "channel": "in1"
     },
@@ -304,7 +340,7 @@
       "slug": "ai-voice-scam-shield",
       "title": "The Family AI Voice Scam Shield (PDF)",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/ai-voice-scam-shield.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/ai-voice-scam-shield.pdf",
       "details": "Set up a 2-word offline family safe code, practice the hang-up-and-callback rule, avoid silent spam recording calls, and report on Chakshu / 1930. — 1) Pick a 2-word offline family safe code never typed on WhatsApp or social media | 2) On any urgent money call: hang up immediatel",
       "channel": "in1"
     },
@@ -313,7 +349,7 @@
       "slug": "upi-scam-shield",
       "title": "The 3-Second UPI Scam Shield (PDF)",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/upi-scam-shield.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/upi-scam-shield.pdf",
       "details": "Spot fake PhonePe/GPay screenshot apps, follow the NPCI Zero-PIN rule for receiving money, and freeze fraudulent transfers via 1930 in the Golden Hour. — 1) Verify credit inside your own bank/UPI app + 12-digit UTR number | 2) Never enter UPI PIN or scan a QR code to RECEIVE mone",
       "channel": "in1"
     },
@@ -322,7 +358,7 @@
       "slug": "mirror-prompts-playbook",
       "title": "The 25 Mirror Prompts Playbook (PDF)",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/mirror-prompts-playbook.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/mirror-prompts-playbook.pdf",
       "details": "Stop getting boring ChatGPT answers: Context Lock + Expert Filter + Contrarian Flip with ready-to-paste prompts for study, coding, and content. — 1) Lock Context (Audience + Goal + Tone) before asking | 2) Ask AI for 3 beginner mistakes first to break generic templates | 3) Run t",
       "channel": "in1"
     },
@@ -331,7 +367,7 @@
       "slug": "digital-arrest-scam",
       "title": "Digital Arrest Scam: Safety Kit (PDF)",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/digital-arrest-scam.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/digital-arrest-scam.pdf",
       "details": "How the fake CBI/police video call scam works, red flags, and the exact steps to protect yourself and your parents. — 1) Hang up immediately — no agency arrests over video call | 2) Call 1930 (National Cyber Crime Helpline) | 3) Report at cybercrime.gov.in and call your bank if m",
       "channel": "in1"
     },
@@ -340,7 +376,7 @@
       "slug": "google-ai-plus-students",
       "title": "Google AI Plus: 1 Year Free for Students",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/google-ai-plus-students.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/google-ai-plus-students.pdf",
       "details": "University students (18+) get 2x Gemini limits, 400 GB storage and study tools at ₹0 for 1 year. Redeem by 31 Dec 2026. — 1) Open gemini.google/students with your personal Google account | 2) Verify student status and add a payment method | 3) Set a calendar reminder for month 11",
       "channel": "in1"
     },
@@ -349,7 +385,7 @@
       "slug": "android-theft-protection",
       "title": "Android Anti-Theft Settings Checklist",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/android-theft-protection.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/android-theft-protection.pdf",
       "details": "Turn on Theft Detection Lock, Offline Device Lock and Remote Lock on Android 10+ before your phone is ever snatched. — 1) Open Settings → Google → All services → Theft protection | 2) Turn ON Theft Detection Lock and Offline Device Lock | 3) Set up Remote Lock (android.com/lock) ",
       "channel": "in1"
     },
@@ -358,7 +394,7 @@
       "slug": "yuva-ai-certificate",
       "title": "YUVA AI for ALL: Free Govt AI Certificate",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/yuva-ai-certificate.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/yuva-ai-certificate.pdf",
       "details": "4.5-hour self-paced AI literacy course (6 modules, no coding) by MeitY / IndiaAI Mission with a free certificate. — 1) Open FutureSkills Prime or iGOT Karmayogi | 2) Search 'YUVA AI for ALL' and enroll free | 3) Complete the 6 modules + assessment and add to LinkedIn",
       "channel": "in1"
     },
@@ -367,7 +403,7 @@
       "slug": "oracle-free-tier-2026",
       "title": "Oracle Always Free 2026: Updated Setup Guide",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/oracle-free-tier-2026.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/oracle-free-tier-2026.pdf",
       "details": "Ampere A1 is now 2 OCPU + 12 GB RAM (plus 2 AMD micro VMs & 200 GB storage). Learn how to set it up and avoid idle reclaim. — 1) Pick your home region carefully (cannot be changed later) | 2) Create VM.Standard.A1.Flex with up to 2 OCPU / 12 GB RAM | 3) Keep usage active so it is",
       "channel": "in1"
     },
@@ -376,7 +412,7 @@
       "slug": "github-student-pack",
       "title": "GitHub Student Developer Pack: free dev tools",
       "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/github-student-pack.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/github-student-pack.pdf",
       "details": "Verified students get free developer tools: GitHub Copilot student plan, JetBrains IDEs (PyCharm, IntelliJ), a free domain for 1 year, $100 Azure credit (18+), and more. — 1) Create or log in to your GitHub account | 2) Open education.github.com/pack and click Sign up | 3) Verify",
       "channel": "in1"
     },
@@ -385,7 +421,7 @@
       "slug": "2026-11-20_top5-ai-tech-compilation",
       "title": "5 Zaroori AI Tools, Tech Hacks & Scam Alerts (2026)",
       "cta_keyword": "SCAM",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/upi-scam-shield.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/upi-scam-shield.pdf",
       "details": "5 Zaroori AI Tools, Tech Hacks & Scam Alerts (2026)",
       "channel": "network"
     },
@@ -394,7 +430,7 @@
       "slug": "2026-11-22_5-day-ai-safety-masterclass",
       "title": "5 AI Systems, Scam Shields & Free Student Tools (2026 Masterclass)",
       "cta_keyword": "VOICE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/voicestudio-free-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/voicestudio-free-kit.pdf",
       "details": "5 AI Systems, Scam Shields & Free Student Tools (2026 Masterclass)",
       "channel": "network"
     },
@@ -403,7 +439,7 @@
       "slug": "2026-11-22_top5-ai-tech-compilation",
       "title": "5 Zaroori AI Tools, Tech Hacks & Scam Alerts (2026)",
       "cta_keyword": "SCAM",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/upi-scam-shield.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/upi-scam-shield.pdf",
       "details": "5 Zaroori AI Tools, Tech Hacks & Scam Alerts (2026)",
       "channel": "network"
     },
@@ -412,7 +448,7 @@
       "slug": "2026-11-25_en_why-your-brain-erases-90-percent-of-memories",
       "title": "Why Your Brain Erases 90% of Your Memories (Live 3-Second Test)",
       "cta_keyword": "BELOW",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "primary_url": "",
       "details": "- Deese-Roediger-McDermott (DRM) False Memory Paradigm (1959 / 1995) | - Prof. Elizabeth Loftus & John Palmer — Car Crash Verb Experiment (1974) | - Prof. Karim Nader (McGill University) — Memory Reconsolidation",
       "channel": "network"
     },
@@ -420,27 +456,27 @@
       "key": "meta:2026-11-22_en_the-craziest-survival-methods-early-humans-used-_preview",
       "slug": "2026-11-22_en_the-craziest-survival-methods-early-humans-used-_preview",
       "title": "Surviving the Beast: Early Humans vs. Giant Predators",
-      "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/",
-      "details": "Ever wonder how ancient humans faced monsters that felt like giant cars? These wild tactics will blow your mind! Chapters: 00:00 Big Twist: Nobody Expected This 00:24 The Craziest Real Fact & Punchy P",
+      "cta_keyword": "",
+      "primary_url": "",
+      "details": "",
       "channel": "network"
     },
     {
       "key": "meta:2026-11-22_en_what-did-ancient-humans-actually-do-all-day-befo_preview",
       "slug": "2026-11-22_en_what-did-ancient-humans-actually-do-all-day-befo_preview",
       "title": "What Ancient Humans Did All Day Before Jobs",
-      "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/",
-      "details": "Ever wonder how early humans spent their time? This short explainer dives into the daily rhythm of hunter‑gatherers, backed by real archaeology. Chapters: 00:00 Ch 1: The Ancient Alarm Clock 00:17 Ch ",
+      "cta_keyword": "",
+      "primary_url": "",
+      "details": "",
       "channel": "network"
     },
     {
       "key": "meta:2026-11-22_en_when-did-ancient-humans-start-smoking_preview",
       "slug": "2026-11-22_en_when-did-ancient-humans-start-smoking_preview",
       "title": "When Did Ancient Humans Start Smoking?",
-      "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/",
-      "details": "Ever wondered when your ancestors first puffed? The truth is… far older than you think. Chapters: 00:00 Hook: The First Puff 00:14 When Did Ancient Humans Start Smoking? Subscribe for more untold anci",
+      "cta_keyword": "",
+      "primary_url": "",
+      "details": "",
       "channel": "network"
     },
     {
@@ -448,7 +484,7 @@
       "slug": "2026-11-22_en_why-ancient-humans-had-perfect-teeth",
       "title": "Why Ancient Humans Had Perfect Teeth (Without Toothbrushes)",
       "cta_keyword": "BELOW",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "primary_url": "",
       "details": "• Upper Paleolithic dental records (<2% caries, wide U-shaped jaws) | • Prof. Daniel Lieberman (Harvard) — Soft food & human jaw shrinkage | • El Sidrón Cave, Spain (49,000 BC) — Neanderthal molar toothpick grooves",
       "channel": "network"
     },
@@ -456,18 +492,18 @@
       "key": "meta:2026-11-25_en_the-craziest-survival-methods-early-humans-used-",
       "slug": "2026-11-25_en_the-craziest-survival-methods-early-humans-used-",
       "title": "How Early Humans Beat Gigantic Predators",
-      "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/",
-      "details": "Ever wondered how our ancestors dodged death‑knocking jaws? Dive into the wildest, most insane survival hacks from the dawn of humanity. Chapters: 00:00 Cave‑Fire Survival Secrets 00:29 Oldest Archaeo",
+      "cta_keyword": "",
+      "primary_url": "",
+      "details": "",
       "channel": "network"
     },
     {
       "key": "meta:english_master",
       "slug": "english_master",
       "title": "5 Dark Psychology Tricks People Secretly Use on You (And How to Break Them)",
-      "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/",
-      "details": "5 Dark Psychology Tricks People Secretly Use on You (And How to Break Them)",
+      "cta_keyword": "",
+      "primary_url": "",
+      "details": "",
       "channel": "network"
     },
     {
@@ -475,7 +511,7 @@
       "slug": "hindi_master",
       "title": "5 Dark Psychology Tricks Jinse Log Aapko Control Karte Hain (Aur Unhe Kaise Todein!)",
       "cta_keyword": "MEIN",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "primary_url": "",
       "details": "5 Dark Psychology Tricks Jinse Log Aapko Control Karte Hain (Aur Unhe Kaise Todein!)",
       "channel": "network"
     },
@@ -483,34 +519,34 @@
       "key": "meta:sample_2d_output",
       "slug": "sample_2d_output",
       "title": "How Did Ancient Humans Survive -40°C Winters Without Heaters?",
-      "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/",
-      "details": "Reverse-engineered 2D animated explainer sample built directly from `rea-video` shot forensics: rapid 2–3s visual beats, expressive 2D characters, pure-white punchlines, and a 3-second interactive qui",
+      "cta_keyword": "",
+      "primary_url": "",
+      "details": "",
       "channel": "network"
     },
     {
       "key": "meta:2026-11-23_why-ancient-humans-had-perfect-teeth-without",
       "slug": "2026-11-23_why-ancient-humans-had-perfect-teeth-without",
       "title": "Why Ancient Humans Had Perfect Teeth (Without Toothbrushes)",
-      "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/",
-      "details": "Why Ancient Humans Had Perfect Teeth (Without Toothbrushes) — an interactive documentary investigation by Ancient Human Lab. CHAPTERS: 00:00 The Prehistoric Skull Paradox INTERACTIVE CHALLENGE: Did yo",
+      "cta_keyword": "",
+      "primary_url": "",
+      "details": "",
       "channel": "ch1_ancient_body"
     },
     {
       "key": "meta:2026-11-25_why-humans-lost-their-fur-while-every-other",
       "slug": "2026-11-25_why-humans-lost-their-fur-while-every-other",
       "title": "Why Humans Lost Their Fur While Every Other Ape Kept Theirs",
-      "cta_keyword": "LINK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/",
-      "details": "Why Humans Lost Their Fur While Every Other Ape Kept Theirs — an interactive documentary investigation by Ancient Human Lab. CHAPTERS: 00:00 Act 1: Investigating Why Humans Lost Their Fur While Ever 0",
+      "cta_keyword": "",
+      "primary_url": "",
+      "details": "",
       "channel": "ch1_ancient_body"
     },
     {
       "key": "meta:2026-11-22_the-1854-street-map-that-ended-a-deadly-plag",
       "slug": "2026-11-22_the-1854-street-map-that-ended-a-deadly-plag",
       "title": "The 1854 Street Map That Ended a Deadly Plague Overnight",
-      "cta_keyword": "LINK",
+      "cta_keyword": "",
       "primary_url": "https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg",
       "details": "- File:Snow-cholera-map-1.jpg: John Snow (Public domain) https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg | - File:Snow-cholera-map.jpg: after John Snow (Public domain) https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg",
       "channel": "ch2_evidence_wall"
@@ -519,7 +555,7 @@
       "key": "meta:2026-11-25_how-one-missing-decimal-point-destroyed-a-12",
       "slug": "2026-11-25_how-one-missing-decimal-point-destroyed-a-12",
       "title": "How One Missing Decimal Point Destroyed a 125 Million Dollar Mars Craft",
-      "cta_keyword": "LINK",
+      "cta_keyword": "",
       "primary_url": "https://commons.wikimedia.org/wiki/File:Freedom_Star_tests_MARS_gear_",
       "details": "- File:Freedom Star tests MARS gear (KSC-2012-1979).jpg: NASA/Jim Grossmann (Public domain) https://commons.wikimedia.org/wiki/File:Freedom_ | - File:The Day the Earth Smiled - PIA17172.jpg: NASA/JPL-Caltech/SSI (Public domain) https://commons.wikimedia.org/wiki/File:The_Day_the_",
       "channel": "ch2_evidence_wall"
@@ -528,7 +564,7 @@
       "key": "meta:2026-11-25_why-2-000-year-old-roman-concrete-heals-itse",
       "slug": "2026-11-25_why-2-000-year-old-roman-concrete-heals-itse",
       "title": "Why 2,000-Year-Old Roman Concrete Heals Itself (While Ours Crumbles)",
-      "cta_keyword": "LINK",
+      "cta_keyword": "",
       "primary_url": "https://commons.wikimedia.org/wiki/File:20,000_Year_Old_Cave_Paintings_Hyena.png",
       "details": "- File:20,000 Year Old Cave Paintings Hyena.png: Carla Hufstedler (Public domain) https://commons.wikimedia.org/wiki/File:20,000_Year_Old_Ca | - File:Caspar Merian, Paris wie solche Ao. 1620 im wessen gestanden, 1655 - David Rumsey.jpg: Caspar Merian (Public domain) https://commo",
       "channel": "ch3_deep_blueprint"
@@ -538,7 +574,7 @@
       "slug": "2026-11-23_how-4-official-free-google-ai-tools-replace",
       "title": "How 4 Official Free Google AI Tools Replace a $150/Month Stack",
       "cta_keyword": "GOOGLE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/google-ai-plus-students.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/google-ai-plus-students.pdf",
       "details": "How 4 Official Free Google AI Tools Replace a $150/Month Stack — an interactive documentary investigation by AI Systems Lab. CHAPTERS: 00:00 The $150/Month SaaS Trap & Zero-Dollar Alternative INTERACT",
       "channel": "ch5_ai_saas_lab"
     },
@@ -619,7 +655,7 @@
       "slug": "2026-11-21_yuva-ai-certificate",
       "title": "Sarkari FREE AI Certificate 🇮🇳 Sirf 4.5 Ghante! #shorts",
       "cta_keyword": "ANYTHING",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/yuva-ai-certificate.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/yuva-ai-certificate.pdf",
       "details": "YUVA AI for ALL by MeitY under the IndiaAI Mission. Free, self-paced (~4.5 hrs), 6 modules, certificate. Enroll on FutureSkills Prime / iGOT Karmayogi. Beware of paid fake links.",
       "channel": "network"
     },
@@ -637,7 +673,7 @@
       "slug": "2026-11-22_deepfake-heist-reel",
       "title": "How One Fake Zoom Call Stole ₹210 Crore (True AI Story) #shorts",
       "cta_keyword": "DEEPFAKE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/deepfake-heist-defense.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/deepfake-heist-defense.pdf",
       "details": "01 Set an offline 2-word family safe word | 02 Hang up & callback the saved number | 03 Report fraud at 1930 / cybercrime.gov.in",
       "channel": "network"
     },
@@ -646,7 +682,7 @@
       "slug": "2026-11-22_free-ai-website-blueprint",
       "title": "Free AI Se Live Website 5 Min Mein Kaise Banaye (₹0 Cost) #shorts",
       "cta_keyword": "BUILD",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-website-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/free-ai-website-kit.pdf",
       "details": "Step 1: Get the Free Master Website Prompt & Deploy Checklist (Comment 'BUILD' on Instagram @neuralvortex_ai) | Step 2: Paste into free Gemini or Claude to generate a clean single-file mobile-ready site | Step 3: Drag & drop on Cloudflare Pages (free forever HTTPS link)",
       "channel": "network"
     },
@@ -655,7 +691,7 @@
       "slug": "2026-11-22_mirror-prompt-editorial",
       "title": "95% Log ChatGPT Galat Use Karte Hain (3-Step Fix) #shorts",
       "cta_keyword": "AI",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/mirror-prompts-playbook.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/mirror-prompts-playbook.pdf",
       "details": "01 Context Lock (Audience, Goal, Tone) | 02 Expert Filter (Ask for beginner mistakes first) | 03 Contrarian Flip (Ask AI to critique & rewrite its 1st draft)",
       "channel": "network"
     },
@@ -664,7 +700,7 @@
       "slug": "2026-11-22_upi-scam-shield-editorial",
       "title": "Fake UPI Payment Screenshot Scam: 3-Second Fix #shorts",
       "cta_keyword": "SCAM",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/upi-scam-shield.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/upi-scam-shield.pdf",
       "details": "01 Verify inside your own bank/UPI app + 12-digit UTR number | 02 Official NPCI/RBI rule: Never enter UPI PIN or scan QR to RECEIVE money | 03 If scammed, call 1930 immediately & report at cybercrime.gov.in",
       "channel": "network"
     },
@@ -673,7 +709,7 @@
       "slug": "2026-11-24_ai-voice-clone-scam-editorial",
       "title": "3 Seconds Audio = AI Voice Clone Scam (Family Fix) #shorts",
       "cta_keyword": "SAFE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/ai-voice-scam-shield.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/ai-voice-scam-shield.pdf",
       "details": "01 Set a 2-word offline family safe word | 02 Hang up on urgent money calls and callback the saved number | 03 Avoid speaking long on silent unknown calls; report on sancharsaathi.gov.in (Chakshu) & 1930",
       "channel": "network"
     },
@@ -682,7 +718,7 @@
       "slug": "2026-11-25_free-student-stack-editorial",
       "title": "₹1,00,000+ Free Tools With Just Your Student ID (2026) #shorts",
       "cta_keyword": "FREE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/student-free-stack-2026.pdf",
       "details": "01 GitHub Student Developer Pack (education.github.com/pack) | 02 Google AI Plus 1-Year Student Offer (gemini.google/students — set Month-11 reminder before auto-renew) | 03 YUVA AI for ALL Free Govt Certificate (MeitY / FutureSkills Prime)",
       "channel": "network"
     },
@@ -691,7 +727,7 @@
       "slug": "2026-11-26_whatsapp-sanchar-shield-editorial",
       "title": "3 Hidden Phone & SIM Security Locks (Turn ON Now) #shorts",
       "cta_keyword": "HACK",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/phone-sim-shield-2026.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/phone-sim-shield-2026.pdf",
       "details": "01 WhatsApp Privacy: Silence Unknown Callers + Protect IP Address in Calls | 02 Android Theft Protection: Theft Detection Lock + Offline Device Lock (Android 10+) | 03 Sanchar Saathi (sancharsaathi.gov.in): Check & disconnect unauthorized SIM cards in your name",
       "channel": "network"
     },
@@ -700,7 +736,7 @@
       "slug": "2026-11-29_free-ai-website-build",
       "title": "Free AI Se Agency-Level Live Website 5 Min Mein (₹0 Forever) #shorts",
       "cta_keyword": "BUILD",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-website-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/free-ai-website-kit.pdf",
       "details": "Watch a real agency-level portfolio website go from a single free Gemini/Claude prompt to a live HTTPS URL on Cloudflare Pages at ₹0 forever — zero coding, zero monthly hosting fees. Comment 'BUILD' o",
       "channel": "network"
     },
@@ -709,7 +745,7 @@
       "slug": "2026-11-29_free-n8n-ai-agent",
       "title": "Build a 24/7 Personal AI Agent in 10 Min (n8n + Free Gemini · ₹0) #shorts",
       "cta_keyword": "AGENT",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-agent-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/free-ai-agent-kit.pdf",
       "details": "Build a 24/7 personal AI agent that summarizes unread emails, logs expenses to Google Sheets, and sends daily Telegram briefings using open-source n8n and Google's free Gemini API key — ₹0 monthly Zap",
       "channel": "network"
     },
@@ -718,7 +754,7 @@
       "slug": "2026-11-29_notebooklm-podcast-notes",
       "title": "2-Hr Lecture -> Hinglish AI Podcast & Mind-Map in 60s (FREE) #shorts",
       "cta_keyword": "NOTES",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/notebooklm-study-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/notebooklm-study-kit.pdf",
       "details": "Turn any 150-page PDF textbook or 2-hour YouTube lecture into an interactive Hinglish Audio Overview podcast, visual Mind-Map, and page-cited exam cheat sheet in 60 seconds using Google's 100% free No",
       "channel": "network"
     },
@@ -727,7 +763,7 @@
       "slug": "2026-11-29_student-pro-stack",
       "title": "College ID Se ₹1,00,000+ Pro AI & Dev Tools FREE Claim Karo #shorts",
       "cta_keyword": "STUDENT",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/student-free-stack-2026.pdf",
       "details": "Unlock over ₹1,00,000 worth of official pro developer & AI tools for free using just your college email or physical student ID card via GitHub Student Developer Pack — including GitHub Copilot Pro, a ",
       "channel": "network"
     },
@@ -736,7 +772,7 @@
       "slug": "2026-11-29_voicestudio-open-source",
       "title": "Free Open-Source ElevenLabs Alternative (646 Languages · ₹0) #shorts",
       "cta_keyword": "VOICE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/voicestudio-free-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/voicestudio-free-kit.pdf",
       "details": "Stop paying monthly subscriptions for AI voiceovers. VoiceStudio (github.com/debpalash/VoiceStudio) runs locally on Windows, Mac, and Linux with 18 swappable TTS engines, 5–15s voice cloning, synced v",
       "channel": "network"
     },
@@ -745,7 +781,7 @@
       "slug": "test_render",
       "title": "5 FREE tools jo video editor ki chhutti kar denge #shorts",
       "cta_keyword": "TOOLS",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "primary_url": "",
       "details": "Hey! Ye rahe saare 5 tools ke links + setup guide: {link} 🚀 Follow karna mat bhoolna!",
       "channel": "network"
     },
@@ -754,7 +790,7 @@
       "slug": "opus_agent_reel",
       "title": "Build a 24/7 Personal AI Agent in 10 Min (n8n + Free Gemini · ₹0) #shorts",
       "cta_keyword": "AGENT",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-agent-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/free-ai-agent-kit.pdf",
       "details": "Build a 24/7 personal AI agent that summarizes unread emails, logs expenses to Google Sheets, and sends daily Telegram briefings using open-source n8n and Google's free Gemini API key — ₹0 monthly Zap",
       "channel": "network"
     },
@@ -763,7 +799,7 @@
       "slug": "opus_notebooklm_reel",
       "title": "2-Hr Lecture -> Hinglish AI Podcast & Mind-Map in 60s (FREE) #shorts",
       "cta_keyword": "NOTES",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/notebooklm-study-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/notebooklm-study-kit.pdf",
       "details": "Turn any 150-page PDF textbook or 2-hour YouTube lecture into an interactive Hinglish Audio Overview podcast, visual Mind-Map, and page-cited exam cheat sheet in 60 seconds using Google's 100% free No",
       "channel": "network"
     },
@@ -772,7 +808,7 @@
       "slug": "opus_student_reel",
       "title": "College ID Se ₹1,00,000+ Pro AI & Dev Tools FREE Claim Karo #shorts",
       "cta_keyword": "STUDENT",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/student-free-stack-2026.pdf",
       "details": "Unlock over ₹1,00,000 worth of official pro developer & AI tools for free using just your college email or physical student ID card via GitHub Student Developer Pack — including GitHub Copilot Pro, a ",
       "channel": "network"
     },
@@ -781,7 +817,7 @@
       "slug": "opus_voicestudio_reel",
       "title": "Free Open-Source ElevenLabs Alternative (646 Languages · ₹0) #shorts",
       "cta_keyword": "VOICE",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/voicestudio-free-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/voicestudio-free-kit.pdf",
       "details": "Stop paying monthly subscriptions for AI voiceovers. VoiceStudio (github.com/debpalash/VoiceStudio) runs locally on Windows, Mac, and Linux with 18 swappable TTS engines, 5–15s voice cloning, synced v",
       "channel": "network"
     },
@@ -790,7 +826,7 @@
       "slug": "opus_website_reel",
       "title": "Free AI Se Agency-Level Live Website 5 Min Mein (₹0 Forever) #shorts",
       "cta_keyword": "BUILD",
-      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-website-kit.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/free-ai-website-kit.pdf",
       "details": "Watch a real agency-level portfolio website go from a single free Gemini/Claude prompt to a live HTTPS URL on Cloudflare Pages at ₹0 forever — zero coding, zero monthly hosting fees. Comment 'BUILD' o",
       "channel": "network"
     },

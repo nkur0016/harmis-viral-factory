@@ -32,21 +32,21 @@ def _post(path, **data):
     return r.json()
 
 
-def publish_reel(mp4: Path, caption: str, cover_offset_ms=0, share_to_feed=True,
-                 trial: bool = True, graduation_strategy: str = "SS_PERFORMANCE") -> str:
+def publish_reel(mp4: Path, caption: str, cover_offset_ms=0, share_to_feed=False,
+                 trial: bool = True, graduation_strategy: str = "MANUAL",
+                 strict_trial_only: bool = True) -> str:
     """Resumable upload of a LOCAL file (no public hosting needed).
-    When trial=True, publishes as an Instagram Trial Reel (shown to non-followers first;
-    SS_PERFORMANCE auto-graduates viral reels to the main feed). Automatically falls back to
-    standard Reel if the account is not yet eligible for Trial Reels."""
+    When trial=True, publishes strictly as an Instagram Trial Reel (shown to non-followers first,
+    kept OFF main profile grid until >= 1,000 views & >= 35 likes auto-graduation)."""
     _check()
     params = dict(media_type="REELS", upload_type="resumable", caption=caption,
-                  share_to_feed=str(share_to_feed).lower(), thumb_offset=cover_offset_ms)
+                  share_to_feed="false" if trial else str(share_to_feed).lower(), thumb_offset=cover_offset_ms)
     if trial:
         params["trial_params"] = json.dumps({"graduation_strategy": graduation_strategy})
     try:
         c = _post(f"{IG_USER_ID}/media", **params)
     except RuntimeError as e:
-        if trial and ("trial" in str(e).lower() or "eligib" in str(e).lower() or "100" in str(e)):
+        if trial and not strict_trial_only and ("trial" in str(e).lower() or "eligib" in str(e).lower() or "100" in str(e)):
             print("[ig] Trial Reels not yet unlocked on this account; falling back to standard Reel:", str(e)[:120])
             params.pop("trial_params", None)
             c = _post(f"{IG_USER_ID}/media", **params)

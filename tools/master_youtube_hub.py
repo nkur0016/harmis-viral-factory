@@ -362,22 +362,23 @@ def build_queue_for_slot(slot_id: str) -> list[dict[str, Any]]:
         if first:
             add_unique(first)
 
-        v3_mp4 = VIRAL_ROOT / "UPLOAD_READY" / "01_V3_REALISTIC_Google_AI_Tools_HD.mp4"
-        if v3_mp4.exists():
+        v4_mp4 = VIRAL_ROOT / "UPLOAD_READY" / "01_V4_HUMAN_VOICE_Google_AI_Tools_HD.mp4"
+        if v4_mp4.exists():
             add_unique({
-                "key": "nv:viral_v3_google_ai",
-                "source": "Viral AI Factory (V3 Realistic)",
-                "mp4": str(v3_mp4),
-                "thumb": str(VIRAL_ROOT / "UPLOAD_READY" / "01_Cover_9x16.jpg") if (VIRAL_ROOT / "UPLOAD_READY" / "01_Cover_9x16.jpg").exists() else None,
+                "key": "nv:viral_v4_google_ai",
+                "source": "Viral AI Factory (V4 Real Human Voice)",
+                "mp4": str(v4_mp4),
+                "thumb": str(VIRAL_ROOT / "UPLOAD_READY" / "01_V4_Cover_9x16.jpg") if (VIRAL_ROOT / "UPLOAD_READY" / "01_V4_Cover_9x16.jpg").exists() else None,
                 "title": "₹10,000/Month AI Bill → ₹0?! 🤯 4 Secret FREE Google AI Tools #shorts",
                 "description": (
                     "Google ke 4 OFFICIAL & 100% FREE AI tools jo ₹10,000/mo ke AI subscriptions replace karte hain — ₹0 cost!\n\n"
+                    "📄 Free 4-Page PDF Guide: https://nkur0016.github.io/vault/guides/google-free-ai-tools-2026.pdf\n"
                     "1. Google AI Studio: https://aistudio.google.com\n2. NotebookLM: https://notebooklm.google.com\n"
                     "3. Google Labs: https://labs.google\n4. Gemini CLI: https://github.com/google-gemini/gemini-cli\n\n"
                     "#GoogleAI #FreeAITools #AIHindi #GeminiCLI #NotebookLM #shorts"
                 ),
                 "tags": ["Free Google AI Tools", "Free AI Tools Hindi", "Google AI Studio", "NotebookLM", "Gemini CLI", "shorts"],
-                "comment": "🔥 Official FREE links in description — Comment 'GOOGLE' for the 4-Page PDF Kit! 👇🚀",
+                "comment": "📌 PINNED BACKUP: 1. aistudio.google.com | 2. notebooklm.google.com | 3. labs.google | 4. github.com/google-gemini/gemini-cli — Free PDF: https://nkur0016.github.io/vault/guides/google-free-ai-tools-2026.pdf — Subscribe & Comment 'GOOGLE'! 👇🔥",
                 "is_short": True,
                 "category_id": "28",
                 "lang": "hi",
