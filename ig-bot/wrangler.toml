@@ -2,17 +2,16 @@ name = "neuralvortex-ig-bot"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
 
-# Optional KV for persistent de-duplication (worker.js automatically falls back to isolate memory until KV is created)
-# To enable persistent KV later: npx wrangler kv namespace create STATE -> uncomment below
-# [[kv_namespaces]]
-# binding = "STATE"
-# id = "YOUR_KV_NAMESPACE_ID"
+[triggers]
+crons = ["*/2 * * * *"]
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "565200126a434703a3cb7a12f029455a"
 
 [vars]
 GRAPH_VERSION = "v21.0"
-KEYWORDS = "NOTES,AGENT,STUDENT,VOICE,BUILD,DEEPFAKE,AI,SCAM,SAFE,FREE,HACK,PROMPT,ANYTHING,GUIDE,LINK"
-DEFAULT_LINK = "https://neuralvortex-ai.github.io/vault/"
-# Automatic keyword -> direct PDF routing (works for all 5 days & future reels without manual media IDs)
-KEYWORD_LINKS_JSON = "{\"NOTES\":{\"title\":\"Google NotebookLM Mastery Kit (PDF)\",\"link\":\"https://neuralvortex-ai.github.io/vault/guides/notebooklm-study-kit.pdf\"},\"AGENT\":{\"title\":\"Free 24/7 AI Agent Starter Kit (PDF)\",\"link\":\"https://neuralvortex-ai.github.io/vault/guides/free-ai-agent-kit.pdf\"},\"STUDENT\":{\"title\":\"₹1L+ Free Student Tech Stack (PDF)\",\"link\":\"https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf\"},\"VOICE\":{\"title\":\"VoiceStudio Open-Source Kit (PDF)\",\"link\":\"https://neuralvortex-ai.github.io/vault/guides/voicestudio-free-kit.pdf\"},\"BUILD\":{\"title\":\"Free AI Website Starter Kit (PDF)\",\"link\":\"https://neuralvortex-ai.github.io/vault/guides/free-ai-website-kit.pdf\"},\"DEEPFAKE\":{\"title\":\"AI Deepfake Defense Playbook (PDF)\",\"link\":\"https://neuralvortex-ai.github.io/vault/guides/deepfake-heist-defense.pdf\"},\"AI\":{\"title\":\"25 Mirror Prompts Playbook (PDF)\",\"link\":\"https://neuralvortex-ai.github.io/vault/guides/mirror-prompts-playbook.pdf\"},\"SCAM\":{\"title\":\"3-Second UPI Scam Shield (PDF)\",\"link\":\"https://neuralvortex-ai.github.io/vault/guides/upi-scam-shield.pdf\"},\"SAFE\":{\"title\":\"AI Voice Clone Scam Shield (PDF)\",\"link\":\"https://neuralvortex-ai.github.io/vault/guides/ai-voice-scam-shield.pdf\"},\"FREE\":{\"title\":\"₹1L+ Free Student Tech Stack (PDF)\",\"link\":\"https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf\"},\"HACK\":{\"title\":\"Phone & SIM 3-Lock Shield (PDF)\",\"link\":\"https://neuralvortex-ai.github.io/vault/guides/phone-sim-shield-2026.pdf\"}}"
-# Optional per-reel overrides by numeric IG media_id
-REELS_JSON = "{\"DgCZbyVODBQ\":{\"keyword\":\"AI\",\"link\":\"https://neuralvortex-ai.github.io/vault/guides/mirror-prompts-playbook.pdf\",\"title\":\"25 Mirror Prompts Playbook (PDF)\"}}"
+IG_HANDLE = "neuralvortex_ai"
+DEFAULT_LINK = "https://nkur0016.github.io/vault/"
+CATALOG_URL = "https://nkur0016.github.io/vault/guides/catalog.json"
+KEYWORDS = "NOTES,AGENT,STUDENT,VOICE,BUILD,DEEPFAKE,GOOGLE,ORACLE,YUVA,ANDROID,AI,SCAM,SAFE,HACK"
