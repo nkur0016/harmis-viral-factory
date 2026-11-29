@@ -65,10 +65,11 @@ def ensure_telegram_chat_id() -> str:
 
 
 def ensure_git_and_push(repo_name: str, visibility: str) -> str:
-    # Verify gh CLI is logged in
+    # Verify gh CLI is logged in and wire git credential helper to gh
     st = run(["gh", "auth", "status"], check=False, capture=True)
     if st.returncode != 0:
         raise SystemExit("GitHub CLI not logged in yet. Run: gh auth login")
+    run(["gh", "auth", "setup-git"], check=False, capture=True)
 
     if not (ROOT / ".git").exists():
         run(["git", "init", "-b", "main"])

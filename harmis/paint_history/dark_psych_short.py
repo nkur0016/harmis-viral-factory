@@ -287,7 +287,7 @@ def _render_vertical_cover(hero_img: Path, out_jpg: Path, kicker: str, l1: str, 
     doc = f"""<!doctype html><html><head><meta charset="utf-8"><style>
       * {{ box-sizing:border-box; margin:0; padding:0; }}
       body {{ width:1080px; height:1920px; overflow:hidden; position:relative; background:#06070B; }}
-      .bg {{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.12) saturate(1.1); }}
+      .bg {{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:80% 18%; filter:contrast(1.14) saturate(1.12); }}
       .scrim {{
         position:absolute; inset:0;
         background:linear-gradient(180deg, rgba(5,6,11,0.92) 0%, rgba(5,6,11,0.35) 36%, rgba(5,6,11,0.88) 76%, rgba(5,6,11,0.98) 100%);
