@@ -1,5 +1,5 @@
 {
-  "count": 124,
+  "count": 128,
   "default_vault_url": "https://nkur0016.github.io/vault/",
   "entries": [
     {
@@ -828,6 +828,42 @@
       "cta_keyword": "BUILD",
       "primary_url": "https://nkur0016.github.io/vault/guides/free-ai-website-kit.pdf",
       "details": "Watch a real agency-level portfolio website go from a single free Gemini/Claude prompt to a live HTTPS URL on Cloudflare Pages at ₹0 forever — zero coding, zero monthly hosting fees. Comment 'BUILD' o",
+      "channel": "network"
+    },
+    {
+      "key": "meta:day01_v5_opus_best",
+      "slug": "day01_v5_opus_best",
+      "title": "day01_v5_opus_best",
+      "cta_keyword": "GOOGLE",
+      "primary_url": "",
+      "details": "",
+      "channel": "network"
+    },
+    {
+      "key": "meta:opus_v5_day02_claude_mcp",
+      "slug": "opus_v5_day02_claude_mcp",
+      "title": "Free Claude + MCP Setup Jo Poora Project Khud Code Kare (₹0) #shorts",
+      "cta_keyword": "CODE",
+      "primary_url": "",
+      "details": "",
+      "channel": "network"
+    },
+    {
+      "key": "meta:opus_v5_day03_3d_motion_web",
+      "slug": "opus_v5_day03_3d_motion_web",
+      "title": "₹25,000 Wali 3D Animated Agency Website 5 Min Mein FREE (GSAP + AI) #shorts",
+      "cta_keyword": "DESIGN",
+      "primary_url": "",
+      "details": "",
+      "channel": "network"
+    },
+    {
+      "key": "meta:opus_v5_day04_deep_research",
+      "slug": "opus_v5_day04_deep_research",
+      "title": "10 Ghante Ki Deep Research 2 Min Mein FREE (Zero Fake Citations) #shorts",
+      "cta_keyword": "RESEARCH",
+      "primary_url": "",
+      "details": "",
       "channel": "network"
     },
     {

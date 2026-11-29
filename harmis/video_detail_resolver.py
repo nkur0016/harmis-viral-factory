@@ -101,8 +101,26 @@ BUILTIN_KEYWORD_PACKS: dict[str, dict[str, str]] = {
     "GOOGLE": {
         "title": "4 Official FREE Google AI Tools Setup Kit",
         "cta_keyword": "GOOGLE",
-        "pdf_url": f"{DEFAULT_VAULT_URL}guides/google-ai-plus-students.pdf",
-        "details": "1) Google AI Studio (aistudio.google.com)  2) NotebookLM  3) Google Labs  4) Gemini CLI + 1-Yr Student Plan (gemini.google/students).",
+        "pdf_url": f"{DEFAULT_VAULT_URL}guides/google-free-ai-tools-2026.pdf",
+        "details": "1) Google AI Studio (aistudio.google.com)  2) NotebookLM  3) Google Labs  4) Open-Source Gemini CLI (github.com/google-gemini/gemini-cli).",
+    },
+    "CODE": {
+        "title": "Claude + Free MCP Servers 2026 Setup Kit",
+        "cta_keyword": "CODE",
+        "pdf_url": f"{DEFAULT_VAULT_URL}guides/claude-mcp-free-stack-2026.pdf",
+        "details": "1) modelcontextprotocol.io  2) Paste claude_desktop_config.json  3) Connect Filesystem, GitHub & Fetch at ₹0.",
+    },
+    "DESIGN": {
+        "title": "₹25K Agency 3D Motion Websites for ₹0",
+        "cta_keyword": "DESIGN",
+        "pdf_url": f"{DEFAULT_VAULT_URL}guides/free-3d-web-motion-stack-2026.pdf",
+        "details": "1) GSAP + ScrollTrigger (gsap.com)  2) Senior Motion Prompt in Google AI Studio  3) Free deploy on Vercel / Cloudflare Pages.",
+    },
+    "RESEARCH": {
+        "title": "10-Hour Deep Research in 2 Min (₹0 Stack)",
+        "cta_keyword": "RESEARCH",
+        "pdf_url": f"{DEFAULT_VAULT_URL}guides/perplexity-deepseek-research-kit-2026.pdf",
+        "details": "1) Google Scholar PDFs  2) DeepSeek R1 reasoning  3) NotebookLM page-verified citations (0 fake references).",
     },
     "ORACLE": {
         "title": "Oracle Always Free Cloud VPS 2026 Setup Guide",

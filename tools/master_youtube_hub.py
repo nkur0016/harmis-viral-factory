@@ -35,6 +35,7 @@ import html
 import http.server
 import json
 import os
+import re
 import secrets
 import socket
 import sqlite3
@@ -150,7 +151,7 @@ def load_slots() -> dict[str, dict[str, Any]]:
             "token_targets": tok_targets,
             "meta_target": HARMIS_ROOT / "channels" / cid / "connected_channel.json",
             "brand_dir": HARMIS_ROOT / "channels" / cid,
-            "slots_local": ch.get("publish_slots_local") or (["09:00", "12:30", "17:30", "19:30", "21:00"] if reg == "IN" else ["08:00", "11:00", "14:00", "17:00", "20:00"]),
+            "slots_local": ch.get("publish_slots_local") or (["08:30", "12:30", "17:30", "19:45", "21:30"] if reg == "IN" else ["07:30", "11:30", "15:30", "18:30", "21:00"]),
             "default_lang": ch.get("language", "hi" if reg == "IN" else "en"),
             "default_cat": str(ch.get("category_id") or ("28" if "ai" in cid or "vigyan" in cid else "27")),
             "initial_wave": 2,
@@ -168,7 +169,7 @@ def load_slots() -> dict[str, dict[str, Any]]:
         "token_targets": [CLIP_ROOT / "secrets" / "youtube_token.json"],
         "meta_target": CLIP_ROOT / "secrets" / "connected_channel.json",
         "brand_dir": CLIP_ROOT / "brand",
-        "slots_local": ["08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "19:30", "21:00", "22:30", "23:45"],
+        "slots_local": ["08:30", "12:15", "16:30", "19:30", "21:15", "22:45"],
         "default_lang": "hi",
         "default_cat": "24",
         "initial_wave": 2,
@@ -408,27 +409,57 @@ def build_queue_for_slot(slot_id: str) -> list[dict[str, Any]]:
         if first:
             add_unique(first)
 
-        v4_mp4 = VIRAL_ROOT / "UPLOAD_READY" / "01_V4_HUMAN_VOICE_Google_AI_Tools_HD.mp4"
-        if v4_mp4.exists():
-            add_unique({
-                "key": "nv:viral_v4_google_ai",
-                "source": "Viral AI Factory (V4 Real Human Voice)",
-                "mp4": str(v4_mp4),
-                "thumb": str(VIRAL_ROOT / "UPLOAD_READY" / "01_V4_Cover_9x16.jpg") if (VIRAL_ROOT / "UPLOAD_READY" / "01_V4_Cover_9x16.jpg").exists() else None,
-                "title": "₹10,000/Month AI Bill → ₹0?! 🤯 4 Secret FREE Google AI Tools #shorts",
-                "description": (
-                    "Google ke 4 OFFICIAL & 100% FREE AI tools jo ₹10,000/mo ke AI subscriptions replace karte hain — ₹0 cost!\n\n"
-                    "📄 Free 4-Page PDF Guide: https://nkur0016.github.io/vault/guides/google-free-ai-tools-2026.pdf\n"
-                    "1. Google AI Studio: https://aistudio.google.com\n2. NotebookLM: https://notebooklm.google.com\n"
-                    "3. Google Labs: https://labs.google\n4. Gemini CLI: https://github.com/google-gemini/gemini-cli\n\n"
-                    "#GoogleAI #FreeAITools #AIHindi #GeminiCLI #NotebookLM #shorts"
-                ),
-                "tags": ["Free Google AI Tools", "Free AI Tools Hindi", "Google AI Studio", "NotebookLM", "Gemini CLI", "shorts"],
-                "comment": "📌 PINNED BACKUP: 1. aistudio.google.com | 2. notebooklm.google.com | 3. labs.google | 4. github.com/google-gemini/gemini-cli — Free PDF: https://nkur0016.github.io/vault/guides/google-free-ai-tools-2026.pdf — Subscribe & Comment 'GOOGLE'! 👇🔥",
-                "is_short": True,
-                "category_id": "28",
-                "lang": "hi",
-            })
+        v5_pack = [
+            (
+                "nv:viral_v5_opus_google_ai",
+                "01_BEST_V5_OPUS_Google_AI_Tools_HD.mp4",
+                "01_BEST_V5_Cover_9x16.jpg",
+                "₹10,000/Month AI Bill → ₹0?! 🤯 4 Secret FREE Google AI Tools #shorts",
+                "Google ke 4 OFFICIAL & 100% FREE AI tools jo ₹10,000/mo ke AI subscriptions replace karte hain — ₹0 cost!\n\n📄 Free 4-Page PDF Guide: https://nkur0016.github.io/vault/guides/google-free-ai-tools-2026.pdf\n1. aistudio.google.com | 2. notebooklm.google.com | 3. labs.google | 4. github.com/google-gemini/gemini-cli\n\n#GoogleAI #FreeAITools #AIHindi #shorts",
+                "📌 PINNED BACKUP: 1. aistudio.google.com | 2. notebooklm.google.com | 3. labs.google | 4. github.com/google-gemini/gemini-cli — Free PDF: https://nkur0016.github.io/vault/guides/google-free-ai-tools-2026.pdf — Subscribe & Comment 'GOOGLE'! 👇🔥",
+            ),
+            (
+                "nv:viral_v5_opus_claude_mcp",
+                "02_BEST_V5_OPUS_Claude_MCP_HD.mp4",
+                "02_BEST_V5_Claude_MCP_Cover_9x16.jpg",
+                "Free Claude + MCP Setup Jo Poora Project Khud Code Kare (₹0) #shorts",
+                "Connect free Claude Desktop directly to your local project files, GitHub repos & live docs via Open-Source MCP Servers at ₹0!\n\n📄 Free 4-Page PDF Setup Kit: https://nkur0016.github.io/vault/guides/claude-mcp-free-stack-2026.pdf\n1. https://modelcontextprotocol.io | 2. https://github.com/modelcontextprotocol/servers\n\n#ClaudeAI #MCP #FreeAITools #CodingHindi #shorts",
+                "📌 PINNED BACKUP: 1. https://modelcontextprotocol.io | 2. https://github.com/modelcontextprotocol/servers — Free 4-Page Config PDF: https://nkur0016.github.io/vault/guides/claude-mcp-free-stack-2026.pdf — Subscribe & Comment 'CODE'! 👇🔥",
+            ),
+            (
+                "nv:viral_v5_opus_3d_motion",
+                "03_BEST_V5_OPUS_3D_Motion_Web_HD.mp4",
+                "03_BEST_V5_3D_Motion_Cover_9x16.jpg",
+                "₹25,000 Wali 3D Animated Agency Website 5 Min Mein FREE (GSAP + AI) #shorts",
+                "Build 60fps 3D animated agency websites using 100% Free GSAP ScrollTrigger + Google AI Studio + Vercel/Cloudflare Pages at ₹0!\n\n📄 Free 4-Page Motion Prompt PDF: https://nkur0016.github.io/vault/guides/free-3d-web-motion-stack-2026.pdf\n1. https://gsap.com | 2. https://aistudio.google.com | 3. https://vercel.com\n\n#GSAP #WebDesign #FreeAITools #NoCode #shorts",
+                "📌 PINNED BACKUP: 1. https://gsap.com | 2. https://aistudio.google.com | 3. https://vercel.com — Free 4-Page Motion Prompt PDF: https://nkur0016.github.io/vault/guides/free-3d-web-motion-stack-2026.pdf — Subscribe & Comment 'DESIGN'! 👇🔥",
+            ),
+            (
+                "nv:viral_v5_opus_deep_research",
+                "04_BEST_V5_OPUS_Deep_Research_HD.mp4",
+                "04_BEST_V5_Deep_Research_Cover_9x16.jpg",
+                "10 Ghante Ki Deep Research 2 Min Mein FREE (Zero Fake Citations) #shorts",
+                "Combine Google Scholar + DeepSeek R1 + NotebookLM for 100% page-cited, hallucination-free thesis & startup research at ₹0!\n\n📄 Free 4-Page Research PDF Kit: https://nkur0016.github.io/vault/guides/perplexity-deepseek-research-kit-2026.pdf\n1. https://scholar.google.com | 2. https://www.deepseek.com | 3. https://notebooklm.google.com\n\n#DeepSeek #NotebookLM #StudyHacks #FreeAITools #shorts",
+                "📌 PINNED BACKUP: 1. https://scholar.google.com | 2. https://www.deepseek.com | 3. https://notebooklm.google.com — Free 4-Page PDF: https://nkur0016.github.io/vault/guides/perplexity-deepseek-research-kit-2026.pdf — Subscribe & Comment 'RESEARCH'! 👇🔥",
+            ),
+        ]
+        for v_key, v_fn, c_fn, v_title, v_desc, v_comm in v5_pack:
+            vp = VIRAL_ROOT / "UPLOAD_READY" / v_fn
+            cp = VIRAL_ROOT / "UPLOAD_READY" / c_fn
+            if vp.exists():
+                add_unique({
+                    "key": v_key,
+                    "source": "Viral AI Factory (V5 OpusDirector Pack)",
+                    "mp4": str(vp),
+                    "thumb": str(cp) if cp.exists() else None,
+                    "title": v_title,
+                    "description": v_desc,
+                    "tags": ["Free AI Tools", "Free AI Tools Hindi", "NeuralVortex AI", "Tech Shorts Hindi", "shorts"],
+                    "comment": v_comm,
+                    "is_short": True,
+                    "category_id": "28",
+                    "lang": "hi",
+                })
 
         for k, d in opus_dirs[1:]:
             it = load_opus(k, d)
@@ -668,31 +699,60 @@ def exchange_code_and_save(slot_id: str, code: str, verifier: str) -> dict[str, 
         "account": "",
         "expiry": expiry,
     }
+    creds = Credentials.from_authorized_user_info(authorized_json, SCOPES)
+    yt = build("youtube", "v3", credentials=creds)
+    resp = yt.channels().list(part="snippet,statistics", mine=True).execute()
+    items = resp.get("items") or []
+    if not items:
+        raise RuntimeError(
+            "This Google account does not have a YouTube channel yet! "
+            "Open https://www.youtube.com/channel_switcher -> click 'Create a channel' first."
+        )
+    it = items[0]
+    picked_cid = it["id"]
+    picked_title = it["snippet"].get("title", "")
+
+    # Guard against accidentally linking the exact same YouTube channel to two different niche slots!
+    for other_sid, other_cfg in SLOTS.items():
+        if other_sid == slot_id:
+            continue
+        mp = other_cfg["meta_target"]
+        if mp.exists() and other_cfg["token_targets"][0].exists():
+            try:
+                om = json.loads(mp.read_text(encoding="utf-8"))
+                if om.get("youtube_channel_id") == picked_cid:
+                    raise RuntimeError(
+                        f"YouTube channel '{picked_title}' ({picked_cid}) is ALREADY linked to slot '{other_sid}' ({other_cfg['label']})! "
+                        f"Please create/select a separate Brand Channel for '{cfg['label']}' at https://www.youtube.com/channel_switcher."
+                    )
+            except RuntimeError:
+                raise
+            except Exception:
+                pass
+
     payload = json.dumps(authorized_json, indent=2)
     for target in cfg["token_targets"]:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(payload, encoding="utf-8")
         log_msg(f"[{slot_id}] Saved token -> {target}")
 
-    creds = Credentials.from_authorized_user_info(authorized_json, SCOPES)
-    yt = build("youtube", "v3", credentials=creds)
-    resp = yt.channels().list(part="snippet,statistics", mine=True).execute()
-    items = resp.get("items") or []
     ch_info: dict[str, Any] = {
         "slot_id": slot_id,
         "authorized_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "youtube_channel_id": picked_cid,
+        "youtube_title": picked_title,
+        "custom_url": it["snippet"].get("customUrl", ""),
+        "subscribers": it.get("statistics", {}).get("subscriberCount", "0"),
+        "videos": it.get("statistics", {}).get("videoCount", "0"),
     }
-    if items:
-        it = items[0]
-        ch_info.update({
-            "youtube_channel_id": it["id"],
-            "youtube_title": it["snippet"].get("title", ""),
-            "custom_url": it["snippet"].get("customUrl", ""),
-            "subscribers": it.get("statistics", {}).get("subscriberCount", "0"),
-            "videos": it.get("statistics", {}).get("videoCount", "0"),
-        })
     cfg["meta_target"].parent.mkdir(parents=True, exist_ok=True)
     cfg["meta_target"].write_text(json.dumps(ch_info, indent=2), encoding="utf-8")
+    try:
+        sys.path.insert(0, str(HARMIS_ROOT))
+        from harmis.env_channel_sync import sync_channels_to_dotenv
+        sync_channels_to_dotenv()
+    except Exception as env_e:
+        log_msg(f"[{slot_id}] .env auto-sync warn: {env_e}")
     log_msg(f"[{slot_id}] Connected YouTube channel: {ch_info.get('youtube_title')} ({ch_info.get('youtube_channel_id')})")
     write_status_snapshot()
     return ch_info
@@ -874,17 +934,29 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
                 except Exception as dbe:
                     log_msg(f"[{slot_id}] clips.db update warn: {dbe}")
 
-            if slot_id == "in1":
-                try:
-                    conn = sqlite3.connect(str(HARMIS_ROOT / "production_log.db"))
-                    conn.execute(
-                        "INSERT INTO videos (title, platform, status, timestamp) VALUES (?, 'youtube', ?, ?)",
-                        (item["title"], actual_privacy, dt.datetime.now(IST).strftime("%Y-%m-%d %H:%M:%S")),
-                    )
-                    conn.commit()
-                    conn.close()
-                except Exception:
-                    pass
+            try:
+                sys.path.insert(0, str(HARMIS_ROOT))
+                from harmis.yt_ig_autosync_bridge import on_youtube_uploaded
+                sync_res = on_youtube_uploaded(
+                    slot_alias=slot_id,
+                    channel_id=cfg["channel_id"],
+                    yt_video_id=vid,
+                    yt_url=url,
+                    mp4_path=mp4,
+                    title=item["title"],
+                    description=item.get("description") or "",
+                    notify_telegram=True,
+                )
+                rec_entry["cta_keyword"] = sync_res.get("cta_keyword")
+                rec_entry["instagram_mirror"] = sync_res.get("instagram")
+                save_receipt(item["key"], rec_entry)
+                ig_m = sync_res.get("instagram") or {}
+                if ig_m.get("ok"):
+                    log_msg(f"[{slot_id}] AUTO-MIRRORED TO INSTAGRAM OK -> media_id={ig_m.get('media_id')} (Keyword={sync_res.get('cta_keyword')})")
+                else:
+                    log_msg(f"[{slot_id}] Registered <5s Auto-Reply (Keyword={sync_res.get('cta_keyword')}) + Queued IG Reel for auto-drain!")
+            except Exception as sync_err:
+                log_msg(f"[{slot_id}] YT->IG auto-sync warn: {sync_err}")
 
     except HttpError as he:
         err_str = str(he)
@@ -903,6 +975,8 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
         with LOCK:
             ACTIVE_JOBS[slot_id] = "idle"
         write_status_snapshot()
+    if results:
+        threading.Thread(target=_sync_cloud_and_github_async, daemon=True).start()
     return results
 
 
@@ -910,11 +984,18 @@ def render_dashboard_html() -> str:
     receipts = load_receipts().get("uploads", {})
     qa = load_qa_summary()
     qa_channels = qa.get("channels") or {}
+    brand_master_p = HARMIS_ROOT / "channels" / "viral_branding_master.json"
+    brand_master = json.loads(brand_master_p.read_text(encoding="utf-8")) if brand_master_p.exists() else {}
 
     def render_section(title: str, slot_ids: list[str]) -> str:
         cards = []
         for sid in slot_ids:
             cfg = SLOTS[sid]
+            bcfg = brand_master.get(sid) or {}
+            b_name = bcfg.get("name") or cfg["label"]
+            b_handle = (bcfg.get("handles") or [cfg["handles"]])[0]
+            b_tagline = bcfg.get("tagline") or cfg["niche"]
+            b_accent = bcfg.get("accent") or "#2563eb"
             tok = cfg["token_targets"][0]
             connected = tok.exists() and tok.stat().st_size > 40
             meta = {}
@@ -932,31 +1013,55 @@ def render_dashboard_html() -> str:
                 else '<span style="background:#f1f5f9;color:#475569;padding:2px 8px;border-radius:999px;font-size:12px">QA Pending</span>'
             )
             ch_label = meta.get("custom_url") or meta.get("youtube_title") or "Authorized"
+            yt_cid = meta.get("youtube_channel_id") or ""
+            dup_of = _is_duplicate_channel_id(sid, yt_cid) if (connected and yt_cid) else None
+            dup_warn = (
+                f' <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">SAME CHANNEL AS {html.escape(dup_of.upper())} — SWITCH ACCOUNT</span>'
+                if dup_of
+                else ""
+            )
             status_badge = (
-                f'<span style="color:#16a34a;font-weight:700">CONNECTED ({html.escape(ch_label)})</span>'
+                f'<span style="color:#16a34a;font-weight:700">CONNECTED ({html.escape(ch_label)})</span>{dup_warn}'
                 if connected
-                else '<span style="color:#dc2626;font-weight:700">1-CLICK CONNECT NEEDED</span>'
+                else '<span style="color:#dc2626;font-weight:700">CREATE CHANNEL &rarr; 1-CLICK CONNECT</span>'
             )
             job_state = PAUSED_TODAY.get(sid) or ACTIVE_JOBS.get(sid, "idle")
             brand_note = BRAND_STATE.get(sid, "")
+            studio_profile_url = (
+                f"https://studio.youtube.com/channel/{yt_cid}/editing/profile"
+                if yt_cid
+                else "https://www.youtube.com/account"
+            )
             action_btn = (
-                f'<a href="/upload/{sid}?limit=2" style="background:#2563eb;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;margin-right:8px;font-size:13px">Upload Next 2</a>'
-                f'<a href="/upload/{sid}?limit=5" style="background:#0f766e;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;margin-right:8px;font-size:13px">Upload Wave (5)</a>'
-                f'<a href="/brand/{sid}" style="background:#7c3aed;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;margin-right:8px;font-size:13px">Apply Viral Banner &amp; Bio</a>'
-                f'<a href="/auth/{sid}" style="background:#475569;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:12px">Switch Account</a>'
+                f'<a href="/upload/{sid}?limit=2" style="background:#2563eb;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Upload Next 2</a>'
+                f'<a href="/upload/{sid}?limit=5" style="background:#0f766e;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Upload Wave (5)</a>'
+                f'<a href="/brand/{sid}" style="background:#7c3aed;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Auto-Apply Banner &amp; Bio</a>'
+                f'<a href="{studio_profile_url}" target="_blank" style="background:#ea580c;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Upload Avatar in Studio &nearr;</a>'
+                f'<a href="/open-kit/{sid}" style="background:#0f172a;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Open Avatar File</a>'
+                f'<a href="/auth/{sid}" style="background:#475569;color:#fff;padding:8px 11px;border-radius:8px;text-decoration:none;font-size:12px">Switch Account</a>'
             ) if connected else (
-                f'<a href="/auth/{sid}" style="background:#dc2626;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block;font-size:13px">1-Click Connect, Brand &amp; Auto-Upload &rarr;</a>'
+                f'<button type="button" onclick="navigator.clipboard.writeText({html.escape(json.dumps(b_name))});this.innerText=\'Copied Name ✓\'" style="background:#f1f5f9;color:#0f172a;border:1px solid #94a3b8;padding:8px 11px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12px">Copy Name: {html.escape(b_name)}</button>'
+                f'<button type="button" onclick="navigator.clipboard.writeText({html.escape(json.dumps(b_handle.lstrip("@")))});this.innerText=\'Copied Handle ✓\'" style="background:#f1f5f9;color:#0f172a;border:1px solid #94a3b8;padding:8px 11px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12px">Copy Handle: {html.escape(b_handle)}</button>'
+                f'<a href="https://www.youtube.com/channel_switcher" target="_blank" style="background:#1e293b;color:#fff;padding:9px 13px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">Step 1: + Create Channel on YouTube &nearr;</a>'
+                f'<a href="/auth/{sid}" style="background:#dc2626;color:#fff;padding:9px 15px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">Step 2: 1-Click Connect, Brand &amp; Auto-Upload &rarr;</a>'
+                f'<a href="/open-kit/{sid}" style="background:#0f766e;color:#fff;padding:9px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Open Avatar &amp; Kit</a>'
             )
             brand_line = f' | <b>Branding:</b> {html.escape(brand_note)}' if brand_note else ''
             cards.append(f"""
-            <div style="border:1px solid #e2e8f0;border-radius:12px;padding:15px;margin-bottom:12px;background:#fff">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                <h3 style="margin:0;font-size:16px">{html.escape(cfg['label'])} {qa_badge}</h3>
-                <div style="font-size:13px">{status_badge}</div>
+            <div style="border:1px solid #e2e8f0;border-left:5px solid {html.escape(b_accent)};border-radius:12px;padding:14px;margin-bottom:12px;background:#fff">
+              <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+                <img src="/asset/{sid}/avatar.png" alt="{html.escape(b_name)}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid {html.escape(b_accent)};flex-shrink:0;background:#0f172a">
+                <div style="flex:1;min-width:260px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                    <h3 style="margin:0;font-size:16px">{html.escape(b_name)} <span style="color:#64748b;font-weight:500;font-size:13px">({sid.upper()} · {cfg['region']})</span> {qa_badge}</h3>
+                    <div style="font-size:12px">{status_badge}</div>
+                  </div>
+                  <p style="color:#334155;margin:4px 0;font-size:12px"><b>Handle:</b> <code>{html.escape(b_handle)}</code> · {html.escape(b_tagline)}</p>
+                  <p style="margin:0;font-size:12px;color:#0f172a"><b>Ready Queue:</b> {len(q)} videos | <b>Uploaded:</b> {done} | <b>Pending:</b> {len(q)-done} | <b>State:</b> {html.escape(job_state)}{brand_line}</p>
+                </div>
+                <img src="/asset/{sid}/banner.png" alt="Banner" style="width:210px;height:68px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;flex-shrink:0;background:#0f172a">
               </div>
-              <p style="color:#475569;margin:5px 0 8px 0;font-size:13px">{html.escape(cfg['niche'])} · Handles: <code>{html.escape(cfg['handles'])}</code></p>
-              <p style="margin:0 0 11px 0;font-size:13px"><b>Ready Queue:</b> {len(q)} videos | <b>Uploaded:</b> {done} | <b>Pending:</b> {len(q)-done} | <b>State:</b> {html.escape(job_state)}{brand_line}</p>
-              <div>{action_btn}</div>
+              <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">{action_btn}</div>
             </div>
             """)
         return f"<h2 style='margin:22px 0 10px 0;font-size:18px;color:#0f172a'>{html.escape(title)}</h2>" + "".join(cards)
@@ -985,39 +1090,50 @@ def render_dashboard_html() -> str:
         if ig_connected
         else '<span style="color:#dc2626;font-weight:700">PASTE TOKEN ONCE TO ACTIVATE 24/7 AUTO-DM</span>'
     )
+    slot_opts_html = '<option value="all_mirror">All Channels &rarr; Primary IG (@neuralvortex_ai)</option>' + "".join(
+        f'<option value="{html.escape(sid)}">{html.escape(sid.upper())} &mdash; {html.escape(SLOTS[sid]["label"])}</option>'
+        for sid in SLOTS
+    )
     ig_card_html = f"""
     <div style="border:2px solid #6366f1;border-radius:14px;padding:16px;margin:14px 0 20px 0;background:#eef2ff">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-        <h2 style="margin:0;font-size:17px;color:#1e1b4b">Instagram 24/7 Cloud Auto-Comment + Follow-Gated Auto-DM (Zero Laptop)</h2>
+        <h2 style="margin:0;font-size:17px;color:#1e1b4b">Instagram Auto-Mirror + &lt;5s Auto-Reply &amp; Follow-Gated Auto-DM (Multi-Account Ready)</h2>
         <div>{ig_badge}</div>
       </div>
       <p style="margin:6px 0 10px 0;font-size:13px;color:#312e81">
-        Cloudflare Edge Worker: <code>https://neuralvortex-ig-bot.nkur-harmis.workers.dev/</code> (2-Min Cron LIVE + &lt;1s Webhook Ready · Verify Token: <code>{html.escape(ig_verify_tok)}</code>)
+        Jab bhi YouTube upload hoga &rarr; automatic Instagram Trial Reel upload + &lt;5s Auto-Comment + Follow-Gated Auto-DM! Edge Worker: <code>https://neuralvortex-ig-bot.nkur-harmis.workers.dev/</code> (Verify Token: <code>{html.escape(ig_verify_tok)}</code>)
       </p>
       <form method="POST" action="/connect-instagram" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <input name="ig_token" type="password" placeholder="Paste Instagram Graph Access Token (IG... or EAA...) — User ID auto-detected!" required style="flex:1;min-width:280px;padding:9px 12px;border-radius:8px;border:1px solid #818cf8;font-size:13px">
-        <input name="ig_user_id" type="text" placeholder="Optional IG_USER_ID (auto-discovered if blank)" style="width:230px;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:13px">
-        <button type="submit" style="background:#4f46e5;color:#fff;padding:9px 18px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">Activate 24/7 Cloud IG + Sync All &rarr;</button>
+        <select name="ig_slot" style="padding:9px 10px;border-radius:8px;border:1px solid #818cf8;font-size:13px;background:#fff">{slot_opts_html}</select>
+        <input name="ig_token" type="password" placeholder="Paste Instagram Graph Access Token (IG... or EAA...) — User ID auto-detected!" required style="flex:1;min-width:260px;padding:9px 12px;border-radius:8px;border:1px solid #818cf8;font-size:13px">
+        <input name="ig_user_id" type="text" placeholder="Optional IG_USER_ID (auto-discovered if blank)" style="width:210px;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:13px">
+        <button type="submit" style="background:#4f46e5;color:#fff;padding:9px 18px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">Connect IG + Sync .env + Drain Reels &rarr;</button>
         <a href="https://developers.facebook.com/tools/explorer/" target="_blank" style="background:#fff;color:#312e81;border:1px solid #818cf8;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:600">Open Meta Token Explorer &nearr;</a>
       </form>
     </div>
     """
 
     return f"""<!doctype html>
-<html><head><meta charset="utf-8"><title>Harmis 11-Channel Master Auto-Upload Hub</title>
+<html><head><meta charset="utf-8"><title>Harmis {len(SLOTS)}-Channel Master Auto-Upload Hub</title>
 <meta http-equiv="refresh" content="25">
 <style>body{{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;max-width:1040px;margin:20px auto;padding:0 16px}}
 table{{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0}}
 th,td{{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:13px}}
 th{{background:#f1f5f9}}</style>
 </head><body>
-<h1 style="margin-bottom:6px">Harmis 11-Channel Master Auto-Upload &amp; 24/7 Cloud Auto-Reply Hub</h1>
+<h1 style="margin-bottom:6px">Harmis {len(SLOTS)}-Channel Master YT &rarr; IG Auto-Upload &amp; &lt;5s Auto-DM Hub</h1>
 <p style="color:#334155;margin-top:0;font-size:14px">
-  <b>Connected YouTube:</b> {connected_cnt}/{len(SLOTS)} channels · <b>Cloudflare 24/7 Bot:</b> <a href="https://neuralvortex-ig-bot.nkur-harmis.workers.dev/health" target="_blank">LIVE (Every 2 Min)</a> · <b>Public PDF Vault:</b> <a href="https://nkur0016.github.io/vault/" target="_blank">LIVE</a> · <b>Cost:</b> ₹0 Forever
+  <b>Connected YouTube:</b> {connected_cnt}/{len(SLOTS)} channels · <b>All {len(SLOTS)} Brand Kits:</b> <a href="/open-kit/all">Open Folder</a> · <b>Cloudflare &lt;5s Bot:</b> <a href="https://neuralvortex-ig-bot.nkur-harmis.workers.dev/health" target="_blank">LIVE</a> · <b>24/7 Cloud Mobile App:</b> <a href="https://harmis-cloud-hub.nkur-harmis.workers.dev/" target="_blank">LIVE</a> · <b>Public PDF Vault:</b> <a href="https://nkur0016.github.io/vault/" target="_blank">LIVE</a>
 </p>
+<div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:14px 16px;margin:12px 0 16px 0;font-size:13px;line-height:1.55">
+  <b>⚡ {len(SLOTS)}-Channel Portfolio Setup — Multiple YouTube + Instagram Channels Auto-Sync (.env Auto-Updated):</b><br>
+  1. <b>30-Sec 1-Time Verification:</b> <a href="https://studio.youtube.com/?d=ttw&ttf=al" target="_blank" style="color:#15803d;font-weight:700">Open YouTube Studio Advanced Features Verification &nearr;</a> (3rd Brand Channel se pehle Google 1-time verification mang sakta hai; ya dusra Gmail bhi connect kar sakte ho — sab yahan jud jayega).<br>
+  2. <b>Create Brand Channel:</b> Har pending card par <b>Copy Name</b> + <b>Copy Handle</b> click karo &rarr; <b>Step 1: + Create Channel on YouTube &nearr;</b> (<code>youtube.com/channel_switcher</code> &rarr; <i>Create a channel</i> &rarr; Paste).<br>
+  3. <b>1-Click Full Automation:</b> <b>Step 2: 1-Click Connect, Brand &amp; Auto-Upload &rarr;</b> click karo &rarr; <code>.env</code> auto-update + Banner (2560×1440) + YT Upload + Automatic Instagram Mirror + &lt;5s Auto-Reply &amp; Auto-DM sab <b>automatic</b> activate!
+</div>
 {ig_card_html}
-{render_section("India High-Velocity Channels (6 Channels — Shorts + IG Trial Reels + Auto-DM)", in_slots)}
-{render_section("US Tier-1 High-RPM Channels (5 Channels — Long-Form + Shorts)", us_slots)}
+{render_section(f"India High-Velocity Channels ({len(in_slots)} Channels — Shorts + Auto IG Mirror + <5s Auto-DM)", in_slots)}
+{render_section(f"US Tier-1 High-RPM Channels ({len(us_slots)} Channels — Long-Form + Shorts + IG Mirror)", us_slots)}
 <h3>Uploaded & Scheduled YouTube Videos ({len(receipts)})</h3>
 <table><tr><th>Slot</th><th>Title</th><th>Live Link</th><th>Privacy</th><th>Schedule</th></tr>{''.join(rec_rows) or '<tr><td colspan=5>Click 1-Click Connect on any channel above to start auto-uploading!</td></tr>'}</table>
 <h3>Live Activity Log</h3>
@@ -1085,11 +1201,14 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
 
     def _send(self, code: int, body: str, content_type: str = "text/html; charset=utf-8") -> None:
         raw = body.encode("utf-8")
-        self.send_response(code)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(len(raw)))
-        self.end_headers()
-        self.wfile.write(raw)
+        try:
+            self.send_response(code)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
+            pass
 
     def do_GET(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
@@ -1151,6 +1270,47 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 self._send(500, f"<h2>Token Exchange Error</h2><pre>{html.escape(str(e))}</pre><p><a href='/'>Back</a></p>")
             return
 
+        if path.startswith("/asset/"):
+            parts = path.split("/")
+            if len(parts) == 4:
+                slot_id = canonical_slot(parts[2])
+                fname = parts[3]
+                if slot_id in SLOTS and fname in ("avatar.png", "banner.png"):
+                    real_name = "avatar_800x800.png" if fname == "avatar.png" else "banner_2560x1440.png"
+                    fp = SLOTS[slot_id]["brand_dir"] / real_name
+                    if fp.exists():
+                        raw = fp.read_bytes()
+                        try:
+                            self.send_response(200)
+                            self.send_header("Content-Type", "image/png")
+                            self.send_header("Cache-Control", "public, max-age=300")
+                            self.send_header("Content-Length", str(len(raw)))
+                            self.end_headers()
+                            self.wfile.write(raw)
+                        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
+                            pass
+                        return
+            self._send(404, "Asset not found")
+            return
+
+        if path.startswith("/open-kit/"):
+            slot_id = canonical_slot(path.split("/open-kit/", 1)[1].strip())
+            try:
+                if slot_id == "all":
+                    subprocess.Popen(["explorer.exe", str(VAULT_ROOT / "CHANNEL_BRAND_KITS")])
+                elif slot_id in SLOTS:
+                    av = SLOTS[slot_id]["brand_dir"] / "avatar_800x800.png"
+                    if av.exists():
+                        subprocess.Popen(["explorer.exe", f"/select,{av}"])
+                    else:
+                        subprocess.Popen(["explorer.exe", str(SLOTS[slot_id]["brand_dir"])])
+            except Exception as oe:
+                log_msg(f"[open-kit] warn: {oe}")
+            self.send_response(302)
+            self.send_header("Location", "/")
+            self.end_headers()
+            return
+
         if path.startswith("/brand/"):
             slot_id = canonical_slot(path.split("/brand/", 1)[1].strip())
             if slot_id not in SLOTS:
@@ -1187,6 +1347,7 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
         if path == "/connect-instagram":
             tok = (form.get("ig_token") or [""])[0].strip()
             explicit_uid = (form.get("ig_user_id") or [""])[0].strip()
+            ig_slot = (form.get("ig_slot") or ["all_mirror"])[0].strip().lower()
             if not tok:
                 self._send(400, "<h2>Missing Instagram token</h2><p><a href='/'>Back</a></p>")
                 return
@@ -1204,31 +1365,59 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 uid, uname = _discover_ig_identity(tok, explicit_uid)
                 env_path = HARMIS_ROOT / ".env"
                 env_txt = env_path.read_text(encoding="utf-8") if env_path.exists() else ""
-                for k, v in (("IG_USER_ID", uid), ("IG_ACCESS_TOKEN", tok)):
+
+                target_sid = "in1" if ig_slot == "all_mirror" else canonical_slot(ig_slot)
+                target_cid = SLOTS.get(target_sid, SLOTS["in1"])["channel_id"]
+
+                kv_updates: list[tuple[str, str]] = [
+                    (f"IG_USER_ID_{target_sid.upper()}", uid),
+                    (f"IG_ACCESS_TOKEN_{target_sid.upper()}", tok),
+                    (f"IG_HANDLE_{target_sid.upper()}", f"@{uname.lstrip('@')}"),
+                ]
+                if ig_slot in ("all_mirror", "in1"):
+                    kv_updates.extend([("IG_USER_ID", uid), ("IG_ACCESS_TOKEN", tok)])
+                if ig_slot == "all_mirror":
+                    kv_updates.append(("IG_MIRROR_ALL_TO_PRIMARY", "true"))
+
+                for k, v in kv_updates:
                     if re.search(rf"^{k}=", env_txt, flags=re.M):
                         env_txt = re.sub(rf"^{k}=.*$", f"{k}={v}", env_txt, flags=re.M)
                     else:
                         env_txt = env_txt.rstrip() + f"\n{k}={v}\n"
                 env_path.write_text(env_txt, encoding="utf-8")
 
-                ig_sec_file = HARMIS_ROOT / "secrets" / "ig_in1_neuralvortex_ai.json"
+                ig_sec_file = HARMIS_ROOT / "secrets" / f"ig_{target_cid}.json"
                 ig_sec_file.parent.mkdir(parents=True, exist_ok=True)
                 ig_sec_file.write_text(
-                    json.dumps({"ig_user_id": uid, "access_token": tok, "username": uname}, indent=2),
+                    json.dumps({"ig_user_id": uid, "access_token": tok, "username": uname, "slot": target_sid}, indent=2),
                     encoding="utf-8",
                 )
-                log_msg(f"[instagram] Connected @{uname} ({uid}) -> syncing to Cloudflare 24/7 Worker + GitHub Secrets!")
+                try:
+                    sys.path.insert(0, str(HARMIS_ROOT))
+                    from harmis.env_channel_sync import sync_channels_to_dotenv
+                    sync_channels_to_dotenv()
+                except Exception as se:
+                    log_msg(f"[instagram] .env sync warn: {se}")
+
+                log_msg(f"[instagram] Connected @{uname} ({uid}) for [{ig_slot}] -> syncing to .env + Cloudflare 24/7 Worker + GitHub Secrets!")
 
                 def _after_ig() -> None:
                     _sync_cloud_and_github_async()
+                    try:
+                        sys.path.insert(0, str(HARMIS_ROOT))
+                        from harmis.yt_ig_autosync_bridge import drain_pending_ig_mirrors
+                        d_res = drain_pending_ig_mirrors(max_items=6)
+                        log_msg(f"[instagram] Drained pending YT->IG Reels: {d_res}")
+                    except Exception as de:
+                        log_msg(f"[instagram] Drain warn: {de}")
                     _run_ig_trial_wave_if_ready()
 
                 threading.Thread(target=_after_ig, daemon=True).start()
                 self._send(
                     200,
                     f"<html><head><meta http-equiv='refresh' content='3;url=/'></head><body style='font-family:system-ui;padding:32px'>"
-                    f"<h2 style='color:#16a34a'>Instagram Connected: @{html.escape(uname)} ({html.escape(uid)})!</h2>"
-                    f"<p>Synced to Cloudflare 24/7 Auto-Comment + Follow-Gated Auto-DM Worker &amp; GitHub Actions! Launching Trial Reel wave...</p>"
+                    f"<h2 style='color:#16a34a'>Instagram Connected: @{html.escape(uname)} ({html.escape(uid)}) [{html.escape(ig_slot.upper())}]!</h2>"
+                    f"<p>Updated <code>.env</code> + Synced to Cloudflare &lt;5s Auto-Comment + Follow-Gated Auto-DM Worker + Draining queued YT&rarr;IG Reels now...</p>"
                     f"<p><a href='/'>Back to Hub &rarr;</a></p></body></html>",
                 )
             except Exception as e:
@@ -1240,10 +1429,17 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
 
 class DualStackHTTPServer(http.server.ThreadingHTTPServer):
     address_family = socket.AF_INET6
+    allow_reuse_address = True
 
     def server_bind(self) -> None:
         self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
         super().server_bind()
+
+    def handle_error(self, request: Any, client_address: Any) -> None:
+        exc = sys.exc_info()[1]
+        if isinstance(exc, (BrokenPipeError, ConnectionResetError, ConnectionAbortedError)):
+            return
+        log_msg(f"[http-warn] {client_address}: {exc}")
 
 
 def _mirror_discovered_tokens() -> list[str]:
@@ -1322,6 +1518,12 @@ def credential_auto_watcher() -> None:
             if fresh_env.get("IG_USER_ID") and fresh_env.get("IG_ACCESS_TOKEN") and not has_daily_run_today("ig_trial"):
                 mark_daily_run("ig_trial")
                 threading.Thread(target=_run_ig_trial_wave_if_ready, daemon=True).start()
+            try:
+                sys.path.insert(0, str(HARMIS_ROOT))
+                from harmis.yt_ig_autosync_bridge import drain_pending_ig_mirrors
+                drain_pending_ig_mirrors(max_items=2)
+            except Exception:
+                pass
         except Exception as e:
             log_msg(f"[auto-watcher] loop warn: {str(e)[:160]}")
         time.sleep(30)
@@ -1362,12 +1564,19 @@ def main() -> int:
         log_msg(f"  Slot '{sid:7s}' ({SLOTS[sid]['region']}): {len(q):2d} ready videos | http://localhost:{PORT}/auth/{sid}")
     try:
         server: http.server.ThreadingHTTPServer = DualStackHTTPServer(("::", PORT), HubHandler)
-    except OSError:
+        log_msg(f"LISTENING OK (Dual-Stack IPv4+IPv6) on http://localhost:{PORT}/")
+    except OSError as bind_err:
+        log_msg(f"Dual-Stack bind note ({bind_err}), falling back to 127.0.0.1:{PORT}...")
         server = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), HubHandler)
+        log_msg(f"LISTENING OK (IPv4) on http://127.0.0.1:{PORT}/")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         pass
+    except Exception as srv_err:
+        log_msg(f"SERVER FATAL: {srv_err}")
+        traceback.print_exc()
+        return 1
     return 0
 
 
