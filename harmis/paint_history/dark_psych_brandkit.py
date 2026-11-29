@@ -94,15 +94,18 @@ def _render_avatar(hero_img: Path, out_png: Path, badge: str) -> None:
     doc = f"""<!doctype html><html><head><meta charset="utf-8"><style>
       * {{ box-sizing:border-box; margin:0; padding:0; }}
       body {{ width:800px; height:800px; overflow:hidden; position:relative; background:#06070B; }}
-      .bg {{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:74% 28%; transform:scale(1.22); filter:contrast(1.16) saturate(1.15); }}
-      .vignette {{ position:absolute; inset:0; background:radial-gradient(circle at 50% 45%, rgba(6,7,11,0.05) 38%, rgba(6,7,11,0.88) 95%); }}
-      .ring {{ position:absolute; inset:26px; border-radius:50%; border:12px solid #E11D48; box-shadow:0 0 46px rgba(225,29,72,0.75), inset 0 0 36px rgba(225,29,72,0.45); }}
+      .bg {{
+        position:absolute; top:-20px; left:-680px; width:1520px; height:855px;
+        object-fit:cover; filter:contrast(1.18) saturate(1.18);
+      }}
+      .vignette {{ position:absolute; inset:0; background:radial-gradient(circle at 50% 44%, rgba(6,7,11,0.02) 38%, rgba(6,7,11,0.88) 94%); }}
+      .ring {{ position:absolute; inset:22px; border-radius:50%; border:12px solid #E11D48; box-shadow:0 0 46px rgba(225,29,72,0.8), inset 0 0 36px rgba(225,29,72,0.45); }}
       .pill {{
-        position:absolute; bottom:62px; left:50%; transform:translateX(-50%);
-        background:rgba(6,8,14,0.92); border:4px solid #F59E0B; border-radius:16px;
-        padding:12px 34px; color:#FFFFFF; font-family:'Impact','Arial Black',sans-serif;
-        font-size:48px; letter-spacing:4px; white-space:nowrap;
-        box-shadow:0 10px 30px rgba(0,0,0,0.9);
+        position:absolute; bottom:58px; left:50%; transform:translateX(-50%);
+        background:rgba(6,8,14,0.94); border:4px solid #F59E0B; border-radius:16px;
+        padding:10px 34px; color:#FFFFFF; font-family:'Impact','Arial Black',sans-serif;
+        font-size:46px; letter-spacing:4px; white-space:nowrap;
+        box-shadow:0 10px 30px rgba(0,0,0,0.95);
       }}
     </style></head><body>
       <img class="bg" src="data:image/jpeg;base64,{b64}" />
@@ -124,8 +127,16 @@ def _render_banner(hero_img: Path, eye_img: Path, out_png: Path, title: str, sub
     doc = f"""<!doctype html><html><head><meta charset="utf-8"><style>
       * {{ box-sizing:border-box; margin:0; padding:0; }}
       body {{ width:2560px; height:1440px; overflow:hidden; position:relative; background:#05060A; }}
-      .left {{ position:absolute; left:0; top:0; width:52%; height:100%; object-fit:cover; opacity:0.32; filter:contrast(1.2) grayscale(0.2); }}
-      .right {{ position:absolute; right:0; top:0; width:52%; height:100%; object-fit:cover; opacity:0.46; filter:contrast(1.15); }}
+      .left {{
+        position:absolute; left:0; top:0; width:56%; height:100%; object-fit:cover; opacity:0.38;
+        filter:contrast(1.2) grayscale(0.15);
+        -webkit-mask-image:linear-gradient(90deg, #000 40%, transparent 98%);
+      }}
+      .right {{
+        position:absolute; right:0; top:0; width:56%; height:100%; object-fit:cover; opacity:0.58;
+        filter:contrast(1.15);
+        -webkit-mask-image:linear-gradient(270deg, #000 45%, transparent 98%);
+      }}
       .scrim {{ position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(6,8,14,0.86) 0%, rgba(6,8,14,0.68) 48%, rgba(5,6,10,0.92) 100%); }}
       /* YouTube Safe Zone: 1546x423 centered inside 2560x1440 */
       .safe {{

@@ -110,9 +110,11 @@ jobs:
           YOUTUBE_CLIENT_ID_IN: ${{ secrets.YOUTUBE_CLIENT_ID_IN }}
           YOUTUBE_CLIENT_SECRET_IN: ${{ secrets.YOUTUBE_CLIENT_SECRET_IN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          CARTESIA_VOICE_ID: ${{ secrets.CARTESIA_VOICE_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           CH_YT_TOKEN: ${{ secrets[matrix.yt_sec] }}
@@ -126,8 +128,8 @@ jobs:
               "YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET",
               "YOUTUBE_CLIENT_ID_US", "YOUTUBE_CLIENT_SECRET_US",
               "YOUTUBE_CLIENT_ID_IN", "YOUTUBE_CLIENT_SECRET_IN",
-              "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY",
-              "CARTESIA_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID",
+              "GEMINI_API_KEY", "YOUTUBE_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY",
+              "CARTESIA_API_KEY", "CARTESIA_VOICE_ID", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID",
           ]
           lines = [f"{k}={os.environ.get(k, '')}" for k in keys if os.environ.get(k)]
           Path(".env").write_text("\n".join(lines) + "\n", encoding="utf-8")

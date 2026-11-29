@@ -1132,4 +1132,54 @@ def credential_auto_watcher() -> None:
                 zmarker = f"{today}:unified_api"
                 if zmarker not in auto_triggered_today:
                     auto_triggered_today.add(zmarker)
-                    log_msg("[auto-watcher] Zernio/Upload-Post key detected in .env! Launching unified pub
+                    log_msg("[auto-watcher] Zernio/Upload-Post key detected in .env! Launching unified publisher...")
+                    import subprocess
+                    subprocess.Popen(
+                        [sys.executable, str(HARMIS_ROOT / "tools" / "zernio_uploadpost_publisher.py"), "--publish", "--limit", "2"],
+                        cwd=str(HARMIS_ROOT),
+                    )
+            if f"{today}:ig_trial" not in auto_triggered_today and fresh_env.get("IG_USER_ID") and fresh_env.get("IG_ACCESS_TOKEN"):
+                auto_triggered_today.add(f"{today}:ig_trial")
+                threading.Thread(target=_run_ig_trial_wave_if_ready, daemon=True).start()
+        except Exception as e:
+            log_msg(f"[auto-watcher] loop warn: {str(e)[:160]}")
+        time.sleep(30)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run-queue", action="store_true", help="Upload pending videos for all already-connected channels (for daily cron)")
+    parser.add_argument("--limit", type=int, default=2, help="Max videos per connected channel when running --run-queue")
+    args = parser.parse_args()
+
+    if not CLIENT_ID or not CLIENT_SECRET:
+        print("ERROR: YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET missing in C:\\GAMES\\project harmis\\.env", file=sys.stderr)
+        return 1
+
+    if args.run_queue:
+        _mirror_discovered_tokens()
+        for sid, cfg in SLOTS.items():
+            if cfg["token_targets"][0].exists():
+                run_upload_wave(sid, limit=args.limit)
+        _run_ig_trial_wave_if_ready()
+        return 0
+
+    write_status_snapshot()
+    threading.Thread(target=credential_auto_watcher, daemon=True).start()
+    log_msg(f"Master YouTube Hub (Dual-Stack IPv4+IPv6 + Auto-Watcher) starting on http://localhost:{PORT}/")
+    for sid in SLOTS:
+        q = build_queue_for_slot(sid)
+        log_msg(f"  Slot '{sid}': {len(q)} ready videos queued | Auth URL: http://localhost:{PORT}/auth/{sid}")
+    try:
+        server: http.server.ThreadingHTTPServer = DualStackHTTPServer(("::", PORT), HubHandler)
+    except OSError:
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), HubHandler)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

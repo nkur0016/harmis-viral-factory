@@ -652,9 +652,11 @@ def sync_github_secrets(repo: str | None = None) -> list[str]:
         "YOUTUBE_CLIENT_ID_IN",
         "YOUTUBE_CLIENT_SECRET_IN",
         "GEMINI_API_KEY",
+        "YOUTUBE_API_KEY",
         "GROQ_API_KEY",
         "OPENROUTER_API_KEY",
         "CARTESIA_API_KEY",
+        "CARTESIA_VOICE_ID",
         "TELEGRAM_BOT_TOKEN",
         "TELEGRAM_CHAT_ID",
     ):
