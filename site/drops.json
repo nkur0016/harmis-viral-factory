@@ -1,0 +1,415 @@
+{
+  "youtube": "https://www.youtube.com/channel/UC1KiVEq_2by7V091FpUNBbA",
+  "drops": [
+    {
+      "id": "us5-s4_why-context-engineering-beats-prom",
+      "channel": "AI Systems Lab",
+      "keyword": "STACK",
+      "date": "23 Nov 2026",
+      "category": "US · AI Systems Lab",
+      "title": "3-Layer Context Engineering Production Blueprint (PDF)",
+      "summary": "Ship reliable AI workflows with grounded context, typed schemas & code QA gates",
+      "steps": [
+        "Replace generic roleplay fluff with retrieved ground-truth facts",
+        "Attach strict JSON schema + 1 golden example",
+        "Validate every output deterministically before publishing"
+      ],
+      "url": "guides/us5_s4_why-context-engineering-beats-prom.pdf",
+      "cta": "Open Free Guide (PDF) ->",
+      "note": "Free PDF · @AISystemsLabHQ"
+    },
+    {
+      "id": "us5-s3_inside-the-free-cloudflare-github",
+      "channel": "AI Systems Lab",
+      "keyword": "STACK",
+      "date": "23 Nov 2026",
+      "category": "US · AI Systems Lab",
+      "title": "The $0 Production Cloud Stack (Cloudflare + GitHub) (PDF)",
+      "summary": "Deploy static sites, edge APIs, SQL databases & 24/7 crons with zero server bills",
+      "steps": [
+        "Deploy frontend to Cloudflare Pages or GitHub Pages",
+        "Deploy webhooks/APIs to Cloudflare Workers (100k/day free)",
+        "Run scheduled jobs on GitHub Actions with Encrypted Secrets"
+      ],
+      "url": "guides/us5_s3_inside-the-free-cloudflare-github.pdf",
+      "cta": "Open Free Guide (PDF) ->",
+      "note": "Free PDF · @AISystemsLabHQ"
+    },
+    {
+      "id": "us5-s2_why-most-ai-startups-die-in-month",
+      "channel": "AI Systems Lab",
+      "keyword": "STACK",
+      "date": "23 Nov 2026",
+      "category": "US · AI Systems Lab",
+      "title": "AI Startup Unit Economics & Token Routing Playbook (PDF)",
+      "summary": "How to move from 30% wrapper margins back to 75%+ software margins",
+      "steps": [
+        "Audit per-user token spend by percentile (p50 vs p99)",
+        "Route classification/extraction to flash/local models",
+        "Enable prompt caching + credit-based pricing tiers"
+      ],
+      "url": "guides/us5_s2_why-most-ai-startups-die-in-month.pdf",
+      "cta": "Open Free Guide (PDF) ->",
+      "note": "Free PDF · @AISystemsLabHQ"
+    },
+    {
+      "id": "free-ai-agent-kit",
+      "date": "23 Nov 2026",
+      "category": "AI Automation",
+      "title": "Build a 24/7 Personal AI Agent (₹0 Forever) (PDF)",
+      "summary": "Stop paying ₹2,500/month for Zapier or Make. Self-host open-source n8n locally or on a free cloud tier and pair it with Google AI Studio's free Gemini API key to build 24/7 personal AI agents.",
+      "steps": [
+        "Run n8n free locally with 1 command: npx n8n (or Docker / free Render & HuggingFace tier)",
+        "Create a free Gemini API key at aistudio.google.com/apikey (no credit card required)",
+        "Import any of the 3 starter workflows below -> connect Gmail, Telegram, or Google Sheets -> Activate!"
+      ],
+      "url": "guides/free-ai-agent-kit.pdf",
+      "cta": "Open Free Guide (PDF) →",
+      "note": "Free PDF · Follow @neuralvortex_ai"
+    },
+    {
+      "id": "notebooklm-study-kit",
+      "date": "23 Nov 2026",
+      "category": "AI Study & Research",
+      "title": "Google NotebookLM Mastery Kit (₹0 Forever) (PDF)",
+      "summary": "Use Google's official free NotebookLM (notebooklm.google.com) to upload up to 50 sources per notebook, generate two-host Audio Overviews, visual Mind-Maps, exam flashcards, and zero-hallucination cited answers.",
+      "steps": [
+        "Open https://notebooklm.google.com (100% free with any Google account) and click New Notebook",
+        "Upload your PDF, Google Docs, Slides, or paste any YouTube lecture URL (up to 50 sources)",
+        "Click Studio -> Audio Overview (Customize for Hinglish/exam focus) + Mind Map -> revise 5x faster"
+      ],
+      "url": "guides/notebooklm-study-kit.pdf",
+      "cta": "Open Free Guide (PDF) →",
+      "note": "Free PDF · Follow @neuralvortex_ai"
+    },
+    {
+      "id": "in1-s5_students-ke-liye-5-hidden-free-clo",
+      "channel": "NeuralVortex AI",
+      "keyword": "AI",
+      "date": "22 Nov 2026",
+      "category": "IN · NeuralVortex AI",
+      "title": "₹80,000+ Official Student Developer Perks Vault (PDF)",
+      "summary": "Direct verified links + rejection-free GitHub Education approval guide",
+      "steps": [
+        "Enable 2FA on GitHub & add real full name",
+        "Submit college email or dated ID card at education.github.com",
+        "Activate Copilot, JetBrains, free domain & Cloudflare Pages"
+      ],
+      "url": "guides/in1_s5_students-ke-liye-5-hidden-free-clo.pdf",
+      "cta": "Open Free Guide (PDF) ->",
+      "note": "Free PDF · @neuralvortex_ai"
+    },
+    {
+      "id": "in1-s4_laptop-par-100-free-offline-ai-age",
+      "channel": "NeuralVortex AI",
+      "keyword": "AI",
+      "date": "22 Nov 2026",
+      "category": "IN · NeuralVortex AI",
+      "title": "24/7 Offline Local AI Agent Guide (Ollama) (PDF)",
+      "summary": "Exact RAM-to-model chart & localhost OpenAI API setup for ₹0",
+      "steps": [
+        "Download Ollama from ollama.com",
+        "Pull RAM-matched model (qwen3:4b for 8GB, qwen2.5:7b for 16GB)",
+        "Point Python/n8n scripts to http://127.0.0.1:11434/v1"
+      ],
+      "url": "guides/in1_s4_laptop-par-100-free-offline-ai-age.pdf",
+      "cta": "Open Free Guide (PDF) ->",
+      "note": "Free PDF · @neuralvortex_ai"
+    },
+    {
+      "id": "in1-s3_pdf-ya-youtube-lecture-ko-2-host-h",
+      "channel": "NeuralVortex AI",
+      "keyword": "AI",
+      "date": "22 Nov 2026",
+      "category": "IN · NeuralVortex AI",
+      "title": "NotebookLM Mastery: 10x Faster Study & Research Kit (PDF)",
+      "summary": "Turn PDFs, textbooks & YouTube lectures into podcasts, quizzes & mind-maps",
+      "steps": [
+        "Create topic notebook at notebooklm.google.com",
+        "Upload PDFs + YouTube URLs together",
+        "Use Customize Audio + FAQ generator for active recall"
+      ],
+      "url": "guides/in1_s3_pdf-ya-youtube-lecture-ko-2-host-h.pdf",
+      "cta": "Open Free Guide (PDF) ->",
+      "note": "Free PDF · @neuralvortex_ai"
+    },
+    {
+      "id": "in1-s2_bina-coding-5-minute-mein-live-web",
+      "channel": "NeuralVortex AI",
+      "keyword": "AI",
+      "date": "22 Nov 2026",
+      "category": "IN · NeuralVortex AI",
+      "title": "5-Minute Zero-Cost AI Website Blueprint (PDF)",
+      "summary": "Design, customize & host a fast portfolio or agency site for ₹0/month",
+      "steps": [
+        "Draft UI sections in Google Stitch",
+        "Refine copy & links in Firebase Studio",
+        "Deploy permanently free on Cloudflare Pages / GitHub Pages"
+      ],
+      "url": "guides/in1_s2_bina-coding-5-minute-mein-live-web.pdf",
+      "cta": "Open Free Guide (PDF) ->",
+      "note": "Free PDF · @neuralvortex_ai"
+    },
+    {
+      "id": "voicestudio-free-kit",
+      "date": "22 Nov 2026",
+      "category": "AI Voice & Audio",
+      "title": "VoiceStudio Open-Source Kit (₹0 Local ElevenLabs) (PDF)",
+      "summary": "Clone voices from 5–15 seconds of speech, dub videos, and generate studio audio in 646 languages locally with zero monthly subscription using VoiceStudio.",
+      "steps": [
+        "Download the 1-click installer from github.com/debpalash/VoiceStudio/releases/latest",
+        "Open Settings -> Models -> TTS and pick a Commercial OK engine (MOSS-TTS-Nano / CosyVoice 3 / VoxCPM2)",
+        "Generate inside the desktop app or call http://localhost:3900/v1/audio/speech from Python/n8n"
+      ],
+      "url": "guides/voicestudio-free-kit.pdf",
+      "cta": "Open Free Guide (PDF) →",
+      "note": "Free PDF · Follow @neuralvortex_ai"
+    },
+    {
+      "id": "in5-s1_jet-engine-ke-andar-hawa-ko-1-500",
+      "channel": "3D Vigyan Lab",
+      "keyword": "3D",
+      "date": "22 Nov 2026",
+      "category": "IN · 3D Vigyan Lab",
+      "title": "Jet Engine Ke Andar Hawa Ko 1,500°C Par Kaise Burn Kiya Jata Hai (3D Cutaway) (PDF)",
+      "summary": "Verified 4-Page Quick-Action Blueprint — 3D Vigyan Lab",
+      "steps": [
+        "Audit your current setup",
+        "Apply the 3-step mechanism",
+        "Verify & automate daily"
+      ],
+      "url": "guides/in5_s1_jet-engine-ke-andar-hawa-ko-1-500.pdf",
+      "cta": "Open Free Guide (PDF) ->",
+      "note": "Free PDF · @3DVigyanLab"
+    },
+    {
+      "id": "in1-s1_10-000-ka-ai-bill-0-kaise-karein-4",
+      "channel": "NeuralVortex AI",
+      "keyword": "AI",
+      "date": "22 Nov 2026",
+      "category": "IN · NeuralVortex AI",
+      "title": "₹10,000 Ka AI Bill ₹0 Kaise Karein — 4 Official Free Google AI Tools (PDF)",
+      "summary": "Verified 4-Page Quick-Action Blueprint — NeuralVortex AI",
+      "steps": [
+        "Audit your current setup",
+        "Apply the 3-step mechanism",
+        "Verify & automate daily"
+      ],
+      "url": "guides/in1_s1_10-000-ka-ai-bill-0-kaise-karein-4.pdf",
+      "cta": "Open Free Guide (PDF) ->",
+      "note": "Free PDF · @neuralvortex_ai"
+    },
+    {
+      "id": "us5-s1_how-4-official-free-google-ai-tool",
+      "channel": "AI Systems Lab",
+      "keyword": "STACK",
+      "date": "22 Nov 2026",
+      "category": "US · AI Systems Lab",
+      "title": "4‑Page Mini‑Guide: Replace $150 Stack with Free Google AI (PDF)",
+      "summary": "Step‑by‑step verified blueprint by AI Systems Lab",
+      "steps": [
+        "Identify paid tools",
+        "Map to free Google alternatives",
+        "Implement workflow"
+      ],
+      "url": "guides/us5_s1_how-4-official-free-google-ai-tool.pdf",
+      "cta": "Open Free Guide (PDF) ->",
+      "note": "Free PDF · @AISystemsLabHQ"
+    },
+    {
+      "id": "free-ai-website-kit",
+      "date": "22 Nov 2026",
+      "category": "AI Builder",
+      "title": "Free AI Website Starter Kit (₹0 Forever) (PDF)",
+      "summary": "Build a sharp, mobile-responsive portfolio or business landing page in 5 minutes using free Gemini/Claude and host it free forever with HTTPS on Cloudflare Pages.",
+      "steps": [
+        "Copy the Master Prompt from Page 1 and fill in your name, skills & links",
+        "Paste into free Gemini (gemini.google.com) or Claude (claude.ai) and save as index.html",
+        "Drag & drop the folder onto Cloudflare Pages (pages.cloudflare.com) for a free live HTTPS URL"
+      ],
+      "url": "guides/free-ai-website-kit.pdf",
+      "cta": "Open Free Guide (PDF) →",
+      "note": "Free PDF · Follow @neuralvortex_ai"
+    },
+    {
+      "id": "deepfake-heist-defense",
+      "date": "22 Nov 2026",
+      "category": "AI Safety",
+      "title": "The AI Deepfake Defense Playbook (PDF)",
+      "summary": "How scammers faked an entire executive Zoom room to steal $25.6M without hacking a firewall — and the exact 3-step defense for families & teams in India.",
+      "steps": [
+        "Set an offline 2-word Family / Team Safe Word never typed online",
+        "On any urgent video/voice money request: cut the call & callback the saved number",
+        "For Indian fraud emergencies: dial 1930 immediately & report at cybercrime.gov.in"
+      ],
+      "url": "guides/deepfake-heist-defense.pdf",
+      "cta": "Open Free Guide (PDF) →",
+      "note": "Free PDF · Follow @neuralvortex_ai"
+    },
+    {
+      "id": "phone-sim-shield-2026",
+      "date": "22 Nov 2026",
+      "category": "Privacy",
+      "title": "The 60-Second 3-Lock Phone & SIM Shield (PDF)",
+      "summary": "Lock down your smartphone in 60 seconds using official built-in WhatsApp privacy toggles, Android Theft Detection Lock, and the govt Sanchar Saathi portal.",
+      "steps": [
+        "WhatsApp Privacy -> Silence Unknown Callers + Advanced -> Protect IP Address in Calls",
+        "Android Settings -> Google -> Theft Protection -> Theft Detection Lock + Offline Device Lock",
+        "Visit sancharsaathi.gov.in (TAFCOP) -> check & disconnect unauthorized SIMs on your name"
+      ],
+      "url": "guides/phone-sim-shield-2026.pdf",
+      "cta": "Open Free Guide (PDF) →",
+      "note": "Free PDF · Follow @neuralvortex_ai"
+    },
+    {
+      "id": "student-free-stack-2026",
+      "date": "22 Nov 2026",
+      "category": "Students",
+      "title": "₹1,00,000+ Free Student AI & Dev Stack (2026) (PDF)",
+      "summary": "Claim GitHub Student Developer Pack (Copilot, JetBrains, domain, $100 Azure), Google AI Plus 1-year student offer, and MeitY YUVA AI free certificate safely.",
+      "steps": [
+        "Verify student status at education.github.com/pack for Copilot, JetBrains & $100 Azure",
+        "Claim Google AI Plus 1-year free at gemini.google/students (set Month-11 reminder!)",
+        "Enroll free in MeitY YUVA AI for ALL on FutureSkills Prime / iGOT Karmayogi"
+      ],
+      "url": "guides/student-free-stack-2026.pdf",
+      "cta": "Open Free Guide (PDF) →",
+      "note": "Free PDF · Follow @neuralvortex_ai"
+    },
+    {
+      "id": "ai-voice-scam-shield",
+      "date": "22 Nov 2026",
+      "category": "Safety",
+      "title": "The Family AI Voice Scam Shield (PDF)",
+      "summary": "Set up a 2-word offline family safe code, practice the hang-up-and-callback rule, avoid silent spam recording calls, and report on Chakshu / 1930.",
+      "steps": [
+        "Pick a 2-word offline family safe code never typed on WhatsApp or social media",
+        "On any urgent money call: hang up immediately and callback their saved number",
+        "Report spam/scam numbers on sancharsaathi.gov.in (Chakshu) and dial 1930 for financial loss"
+      ],
+      "url": "guides/ai-voice-scam-shield.pdf",
+      "cta": "Open Free Guide (PDF) →",
+      "note": "Free PDF · Follow @neuralvortex_ai"
+    },
+    {
+      "id": "upi-scam-shield",
+      "date": "22 Nov 2026",
+      "category": "Safety",
+      "title": "The 3-Second UPI Scam Shield (PDF)",
+      "summary": "Spot fake PhonePe/GPay screenshot apps, follow the NPCI Zero-PIN rule for receiving money, and freeze fraudulent transfers via 1930 in the Golden Hour.",
+      "steps": [
+        "Verify credit inside your own bank/UPI app + 12-digit UTR number",
+        "Never enter UPI PIN or scan a QR code to RECEIVE money",
+        "Call 1930 immediately & report on cybercrime.gov.in if scammed"
+      ],
+      "url": "guides/upi-scam-shield.pdf",
+      "cta": "Open Free Guide (PDF) →",
+      "note": "Free PDF · Follow @neuralvortex_ai"
+    },
+    {
+      "id": "mirror-prompts-playbook",
+      "date": "22 Nov 2026",
+      "category": "AI Prompts",
+      "title": "The 25 Mirror Prompts Playbook (PDF)",
+      "summary": "Stop getting boring ChatGPT answers: Context Lock + Expert Filter + Contrarian Flip with ready-to-paste prompts for study, coding, and content.",
+      "steps": [
+        "Lock Context (Audience + Goal + Tone) before asking",
+        "Ask AI for 3 beginner mistakes first to break generic templates",
+        "Run the Contrarian Flip critic pass — never ship the 1st draft"
+      ],
+      "url": "guides/mirror-prompts-playbook.pdf",
+      "cta": "Open Free Playbook (PDF) →",
+      "note": "Free PDF · Follow @neuralvortex_ai"
+    },
+    {
+      "id": "digital-arrest-scam",
+      "date": "21 Nov 2026",
+      "category": "Safety",
+      "title": "Digital Arrest Scam: Safety Kit (PDF)",
+      "summary": "How the fake CBI/police video call scam works, red flags, and the exact steps to protect yourself and your parents.",
+      "steps": [
+        "Hang up immediately — no agency arrests over video call",
+        "Call 1930 (National Cyber Crime Helpline)",
+        "Report at cybercrime.gov.in and call your bank if money was sent"
+      ],
+      "url": "guides/digital-arrest-scam.pdf",
+      "cta": "Open Free Safety Kit (PDF) →",
+      "note": "Official helpline: 1930 · cybercrime.gov.in"
+    },
+    {
+      "id": "google-ai-plus-students",
+      "date": "21 Nov 2026",
+      "category": "Students",
+      "title": "Google AI Plus: 1 Year Free for Students",
+      "summary": "University students (18+) get 2x Gemini limits, 400 GB storage and study tools at ₹0 for 1 year. Redeem by 31 Dec 2026.",
+      "steps": [
+        "Open gemini.google/students with your personal Google account",
+        "Verify student status and add a payment method",
+        "Set a calendar reminder for month 11 (auto-renews at ₹399/mo after 1 year)"
+      ],
+      "url": "guides/google-ai-plus-students.pdf",
+      "cta": "Open Claim Guide (PDF) →",
+      "note": "Official offer: gemini.google/students · Deadline: 31 Dec 2026"
+    },
+    {
+      "id": "android-theft-protection",
+      "date": "21 Nov 2026",
+      "category": "Android",
+      "title": "Android Anti-Theft Settings Checklist",
+      "summary": "Turn on Theft Detection Lock, Offline Device Lock and Remote Lock on Android 10+ before your phone is ever snatched.",
+      "steps": [
+        "Open Settings → Google → All services → Theft protection",
+        "Turn ON Theft Detection Lock and Offline Device Lock",
+        "Set up Remote Lock (android.com/lock) and keep Find Hub + Screen Lock ON"
+      ],
+      "url": "guides/android-theft-protection.pdf",
+      "cta": "Open Phone Safety Checklist (PDF) →",
+      "note": "Android 10+ · Not on Android Go"
+    },
+    {
+      "id": "yuva-ai-certificate",
+      "date": "21 Nov 2026",
+      "category": "Free Course",
+      "title": "YUVA AI for ALL: Free Govt AI Certificate",
+      "summary": "4.5-hour self-paced AI literacy course (6 modules, no coding) by MeitY / IndiaAI Mission with a free certificate.",
+      "steps": [
+        "Open FutureSkills Prime or iGOT Karmayogi",
+        "Search 'YUVA AI for ALL' and enroll free",
+        "Complete the 6 modules + assessment and add to LinkedIn"
+      ],
+      "url": "guides/yuva-ai-certificate.pdf",
+      "cta": "Open Enroll Guide (PDF) →",
+      "note": "100% free · Beware of paid fake links"
+    },
+    {
+      "id": "oracle-free-tier-2026",
+      "date": "21 Nov 2026",
+      "category": "Cloud",
+      "title": "Oracle Always Free 2026: Updated Setup Guide",
+      "summary": "Ampere A1 is now 2 OCPU + 12 GB RAM (plus 2 AMD micro VMs & 200 GB storage). Learn how to set it up and avoid idle reclaim.",
+      "steps": [
+        "Pick your home region carefully (cannot be changed later)",
+        "Create VM.Standard.A1.Flex with up to 2 OCPU / 12 GB RAM",
+        "Keep usage active so it isn't reclaimed after 7 idle days"
+      ],
+      "url": "guides/oracle-free-tier-2026.pdf",
+      "cta": "Open 2026 Setup Guide (PDF) →",
+      "note": "Source: docs.oracle.com Always Free Resources"
+    },
+    {
+      "id": "github-student-pack",
+      "date": "20 Nov 2026",
+      "category": "Students",
+      "title": "GitHub Student Developer Pack: free dev tools",
+      "summary": "Verified students get free developer tools: GitHub Copilot student plan, JetBrains IDEs (PyCharm, IntelliJ), a free domain for 1 year, $100 Azure credit (18+), and more.",
+      "steps": [
+        "Create or log in to your GitHub account",
+        "Open education.github.com/pack and click Sign up",
+        "Verify with your school email or dated student ID (13+)"
+      ],
+      "url": "guides/github-student-pack.pdf",
+      "cta": "Open Student Pack Guide (PDF) →",
+      "note": "Official: education.github.com/pack"
+    }
+  ]
+}

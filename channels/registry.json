@@ -1,0 +1,396 @@
+[
+  {
+    "id": "ch1_ancient_body",
+    "alias": "us1",
+    "slot": 1,
+    "region": "US",
+    "timezone": "America/New_York",
+    "daily_format": "hybrid_1long_4shorts",
+    "daily_videos": 5,
+    "long_per_day": 1,
+    "shorts_per_day": 4,
+    "publish_slots_local": [
+      "08:00",
+      "11:00",
+      "12:30",
+      "16:00",
+      "19:30"
+    ],
+    "name": "Ancient Human Lab",
+    "handles": [
+      "@AncientHumanLab",
+      "@PrehistoricBodyLab",
+      "@HumanOriginLab"
+    ],
+    "niche": "Prehistoric Biology, Human Evolution & Ancient Body Secrets",
+    "skills": [
+      "cinematic-film",
+      "3dviz-pro-max"
+    ],
+    "look": "paper",
+    "short_style": "paper_3d",
+    "engine": "hybrid_motion_skia",
+    "language": "en",
+    "voice": "en-US-ChristopherNeural",
+    "auto_dm": false,
+    "pdf_guide": false,
+    "dm_keyword": "BODY",
+    "token_file": "secrets/yt_ch1_ancient_body.json",
+    "ig_token_file": "secrets/ig_ch1_ancient_body.json"
+  },
+  {
+    "id": "ch2_evidence_wall",
+    "alias": "us2",
+    "slot": 2,
+    "region": "US",
+    "timezone": "America/New_York",
+    "daily_format": "hybrid_1long_4shorts",
+    "daily_videos": 5,
+    "long_per_day": 1,
+    "shorts_per_day": 4,
+    "publish_slots_local": [
+      "08:30",
+      "11:30",
+      "13:00",
+      "16:30",
+      "20:00"
+    ],
+    "name": "The Evidence Wall",
+    "handles": [
+      "@TheEvidenceWallDocs",
+      "@CaseboardHistory",
+      "@RedStringArchive"
+    ],
+    "niche": "Historical Investigations, Archival Mysteries & Real Financial Turning Points",
+    "skills": [
+      "cinematic-film",
+      "motionmaxxing"
+    ],
+    "look": "wall",
+    "short_style": "evidence_board",
+    "engine": "skia_cinematic",
+    "language": "en",
+    "voice": "en-US-GuyNeural",
+    "auto_dm": false,
+    "pdf_guide": false,
+    "dm_keyword": "FILES",
+    "token_file": "secrets/yt_ch2_evidence_wall.json",
+    "ig_token_file": "secrets/ig_ch2_evidence_wall.json"
+  },
+  {
+    "id": "ch3_deep_blueprint",
+    "alias": "us3",
+    "slot": 3,
+    "region": "US",
+    "timezone": "America/New_York",
+    "daily_format": "hybrid_1long_4shorts",
+    "daily_videos": 5,
+    "long_per_day": 1,
+    "shorts_per_day": 4,
+    "publish_slots_local": [
+      "09:00",
+      "12:00",
+      "13:30",
+      "17:00",
+      "20:30"
+    ],
+    "name": "Blueprint Unpacked",
+    "handles": [
+      "@BlueprintUnpacked",
+      "@EngineeringUnpackedHQ",
+      "@MegaBlueprintDocs"
+    ],
+    "niche": "Ancient Mega-Engineering, Failure Analysis & Hidden Mechanisms",
+    "skills": [
+      "cinematic-film",
+      "3dviz-pro-max"
+    ],
+    "look": "blueprint",
+    "short_style": "blueprint_3d",
+    "engine": "skia_cinematic",
+    "language": "en",
+    "voice": "en-US-AndrewNeural",
+    "auto_dm": false,
+    "pdf_guide": false,
+    "dm_keyword": "BLUEPRINT",
+    "token_file": "secrets/yt_ch3_deep_blueprint.json",
+    "ig_token_file": "secrets/ig_ch3_deep_blueprint.json"
+  },
+  {
+    "id": "ch4_abyss_cosmos",
+    "alias": "us4",
+    "slot": 4,
+    "region": "US",
+    "timezone": "America/New_York",
+    "daily_format": "hybrid_1long_4shorts",
+    "daily_videos": 5,
+    "long_per_day": 1,
+    "shorts_per_day": 4,
+    "publish_slots_local": [
+      "09:30",
+      "12:30",
+      "14:00",
+      "17:30",
+      "21:00"
+    ],
+    "name": "Abyss & Cosmos",
+    "handles": [
+      "@AbyssAndCosmos",
+      "@ExtremePhysicsDocs",
+      "@DeepAbyssCosmos"
+    ],
+    "niche": "Deep Ocean Mysteries, Space Survival Physics & Extreme Earth",
+    "skills": [
+      "cinematic-film",
+      "3dviz-pro-max"
+    ],
+    "look": "night",
+    "short_style": "cosmos_3d",
+    "engine": "skia_cinematic",
+    "language": "en",
+    "voice": "en-US-BrianNeural",
+    "auto_dm": false,
+    "pdf_guide": false,
+    "dm_keyword": "COSMOS",
+    "token_file": "secrets/yt_ch4_abyss_cosmos.json",
+    "ig_token_file": "secrets/ig_ch4_abyss_cosmos.json"
+  },
+  {
+    "id": "ch5_ai_saas_lab",
+    "alias": "us5",
+    "slot": 5,
+    "region": "US",
+    "timezone": "America/New_York",
+    "daily_format": "hybrid_1long_4shorts",
+    "daily_videos": 5,
+    "long_per_day": 1,
+    "shorts_per_day": 4,
+    "publish_slots_local": [
+      "10:00",
+      "13:00",
+      "14:30",
+      "18:00",
+      "21:30"
+    ],
+    "name": "AI Systems Lab",
+    "handles": [
+      "@AISystemsLabHQ",
+      "@SaaSWorkflowLab",
+      "@BuildWithAILab"
+    ],
+    "niche": "US AI Automation Workflows, Free Developer Stacks & Tech Economics ($15-$30 RPM)",
+    "skills": [
+      "motionmaxxing",
+      "video-shotcraft",
+      "cinematic-film"
+    ],
+    "look": "charcoal",
+    "short_style": "motionmaxxing_shotcraft",
+    "engine": "skia_cinematic",
+    "language": "en",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "STACK",
+    "token_file": "secrets/yt_ch5_ai_saas_lab.json",
+    "ig_token_file": "secrets/ig_ch5_ai_saas_lab.json"
+  },
+  {
+    "id": "in1_neuralvortex_ai",
+    "alias": "in1",
+    "slot": 6,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "daily_format": "shorts_5_autodm",
+    "daily_videos": 5,
+    "long_per_day": 0,
+    "shorts_per_day": 5,
+    "publish_slots_local": [
+      "09:00",
+      "12:30",
+      "16:00",
+      "19:00",
+      "21:30"
+    ],
+    "name": "NeuralVortex AI",
+    "handles": [
+      "@neuralvortex_ai",
+      "@NeuralVortexHindi",
+      "@VortexAITools"
+    ],
+    "niche": "Free AI Tools, Builder Workflows, Coding Hacks & Student Tech Freebies (Hinglish)",
+    "skills": [
+      "viral-reel-factory",
+      "video-shotcraft",
+      "motionmaxxing"
+    ],
+    "look": "studio",
+    "short_style": "blueprint_keynote",
+    "engine": "blueprint_v3",
+    "language": "hi",
+    "voice": "hi-IN-MadhurNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "AI",
+    "token_file": "secrets/yt_in1_neuralvortex_ai.json",
+    "ig_token_file": "secrets/ig_in1_neuralvortex_ai.json"
+  },
+  {
+    "id": "in2_cyber_shield",
+    "alias": "in2",
+    "slot": 7,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "daily_format": "shorts_5_autodm",
+    "daily_videos": 5,
+    "long_per_day": 0,
+    "shorts_per_day": 5,
+    "publish_slots_local": [
+      "09:30",
+      "13:00",
+      "16:30",
+      "19:30",
+      "22:00"
+    ],
+    "name": "Cyber Shield India",
+    "handles": [
+      "@CyberShieldIN",
+      "@DigitalSurakshaLab",
+      "@ScamAlertHinglish"
+    ],
+    "niche": "Real Digital Safety, UPI Fraud Defense, AI Voice/Deepfake Alerts & Privacy Checks (Hinglish)",
+    "skills": [
+      "viral-reel-factory",
+      "cinematic-film"
+    ],
+    "look": "wall",
+    "short_style": "editorial_alert",
+    "engine": "editorial_alert",
+    "language": "hi",
+    "voice": "hi-IN-SwaraNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "SAFE",
+    "token_file": "secrets/yt_in2_cyber_shield.json",
+    "ig_token_file": "secrets/ig_in2_cyber_shield.json"
+  },
+  {
+    "id": "in3_paisa_blueprint",
+    "alias": "in3",
+    "slot": 8,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "daily_format": "shorts_5_autodm",
+    "daily_videos": 5,
+    "long_per_day": 0,
+    "shorts_per_day": 5,
+    "publish_slots_local": [
+      "10:00",
+      "13:30",
+      "17:00",
+      "19:30",
+      "22:00"
+    ],
+    "name": "Paisa Blueprint",
+    "handles": [
+      "@PaisaBlueprintIN",
+      "@BharatBizCasebook",
+      "@BrandMechanicsIN"
+    ],
+    "niche": "Indian Business Case Studies, Brand Strategy & Economic History (Educational, Non-YMYL Hinglish)",
+    "skills": [
+      "motionmaxxing",
+      "cinematic-film",
+      "viral-reel-factory"
+    ],
+    "look": "paper",
+    "short_style": "motionmaxxing_biz",
+    "engine": "motionmaxxing_biz",
+    "language": "hi",
+    "voice": "hi-IN-MadhurNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "CASE",
+    "token_file": "secrets/yt_in3_paisa_blueprint.json",
+    "ig_token_file": "secrets/ig_in3_paisa_blueprint.json"
+  },
+  {
+    "id": "in4_bharat_itihas",
+    "alias": "in4",
+    "slot": 9,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "daily_format": "shorts_5_autodm",
+    "daily_videos": 5,
+    "long_per_day": 0,
+    "shorts_per_day": 5,
+    "publish_slots_local": [
+      "09:15",
+      "12:45",
+      "16:15",
+      "19:15",
+      "21:45"
+    ],
+    "name": "Bharat Itihas Lab",
+    "handles": [
+      "@BharatItihasLab",
+      "@AncientIndiaUnpacked",
+      "@ItihasChroniclesIN"
+    ],
+    "niche": "Ancient Indian Engineering, Lost Civilizations, Maritime Empires & Real History (Hinglish)",
+    "skills": [
+      "cinematic-film",
+      "viral-reel-factory"
+    ],
+    "look": "slate",
+    "short_style": "archival_slate",
+    "engine": "archival_slate",
+    "language": "hi",
+    "voice": "hi-IN-MadhurNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "HISTORY",
+    "token_file": "secrets/yt_in4_bharat_itihas.json",
+    "ig_token_file": "secrets/ig_in4_bharat_itihas.json"
+  },
+  {
+    "id": "in5_3d_vigyan",
+    "alias": "in5",
+    "slot": 10,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "daily_format": "shorts_5_autodm",
+    "daily_videos": 5,
+    "long_per_day": 0,
+    "shorts_per_day": 5,
+    "publish_slots_local": [
+      "09:45",
+      "13:15",
+      "16:45",
+      "19:45",
+      "22:15"
+    ],
+    "name": "3D Vigyan Lab",
+    "handles": [
+      "@3DVigyanLab",
+      "@Science3DHindi",
+      "@HowItWorks3DIN"
+    ],
+    "niche": "3D Science, How Machines Work, Space Physics & Human Body Cutaways (Hinglish)",
+    "skills": [
+      "3dviz-pro-max",
+      "cinematic-film",
+      "motionmaxxing"
+    ],
+    "look": "blueprint",
+    "short_style": "vigyan_3d",
+    "engine": "vigyan_3d_lab",
+    "language": "hi",
+    "voice": "hi-IN-SwaraNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "3D",
+    "token_file": "secrets/yt_in5_3d_vigyan.json",
+    "ig_token_file": "secrets/ig_in5_3d_vigyan.json"
+  }
+]

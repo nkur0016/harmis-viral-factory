@@ -1,0 +1,288 @@
+# Mobile Remote Command Runner — triggered from Telegram (@hnehalbot) or Mobile Web Control Center.
+# Runs 100% in the cloud WITHOUT the laptop powered on; sends instant Telegram progress, QA preview, and YouTube links.
+name: Mobile Remote Command Runner
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Command action to execute in cloud"
+        required: true
+        default: "short"
+        type: choice
+        options:
+          - short
+          - long
+          - daily
+          - daily15
+          - reverse_viral
+          - comments
+          - closing
+          - preview
+          - experiment
+          - status
+          - refresh_tokens
+      channel:
+        description: "Target channel alias (in1..in5, us1..us5, in, us, all)"
+        required: true
+        default: "in1"
+        type: string
+      topic:
+        description: "Optional custom topic or experiment idea pushed from mobile"
+        required: false
+        default: ""
+        type: string
+      privacy:
+        description: "YouTube upload privacy"
+        required: true
+        default: "public"
+        type: choice
+        options:
+          - public
+          - unlisted
+          - private
+      upload:
+        description: "Upload to YouTube automatically when channel OAuth token exists"
+        required: true
+        default: true
+        type: boolean
+
+jobs:
+  execute-mobile-command:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg & Editorial Fonts
+        if: ${{ inputs.action != 'status' && inputs.action != 'refresh_tokens' }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation fonts-oswald fonts-ebgaramond
+
+      - name: Install Python dependencies
+        run: |
+          pip install -q --upgrade pip
+          if [ "${{ inputs.action }}" = "status" ] || [ "${{ inputs.action }}" = "refresh_tokens" ]; then
+            pip install -q python-dotenv requests google-auth google-auth-oauthlib google-api-python-client
+          else
+            pip install -q skia-python numpy pillow scipy edge-tts requests pyyaml playwright google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv google-genai
+            playwright install chromium --with-deps
+          fi
+
+      - name: Restore Secrets & Channel OAuth Tokens
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_CLIENT_ID_US: ${{ secrets.YOUTUBE_CLIENT_ID_US }}
+          YOUTUBE_CLIENT_SECRET_US: ${{ secrets.YOUTUBE_CLIENT_SECRET_US }}
+          YOUTUBE_CLIENT_ID_IN: ${{ secrets.YOUTUBE_CLIENT_ID_IN }}
+          YOUTUBE_CLIENT_SECRET_IN: ${{ secrets.YOUTUBE_CLIENT_SECRET_IN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YT_US1: ${{ secrets.YT_TOKEN_US1 }}
+          YT_US2: ${{ secrets.YT_TOKEN_US2 }}
+          YT_US3: ${{ secrets.YT_TOKEN_US3 }}
+          YT_US4: ${{ secrets.YT_TOKEN_US4 }}
+          YT_US5: ${{ secrets.YT_TOKEN_US5 }}
+          YT_IN1: ${{ secrets.YT_TOKEN_IN1 }}
+          YT_IN2: ${{ secrets.YT_TOKEN_IN2 }}
+          YT_IN3: ${{ secrets.YT_TOKEN_IN3 }}
+          YT_IN4: ${{ secrets.YT_TOKEN_IN4 }}
+          YT_IN5: ${{ secrets.YT_TOKEN_IN5 }}
+          IG_US5: ${{ secrets.IG_TOKEN_US5 }}
+          IG_IN1: ${{ secrets.IG_TOKEN_IN1 }}
+          IG_IN2: ${{ secrets.IG_TOKEN_IN2 }}
+          IG_IN3: ${{ secrets.IG_TOKEN_IN3 }}
+          IG_IN4: ${{ secrets.IG_TOKEN_IN4 }}
+          IG_IN5: ${{ secrets.IG_TOKEN_IN5 }}
+        run: |
+          mkdir -p secrets
+          python - << 'PY'
+          import os
+          from pathlib import Path
+          keys = [
+              "YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET",
+              "YOUTUBE_CLIENT_ID_US", "YOUTUBE_CLIENT_SECRET_US",
+              "YOUTUBE_CLIENT_ID_IN", "YOUTUBE_CLIENT_SECRET_IN",
+              "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY",
+              "CARTESIA_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID",
+          ]
+          lines = [f"{k}={os.environ.get(k, '')}" for k in keys if os.environ.get(k)]
+          Path(".env").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+          token_map = {
+              "YT_US1": "secrets/yt_ch1_ancient_body.json",
+              "YT_US2": "secrets/yt_ch2_evidence_wall.json",
+              "YT_US3": "secrets/yt_ch3_deep_blueprint.json",
+              "YT_US4": "secrets/yt_ch4_abyss_cosmos.json",
+              "YT_US5": "secrets/yt_ch5_ai_saas_lab.json",
+              "YT_IN1": "secrets/yt_in1_neuralvortex_ai.json",
+              "YT_IN2": "secrets/yt_in2_cyber_shield.json",
+              "YT_IN3": "secrets/yt_in3_paisa_blueprint.json",
+              "YT_IN4": "secrets/yt_in4_bharat_itihas.json",
+              "YT_IN5": "secrets/yt_in5_3d_vigyan.json",
+              "IG_US5": "secrets/ig_ch5_ai_saas_lab.json",
+              "IG_IN1": "secrets/ig_in1_neuralvortex_ai.json",
+              "IG_IN2": "secrets/ig_in2_cyber_shield.json",
+              "IG_IN3": "secrets/ig_in3_paisa_blueprint.json",
+              "IG_IN4": "secrets/ig_in4_bharat_itihas.json",
+              "IG_IN5": "secrets/ig_in5_3d_vigyan.json",
+          }
+          restored = []
+          for env_k, fp in token_map.items():
+              val = os.environ.get(env_k, "")
+              if val:
+                  Path(fp).write_text(val, encoding="utf-8")
+                  restored.append(env_k)
+          print("Restored tokens:", ", ".join(restored) if restored else "none")
+          PY
+
+      - name: Notify Mobile That Cloud Command Started
+        env:
+          CMD_ACTION: ${{ inputs.action }}
+          CMD_CHANNEL: ${{ inputs.channel }}
+          CMD_TOPIC: ${{ inputs.topic }}
+        run: |
+          python - << 'PY'
+          import os
+          from harmis import store
+          run_url = f"{os.environ.get('GITHUB_SERVER_URL','')}/{os.environ.get('GITHUB_REPOSITORY','')}/actions/runs/{os.environ.get('GITHUB_RUN_ID','')}"
+          topic = os.environ.get("CMD_TOPIC", "").strip()
+          t_line = f"\nTopic: {topic}" if topic else ""
+          store.telegram(
+              f"☁️ Cloud Job Started!\n"
+              f"Action: {os.environ.get('CMD_ACTION')} | Target: {os.environ.get('CMD_CHANNEL')}{t_line}\n"
+              f"Live Logs: {run_url}"
+          )
+          PY
+
+      - name: Execute Requested Mobile Command
+        env:
+          CMD_ACTION: ${{ inputs.action }}
+          CMD_CHANNEL: ${{ inputs.channel }}
+          CMD_TOPIC: ${{ inputs.topic }}
+          CMD_PRIVACY: ${{ inputs.privacy }}
+          CMD_UPLOAD: ${{ inputs.upload }}
+        run: |
+          set -e
+          if [ "$CMD_ACTION" = "status" ]; then
+            python - << 'PY'
+            from harmis.network.auth import network_status
+            from harmis import store
+            rows = network_status()
+            linked = [f"{r['alias']}({r['brand']})" for r in rows if r["connected"]]
+            pending = [r["alias"] for r in rows if not r["connected"]]
+            msg = (
+                f"📊 Harmis Cloud Network Status\n"
+                f"YouTube Linked ({len(linked)}/10): {', '.join(linked) if linked else 'none'}\n"
+                f"Pending OAuth: {', '.join(pending) if pending else 'none'}"
+            )
+            print(msg)
+            store.telegram(msg)
+            PY
+            exit 0
+          fi
+
+          if [ "$CMD_ACTION" = "refresh_tokens" ]; then
+            python -u -m harmis.token_guard
+            exit 0
+          fi
+
+          if [ "$CMD_ACTION" = "comments" ]; then
+            python -u -m harmis.comment_bot --max 25 --notify
+            exit 0
+          fi
+
+          if [ "$CMD_ACTION" = "closing" ]; then
+            python -u -m harmis.closing_statement --notify
+            exit 0
+          fi
+
+          python tools/fetch_studio_audio.py || true
+
+          if [ "$CMD_ACTION" = "short" ] || [ "$CMD_ACTION" = "experiment" ]; then
+            ARGS=(python -u -m harmis.network short "$CMD_CHANNEL" --privacy "$CMD_PRIVACY" --notify --workers 4)
+            if [ -n "$CMD_TOPIC" ]; then
+              ARGS+=(--topic "$CMD_TOPIC")
+            fi
+            if [ "$CMD_UPLOAD" = "true" ]; then
+              ARGS+=(--upload)
+            fi
+            "${ARGS[@]}"
+          elif [ "$CMD_ACTION" = "long" ]; then
+            ARGS=(python -u -m harmis.network run "$CMD_CHANNEL" --privacy "$CMD_PRIVACY" --workers 4)
+            if [ -n "$CMD_TOPIC" ]; then
+              ARGS+=(--topic "$CMD_TOPIC")
+            fi
+            if [ "$CMD_UPLOAD" != "true" ]; then
+              ARGS+=(--no-upload)
+            fi
+            "${ARGS[@]}"
+          elif [ "$CMD_ACTION" = "preview" ]; then
+            ARGS=(python -u -m harmis.network daily "$CMD_CHANNEL" --preview --shorts-count 1 --privacy "$CMD_PRIVACY" --immediate --workers 4)
+            if [ "$CMD_UPLOAD" != "true" ]; then
+              ARGS+=(--no-upload)
+            fi
+            "${ARGS[@]}"
+          elif [ "$CMD_ACTION" = "daily" ]; then
+            ARGS=(python -u -m harmis.network daily "$CMD_CHANNEL" --privacy "$CMD_PRIVACY" --workers 4)
+            if [ "$CMD_UPLOAD" != "true" ]; then
+              ARGS+=(--no-upload)
+            fi
+            "${ARGS[@]}"
+          elif [ "$CMD_ACTION" = "daily15" ]; then
+            ARGS=(python -u -m harmis.network daily "$CMD_CHANNEL" --shorts-count 15 --skip-long --privacy "$CMD_PRIVACY" --workers 4)
+            if [ "$CMD_UPLOAD" != "true" ]; then
+              ARGS+=(--no-upload)
+            fi
+            "${ARGS[@]}"
+          elif [ "$CMD_ACTION" = "reverse_viral" ]; then
+            ARGS=(python -u -m harmis.viral_reverse_engine --produce)
+            if [[ "$CMD_TOPIC" == *"http"* ]] || [[ "$CMD_TOPIC" == *"youtu"* ]]; then
+              ARGS+=(--url "$CMD_TOPIC")
+            elif [ -n "$CMD_TOPIC" ]; then
+              ARGS+=(--topic "$CMD_TOPIC")
+            fi
+            if [ "$CMD_UPLOAD" != "true" ]; then
+              ARGS+=(--no-upload)
+            fi
+            "${ARGS[@]}"
+          fi
+
+      - name: Notify Mobile on Failure
+        if: failure()
+        env:
+          CMD_ACTION: ${{ inputs.action }}
+          CMD_CHANNEL: ${{ inputs.channel }}
+        run: |
+          python - << 'PY'
+          import os
+          from harmis import store
+          run_url = f"{os.environ.get('GITHUB_SERVER_URL','')}/{os.environ.get('GITHUB_REPOSITORY','')}/actions/runs/{os.environ.get('GITHUB_RUN_ID','')}"
+          store.telegram(f"❌ Cloud Command Failed ({os.environ.get('CMD_ACTION')} / {os.environ.get('CMD_CHANNEL')})\nLogs: {run_url}")
+          PY
+
+      - name: Upload Video, QA Sheet, PDF & Receipt Artifacts
+        if: always() && inputs.action != 'status' && inputs.action != 'refresh_tokens'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-${{ inputs.action }}-${{ inputs.channel }}-${{ github.run_number }}
+          path: |
+            output/network/**/video.mp4
+            output/network/**/qa_sheet.jpg
+            output/network/**/qa_report.json
+            output/network/**/meta.json
+            output/network/**/upload_receipt.json
+            output/network/**/guide.pdf
+          retention-days: 14

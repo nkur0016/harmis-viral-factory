@@ -1,0 +1,35 @@
+# Runs automatically every night at 23:30 IST (18:00 UTC) EVEN WHEN LAPTOP IS OFF.
+# Audits all 10 channels, refreshes tokens, runs final comment/DM sweep, checks Flipkart PIDs,
+# and pushes the Daily Closing Statement straight to your phone on Telegram!
+name: Daily Closing Statement (23:30 IST)
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch: {}
+jobs:
+  closing-statement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q python-dotenv requests google-genai google-api-python-client google-auth-oauthlib
+      - name: Run Daily Self-Healing Audit & Closing Statement
+        env:
+          HARMIS_VAULT_DIR: "${{ runner.temp }}/Harmis-Autonomous-OS"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m harmis.closing_statement --notify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: closing-statement-${{ github.run_number }}
+          path: "${{ runner.temp }}/Harmis-Autonomous-OS/Drive_Vault/Daily_Closing_Statements/*"
+          retention-days: 30

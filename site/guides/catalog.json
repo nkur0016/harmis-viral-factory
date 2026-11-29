@@ -1,0 +1,1068 @@
+{
+  "count": 118,
+  "default_vault_url": "https://neuralvortex-ai.github.io/vault/",
+  "entries": [
+    {
+      "key": "pack:BUILD",
+      "slug": "build",
+      "title": "Free AI Live Website 5-Min Blueprint",
+      "cta_keyword": "BUILD",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-website-kit.pdf",
+      "details": "Steps: 1) Prompt layout in Google AI Studio / Bolt  2) Export clean HTML/React  3) Free 1-click live deploy on Cloudflare Pages / GitHub Pages.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:VOICE",
+      "slug": "voice",
+      "title": "Free Open-Source Human AI Voice Studio Kit",
+      "cta_keyword": "VOICE",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/voicestudio-free-kit.pdf",
+      "details": "Steps: 1) Use Gemini Flash TTS (Charon) or Sarvam Bulbul  2) Apply studio EQ (-14 LUFS)  3) Snap cuts to natural breath pauses.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:NOTES",
+      "slug": "notes",
+      "title": "Google NotebookLM Interactive Podcast & Mind-Map Kit",
+      "cta_keyword": "NOTES",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/notebooklm-study-kit.pdf",
+      "details": "Steps: 1) Upload PDF/YouTube URL in NotebookLM  2) Generate Mind-Map + Study Guide  3) Create interactive Hindi/English Audio Overview.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:AGENT",
+      "slug": "agent",
+      "title": "24/7 Free Autonomous AI Agent Starter Kit",
+      "cta_keyword": "AGENT",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-agent-kit.pdf",
+      "details": "Steps: 1) Connect Gemini free API + GitHub Actions cron  2) Wire Cloudflare Worker webhook  3) Receive live outputs on Telegram.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:STUDENT",
+      "slug": "student",
+      "title": "Rs 1L+ Free Verified Student AI & Dev Stack",
+      "cta_keyword": "STUDENT",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf",
+      "details": "Includes GitHub Student Developer Pack, Copilot Pro, JetBrains, Cloud credits & Gemini workflow prompts.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:DEEPFAKE",
+      "slug": "deepfake",
+      "title": "AI Deepfake & Voice Scam Defense Playbook",
+      "cta_keyword": "DEEPFAKE",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/deepfake-heist-defense.pdf",
+      "details": "3-Lock Protection: 1) Family secret safe-word  2) SIM PIN + call-forwarding check (*#21#)  3) Never approve unknown collect/screen-share.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:AI",
+      "slug": "ai",
+      "title": "25 High-Leverage AI Builder Prompts Playbook",
+      "cta_keyword": "AI",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/mirror-prompts-playbook.pdf",
+      "details": "25 copy-paste system prompts for research, coding, automation, and viral content creation.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:SCAM",
+      "slug": "scam",
+      "title": "3-Second UPI & Cyber Scam Shield",
+      "cta_keyword": "SCAM",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/upi-scam-shield.pdf",
+      "details": "Remember: UPI PIN sirf paise BHEJNE ke liye lagta hai, receive karne ke liye kabhi nahi. Cyber helpline: 1930.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:SAFE",
+      "slug": "safe",
+      "title": "AI Voice Clone Scam Shield",
+      "cta_keyword": "SAFE",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/ai-voice-scam-shield.pdf",
+      "details": "Verify urgent money calls by calling back on the real saved number + asking your family safe-word.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:HACK",
+      "slug": "hack",
+      "title": "Phone & SIM 3-Lock Security Shield",
+      "cta_keyword": "HACK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/phone-sim-shield-2026.pdf",
+      "details": "Enable SIM Lock, Google Advanced Protection / 2FA Authenticator, and check linked devices weekly.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:GOOGLE",
+      "slug": "google",
+      "title": "4 Official FREE Google AI Tools Setup Kit",
+      "cta_keyword": "GOOGLE",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/google-ai-plus-students.pdf",
+      "details": "1) Google AI Studio (aistudio.google.com)  2) NotebookLM  3) Google Labs  4) Gemini CLI + 1-Yr Student Plan (gemini.google/students).",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:ORACLE",
+      "slug": "oracle",
+      "title": "Oracle Always Free Cloud VPS 2026 Setup Guide",
+      "cta_keyword": "ORACLE",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/oracle-free-tier-2026.pdf",
+      "details": "2 OCPU + 12 GB Ampere A1 + 2 AMD Micro VMs + 200 GB Block Storage FREE (keep >20% active to avoid 7-day idle reclaim).",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:YUVA",
+      "slug": "yuva",
+      "title": "YUVA AI for ALL — Free Govt Certificate Guide",
+      "cta_keyword": "YUVA",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/yuva-ai-certificate.pdf",
+      "details": "Official IndiaAI Mission (MeitY) 4.5-hr self-paced course on FutureSkills Prime / iGOT Karmayogi — ₹0 official certificate.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:ANDROID",
+      "slug": "android",
+      "title": "Android Anti-Theft 3-Lock Protection Checklist",
+      "cta_keyword": "ANDROID",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/android-theft-protection.pdf",
+      "details": "Settings -> Google -> All services -> Theft protection -> ON (Theft Detection Lock, Offline Lock, Remote Lock at android.com/lock).",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:ANYTHING",
+      "slug": "anything",
+      "title": "Rs 1L+ Free Verified Student AI & Dev Stack",
+      "cta_keyword": "ANYTHING",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf",
+      "details": "Includes GitHub Student Developer Pack, Copilot Pro, JetBrains, Cloud credits & Gemini workflow prompts.",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:us5-s4_why-context-engineering-beats-prom",
+      "slug": "us5-s4_why-context-engineering-beats-prom",
+      "title": "3-Layer Context Engineering Production Blueprint (PDF)",
+      "cta_keyword": "STACK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/us5_s4_why-context-engineering-beats-prom.pdf",
+      "details": "Ship reliable AI workflows with grounded context, typed schemas & code QA gates — 1) Replace generic roleplay fluff with retrieved ground-truth facts | 2) Attach strict JSON schema + 1 golden example | 3) Validate every output deterministically before publishing",
+      "channel": "AI Systems Lab"
+    },
+    {
+      "key": "drop:us5-s3_inside-the-free-cloudflare-github",
+      "slug": "us5-s3_inside-the-free-cloudflare-github",
+      "title": "The $0 Production Cloud Stack (Cloudflare + GitHub) (PDF)",
+      "cta_keyword": "STACK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/us5_s3_inside-the-free-cloudflare-github.pdf",
+      "details": "Deploy static sites, edge APIs, SQL databases & 24/7 crons with zero server bills — 1) Deploy frontend to Cloudflare Pages or GitHub Pages | 2) Deploy webhooks/APIs to Cloudflare Workers (100k/day free) | 3) Run scheduled jobs on GitHub Actions with Encrypted Secrets",
+      "channel": "AI Systems Lab"
+    },
+    {
+      "key": "drop:us5-s2_why-most-ai-startups-die-in-month",
+      "slug": "us5-s2_why-most-ai-startups-die-in-month",
+      "title": "AI Startup Unit Economics & Token Routing Playbook (PDF)",
+      "cta_keyword": "STACK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/us5_s2_why-most-ai-startups-die-in-month.pdf",
+      "details": "How to move from 30% wrapper margins back to 75%+ software margins — 1) Audit per-user token spend by percentile (p50 vs p99) | 2) Route classification/extraction to flash/local models | 3) Enable prompt caching + credit-based pricing tiers",
+      "channel": "AI Systems Lab"
+    },
+    {
+      "key": "drop:free-ai-agent-kit",
+      "slug": "free-ai-agent-kit",
+      "title": "Build a 24/7 Personal AI Agent (₹0 Forever) (PDF)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-agent-kit.pdf",
+      "details": "Stop paying ₹2,500/month for Zapier or Make. Self-host open-source n8n locally or on a free cloud tier and pair it with Google AI Studio's free Gemini API key to build 24/7 personal AI agents. — 1) Run n8n free locally with 1 command: npx n8n (or Docker / free Render & HuggingFac",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:notebooklm-study-kit",
+      "slug": "notebooklm-study-kit",
+      "title": "Google NotebookLM Mastery Kit (₹0 Forever) (PDF)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/notebooklm-study-kit.pdf",
+      "details": "Use Google's official free NotebookLM (notebooklm.google.com) to upload up to 50 sources per notebook, generate two-host Audio Overviews, visual Mind-Maps, exam flashcards, and zero-hallucination cited answers. — 1) Open https://notebooklm.google.com (100% free with any Google ac",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:in1-s5_students-ke-liye-5-hidden-free-clo",
+      "slug": "in1-s5_students-ke-liye-5-hidden-free-clo",
+      "title": "₹80,000+ Official Student Developer Perks Vault (PDF)",
+      "cta_keyword": "AI",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in1_s5_students-ke-liye-5-hidden-free-clo.pdf",
+      "details": "Direct verified links + rejection-free GitHub Education approval guide — 1) Enable 2FA on GitHub & add real full name | 2) Submit college email or dated ID card at education.github.com | 3) Activate Copilot, JetBrains, free domain & Cloudflare Pages",
+      "channel": "NeuralVortex AI"
+    },
+    {
+      "key": "drop:in1-s4_laptop-par-100-free-offline-ai-age",
+      "slug": "in1-s4_laptop-par-100-free-offline-ai-age",
+      "title": "24/7 Offline Local AI Agent Guide (Ollama) (PDF)",
+      "cta_keyword": "AI",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in1_s4_laptop-par-100-free-offline-ai-age.pdf",
+      "details": "Exact RAM-to-model chart & localhost OpenAI API setup for ₹0 — 1) Download Ollama from ollama.com | 2) Pull RAM-matched model (qwen3:4b for 8GB, qwen2.5:7b for 16GB) | 3) Point Python/n8n scripts to http://127.0.0.1:11434/v1",
+      "channel": "NeuralVortex AI"
+    },
+    {
+      "key": "drop:in1-s3_pdf-ya-youtube-lecture-ko-2-host-h",
+      "slug": "in1-s3_pdf-ya-youtube-lecture-ko-2-host-h",
+      "title": "NotebookLM Mastery: 10x Faster Study & Research Kit (PDF)",
+      "cta_keyword": "AI",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in1_s3_pdf-ya-youtube-lecture-ko-2-host-h.pdf",
+      "details": "Turn PDFs, textbooks & YouTube lectures into podcasts, quizzes & mind-maps — 1) Create topic notebook at notebooklm.google.com | 2) Upload PDFs + YouTube URLs together | 3) Use Customize Audio + FAQ generator for active recall",
+      "channel": "NeuralVortex AI"
+    },
+    {
+      "key": "drop:in1-s2_bina-coding-5-minute-mein-live-web",
+      "slug": "in1-s2_bina-coding-5-minute-mein-live-web",
+      "title": "5-Minute Zero-Cost AI Website Blueprint (PDF)",
+      "cta_keyword": "AI",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in1_s2_bina-coding-5-minute-mein-live-web.pdf",
+      "details": "Design, customize & host a fast portfolio or agency site for ₹0/month — 1) Draft UI sections in Google Stitch | 2) Refine copy & links in Firebase Studio | 3) Deploy permanently free on Cloudflare Pages / GitHub Pages",
+      "channel": "NeuralVortex AI"
+    },
+    {
+      "key": "drop:voicestudio-free-kit",
+      "slug": "voicestudio-free-kit",
+      "title": "VoiceStudio Open-Source Kit (₹0 Local ElevenLabs) (PDF)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/voicestudio-free-kit.pdf",
+      "details": "Clone voices from 5–15 seconds of speech, dub videos, and generate studio audio in 646 languages locally with zero monthly subscription using VoiceStudio. — 1) Download the 1-click installer from github.com/debpalash/VoiceStudio/releases/latest | 2) Open Settings -> Models -> TTS",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:in5-s1_jet-engine-ke-andar-hawa-ko-1-500",
+      "slug": "in5-s1_jet-engine-ke-andar-hawa-ko-1-500",
+      "title": "Jet Engine Ke Andar Hawa Ko 1,500°C Par Kaise Burn Kiya Jata Hai (3D Cutaway) (PDF)",
+      "cta_keyword": "3D",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in5_s1_jet-engine-ke-andar-hawa-ko-1-500.pdf",
+      "details": "Verified 4-Page Quick-Action Blueprint — 3D Vigyan Lab — 1) Audit your current setup | 2) Apply the 3-step mechanism | 3) Verify & automate daily",
+      "channel": "3D Vigyan Lab"
+    },
+    {
+      "key": "drop:in1-s1_10-000-ka-ai-bill-0-kaise-karein-4",
+      "slug": "in1-s1_10-000-ka-ai-bill-0-kaise-karein-4",
+      "title": "₹10,000 Ka AI Bill ₹0 Kaise Karein — 4 Official Free Google AI Tools (PDF)",
+      "cta_keyword": "AI",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/in1_s1_10-000-ka-ai-bill-0-kaise-karein-4.pdf",
+      "details": "Verified 4-Page Quick-Action Blueprint — NeuralVortex AI — 1) Audit your current setup | 2) Apply the 3-step mechanism | 3) Verify & automate daily",
+      "channel": "NeuralVortex AI"
+    },
+    {
+      "key": "drop:us5-s1_how-4-official-free-google-ai-tool",
+      "slug": "us5-s1_how-4-official-free-google-ai-tool",
+      "title": "4‑Page Mini‑Guide: Replace $150 Stack with Free Google AI (PDF)",
+      "cta_keyword": "STACK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/us5_s1_how-4-official-free-google-ai-tool.pdf",
+      "details": "Step‑by‑step verified blueprint by AI Systems Lab — 1) Identify paid tools | 2) Map to free Google alternatives | 3) Implement workflow",
+      "channel": "AI Systems Lab"
+    },
+    {
+      "key": "drop:free-ai-website-kit",
+      "slug": "free-ai-website-kit",
+      "title": "Free AI Website Starter Kit (₹0 Forever) (PDF)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-website-kit.pdf",
+      "details": "Build a sharp, mobile-responsive portfolio or business landing page in 5 minutes using free Gemini/Claude and host it free forever with HTTPS on Cloudflare Pages. — 1) Copy the Master Prompt from Page 1 and fill in your name, skills & links | 2) Paste into free Gemini (gemini.goo",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:deepfake-heist-defense",
+      "slug": "deepfake-heist-defense",
+      "title": "The AI Deepfake Defense Playbook (PDF)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/deepfake-heist-defense.pdf",
+      "details": "How scammers faked an entire executive Zoom room to steal $25.6M without hacking a firewall — and the exact 3-step defense for families & teams in India. — 1) Set an offline 2-word Family / Team Safe Word never typed online | 2) On any urgent video/voice money request: cut the ca",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:phone-sim-shield-2026",
+      "slug": "phone-sim-shield-2026",
+      "title": "The 60-Second 3-Lock Phone & SIM Shield (PDF)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/phone-sim-shield-2026.pdf",
+      "details": "Lock down your smartphone in 60 seconds using official built-in WhatsApp privacy toggles, Android Theft Detection Lock, and the govt Sanchar Saathi portal. — 1) WhatsApp Privacy -> Silence Unknown Callers + Advanced -> Protect IP Address in Calls | 2) Android Settings -> Google -",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:student-free-stack-2026",
+      "slug": "student-free-stack-2026",
+      "title": "₹1,00,000+ Free Student AI & Dev Stack (2026) (PDF)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf",
+      "details": "Claim GitHub Student Developer Pack (Copilot, JetBrains, domain, $100 Azure), Google AI Plus 1-year student offer, and MeitY YUVA AI free certificate safely. — 1) Verify student status at education.github.com/pack for Copilot, JetBrains & $100 Azure | 2) Claim Google AI Plus 1-ye",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:ai-voice-scam-shield",
+      "slug": "ai-voice-scam-shield",
+      "title": "The Family AI Voice Scam Shield (PDF)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/ai-voice-scam-shield.pdf",
+      "details": "Set up a 2-word offline family safe code, practice the hang-up-and-callback rule, avoid silent spam recording calls, and report on Chakshu / 1930. — 1) Pick a 2-word offline family safe code never typed on WhatsApp or social media | 2) On any urgent money call: hang up immediatel",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:upi-scam-shield",
+      "slug": "upi-scam-shield",
+      "title": "The 3-Second UPI Scam Shield (PDF)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/upi-scam-shield.pdf",
+      "details": "Spot fake PhonePe/GPay screenshot apps, follow the NPCI Zero-PIN rule for receiving money, and freeze fraudulent transfers via 1930 in the Golden Hour. — 1) Verify credit inside your own bank/UPI app + 12-digit UTR number | 2) Never enter UPI PIN or scan a QR code to RECEIVE mone",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:mirror-prompts-playbook",
+      "slug": "mirror-prompts-playbook",
+      "title": "The 25 Mirror Prompts Playbook (PDF)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/mirror-prompts-playbook.pdf",
+      "details": "Stop getting boring ChatGPT answers: Context Lock + Expert Filter + Contrarian Flip with ready-to-paste prompts for study, coding, and content. — 1) Lock Context (Audience + Goal + Tone) before asking | 2) Ask AI for 3 beginner mistakes first to break generic templates | 3) Run t",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:digital-arrest-scam",
+      "slug": "digital-arrest-scam",
+      "title": "Digital Arrest Scam: Safety Kit (PDF)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/digital-arrest-scam.pdf",
+      "details": "How the fake CBI/police video call scam works, red flags, and the exact steps to protect yourself and your parents. — 1) Hang up immediately — no agency arrests over video call | 2) Call 1930 (National Cyber Crime Helpline) | 3) Report at cybercrime.gov.in and call your bank if m",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:google-ai-plus-students",
+      "slug": "google-ai-plus-students",
+      "title": "Google AI Plus: 1 Year Free for Students",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/google-ai-plus-students.pdf",
+      "details": "University students (18+) get 2x Gemini limits, 400 GB storage and study tools at ₹0 for 1 year. Redeem by 31 Dec 2026. — 1) Open gemini.google/students with your personal Google account | 2) Verify student status and add a payment method | 3) Set a calendar reminder for month 11",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:android-theft-protection",
+      "slug": "android-theft-protection",
+      "title": "Android Anti-Theft Settings Checklist",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/android-theft-protection.pdf",
+      "details": "Turn on Theft Detection Lock, Offline Device Lock and Remote Lock on Android 10+ before your phone is ever snatched. — 1) Open Settings → Google → All services → Theft protection | 2) Turn ON Theft Detection Lock and Offline Device Lock | 3) Set up Remote Lock (android.com/lock) ",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:yuva-ai-certificate",
+      "slug": "yuva-ai-certificate",
+      "title": "YUVA AI for ALL: Free Govt AI Certificate",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/yuva-ai-certificate.pdf",
+      "details": "4.5-hour self-paced AI literacy course (6 modules, no coding) by MeitY / IndiaAI Mission with a free certificate. — 1) Open FutureSkills Prime or iGOT Karmayogi | 2) Search 'YUVA AI for ALL' and enroll free | 3) Complete the 6 modules + assessment and add to LinkedIn",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:oracle-free-tier-2026",
+      "slug": "oracle-free-tier-2026",
+      "title": "Oracle Always Free 2026: Updated Setup Guide",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/oracle-free-tier-2026.pdf",
+      "details": "Ampere A1 is now 2 OCPU + 12 GB RAM (plus 2 AMD micro VMs & 200 GB storage). Learn how to set it up and avoid idle reclaim. — 1) Pick your home region carefully (cannot be changed later) | 2) Create VM.Standard.A1.Flex with up to 2 OCPU / 12 GB RAM | 3) Keep usage active so it is",
+      "channel": "in1"
+    },
+    {
+      "key": "drop:github-student-pack",
+      "slug": "github-student-pack",
+      "title": "GitHub Student Developer Pack: free dev tools",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/github-student-pack.pdf",
+      "details": "Verified students get free developer tools: GitHub Copilot student plan, JetBrains IDEs (PyCharm, IntelliJ), a free domain for 1 year, $100 Azure credit (18+), and more. — 1) Create or log in to your GitHub account | 2) Open education.github.com/pack and click Sign up | 3) Verify",
+      "channel": "in1"
+    },
+    {
+      "key": "meta:2026-11-20_top5-ai-tech-compilation",
+      "slug": "2026-11-20_top5-ai-tech-compilation",
+      "title": "5 Zaroori AI Tools, Tech Hacks & Scam Alerts (2026)",
+      "cta_keyword": "SCAM",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/upi-scam-shield.pdf",
+      "details": "5 Zaroori AI Tools, Tech Hacks & Scam Alerts (2026)",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-22_5-day-ai-safety-masterclass",
+      "slug": "2026-11-22_5-day-ai-safety-masterclass",
+      "title": "5 AI Systems, Scam Shields & Free Student Tools (2026 Masterclass)",
+      "cta_keyword": "VOICE",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/voicestudio-free-kit.pdf",
+      "details": "5 AI Systems, Scam Shields & Free Student Tools (2026 Masterclass)",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-22_top5-ai-tech-compilation",
+      "slug": "2026-11-22_top5-ai-tech-compilation",
+      "title": "5 Zaroori AI Tools, Tech Hacks & Scam Alerts (2026)",
+      "cta_keyword": "SCAM",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/upi-scam-shield.pdf",
+      "details": "5 Zaroori AI Tools, Tech Hacks & Scam Alerts (2026)",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-25_en_why-your-brain-erases-90-percent-of-memories",
+      "slug": "2026-11-25_en_why-your-brain-erases-90-percent-of-memories",
+      "title": "Why Your Brain Erases 90% of Your Memories (Live 3-Second Test)",
+      "cta_keyword": "BELOW",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "details": "- Deese-Roediger-McDermott (DRM) False Memory Paradigm (1959 / 1995) | - Prof. Elizabeth Loftus & John Palmer — Car Crash Verb Experiment (1974) | - Prof. Karim Nader (McGill University) — Memory Reconsolidation",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-22_en_the-craziest-survival-methods-early-humans-used-_preview",
+      "slug": "2026-11-22_en_the-craziest-survival-methods-early-humans-used-_preview",
+      "title": "Surviving the Beast: Early Humans vs. Giant Predators",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "details": "Ever wonder how ancient humans faced monsters that felt like giant cars? These wild tactics will blow your mind! Chapters: 00:00 Big Twist: Nobody Expected This 00:24 The Craziest Real Fact & Punchy P",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-22_en_what-did-ancient-humans-actually-do-all-day-befo_preview",
+      "slug": "2026-11-22_en_what-did-ancient-humans-actually-do-all-day-befo_preview",
+      "title": "What Ancient Humans Did All Day Before Jobs",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "details": "Ever wonder how early humans spent their time? This short explainer dives into the daily rhythm of hunter‑gatherers, backed by real archaeology. Chapters: 00:00 Ch 1: The Ancient Alarm Clock 00:17 Ch ",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-22_en_when-did-ancient-humans-start-smoking_preview",
+      "slug": "2026-11-22_en_when-did-ancient-humans-start-smoking_preview",
+      "title": "When Did Ancient Humans Start Smoking?",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "details": "Ever wondered when your ancestors first puffed? The truth is… far older than you think. Chapters: 00:00 Hook: The First Puff 00:14 When Did Ancient Humans Start Smoking? Subscribe for more untold anci",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-22_en_why-ancient-humans-had-perfect-teeth",
+      "slug": "2026-11-22_en_why-ancient-humans-had-perfect-teeth",
+      "title": "Why Ancient Humans Had Perfect Teeth (Without Toothbrushes)",
+      "cta_keyword": "BELOW",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "details": "• Upper Paleolithic dental records (<2% caries, wide U-shaped jaws) | • Prof. Daniel Lieberman (Harvard) — Soft food & human jaw shrinkage | • El Sidrón Cave, Spain (49,000 BC) — Neanderthal molar toothpick grooves",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-25_en_the-craziest-survival-methods-early-humans-used-",
+      "slug": "2026-11-25_en_the-craziest-survival-methods-early-humans-used-",
+      "title": "How Early Humans Beat Gigantic Predators",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "details": "Ever wondered how our ancestors dodged death‑knocking jaws? Dive into the wildest, most insane survival hacks from the dawn of humanity. Chapters: 00:00 Cave‑Fire Survival Secrets 00:29 Oldest Archaeo",
+      "channel": "network"
+    },
+    {
+      "key": "meta:hindi_master",
+      "slug": "hindi_master",
+      "title": "5 Dark Psychology Tricks Jinse Log Aapko Control Karte Hain (Aur Unhe Kaise Todein!)",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "details": "5 Dark Psychology Tricks Jinse Log Aapko Control Karte Hain (Aur Unhe Kaise Todein!)",
+      "channel": "network"
+    },
+    {
+      "key": "meta:sample_2d_output",
+      "slug": "sample_2d_output",
+      "title": "How Did Ancient Humans Survive -40°C Winters Without Heaters?",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "details": "Reverse-engineered 2D animated explainer sample built directly from `rea-video` shot forensics: rapid 2–3s visual beats, expressive 2D characters, pure-white punchlines, and a 3-second interactive qui",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-23_why-ancient-humans-had-perfect-teeth-without",
+      "slug": "2026-11-23_why-ancient-humans-had-perfect-teeth-without",
+      "title": "Why Ancient Humans Had Perfect Teeth (Without Toothbrushes)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "details": "Why Ancient Humans Had Perfect Teeth (Without Toothbrushes) — an interactive documentary investigation by Ancient Human Lab. CHAPTERS: 00:00 The Prehistoric Skull Paradox INTERACTIVE CHALLENGE: Did yo",
+      "channel": "ch1_ancient_body"
+    },
+    {
+      "key": "meta:2026-11-25_why-humans-lost-their-fur-while-every-other",
+      "slug": "2026-11-25_why-humans-lost-their-fur-while-every-other",
+      "title": "Why Humans Lost Their Fur While Every Other Ape Kept Theirs",
+      "cta_keyword": "LINK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "details": "Why Humans Lost Their Fur While Every Other Ape Kept Theirs — an interactive documentary investigation by Ancient Human Lab. CHAPTERS: 00:00 Act 1: Investigating Why Humans Lost Their Fur While Ever 0",
+      "channel": "ch1_ancient_body"
+    },
+    {
+      "key": "meta:2026-11-22_the-1854-street-map-that-ended-a-deadly-plag",
+      "slug": "2026-11-22_the-1854-street-map-that-ended-a-deadly-plag",
+      "title": "The 1854 Street Map That Ended a Deadly Plague Overnight",
+      "cta_keyword": "LINK",
+      "primary_url": "https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg",
+      "details": "- File:Snow-cholera-map-1.jpg: John Snow (Public domain) https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg | - File:Snow-cholera-map.jpg: after John Snow (Public domain) https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg",
+      "channel": "ch2_evidence_wall"
+    },
+    {
+      "key": "meta:2026-11-25_how-one-missing-decimal-point-destroyed-a-12",
+      "slug": "2026-11-25_how-one-missing-decimal-point-destroyed-a-12",
+      "title": "How One Missing Decimal Point Destroyed a 125 Million Dollar Mars Craft",
+      "cta_keyword": "LINK",
+      "primary_url": "https://commons.wikimedia.org/wiki/File:Freedom_Star_tests_MARS_gear_",
+      "details": "- File:Freedom Star tests MARS gear (KSC-2012-1979).jpg: NASA/Jim Grossmann (Public domain) https://commons.wikimedia.org/wiki/File:Freedom_ | - File:The Day the Earth Smiled - PIA17172.jpg: NASA/JPL-Caltech/SSI (Public domain) https://commons.wikimedia.org/wiki/File:The_Day_the_",
+      "channel": "ch2_evidence_wall"
+    },
+    {
+      "key": "meta:2026-11-25_why-2-000-year-old-roman-concrete-heals-itse",
+      "slug": "2026-11-25_why-2-000-year-old-roman-concrete-heals-itse",
+      "title": "Why 2,000-Year-Old Roman Concrete Heals Itself (While Ours Crumbles)",
+      "cta_keyword": "LINK",
+      "primary_url": "https://commons.wikimedia.org/wiki/File:20,000_Year_Old_Cave_Paintings_Hyena.png",
+      "details": "- File:20,000 Year Old Cave Paintings Hyena.png: Carla Hufstedler (Public domain) https://commons.wikimedia.org/wiki/File:20,000_Year_Old_Ca | - File:Caspar Merian, Paris wie solche Ao. 1620 im wessen gestanden, 1655 - David Rumsey.jpg: Caspar Merian (Public domain) https://commo",
+      "channel": "ch3_deep_blueprint"
+    },
+    {
+      "key": "meta:2026-11-23_how-4-official-free-google-ai-tools-replace",
+      "slug": "2026-11-23_how-4-official-free-google-ai-tools-replace",
+      "title": "How 4 Official Free Google AI Tools Replace a $150/Month Stack",
+      "cta_keyword": "GOOGLE",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/google-ai-plus-students.pdf",
+      "details": "How 4 Official Free Google AI Tools Replace a $150/Month Stack — an interactive documentary investigation by AI Systems Lab. CHAPTERS: 00:00 The $150/Month SaaS Trap & Zero-Dollar Alternative INTERACT",
+      "channel": "ch5_ai_saas_lab"
+    },
+    {
+      "key": "meta:2026-11-20_github-student-pack",
+      "slug": "2026-11-20_github-student-pack",
+      "title": "Students ke liye FREE AI + coding tools 🔥 #shorts",
+      "cta_keyword": "ANYTHING",
+      "primary_url": "https://education.github.com/pack",
+      "details": "Hey! 🎓 Ye raha GitHub Student Developer Pack ka official link: {link}\n\nSteps:\n1) GitHub account banao\n2) 'Get student benefits' pe click karo\n3) College email ya student ID upload karo\n4) Approval ke baad saare offers unlock!\n\nFollow kar lo, aise aur free tools roz aate hain 🚀",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-20_github-student-pack-v2",
+      "slug": "2026-11-20_github-student-pack-v2",
+      "title": "Students ke liye FREE AI + coding tools 🔥 #shorts",
+      "cta_keyword": "ANYTHING",
+      "primary_url": "https://education.github.com/pack",
+      "details": "Hey! 🎓 Ye raha GitHub Student Developer Pack ka official link: {link}\n\nSteps:\n1) GitHub account banao\n2) 'Get student benefits' pe click karo\n3) College email ya student ID upload karo\n4) Approval ke baad saare offers unlock!\n\nFollow kar lo, aise aur free tools roz aate hain 🚀",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-20_github-student-pack-v3",
+      "slug": "2026-11-20_github-student-pack-v3",
+      "title": "₹50,000+ ke coding tools FREE 🤯 (sirf student ID se) #shorts",
+      "cta_keyword": "ANYTHING",
+      "primary_url": "https://education.github.com/pack",
+      "details": "Hey! 🎓 GitHub Student Developer Pack ka official link: {link}\n\n1) GitHub account banao\n2) 'Get student benefits' pe click karo\n3) College email / student ID se verify karo\n4) Approval ke baad saare offers unlock 🚀\n\nFollow kar lo, roz aise free AI drops aate hain!",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-20_student-pack-story",
+      "slug": "2026-11-20_student-pack-story",
+      "title": "Students: Coding tools ke paise mat do 😳 #shorts",
+      "cta_keyword": "ANYTHING",
+      "primary_url": "https://education.github.com/pack",
+      "details": "Hey! 🎓 Ye rahi FREE Student Pack guide (PDF): {link}\nOfficial page: https://education.github.com/pack\n\nFollow kar lo, roz aise free AI tools aate hain 🚀",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-21_android-theft-protection",
+      "slug": "2026-11-21_android-theft-protection",
+      "title": "Phone Chori Ho Toh Ye Setting Bachayegi 🔒 #shorts",
+      "cta_keyword": "ANYTHING",
+      "primary_url": "https://support.google.com/android/answer/15146908",
+      "details": "Theft Detection Lock, Offline Device Lock aur Remote Lock (android.com/lock). Android 10+. Path: Settings > Google > All services > Theft protection. Screen lock required. Source: https://support.goog",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-21_digital-arrest-scam",
+      "slug": "2026-11-21_digital-arrest-scam",
+      "title": "Digital Arrest Scam: ₹647 Crore Loot 🚨 Bacho Aise #shorts",
+      "cta_keyword": "ANYTHING",
+      "primary_url": "https://cybercrime.gov.in",
+      "details": "Digital arrest scam kaise hota hai aur kya karein. Reports ke mutabik (MHA/I4C data, Jan–Aug 2026) 21,900+ complaints aur ₹647 crore+ ka loss. Koi agency video call pe arrest nahi karti. Helpline: 193",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-21_google-ai-plus-students",
+      "slug": "2026-11-21_google-ai-plus-students",
+      "title": "Google AI Plus 1 Saal FREE 🎓 31 Dec Deadline! #shorts",
+      "cta_keyword": "ANYTHING",
+      "primary_url": "https://gemini.google/students",
+      "details": "Students (18+) ke liye Google AI Plus 1 saal ₹0: 2× limits, 400 GB storage, study tools. Redeem by 31 Dec 2026. Card required; renews at ₹399/month after 12 months unless cancelled. Official: https://",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-21_oracle-free-tier-halved",
+      "slug": "2026-11-21_oracle-free-tier-halved",
+      "title": "Oracle Free Server Aadha Ho Gaya! 24GB→12GB #shorts",
+      "cta_keyword": "ANYTHING",
+      "primary_url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+      "details": "Oracle Always Free Ampere A1: 1,500 OCPU-hrs + 9,000 GB-hrs/month = 2 OCPU / 12 GB for Always Free tenancies. Plus 2 AMD micro VMs and 200 GB block storage. Mind the idle reclaim rule. Source: https:/",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-21_yuva-ai-certificate",
+      "slug": "2026-11-21_yuva-ai-certificate",
+      "title": "Sarkari FREE AI Certificate 🇮🇳 Sirf 4.5 Ghante! #shorts",
+      "cta_keyword": "ANYTHING",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/yuva-ai-certificate.pdf",
+      "details": "YUVA AI for ALL by MeitY under the IndiaAI Mission. Free, self-paced (~4.5 hrs), 6 modules, certificate. Enroll on FutureSkills Prime / iGOT Karmayogi. Beware of paid fake links.",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-22_deepfake-heist-documentary",
+      "slug": "2026-11-22_deepfake-heist-documentary",
+      "title": "How One Fake Video Call Stole ₹210 Crore (The True Arup Deepfake Heist)",
+      "cta_keyword": "DEEPFAKE",
+      "primary_url": "https://cybercrime.gov.in",
+      "details": "In January 2024, a finance employee at global engineering firm Arup in Hong Kong joined a live multi-person executive video call with his UK CFO and senior colleagues — and authorized 15 transfers wor",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-22_deepfake-heist-reel",
+      "slug": "2026-11-22_deepfake-heist-reel",
+      "title": "How One Fake Zoom Call Stole ₹210 Crore (True AI Story) #shorts",
+      "cta_keyword": "DEEPFAKE",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/deepfake-heist-defense.pdf",
+      "details": "01 Set an offline 2-word family safe word | 02 Hang up & callback the saved number | 03 Report fraud at 1930 / cybercrime.gov.in",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-22_free-ai-website-blueprint",
+      "slug": "2026-11-22_free-ai-website-blueprint",
+      "title": "Free AI Se Live Website 5 Min Mein Kaise Banaye (₹0 Cost) #shorts",
+      "cta_keyword": "BUILD",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-website-kit.pdf",
+      "details": "Step 1: Get the Free Master Website Prompt & Deploy Checklist (Comment 'BUILD' on Instagram @neuralvortex_ai) | Step 2: Paste into free Gemini or Claude to generate a clean single-file mobile-ready site | Step 3: Drag & drop on Cloudflare Pages (free forever HTTPS link)",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-22_mirror-prompt-editorial",
+      "slug": "2026-11-22_mirror-prompt-editorial",
+      "title": "95% Log ChatGPT Galat Use Karte Hain (3-Step Fix) #shorts",
+      "cta_keyword": "AI",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/mirror-prompts-playbook.pdf",
+      "details": "01 Context Lock (Audience, Goal, Tone) | 02 Expert Filter (Ask for beginner mistakes first) | 03 Contrarian Flip (Ask AI to critique & rewrite its 1st draft)",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-22_upi-scam-shield-editorial",
+      "slug": "2026-11-22_upi-scam-shield-editorial",
+      "title": "Fake UPI Payment Screenshot Scam: 3-Second Fix #shorts",
+      "cta_keyword": "SCAM",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/upi-scam-shield.pdf",
+      "details": "01 Verify inside your own bank/UPI app + 12-digit UTR number | 02 Official NPCI/RBI rule: Never enter UPI PIN or scan QR to RECEIVE money | 03 If scammed, call 1930 immediately & report at cybercrime.gov.in",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-24_ai-voice-clone-scam-editorial",
+      "slug": "2026-11-24_ai-voice-clone-scam-editorial",
+      "title": "3 Seconds Audio = AI Voice Clone Scam (Family Fix) #shorts",
+      "cta_keyword": "SAFE",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/ai-voice-scam-shield.pdf",
+      "details": "01 Set a 2-word offline family safe word | 02 Hang up on urgent money calls and callback the saved number | 03 Avoid speaking long on silent unknown calls; report on sancharsaathi.gov.in (Chakshu) & 1930",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-25_free-student-stack-editorial",
+      "slug": "2026-11-25_free-student-stack-editorial",
+      "title": "₹1,00,000+ Free Tools With Just Your Student ID (2026) #shorts",
+      "cta_keyword": "FREE",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf",
+      "details": "01 GitHub Student Developer Pack (education.github.com/pack) | 02 Google AI Plus 1-Year Student Offer (gemini.google/students — set Month-11 reminder before auto-renew) | 03 YUVA AI for ALL Free Govt Certificate (MeitY / FutureSkills Prime)",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-26_whatsapp-sanchar-shield-editorial",
+      "slug": "2026-11-26_whatsapp-sanchar-shield-editorial",
+      "title": "3 Hidden Phone & SIM Security Locks (Turn ON Now) #shorts",
+      "cta_keyword": "HACK",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/phone-sim-shield-2026.pdf",
+      "details": "01 WhatsApp Privacy: Silence Unknown Callers + Protect IP Address in Calls | 02 Android Theft Protection: Theft Detection Lock + Offline Device Lock (Android 10+) | 03 Sanchar Saathi (sancharsaathi.gov.in): Check & disconnect unauthorized SIM cards in your name",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-29_free-ai-website-build",
+      "slug": "2026-11-29_free-ai-website-build",
+      "title": "Free AI Se Agency-Level Live Website 5 Min Mein (₹0 Forever) #shorts",
+      "cta_keyword": "BUILD",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-website-kit.pdf",
+      "details": "Watch a real agency-level portfolio website go from a single free Gemini/Claude prompt to a live HTTPS URL on Cloudflare Pages at ₹0 forever — zero coding, zero monthly hosting fees. Comment 'BUILD' o",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-29_free-n8n-ai-agent",
+      "slug": "2026-11-29_free-n8n-ai-agent",
+      "title": "Build a 24/7 Personal AI Agent in 10 Min (n8n + Free Gemini · ₹0) #shorts",
+      "cta_keyword": "AGENT",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-agent-kit.pdf",
+      "details": "Build a 24/7 personal AI agent that summarizes unread emails, logs expenses to Google Sheets, and sends daily Telegram briefings using open-source n8n and Google's free Gemini API key — ₹0 monthly Zap",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-29_notebooklm-podcast-notes",
+      "slug": "2026-11-29_notebooklm-podcast-notes",
+      "title": "2-Hr Lecture -> Hinglish AI Podcast & Mind-Map in 60s (FREE) #shorts",
+      "cta_keyword": "NOTES",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/notebooklm-study-kit.pdf",
+      "details": "Turn any 150-page PDF textbook or 2-hour YouTube lecture into an interactive Hinglish Audio Overview podcast, visual Mind-Map, and page-cited exam cheat sheet in 60 seconds using Google's 100% free No",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-29_student-pro-stack",
+      "slug": "2026-11-29_student-pro-stack",
+      "title": "College ID Se ₹1,00,000+ Pro AI & Dev Tools FREE Claim Karo #shorts",
+      "cta_keyword": "STUDENT",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf",
+      "details": "Unlock over ₹1,00,000 worth of official pro developer & AI tools for free using just your college email or physical student ID card via GitHub Student Developer Pack — including GitHub Copilot Pro, a ",
+      "channel": "network"
+    },
+    {
+      "key": "meta:2026-11-29_voicestudio-open-source",
+      "slug": "2026-11-29_voicestudio-open-source",
+      "title": "Free Open-Source ElevenLabs Alternative (646 Languages · ₹0) #shorts",
+      "cta_keyword": "VOICE",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/voicestudio-free-kit.pdf",
+      "details": "Stop paying monthly subscriptions for AI voiceovers. VoiceStudio (github.com/debpalash/VoiceStudio) runs locally on Windows, Mac, and Linux with 18 swappable TTS engines, 5–15s voice cloning, synced v",
+      "channel": "network"
+    },
+    {
+      "key": "meta:test_render",
+      "slug": "test_render",
+      "title": "5 FREE tools jo video editor ki chhutti kar denge #shorts",
+      "cta_keyword": "TOOLS",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/",
+      "details": "Hey! Ye rahe saare 5 tools ke links + setup guide: {link} 🚀 Follow karna mat bhoolna!",
+      "channel": "network"
+    },
+    {
+      "key": "meta:opus_agent_reel",
+      "slug": "opus_agent_reel",
+      "title": "Build a 24/7 Personal AI Agent in 10 Min (n8n + Free Gemini · ₹0) #shorts",
+      "cta_keyword": "AGENT",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-agent-kit.pdf",
+      "details": "Build a 24/7 personal AI agent that summarizes unread emails, logs expenses to Google Sheets, and sends daily Telegram briefings using open-source n8n and Google's free Gemini API key — ₹0 monthly Zap",
+      "channel": "network"
+    },
+    {
+      "key": "meta:opus_notebooklm_reel",
+      "slug": "opus_notebooklm_reel",
+      "title": "2-Hr Lecture -> Hinglish AI Podcast & Mind-Map in 60s (FREE) #shorts",
+      "cta_keyword": "NOTES",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/notebooklm-study-kit.pdf",
+      "details": "Turn any 150-page PDF textbook or 2-hour YouTube lecture into an interactive Hinglish Audio Overview podcast, visual Mind-Map, and page-cited exam cheat sheet in 60 seconds using Google's 100% free No",
+      "channel": "network"
+    },
+    {
+      "key": "meta:opus_student_reel",
+      "slug": "opus_student_reel",
+      "title": "College ID Se ₹1,00,000+ Pro AI & Dev Tools FREE Claim Karo #shorts",
+      "cta_keyword": "STUDENT",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/student-free-stack-2026.pdf",
+      "details": "Unlock over ₹1,00,000 worth of official pro developer & AI tools for free using just your college email or physical student ID card via GitHub Student Developer Pack — including GitHub Copilot Pro, a ",
+      "channel": "network"
+    },
+    {
+      "key": "meta:opus_voicestudio_reel",
+      "slug": "opus_voicestudio_reel",
+      "title": "Free Open-Source ElevenLabs Alternative (646 Languages · ₹0) #shorts",
+      "cta_keyword": "VOICE",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/voicestudio-free-kit.pdf",
+      "details": "Stop paying monthly subscriptions for AI voiceovers. VoiceStudio (github.com/debpalash/VoiceStudio) runs locally on Windows, Mac, and Linux with 18 swappable TTS engines, 5–15s voice cloning, synced v",
+      "channel": "network"
+    },
+    {
+      "key": "meta:opus_website_reel",
+      "slug": "opus_website_reel",
+      "title": "Free AI Se Agency-Level Live Website 5 Min Mein (₹0 Forever) #shorts",
+      "cta_keyword": "BUILD",
+      "primary_url": "https://neuralvortex-ai.github.io/vault/guides/free-ai-website-kit.pdf",
+      "details": "Watch a real agency-level portfolio website go from a single free Gemini/Claude prompt to a live HTTPS URL on Cloudflare Pages at ₹0 forever — zero coding, zero monthly hosting fees. Comment 'BUILD' o",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261122_carryislive_rvY2pK7ZI0w_303_carryminati-gta-hype",
+      "slug": "20261122_carryislive_rvY2pK7ZI0w_303_carryminati-gta-hype",
+      "title": "20261122_carryislive_rvY2pK7ZI0w_303_carryminati-gta-hype",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=rvY2pK7ZI0w",
+      "details": "CarryMinati (CarryisLive) goes wild playing GTA 6 for the very first time — wait till the climax reaction! GTA 6 mein Carry ka reaction 10/10 tha ya nahi? Comment mein apna verdict batao! ━━━━━━━━━━━━",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261122_carryislive_rvY2pK7ZI0w_303_chat-10-sec-ruk-gayi",
+      "slug": "20261122_carryislive_rvY2pK7ZI0w_303_chat-10-sec-ruk-gayi",
+      "title": "20261122_carryislive_rvY2pK7ZI0w_303_chat-10-sec-ruk-gayi",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=rvY2pK7ZI0w",
+      "details": "CarryMinati goes absolutely wild with excitement during his first-time playthrough of GTA 6, reacting to a pivotal in-game moment that left him speechless. Aapka kya reaction hota is moment pe? Commen",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261122_carryislive_rvY2pK7ZI0w_670_chat-10-sec-ruk-gayi",
+      "slug": "20261122_carryislive_rvY2pK7ZI0w_670_chat-10-sec-ruk-gayi",
+      "title": "20261122_carryislive_rvY2pK7ZI0w_670_chat-10-sec-ruk-gayi",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=rvY2pK7ZI0w",
+      "details": "Carry Minati's GTA 6 frustration escalates into an unhinged, hilarious rant that left his live audience speechless. Aapko kya laga, Carry ka reaction GTA 6 ke liye justified tha? Comment mein apna ver",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261123_carryislive_CNsD2wIlzwM_3263_carry-ke-gang-stats",
+      "slug": "20261123_carryislive_CNsD2wIlzwM_3263_carry-ke-gang-stats",
+      "title": "20261123_carryislive_CNsD2wIlzwM_3263_carry-ke-gang-stats",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=CNsD2wIlzwM",
+      "details": "CarryIsLive ke game mein yeh mysterious numbers kya secret code reveal kar rahe hain? Yeh numbers game ki kaun si strategy dikha rahe hain? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261123_jonathan_21E-aJKdp8o_4364_jonathan-ka-rage",
+      "slug": "20261123_jonathan_21E-aJKdp8o_4364_jonathan-ka-rage",
+      "title": "20261123_jonathan_21E-aJKdp8o_4364_jonathan-ka-rage",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=21E-aJKdp8o",
+      "details": "Jonathan Gaming shows an intense reaction during his BGMI livestream that gets the audience talking about his behavior. Jonathan ka yeh gussa ya reaction aapko kaisa laga? Kya aap bhi BGMI mein aise r",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261123_liveinsaan_QjbepgVChIA_3587_vice-city-hungama",
+      "slug": "20261123_liveinsaan_QjbepgVChIA_3587_vice-city-hungama",
+      "title": "20261123_liveinsaan_QjbepgVChIA_3587_vice-city-hungama",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=QjbepgVChIA",
+      "details": "Live Insaan GTA 6 trailer reaction mein kuch ajeeb bolte hue, jiske baad wo camera ki condition check karta hai. Live Insaan ne shuru mein kya bola tha, comments mein batao! Comment mein apna verdict ",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261123_liveinsaan_Rmnr5phNgGY_4148_sab-ek-peeche-pade",
+      "slug": "20261123_liveinsaan_Rmnr5phNgGY_4148_sab-ek-peeche-pade",
+      "title": "20261123_liveinsaan_Rmnr5phNgGY_4148_sab-ek-peeche-pade",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=Rmnr5phNgGY",
+      "details": "Live Insaan ka dramatic reaction during Among Us gameplay jab unhe lagta hai sab unhi ko target kar rahe hain. Among Us mein kya aapke saath bhi sab aise hi pad jaate hain? Batao apna experience! Comm",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261123_lolzzz_l3mCQQF_nJQ_4403_afghani-rotation-str",
+      "slug": "20261123_lolzzz_l3mCQQF_nJQ_4403_afghani-rotation-str",
+      "title": "20261123_lolzzz_l3mCQQF_nJQ_4403_afghani-rotation-str",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=l3mCQQF_nJQ",
+      "details": "LoLzZz Gaming apne squad ko ek unique 'Afghani rotation' strategy aur aggressive callouts ke saath T2 combat mein guide kar raha hai. Kya aap bhi competitive games mein aisi unique strategies use kart",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261123_lolzzz_UNZXyDuwWTU_4022_yeh-kya-bola",
+      "slug": "20261123_lolzzz_UNZXyDuwWTU_4022_yeh-kya-bola",
+      "title": "20261123_lolzzz_UNZXyDuwWTU_4022_yeh-kya-bola",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=UNZXyDuwWTU",
+      "details": "LoLzZz Gaming ke live stream pe ek aisa pal jahan streamer ke shabd garbad ho gaye aur viewers bhi confuse ho gaye. Aapko kya laga LoLzZz Gaming kya kehna chah rahe the? Comment mein apna verdict bata",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261123_mortal_awodyRnd6Eg_2447_bas-yahi-chahiye",
+      "slug": "20261123_mortal_awodyRnd6Eg_2447_bas-yahi-chahiye",
+      "title": "20261123_mortal_awodyRnd6Eg_2447_bas-yahi-chahiye",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=awodyRnd6Eg",
+      "details": "Mortal expresses intense desire for something in-game, repeatedly saying \"I want it,\" hinting at a crucial item or objective. Aapko gaming mein sabse zyada kya chahiye? Comments mein batao! Comment me",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261123_mortal_OSjNkqpT9Z0_1820_mortal-ka-chuk-chuk",
+      "slug": "20261123_mortal_OSjNkqpT9Z0_1820_mortal-ka-chuk-chuk",
+      "title": "20261123_mortal_OSjNkqpT9Z0_1820_mortal-ka-chuk-chuk",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=OSjNkqpT9Z0",
+      "details": "Mortal gets hilariously disoriented while playing GTA 6, repeating he's going to 'Chuk Chuk' and not feeling like he's in PUBG. Mortal ka yeh 'Chuk Chuk' moment aapko kaisa laga? Aapke saath bhi aisa ",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261123_payalgaming_5fm_YlabfEk_1766_payal-gaming-live-mo",
+      "slug": "20261123_payalgaming_5fm_YlabfEk_1766_payal-gaming-live-mo",
+      "title": "20261123_payalgaming_5fm_YlabfEk_1766_payal-gaming-live-mo",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=5fm_YlabfEk",
+      "details": "Payal Gaming ke live stream ka sabse crazy viral moment breakdown. Kya aapne ye live dekha tha? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Original Stream / Video Credit: Creator: P",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_carryislive_Ld-54VU53OU_3352_main-nahi-jaunga",
+      "slug": "20261125_carryislive_Ld-54VU53OU_3352_main-nahi-jaunga",
+      "title": "20261125_carryislive_Ld-54VU53OU_3352_main-nahi-jaunga",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=Ld-54VU53OU",
+      "details": "Carry's character defiantly refuses to leave, expressing frustration at not being able to do what he wants. Kabhi aap bhi Carry jaise stubborn hue ho? Batao comments mein! Comment mein apna verdict ba",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_carryislive_Ld-54VU53OU_6890_going-back-purana-py",
+      "slug": "20261125_carryislive_Ld-54VU53OU_6890_going-back-purana-py",
+      "title": "20261125_carryislive_Ld-54VU53OU_6890_going-back-purana-py",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=Ld-54VU53OU",
+      "details": "Top viral moment from CarryIsLive — GOING BACK TO MY PURANA PYAAR NO PROMOTIONS. Do you agree with this? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Original Stream / Video Credit: C",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_carryislive_Ld-54VU53OU_7322_carry-ka-niklo",
+      "slug": "20261125_carryislive_Ld-54VU53OU_7322_carry-ka-niklo",
+      "title": "20261125_carryislive_Ld-54VU53OU_7322_carry-ka-niklo",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=Ld-54VU53OU",
+      "details": "Carry apne dost Abhishek se poochkar kahin jaana chahte hain, jo unke \"purane pyaar\" se jud sakta hai. Aapko kya lagta hai, Carry kahan jaa rahe hain? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_carryislive_rvY2pK7ZI0w_303_carryminati-plays-gt",
+      "slug": "20261125_carryislive_rvY2pK7ZI0w_303_carryminati-plays-gt",
+      "title": "20261125_carryislive_rvY2pK7ZI0w_303_carryminati-plays-gt",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=rvY2pK7ZI0w",
+      "details": "Top viral moment from CarryIsLive — CARRYMINATI PLAYS GTA 6 FIRST TIME!. Do you agree with this? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Original Stream / Video Credit: Creator: ",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_jonathan_iOP5J681W6k_12217_kuch-samajh-aaya",
+      "slug": "20261125_jonathan_iOP5J681W6k_12217_kuch-samajh-aaya",
+      "title": "20261125_jonathan_iOP5J681W6k_12217_kuch-samajh-aaya",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=iOP5J681W6k",
+      "details": "Jonathan Gaming ke livestream par ek ajeeb audio glitch ne sabko confuse kar diya, samajh nahi aaya kya bola. Jonathan bhai ne kya bola? Aapko kuch samajh aaya? Comment mein apna verdict batao! ━━━━━━",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_jonathan_iOP5J681W6k_5595_jonathan-gaming-live",
+      "slug": "20261125_jonathan_iOP5J681W6k_5595_jonathan-gaming-live",
+      "title": "20261125_jonathan_iOP5J681W6k_5595_jonathan-gaming-live",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=iOP5J681W6k",
+      "details": "Jonathan Gaming ke live stream ka sabse crazy viral moment breakdown. Kya aapne ye live dekha tha? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Original Stream / Video Credit: Creator",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_liveinsaan_QjbepgVChIA_6562_gta-welcome-vice-cit",
+      "slug": "20261125_liveinsaan_QjbepgVChIA_6562_gta-welcome-vice-cit",
+      "title": "20261125_liveinsaan_QjbepgVChIA_6562_gta-welcome-vice-cit",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=QjbepgVChIA",
+      "details": "Top viral moment from Live Insaan — GTA 6 Welcome to Vice City Day 1. Do you agree with this? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Original Stream / Video Credit: Creator: Liv",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_liveinsaan_VxChUHDOOqg_12043_joie-cofone-kaun",
+      "slug": "20261125_liveinsaan_VxChUHDOOqg_12043_joie-cofone-kaun",
+      "title": "20261125_liveinsaan_VxChUHDOOqg_12043_joie-cofone-kaun",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=VxChUHDOOqg",
+      "details": "Live Insaan GTA 6 mein kuch ajeeb words bolte hue dikhe, jisse viewers confuse ho gaye. Tumhe kya lagta hai, Live Insaan ne actually kya bolne ki koshish ki? Comment mein apna verdict batao! ━━━━━━━━━",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_liveinsaan_VxChUHDOOqg_12698_gta-back-vice-city",
+      "slug": "20261125_liveinsaan_VxChUHDOOqg_12698_gta-back-vice-city",
+      "title": "20261125_liveinsaan_VxChUHDOOqg_12698_gta-back-vice-city",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=VxChUHDOOqg",
+      "details": "Top viral moment from Live Insaan — GTA 6 We Back in Vice City Live Day 2. Do you agree with this? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Original Stream / Video Credit: Creator",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_liveinsaan_VxChUHDOOqg_5516_khata-kaha-khulega",
+      "slug": "20261125_liveinsaan_VxChUHDOOqg_5516_khata-kaha-khulega",
+      "title": "20261125_liveinsaan_VxChUHDOOqg_5516_khata-kaha-khulega",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=VxChUHDOOqg",
+      "details": "Live Insaan gaming session mein account banane ki baat karta hai, aur use 'back' mein le jaane ki baat hoti hai. Aapko kya lagta hai, Live Insaan ka ye kaun sa naya account banega? Batayein comments m",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_lolzzz_UNZXyDuwWTU_13548_yeh-kya-bola",
+      "slug": "20261125_lolzzz_UNZXyDuwWTU_13548_yeh-kya-bola",
+      "title": "20261125_lolzzz_UNZXyDuwWTU_13548_yeh-kya-bola",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=UNZXyDuwWTU",
+      "details": "LoLzZz Gaming ke livestream par ek ajeeb moment, jahaan unki awwaz garbad ho gayi, par reaction dekhne layak tha. Aapko kya lagta hai LoLzZz Gaming ne is clip mein kya bola hoga? Comment mein apna ver",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_lolzzz_UNZXyDuwWTU_8785_80k-uc-bentley-kya-h",
+      "slug": "20261125_lolzzz_UNZXyDuwWTU_8785_80k-uc-bentley-kya-h",
+      "title": "20261125_lolzzz_UNZXyDuwWTU_8785_80k-uc-bentley-kya-h",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=UNZXyDuwWTU",
+      "details": "LoLzZz Gaming tries his luck opening an 80,000 UC Bentley car in-game, leading to a suspenseful and high-stakes moment. Aapko kya lagta hai, itne expensive in-game items par kitna kharch karna sahi ha",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_ludwig_9zTdvxXhgb4_3233_beating-gta-right-no",
+      "slug": "20261125_ludwig_9zTdvxXhgb4_3233_beating-gta-right-no",
+      "title": "20261125_ludwig_9zTdvxXhgb4_3233_beating-gta-right-no",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=9zTdvxXhgb4",
+      "details": "Top viral moment from Ludwig — BEATING GTA VI RIGHT NOW BEST ENDING !RedBull !ATT !Alienware GameChanger. Do you agree with this? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Original",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_mortal_awodyRnd6Eg_3185_pubg-baklol-squad-al",
+      "slug": "20261125_mortal_awodyRnd6Eg_3185_pubg-baklol-squad-al",
+      "title": "20261125_mortal_awodyRnd6Eg_3185_pubg-baklol-squad-al",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=awodyRnd6Eg",
+      "details": "Top viral moment from Mortal — PUBG PC WITH BAKLOL SQUAD also live on kick. Do you agree with this? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Original Stream / Video Credit: Creato",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_mortal_xOrfLHucg4I_3999_mortal-gta-6-khulasa",
+      "slug": "20261125_mortal_xOrfLHucg4I_3999_mortal-gta-6-khulasa",
+      "title": "20261125_mortal_xOrfLHucg4I_3999_mortal-gta-6-khulasa",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=xOrfLHucg4I",
+      "details": "Popular gamer Mortal shows an intense reaction while exploring something intriguing on the new GTA 6 Leonida map during his livestream. Aapko kya lagta hai Mortal GTA 6 ke kis moment pe itna excited h",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_mortal_xOrfLHucg4I_4163_exploring-only-leoni",
+      "slug": "20261125_mortal_xOrfLHucg4I_4163_exploring-only-leoni",
+      "title": "20261125_mortal_xOrfLHucg4I_4163_exploring-only-leoni",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=xOrfLHucg4I",
+      "details": "Top viral moment from Mortal — EXPLORING ONLY IN LEONIDA GTA 6. Do you agree with this? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Original Stream / Video Credit: Creator: Mortal (@",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_mortal_xOrfLHucg4I_8733_mortal-ki-mystery",
+      "slug": "20261125_mortal_xOrfLHucg4I_8733_mortal-ki-mystery",
+      "title": "20261125_mortal_xOrfLHucg4I_8733_mortal-ki-mystery",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=xOrfLHucg4I",
+      "details": "Mortal ka GTA 6 reaction itna wild tha ki A.I. bhi samajh nahi paya, par hype clear hai! Aapko kya lagta hai Mortal iss moment pe kya kehna chah rahe the? Comment mein apna verdict batao! ━━━━━━━━━━━━",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_payalgaming_5fm_YlabfEk_1766_birthday-stream-gami",
+      "slug": "20261125_payalgaming_5fm_YlabfEk_1766_birthday-stream-gami",
+      "title": "20261125_payalgaming_5fm_YlabfEk_1766_birthday-stream-gami",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=5fm_YlabfEk",
+      "details": "Top viral moment from Payal Gaming — BIRTHDAY STREAM FROM GAMING HOUSE. Do you agree with this? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Original Stream / Video Credit: Creator: P",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_payalgaming_62XGgTpst94_30578_gta-payal-gaming-ps5",
+      "slug": "20261125_payalgaming_62XGgTpst94_30578_gta-payal-gaming-ps5",
+      "title": "20261125_payalgaming_62XGgTpst94_30578_gta-payal-gaming-ps5",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=62XGgTpst94",
+      "details": "Top viral moment from Payal Gaming — GTA 6 LIVE W PAYAL GAMING PS5 GIVEAWAY. Do you agree with this? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Original Stream / Video Credit: Creat",
+      "channel": "network"
+    },
+    {
+      "key": "meta:20261125_rajshamani_8C32XBcvfh8_1058_what-its-really-like",
+      "slug": "20261125_rajshamani_8C32XBcvfh8_1058_what-its-really-like",
+      "title": "20261125_rajshamani_8C32XBcvfh8_1058_what-its-really-like",
+      "cta_keyword": "MEIN",
+      "primary_url": "https://www.youtube.com/watch?v=8C32XBcvfh8",
+      "details": "Top viral moment from Raj Shamani — What Its Really Like Inside The Worlds Deadliest Gangs Mariana van Zeller. Do you agree with this? Comment mein apna verdict batao! ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ori",
+      "channel": "network"
+    }
+  ]
+}

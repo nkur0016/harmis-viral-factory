@@ -1,0 +1,60 @@
+name: DarkPsych 2D Dual-Language Daily Factory (Hindi + English)
+
+on:
+  schedule:
+    # Daily 13:00 UTC (18:30 IST / 08:00 EST — peak dual-region drop window)
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: "Target language (both, hi, en)"
+        required: false
+        default: "both"
+      publish:
+        description: "Publish directly to YouTube channels"
+        required: false
+        default: "true"
+
+jobs:
+  produce-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python 3.11 & Node 20
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install system deps & packages
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          pip install -r requirements.txt || pip install edge-tts playwright requests google-api-python-client google-auth-oauthlib python-dotenv
+          playwright install chromium
+          cd studio && npm ci
+
+      - name: Restore isolated Hindi & English YouTube OAuth tokens
+        env:
+          YT_TOKEN_DARKPSYCH_HI: ${{ secrets.YT_TOKEN_DARKPSYCH_HI }}
+          YT_TOKEN_DARKPSYCH_EN: ${{ secrets.YT_TOKEN_DARKPSYCH_EN }}
+        run: |
+          mkdir -p secrets
+          if [ -n "$YT_TOKEN_DARKPSYCH_HI" ]; then printf '%s' "$YT_TOKEN_DARKPSYCH_HI" > secrets/yt_darkpsych_hi.json; fi
+          if [ -n "$YT_TOKEN_DARKPSYCH_EN" ]; then printf '%s' "$YT_TOKEN_DARKPSYCH_EN" > secrets/yt_darkpsych_en.json; fi
+
+      - name: Keep-alive OAuth refresh + Produce & Publish daily episode
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python -u -m harmis.paint_history.dark_psych_publisher refresh
+          PUB_FLAG=""
+          if [ "${{ github.event.inputs.publish || 'true' }}" = "true" ]; then PUB_FLAG="--publish"; fi
+          python -u -m harmis.paint_history.dark_psych_factory --lang "${{ github.event.inputs.lang || 'both' }}" $PUB_FLAG

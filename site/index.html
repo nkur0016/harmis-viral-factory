@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuralVortex AI &amp; AI Systems Lab | Free Verified Guides Vault</title>
+<meta name="description" content="Free verified AI tools, developer blueprints, PDF checklists, and student perks from our videos.">
+<link rel="icon" href="profile.jpg">
+<style>
+  :root{--bg:#070a1c;--card:#11163a;--acc:#ffd60a;--cy:#22d3ee;--em:#10b981;--txt:#eef2ff;--mut:#94a3b8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#1e1b4b,var(--bg));color:var(--txt);min-height:100vh}
+  .wrap{max-width:600px;margin:auto;padding:28px 18px 64px}
+  header{text-align:center}
+  header img{width:92px;height:92px;border-radius:50%;border:3px solid var(--em);box-shadow:0 0 28px #10b98155}
+  h1{margin:12px 0 4px;font-size:24px;letter-spacing:.3px}
+  .sub{color:var(--mut);margin:0 0 16px;font-size:14px}
+  .social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  .social a{padding:9px 16px;border-radius:999px;background:var(--card);color:var(--txt);text-decoration:none;border:1px solid #2b3270;font-weight:700;font-size:13px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+  .chip{padding:6px 12px;border-radius:999px;background:#0f172a;border:1px solid #334155;color:#cbd5e1;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.6px}
+  .chip.active{background:var(--em);border-color:var(--em);color:#04120c}
+  input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2b3270;background:#0c1030;color:var(--txt);margin-bottom:16px;font-size:15px}
+  .drop{background:var(--card);border:1px solid #2b3270;border-radius:18px;padding:16px 16px 14px;margin-bottom:14px;scroll-margin-top:16px}
+  .drop:target,.drop.hit{border-color:var(--acc);box-shadow:0 0 0 3px #ffd60a44}
+  .drop h2{font-size:18px;margin:8px 0 6px}
+  .tag{display:inline-block;font-size:11px;font-weight:800;color:#04120c;background:var(--acc);border-radius:6px;padding:3px 8px;margin-right:6px;letter-spacing:.4px}
+  .tag.kw{background:var(--em);color:#fff}
+  .tag.cat{background:var(--cy)}
+  .drop p{color:var(--mut);margin:6px 0;font-size:14px}
+  ol{margin:8px 0 10px 18px;padding:0;color:var(--txt);font-size:14px}
+  li{margin:4px 0}
+  .btn{display:block;text-align:center;background:linear-gradient(90deg,var(--acc),#ff9f0a);color:#111;font-weight:800;padding:12px;border-radius:12px;text-decoration:none;margin-top:10px}
+  .note{font-size:12px;color:var(--mut);margin-top:8px}
+  footer{text-align:center;color:var(--mut);font-size:12px;margin-top:30px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="profile.jpg" alt="NeuralVortex AI">
+    <h1>Free Verified Guides Vault</h1>
+    <p class="sub">Every 4-page PDF blueprint, official AI tool link &amp; checklist from our channels.</p>
+    <div class="social">
+      <a href="https://www.instagram.com/neuralvortex_ai/" target="_blank" rel="noopener">Instagram @neuralvortex_ai</a>
+      <a id="yt" href="https://www.youtube.com/@neuralvortex_ai" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </header>
+  <div class="chips" id="chips"></div>
+  <input id="q" placeholder="Search keyword or tool… (e.g. GOOGLE, BUILD, STACK, CLOUD, NOTES)">
+  <div id="list"></div>
+  <footer>All linked tools are official provider pages. Free tiers can change anytime.<br>Daily verified blueprints — zero spam.</footer>
+</div>
+<script>
+const esc=s=>String(s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+fetch('drops.json?'+Date.now()).then(r=>r.json()).then(data=>{
+  if(data.youtube) document.getElementById('yt').href=data.youtube;
+  const list=document.getElementById('list');
+  const chips=document.getElementById('chips');
+  const qInput=document.getElementById('q');
+  const urlKw=(new URLSearchParams(location.search).get('kw')||'').trim().toUpperCase();
+  const kws=['ALL',...Array.from(new Set(data.drops.map(d=>(d.keyword||'').toUpperCase()).filter(Boolean)))].slice(0,12);
+  let activeKw=urlKw&&kws.includes(urlKw)?urlKw:'ALL';
+
+  const drawChips=()=>{
+    chips.innerHTML='';
+    kws.forEach(k=>{
+      const b=document.createElement('button');
+      b.className='chip'+(k===activeKw?' active':'');
+      b.textContent=k==='ALL'?'All Guides':'#'+k;
+      b.onclick=()=>{activeKw=k;drawChips();render();};
+      chips.appendChild(b);
+    });
+  };
+
+  const render=()=>{
+    const q=qInput.value.toLowerCase().trim();
+    list.innerHTML='';
+    data.drops.filter(d=>{
+      const kwOk=activeKw==='ALL'||String(d.keyword||'').toUpperCase()===activeKw;
+      const qOk=!q||JSON.stringify(d).toLowerCase().includes(q);
+      return kwOk&&qOk;
+    }).forEach(d=>{
+      const el=document.createElement('section');
+      el.className='drop'+(urlKw&&String(d.keyword||'').toUpperCase()===urlKw?' hit':'');
+      el.id=d.id||'';
+      el.innerHTML=`
+        <span class="tag">${esc(d.date)}</span>
+        ${d.keyword?`<span class="tag kw">DM: ${esc(d.keyword)}</span>`:''}
+        <span class="tag cat">${esc(d.category||'Free Guide')}</span>
+        <h2>${esc(d.title)}</h2>
+        <p>${esc(d.summary)}</p>
+        ${d.steps?'<ol>'+d.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>':''}
+        <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.cta||'Open Free Guide (PDF) →')}</a>
+        ${d.note?`<div class="note">${esc(d.note)}</div>`:''}`;
+      list.appendChild(el);
+    });
+    if(location.hash){const t=document.querySelector(location.hash); if(t) t.scrollIntoView();}
+  };
+  drawChips();
+  render();
+  qInput.addEventListener('input',render);
+});
+</script>
+</body>
+</html>

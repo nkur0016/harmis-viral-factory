@@ -1,0 +1,36 @@
+# secrets — NEVER commit
+.env
+.env.*
+secrets/
+*.token
+*.pem
+*.key
+*.sqlite
+*.sqlite-*
+
+# heavy / generated media & local caches
+output/
+temp_assets/
+.venv_tts/
+models/
+logs/
+production_log.db
+studio/node_modules/
+studio/out/
+studio/public/20*/
+studio/public/audio/
+studio/public/opus_*/
+studio/public/*.wav
+studio/public/*.mp4
+brand/music/*.wav
+cloud-hub/node_modules/
+cloud-hub/.wrangler/
+cloud-hub/.cf/
+ig-bot/node_modules/
+ig-bot/.wrangler/
+tools/gh/
+tools/node22/
+tools/plugins/
+tools/youtube-agent-skill/
+__pycache__/
+*.pyc

@@ -1,0 +1,74 @@
+{
+  "id": "harmisProbeYt001",
+  "name": "Harmis Probe YouTube Channel",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "probe-trigger-1",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [180, 240]
+    },
+    {
+      "parameters": {
+        "resource": "channel",
+        "operation": "getAll",
+        "part": ["id", "snippet", "statistics"],
+        "returnAll": false,
+        "limit": 5,
+        "filters": {},
+        "options": {}
+      },
+      "id": "probe-yt-2",
+      "name": "Get My Channel",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [440, 240],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "5RsrbTlJAoo85A6B",
+          "name": "YouTube account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst rows = items.map(i => i.json);\nfs.writeFileSync('C:/GAMES/project harmis/output/network/n8n_youtube_channel.json', JSON.stringify(rows, null, 2), 'utf8');\nreturn items;"
+      },
+      "id": "probe-save-3",
+      "name": "Save Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 240]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Get My Channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get My Channel": {
+      "main": [
+        [
+          {
+            "node": "Save Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

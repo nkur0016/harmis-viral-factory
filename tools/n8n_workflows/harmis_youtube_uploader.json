@@ -1,0 +1,314 @@
+{
+  "id": "harmisUploadYt01",
+  "name": "Harmis YouTube Batch Uploader",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "harmis-yt-trigger-1",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        160,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "C:/GAMES/project harmis/output/network/n8n_upload_queue.json",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      },
+      "id": "harmis-yt-load-queue-2",
+      "name": "Load Upload Queue",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        380,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "binaryPropertyName": "data",
+        "destinationKey": "queue",
+        "options": {
+          "encoding": "utf8",
+          "stripBOM": true
+        }
+      },
+      "id": "harmis-yt-extract-json-3",
+      "name": "Extract Queue JSON",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        600,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const raw = $input.first().json.queue;\nconst rows = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.items) ? raw.items : []);\nreturn rows.map((row) => ({ json: row }));"
+      },
+      "id": "harmis-yt-split-items-4",
+      "name": "Split Queue Items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "={{ $json.filePath }}",
+        "options": {
+          "dataPropertyName": "data",
+          "mimeType": "video/mp4"
+        }
+      },
+      "id": "harmis-yt-read-mp4-5",
+      "name": "Read Video MP4",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $('Split Queue Items').item.json.title }}",
+        "regionCode": "={{ $('Split Queue Items').item.json.regionCode }}",
+        "categoryId": "={{ $('Split Queue Items').item.json.categoryId }}",
+        "binaryProperty": "data",
+        "options": {
+          "description": "={{ $('Split Queue Items').item.json.description }}",
+          "tags": "={{ $('Split Queue Items').item.json.tagsCsv }}",
+          "defaultLanguage": "={{ $('Split Queue Items').item.json.defaultLanguage }}",
+          "privacyStatus": "={{ $('Split Queue Items').item.json.privacyStatus }}",
+          "selfDeclaredMadeForKids": false
+        }
+      },
+      "id": "harmis-yt-upload-6",
+      "name": "YouTube Upload",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        300
+      ],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "5RsrbTlJAoo85A6B",
+          "name": "YouTube account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const queueItems = $('Split Queue Items').all();\nconst uploadResults = $input.all();\nconst nowIso = new Date().toISOString();\nconst out = [];\nfor (let i = 0; i < uploadResults.length; i++) {\n  const res = uploadResults[i].json || {};\n  const meta = (queueItems[i] && queueItems[i].json) ? queueItems[i].json : {};\n  const youtubeId = res.id || (res.body && res.body.id) || '';\n  const watchUrl = youtubeId ? ('https://www.youtube.com/watch?v=' + youtubeId) : '';\n  const shortsUrl = (youtubeId && meta.isShort) ? ('https://www.youtube.com/shorts/' + youtubeId) : watchUrl;\n  out.push({\n    json: {\n      alias: meta.alias || '',\n      kind: meta.kind || '',\n      channelId: meta.channelId || '',\n      title: meta.title || '',\n      privacyStatus: meta.privacyStatus || '',\n      publishAt: meta.publishAt || null,\n      videoPath: meta.filePath || '',\n      receiptPath: meta.receiptPath || '',\n      uploadId: res.uploadId || '',\n      youtubeId,\n      youtubeUrl: shortsUrl || watchUrl,\n      watchUrl,\n      uploadedAt: nowIso,\n      rawResponse: res,\n    },\n  });\n}\nreturn out;"
+      },
+      "id": "harmis-yt-format-receipts-7",
+      "name": "Format Receipts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "mode": "each",
+        "binaryPropertyName": "data",
+        "options": {
+          "format": true,
+          "encoding": "utf8",
+          "fileName": "upload_receipt.json"
+        }
+      },
+      "id": "harmis-yt-to-receipt-json-8",
+      "name": "To Receipt JSON",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ $('Format Receipts').item.json.receiptPath }}",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "id": "harmis-yt-write-receipt-9",
+      "name": "Write Folder Receipt",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        2000,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "mode": "once",
+        "binaryPropertyName": "data",
+        "options": {
+          "format": true,
+          "encoding": "utf8",
+          "fileName": "n8n_upload_results.json"
+        }
+      },
+      "id": "harmis-yt-to-batch-json-10",
+      "name": "To Batch Summary",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "C:/GAMES/project harmis/output/network/n8n_upload_results.json",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "id": "harmis-yt-write-batch-11",
+      "name": "Write Batch Summary",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        2000,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Load Upload Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Upload Queue": {
+      "main": [
+        [
+          {
+            "node": "Extract Queue JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Queue JSON": {
+      "main": [
+        [
+          {
+            "node": "Split Queue Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Queue Items": {
+      "main": [
+        [
+          {
+            "node": "Read Video MP4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Video MP4": {
+      "main": [
+        [
+          {
+            "node": "YouTube Upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube Upload": {
+      "main": [
+        [
+          {
+            "node": "Format Receipts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Receipts": {
+      "main": [
+        [
+          {
+            "node": "To Receipt JSON",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "To Batch Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To Receipt JSON": {
+      "main": [
+        [
+          {
+            "node": "Write Folder Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To Batch Summary": {
+      "main": [
+        [
+          {
+            "node": "Write Batch Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

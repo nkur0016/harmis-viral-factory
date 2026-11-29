@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n + Free Gemini AI — 24/7 Personal Agent Canvas</title>
+<style>
+  :root { --bg:#0B1018; --card:#131B26; --ink:#F8FAFC; --muted:#94A3B8; --teal:#10B981; --gold:#F5B800; --orange:#FF6D5A; --blue:#38BDF8; --line:rgba(255,255,255,0.10); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:radial-gradient(circle at 20% 15%, #132234 0%, #0B1018 65%); color:var(--ink); font-family:system-ui,-apple-system,'Segoe UI',sans-serif; min-height:100vh; }
+  .wrap { max-width:1200px; margin:0 auto; padding:26px 30px 44px; }
+  .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:21px; }
+  .dot { width:34px; height:34px; border-radius:10px; background:var(--orange); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; }
+  .live { padding:8px 16px; border-radius:99px; background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.4); color:#34D399; font-weight:800; font-size:13px; }
+  .canvas { margin-top:24px; border-radius:24px; border:1px solid var(--line); background:radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px) 0 0 / 26px 26px, #0F1520; padding:34px 28px; }
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; align-items:center; }
+  .node { background:var(--card); border:1.5px solid var(--line); border-radius:20px; padding:20px; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.45); }
+  .node.hero { border-color:var(--gold); box-shadow:0 0 0 3px rgba(245,184,0,0.18), 0 24px 60px rgba(0,0,0,0.55); }
+  .tag { display:inline-block; padding:4px 10px; border-radius:99px; font-size:11px; font-weight:800; letter-spacing:1px; margin-bottom:12px; }
+  .t-o { background:rgba(255,109,90,0.18); color:#FF8E7F; }
+  .t-g { background:rgba(245,184,0,0.18); color:var(--gold); }
+  .t-b { background:rgba(56,189,248,0.18); color:var(--blue); }
+  .t-t { background:rgba(16,185,129,0.18); color:#34D399; }
+  .node h3 { font-size:19px; font-weight:800; letter-spacing:-0.4px; }
+  .node p { font-size:13px; color:var(--muted); margin-top:6px; line-height:1.45; }
+  .ok { margin-top:12px; font-family:monospace; font-size:12px; color:#34D399; font-weight:700; }
+  .subrow { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:22px; }
+  .sub { background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:16px; padding:16px 18px; display:flex; justify-content:space-between; align-items:center; }
+  .sub b { font-size:15px; display:block; }
+  .sub span { font-size:12px; color:var(--muted); }
+  .chip { padding:6px 12px; border-radius:99px; background:#073B33; color:var(--gold); font-weight:800; font-size:12px; }
+  .log { margin-top:20px; background:#090D14; border:1px solid var(--line); border-radius:16px; padding:16px 20px; font-family:monospace; font-size:13px; color:#CBD5E1; line-height:1.7; }
+  .log em { color:#34D399; font-style:normal; font-weight:700; }
+  @media (max-width: 640px) {
+    .wrap { padding:50px 16px 36px; }
+    .flow, .subrow { grid-template-columns:1fr; gap:12px; }
+    .brand { font-size:17px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="dot">n8n</div> Personal 24/7 AI Agent · Local &amp; Cloud</div>
+    <div class="live">● ACTIVE · ₹0 / MONTH FOREVER</div>
+  </div>
+  <div class="canvas">
+    <div class="flow">
+      <div class="node">
+        <span class="tag t-o">01 · TRIGGER</span>
+        <h3>Schedule / Webhook</h3>
+        <p>Runs every morning at 8:00 AM IST or on every new Telegram / Gmail event.</p>
+        <div class="ok">✓ Triggered 08:00:01</div>
+      </div>
+      <div class="node hero">
+        <span class="tag t-g">02 · FREE AI BRAIN</span>
+        <h3>Gemini 2.5 Flash Agent</h3>
+        <p>Reads unread emails, extracts tasks, checks calendar &amp; drafts clean Hinglish replies.</p>
+        <div class="ok">✓ 0.9s · ₹0 Free API</div>
+      </div>
+      <div class="node">
+        <span class="tag t-b">03 · MEMORY + TOOLS</span>
+        <h3>Gmail + Sheets CRM</h3>
+        <p>Logs expenses, client leads &amp; follow-ups automatically into structured rows.</p>
+        <div class="ok">✓ 4 rows synced</div>
+      </div>
+      <div class="node">
+        <span class="tag t-t">04 · INSTANT ACTION</span>
+        <h3>Telegram Briefing</h3>
+        <p>Delivers a crisp 5-bullet morning summary + 1-tap approval buttons to your phone.</p>
+        <div class="ok">✓ Sent to @you</div>
+      </div>
+    </div>
+    <div class="subrow">
+      <div class="sub"><div><b>Monthly Zapier Cost Saved</b><span>Zero per-task limits</span></div><span class="chip">₹2,500 -> ₹0</span></div>
+      <div class="sub"><div><b>Open-Source Integrations</b><span>Gmail, Sheets, Telegram, Slack</span></div><span class="chip">400+ NODES</span></div>
+      <div class="sub"><div><b>Runs When Laptop Is OFF</b><span>Cloudflare / GitHub Cron</span></div><span class="chip">24/7 AUTO</span></div>
+    </div>
+    <div class="log">
+      [08:00:02] <em>EXECUTION #142 SUCCESS</em> — 11 unread emails summarized -> 2 urgent client leads logged to Sheets -> Digest delivered on Telegram (Cost: ₹0.00)
+    </div>
+  </div>
+</div>
+</body>
+</html>

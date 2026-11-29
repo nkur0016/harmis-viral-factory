@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0b0f19;
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+  }
+  #bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+  }
+  #scene-layer {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 135px 68px 420px 68px;
+    justify-content: space-between;
+  }
+  .headline-wrap {
+    width: 100%;
+    text-align: center;
+    z-index: 4;
+  }
+  .headline {
+    font-family: 'Impact', 'Arial Black', 'Segoe UI', sans-serif;
+    font-size: 86px;
+    line-height: 1.02;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    word-wrap: break-word;
+  }
+  .headline .accent-hl {
+    display: inline-block;
+    padding: 4px 18px;
+    border-radius: 10px;
+    margin: 2px 4px;
+  }
+  .subline {
+    margin-top: 22px;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.25;
+    opacity: 0.88;
+  }
+  .hero-stage {
+    width: 100%;
+    height: 820px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+  }
+  /* Caption safe zone: sits cleanly above YouTube Shorts / Instagram Reels bottom UI */
+  #caption-bar {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 290px;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .cap-pill {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 18px;
+    font-family: 'Arial Black', 'Segoe UI', sans-serif;
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: 0.5px;
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+  }
+  .cap-word { display: inline-block; margin: 0 6px; }
+  /* Hero Widgets */
+  .card-panel {
+    width: 900px;
+    border-radius: 28px;
+    padding: 48px 46px;
+    position: relative;
+  }
+  .big-stat-num {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 190px;
+    line-height: 0.94;
+    letter-spacing: -2px;
+    text-align: center;
+  }
+  .big-stat-label {
+    margin-top: 18px;
+    font-size: 40px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+  .vs-grid {
+    width: 920px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .vs-box {
+    border-radius: 26px;
+    padding: 44px 32px;
+    text-align: center;
+  }
+  .vs-tag {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  .vs-val {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 86px;
+    line-height: 1.02;
+    margin-bottom: 18px;
+  }
+  .vs-desc {
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.28;
+  }
+  .steps-list {
+    width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .step-row {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 30px 34px;
+    border-radius: 24px;
+  }
+  .step-num {
+    flex: 0 0 84px;
+    height: 84px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 46px;
+  }
+  .step-text {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .step-sub {
+    margin-top: 6px;
+    font-size: 27px;
+    font-weight: 600;
+    opacity: 0.78;
+  }
+  /* 2.5D Browser PageCam (video-shotcraft) */
+  .browser-frame {
+    width: 910px;
+    border-radius: 24px;
+    overflow: hidden;
+    transform-origin: center center;
+    box-shadow: 0 38px 80px rgba(0, 0, 0, 0.52);
+  }
+  .browser-top {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 12px;
+  }
+  .b-dot { width: 16px; height: 16px; border-radius: 50%; }
+  .b-url {
+    margin-left: 14px;
+    flex: 1;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    font-size: 22px;
+    font-family: 'Consolas', monospace;
+    font-weight: 700;
+  }
+  .browser-body {
+    height: 540px;
+    position: relative;
+    overflow: hidden;
+  }
+  .browser-body img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* Archival Polaroid (cinematic-film) */
+  .polaroid {
+    width: 740px;
+    background: #F2E9D8;
+    padding: 24px 24px 86px 24px;
+    border-radius: 6px;
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.58);
+    position: relative;
+  }
+  .polaroid img {
+    width: 100%;
+    height: 540px;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.08);
+  }
+  .polaroid-pin {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  }
+  .polaroid-stamp {
+    position: absolute;
+    bottom: 24px;
+    right: 28px;
+    border: 6px solid #c82820;
+    color: #c82820;
+    padding: 8px 24px;
+    border-radius: 8px;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 40px;
+    letter-spacing: 3px;
+    transform: rotate(-7deg);
+    background: rgba(255, 255, 255, 0.88);
+  }
+  .polaroid-cap {
+    position: absolute;
+    bottom: 24px;
+    left: 28px;
+    color: #1c1917;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 32px;
+    font-weight: 700;
+  }
+  /* 3D Canvas Hero (3dviz-pro-max) */
+  #hero-3d-canvas {
+    width: 860px;
+    height: 680px;
+    border-radius: 28px;
+    display: block;
+  }
+  /* Auto-DM Comment Box (viral-reel-factory) */
+  .dm-card {
+    width: 880px;
+    border-radius: 30px;
+    padding: 52px 48px;
+    text-align: center;
+  }
+  .dm-input-row {
+    margin-top: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    border-radius: 22px;
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+  .dm-btn {
+    padding: 16px 34px;
+    border-radius: 16px;
+    font-size: 34px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .bar-chart {
+    width: 880px;
+    height: 540px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 28px;
+    padding: 40px 36px 20px 36px;
+    border-radius: 28px;
+  }
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .bar-val {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 44px;
+    margin-bottom: 14px;
+  }
+  .bar-fill {
+    width: 100%;
+    max-width: 155px;
+    border-radius: 18px 18px 8px 8px;
+  }
+  .bar-lbl {
+    margin-top: 16px;
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg-canvas" width="1080" height="1920"></canvas>
+  <div id="scene-layer">
+    <div class="headline-wrap" id="headline-wrap"></div>
+    <div class="hero-stage" id="hero-stage"></div>
+  </div>
+  <div id="caption-bar"></div>
+</div>
+<script>
+// Deterministic Motionmaxxing + 3Dviz + Shotcraft + Cinematic + Keynote 9:16 Runtime
+let SPEC = null;
+let LAST_BEAT = -1;
+
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function easeOutCubic(x) { const t = clamp(x, 0, 1); return 1 - Math.pow(1 - t, 3); }
+function easeOutQuart(x) { const t = clamp(x, 0, 1); return 1 - Math.pow(1 - t, 4); }
+function easeInOutQuad(x) { const t = clamp(x, 0, 1); return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2; }
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function isHexLight(hex) {
+  const h = String(hex || '#000000').replace('#', '');
+  if (h.length !== 6) return false;
+  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 155;
+}
+
+function resolveThemeColors(p, style, isLight) {
+  if (isLight) {
+    const bg = isHexLight(p.bg) ? p.bg : (style === 'paper_3d' ? '#F4EFE4' : (style === 'motionmaxxing_biz' ? '#FFFDF7' : '#FAFBFD'));
+    return { bg, surface: '#FFFFFF', ink: '#0F172A', muted: '#475569' };
+  }
+  const bg = !isHexLight(p.bg) ? p.bg : '#0B1120';
+  const surface = !isHexLight(p.surface) ? p.surface : '#151E32';
+  return { bg, surface, ink: '#F8FAFC', muted: '#CBD5E1' };
+}
+
+function drawWorldBackground(t, beatIdx) {
+  const cvs = document.getElementById('bg-canvas');
+  const ctx = cvs.getContext('2d');
+  const p = SPEC.palette;
+  const style = SPEC.short_style;
+  const beat = SPEC.beats[beatIdx] || SPEC.beats[0];
+  const isLight = (beat.canvas === 'light') || (style === 'blueprint_keynote' && beat.canvas !== 'dark')
+                  || (style === 'paper_3d' && beat.canvas !== 'dark')
+                  || (style === 'motionmaxxing_biz' && beat.canvas !== 'dark');
+  const th = resolveThemeColors(p, style, isLight);
+
+  ctx.fillStyle = th.bg;
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  // Living ambient light drift (no dead frame!)
+  const driftX = 540 + Math.sin(t * 0.65) * 140;
+  const driftY = 640 + Math.cos(t * 0.5) * 120;
+  const rad = ctx.createRadialGradient(driftX, driftY, 40, driftX, driftY, 820);
+  if (isLight) {
+    rad.addColorStop(0, p.accent + '22');
+    rad.addColorStop(0.55, p.highlight + '12');
+    rad.addColorStop(1, 'rgba(255,255,255,0)');
+  } else {
+    rad.addColorStop(0, p.accent + '36');
+    rad.addColorStop(0.5, p.highlight + '14');
+    rad.addColorStop(1, 'rgba(0,0,0,0)');
+  }
+  ctx.fillStyle = rad;
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  // World-specific surface texture (grid, stars, cork dots, paper fibers)
+  if (style === 'blueprint_3d' || style === 'vigyan_3d' || beat.canvas === 'grid') {
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.06)' : 'rgba(56,189,248,0.10)';
+    ctx.lineWidth = 1.5;
+    const step = 64;
+    const off = (t * 14) % step;
+    for (let x = -step; x < 1140; x += step) {
+      ctx.beginPath(); ctx.moveTo(x + off, 0); ctx.lineTo(x + off, 1920); ctx.stroke();
+    }
+    for (let y = -step; y < 1980; y += step) {
+      ctx.beginPath(); ctx.moveTo(0, y + off); ctx.lineTo(1080, y + off); ctx.stroke();
+    }
+  } else if (style === 'cosmos_3d') {
+    ctx.fillStyle = 'rgba(241,245,249,0.55)';
+    for (let i = 0; i < 65; i++) {
+      const sx = ((i * 197.3 + t * (6 + (i % 5) * 3)) % 1080);
+      const sy = ((i * 353.7) % 1920);
+      const r = 1.2 + (i % 3) * 1.1;
+      ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (style === 'evidence_board' || style === 'archival_slate') {
+    // Subtle archival red/gold string across depth layer
+    ctx.strokeStyle = p.accent + '45';
+    ctx.lineWidth = 5;
+    ctx.setLineDash([16, 12]);
+    ctx.beginPath();
+    ctx.moveTo(-40, 320 + Math.sin(t) * 20);
+    ctx.quadraticCurveTo(540, 960, 1120, 1520 + Math.cos(t) * 20);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else {
+    // Subtle geometric depth rings
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.045)' : 'rgba(255,255,255,0.055)';
+    ctx.lineWidth = 3;
+    const pulse = 1 + Math.sin(t * 1.2) * 0.03;
+    ctx.beginPath(); ctx.arc(540, 880, 360 * pulse, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(540, 880, 520 * pulse, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+
+// Procedural Deterministic 3D Mesh Renderer (Z-sorted perspective faces + Lambert lighting — zero GPU/WebGL CI failures!)
+function drawHero3D(canvas, t, mode, palette) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Always keep 3D hero viewport on a deep blueprint/studio backdrop so 3D vectors pop with high contrast
+  const bg = ctx.createRadialGradient(W/2, H/2, 40, W/2, H/2, W*0.62);
+  bg.addColorStop(0, !isHexLight(palette.surface) ? palette.surface : '#13243B');
+  bg.addColorStop(1, !isHexLight(palette.bg) ? palette.bg : '#07101F');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Ground perspective grid
+  ctx.strokeStyle = palette.accent + '28';
+  ctx.lineWidth = 1.5;
+  for (let i = -6; i <= 6; i++) {
+    ctx.beginPath();
+    ctx.moveTo(W/2 + i * 75, H * 0.96);
+    ctx.lineTo(W/2 + i * 26, H * 0.64);
+    ctx.stroke();
+  }
+  for (let j = 0; j < 5; j++) {
+    const yy = H * (0.66 + j * 0.075);
+    ctx.beginPath(); ctx.moveTo(70, yy); ctx.lineTo(W - 70, yy); ctx.stroke();
+  }
+
+  const cx = W / 2, cy = H * 0.48;
+  const rx = 0.42 + Math.sin(t * 0.8) * 0.14;
+  const ry = t * 1.05;
+
+  function proj(x, y, z) {
+    // Rotate Y then X
+    const x1 = x * Math.cos(ry) - z * Math.sin(ry);
+    const z1 = x * Math.sin(ry) + z * Math.cos(ry);
+    const y2 = y * Math.cos(rx) - z1 * Math.sin(rx);
+    const z2 = y * Math.sin(rx) + z1 * Math.cos(rx);
+    const f = 540 / (540 + z2 + 240);
+    return { x: cx + x1 * f, y: cy + y2 * f, z: z2, f };
+  }
+
+  if (mode === 'helix') {
+    // 3D Double Helix (Biology / Evolution)
+    const ptsA = [], ptsB = [];
+    for (let i = 0; i < 24; i++) {
+      const a = i * 0.46 + t * 1.6;
+      const y = (i - 11.5) * 19;
+      ptsA.push(proj(Math.cos(a) * 125, y, Math.sin(a) * 125));
+      ptsB.push(proj(Math.cos(a + Math.PI) * 125, y, Math.sin(a + Math.PI) * 125));
+    }
+    for (let i = 0; i < 24; i++) {
+      ctx.strokeStyle = palette.highlight + 'aa';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(ptsA[i].x, ptsA[i].y); ctx.lineTo(ptsB[i].x, ptsB[i].y); ctx.stroke();
+    }
+    [ [ptsA, palette.accent], [ptsB, palette.highlight] ].forEach(([pts, col]) => {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.stroke();
+      pts.forEach(p => {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 11 * p.f, 0, Math.PI * 2); ctx.fill();
+      });
+    });
+  } else if (mode === 'planet' || mode === 'cosmos') {
+    // 3D Planetary Telemetry Sphere + Orbital Rings
+    const R = 175;
+    for (let lat = -60; lat <= 60; lat += 30) {
+      const rad = lat * Math.PI / 180;
+      const rr = Math.cos(rad) * R;
+      const yy = Math.sin(rad) * R;
+      ctx.strokeStyle = palette.accent + '66';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let k = 0; k <= 36; k++) {
+        const a = (k / 36) * Math.PI * 2;
+        const p = proj(Math.cos(a) * rr, yy, Math.sin(a) * rr);
+        if (k === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+    }
+    for (let lon = 0; lon < 180; lon += 30) {
+      const la = lon * Math.PI / 180;
+      ctx.strokeStyle = palette.accent + '88';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let k = 0; k <= 36; k++) {
+        const a = (k / 36) * Math.PI * 2;
+        const p = proj(Math.cos(la) * Math.sin(a) * R, Math.cos(a) * R, Math.sin(la) * Math.sin(a) * R);
+        if (k === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+    }
+    // Tilted Orbital Ring + Satellite Probe
+    ctx.strokeStyle = palette.highlight;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    for (let k = 0; k <= 64; k++) {
+      const a = (k / 64) * Math.PI * 2;
+      const p = proj(Math.cos(a) * 265, Math.sin(a) * 62, Math.sin(a) * 265);
+      if (k === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+    const satA = t * 2.1;
+    const sat = proj(Math.cos(satA) * 265, Math.sin(satA) * 62, Math.sin(satA) * 265);
+    ctx.fillStyle = palette.highlight;
+    ctx.beginPath(); ctx.arc(sat.x, sat.y, 16, 0, Math.PI * 2); ctx.fill();
+  } else {
+    // 3D Engineering Cutaway / Turbine / Stress Cube Assembly
+    const s = 155;
+    const verts = [
+      [-s,-s,-s],[s,-s,-s],[s,s,-s],[-s,s,-s],
+      [-s,-s,s],[s,-s,s],[s,s,s],[-s,s,s],
+    ].map(([x,y,z]) => proj(x,y,z));
+    const faces = [
+      [0,1,2,3], [4,5,6,7], [0,1,5,4], [2,3,7,6], [0,3,7,4], [1,2,6,5]
+    ];
+    const sorted = faces.map((f, idx) => ({
+      f, idx, z: (verts[f[0]].z + verts[f[1]].z + verts[f[2]].z + verts[f[3]].z) / 4
+    })).sort((a, b) => b.z - a.z);
+
+    sorted.forEach(({f, idx}) => {
+      ctx.beginPath();
+      ctx.moveTo(verts[f[0]].x, verts[f[0]].y);
+      for (let i = 1; i < 4; i++) ctx.lineTo(verts[f[i]].x, verts[f[i]].y);
+      ctx.closePath();
+      ctx.fillStyle = (idx % 2 === 0 ? palette.accent : palette.highlight) + '2e';
+      ctx.fill();
+      ctx.strokeStyle = idx % 2 === 0 ? palette.accent : palette.highlight;
+      ctx.lineWidth = 5;
+      ctx.stroke();
+    });
+    // Spinning inner rotor core
+    const coreR = 95;
+    for (let b = 0; b < 6; b++) {
+      const a = b * (Math.PI / 3) + t * 3.4;
+      const p0 = proj(0, 0, 0);
+      const p1 = proj(Math.cos(a) * coreR, Math.sin(a) * coreR, 0);
+      ctx.strokeStyle = palette.highlight;
+      ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+    }
+    const ctr = proj(0, 0, 0);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.arc(ctr.x, ctr.y, 18, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function buildBeatDOM(beat, beatIdx, p, isLight) {
+  const hw = document.getElementById('headline-wrap');
+  const hs = document.getElementById('hero-stage');
+  const th = resolveThemeColors(p, SPEC.short_style, isLight);
+  const ink = th.ink;
+  const muted = th.muted;
+  const cardBg = th.surface;
+  const cardBorder = isLight ? '4px solid #0F172A' : ('3px solid ' + p.accent + '66');
+  const cardShadow = isLight ? ('12px 12px 0 ' + p.accent) : '0 28px 64px rgba(0,0,0,0.48)';
+
+  // Headline with accent highlight word
+  const words = String(beat.headline || '').split(' ');
+  const hlWord = String(beat.accent_word || '').toLowerCase();
+  const hlHtml = words.map(w => {
+    const clean = w.toLowerCase().replace(/[^a-z0-9₹$%]/g, '');
+    if (hlWord && clean && hlWord.includes(clean)) {
+      return `<span class="accent-hl" style="background:${p.highlight};color:#0F172A;">${esc(w)}</span>`;
+    }
+    return esc(w);
+  }).join(' ');
+
+  hw.innerHTML = `
+    <div class="headline" style="color:${ink};">${hlHtml}</div>
+    ${beat.subline ? `<div class="subline" style="color:${muted};">${esc(beat.subline)}</div>` : ''}
+  `;
+
+  const v = beat.visual || { type: 'hero_stat', value: '100%', label: beat.headline };
+  const vt = v.type || 'hero_stat';
+
+  if (vt === 'vs_split') {
+    hs.innerHTML = `
+      <div class="vs-grid" id="hero-node">
+        <div class="vs-box" style="background:${cardBg};border:${cardBorder};box-shadow:${cardShadow};">
+          <div class="vs-tag" style="background:#EF4444;color:#FFF;">${esc(v.left_tag || 'OLD WAY')}</div>
+          <div class="vs-val" style="color:#EF4444;">${esc(v.left_val || '$$$')}</div>
+          <div class="vs-desc" style="color:${ink};">${esc(v.left_desc || '')}</div>
+        </div>
+        <div class="vs-box" style="background:${cardBg};border:${cardBorder};box-shadow:${cardShadow};">
+          <div class="vs-tag" style="background:${p.accent};color:#FFF;">${esc(v.right_tag || 'SMART WAY')}</div>
+          <div class="vs-val" style="color:${p.accent};">${esc(v.right_val || 'FREE')}</div>
+          <div class="vs-desc" style="color:${ink};">${esc(v.right_desc || '')}</div>
+        </div>
+      </div>`;
+  } else if (vt === 'steps_card') {
+    const items = (v.items || []).slice(0, 3);
+    hs.innerHTML = `
+      <div class="steps-list" id="hero-node">
+        ${items.map((it, idx) => `
+          <div class="step-row" data-step="${idx}" style="background:${cardBg};border:${cardBorder};box-shadow:${cardShadow};">
+            <div class="step-num" style="background:${idx === 2 ? p.highlight : p.accent};color:${idx === 2 ? '#0F172A' : '#FFFFFF'};">0${idx+1}</div>
+            <div>
+              <div class="step-text" style="color:${ink};">${esc(it.title || it)}</div>
+              ${it.sub ? `<div class="step-sub" style="color:${muted};">${esc(it.sub)}</div>` : ''}
+            </div>
+          </div>`).join('')}
+      </div>`;
+  } else if (vt === 'archival_photo' && v.photo_data_uri) {
+    hs.innerHTML = `
+      <div class="polaroid" id="hero-node">
+        <div class="polaroid-pin" style="background:${p.accent};"></div>
+        <img src="${v.photo_data_uri}" />
+        <div class="polaroid-cap">${esc(v.caption || '')}</div>
+        <div class="polaroid-stamp" style="border-color:${p.accent};color:${p.accent};">${esc(v.stamp || 'VERIFIED')}</div>
+      </div>`;
+  } else if (vt === 'browser_cam') {
+    const inner = v.photo_data_uri
+      ? `<img src="${v.photo_data_uri}" />`
+      : `<div style="padding:52px 46px;background:${p.surface};height:100%;display:flex;flex-direction:column;justify-content:center;gap:22px;">
+           <div style="font-size:32px;font-weight:900;color:${p.highlight};letter-spacing:2px;">${esc(v.badge || 'LIVE WORKFLOW')}</div>
+           <div style="font-family:'Consolas',monospace;font-size:38px;color:#F8FAFC;line-height:1.35;">${esc(v.code || '$ run workflow --free')}</div>
+           <div style="font-size:30px;color:#94A3B8;font-weight:700;">${esc(v.caption || '')}</div>
+         </div>`;
+    hs.innerHTML = `
+      <div class="browser-frame" id="hero-node" style="border:${cardBorder};">
+        <div class="browser-top" style="background:${isLight ? '#E2E8F0' : '#0F172A'};">
+          <div class="b-dot" style="background:#EF4444;"></div>
+          <div class="b-dot" style="background:#F59E0B;"></div>
+          <div class="b-dot" style="background:#10B981;"></div>
+          <div class="b-url" style="background:${isLight ? '#FFFFFF' : '#1E293B'};color:${ink};">${esc(v.url || 'https://live.workflow')}</div>
+        </div>
+        <div class="browser-body">${inner}</div>
+      </div>`;
+  } else if (vt === 'mesh_3d') {
+    hs.innerHTML = `
+      <div id="hero-node" style="position:relative;border-radius:30px;overflow:hidden;border:${cardBorder};box-shadow:${cardShadow};">
+        <canvas id="hero-3d-canvas" width="860" height="660"></canvas>
+        ${v.label ? `<div style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);background:${p.highlight};color:#0F172A;padding:10px 28px;border-radius:12px;font-size:30px;font-weight:900;letter-spacing:1px;">${esc(v.label)}</div>` : ''}
+      </div>`;
+  } else if (vt === 'bar_chart') {
+    const bars = (v.bars || [{label:'Before',val:'1x',pct:28},{label:'After',val:'10x',pct:92}]).slice(0, 4);
+    hs.innerHTML = `
+      <div class="bar-chart" id="hero-node" style="background:${cardBg};border:${cardBorder};box-shadow:${cardShadow};">
+        ${bars.map((b, i) => `
+          <div class="bar-col">
+            <div class="bar-val" style="color:${i === bars.length-1 ? p.accent : ink};">${esc(b.val)}</div>
+            <div class="bar-fill" data-pct="${clamp(b.pct || 50, 15, 100)}" style="height:0%;background:${i === bars.length-1 ? p.accent : p.highlight};"></div>
+            <div class="bar-lbl" style="color:${ink};">${esc(b.label)}</div>
+          </div>`).join('')}
+      </div>`;
+  } else if (vt === 'dm_cta') {
+    hs.innerHTML = `
+      <div class="dm-card" id="hero-node" style="background:${cardBg};border:${cardBorder};box-shadow:${cardShadow};">
+        <div style="font-size:36px;font-weight:900;color:${p.accent};letter-spacing:2px;">${esc(v.badge || 'FREE 4-PAGE PDF KIT')}</div>
+        <div style="margin-top:16px;font-family:'Impact','Arial Black',sans-serif;font-size:74px;color:${ink};line-height:1.02;">${esc(v.title || 'COMMENT BELOW')}</div>
+        <div class="dm-input-row" style="background:${isLight ? '#F1F5F9' : '#0B1120'};border:4px solid ${p.accent};color:${ink};">
+          <span id="dm-typed" data-kw="${esc(v.keyword || SPEC.dm_keyword || 'AI')}"></span>
+          <span class="dm-btn" style="background:${p.accent};">POST</span>
+        </div>
+        <div style="margin-top:24px;font-size:30px;font-weight:700;color:${muted};">${esc(v.sub || 'Instant Link in DM + Pinned Comment')}</div>
+      </div>`;
+  } else {
+    // hero_stat (default big number + kinetic counter)
+    hs.innerHTML = `
+      <div class="card-panel" id="hero-node" style="background:${cardBg};border:${cardBorder};box-shadow:${cardShadow};">
+        <div class="big-stat-num" id="stat-counter" data-target="${esc(v.value || '100%')}" style="color:${p.accent};">${esc(v.value || '100%')}</div>
+        <div class="big-stat-label" style="color:${ink};">${esc(v.label || beat.headline)}</div>
+      </div>`;
+  }
+}
+
+function renderCaption(t, isLight, p) {
+  const bar = document.getElementById('caption-bar');
+  const cues = SPEC.caption_chunks || [];
+  let active = null;
+  for (let i = 0; i < cues.length; i++) {
+    if (t >= cues[i].start && t < cues[i].end) { active = cues[i]; break; }
+  }
+  if (!active) { bar.innerHTML = ''; return; }
+  const local = clamp((t - active.start) / Math.max(0.12, active.end - active.start), 0, 1);
+  const popScale = 0.92 + 0.08 * easeOutCubic(clamp((t - active.start) / 0.14, 0, 1));
+  const bg = isLight ? '#0F172A' : '#0B0F19ee';
+  const words = active.text.split(' ');
+  const activeIdx = Math.min(words.length - 1, Math.floor(local * words.length));
+  const htmlWords = words.map((w, idx) => {
+    const col = idx === activeIdx ? p.highlight : '#FFFFFF';
+    return `<span class="cap-word" style="color:${col};">${esc(w)}</span>`;
+  }).join('');
+  bar.innerHTML = `<div class="cap-pill" style="background:${bg};border:3px solid ${p.accent};transform:scale(${popScale.toFixed(4)});">${htmlWords}</div>`;
+}
+
+window.initSpec = function(spec) {
+  SPEC = spec;
+  LAST_BEAT = -1;
+};
+
+window.renderAt = function(t) {
+  if (!SPEC) return;
+  let beatIdx = SPEC.beats.length - 1;
+  for (let i = 0; i < SPEC.beats.length; i++) {
+    if (t >= SPEC.beats[i].start && t < SPEC.beats[i].end) { beatIdx = i; break; }
+  }
+  const beat = SPEC.beats[beatIdx];
+  const p = SPEC.palette;
+  const style = SPEC.short_style;
+  const isLight = (beat.canvas === 'light') || (style === 'blueprint_keynote' && beat.canvas !== 'dark')
+                  || (style === 'paper_3d' && beat.canvas !== 'dark')
+                  || (style === 'motionmaxxing_biz' && beat.canvas !== 'dark');
+
+  drawWorldBackground(t, beatIdx);
+
+  if (beatIdx !== LAST_BEAT) {
+    LAST_BEAT = beatIdx;
+    buildBeatDOM(beat, beatIdx, p, isLight);
+  }
+
+  // Motionmaxxing measured entrance curves (decelerate in ~0.30s = 9f, alive micro-drift after!)
+  const localT = Math.max(0, t - beat.start);
+  const span = Math.max(0.5, beat.end - beat.start);
+  const ent = easeOutQuart(localT / 0.32);
+  const driftY = Math.sin(localT * 1.9) * 6;
+
+  const hw = document.getElementById('headline-wrap');
+  hw.style.transform = `translateY(${((1 - ent) * 44).toFixed(1)}px) scale(${(1.06 - 0.06 * ent).toFixed(4)})`;
+  hw.style.opacity = clamp(localT / 0.14, 0, 1).toFixed(3);
+
+  const hero = document.getElementById('hero-node');
+  if (hero) {
+    const v = beat.visual || {};
+    if (v.type === 'browser_cam') {
+      // 2.5D video-shotcraft PageCam subtle orbit
+      const rotY = -9 + 14 * easeInOutQuad(localT / span);
+      const rotX = 5 - 3 * easeInOutQuad(localT / span);
+      const sc = (0.92 + 0.09 * ent);
+      hero.style.transform = `perspective(1400px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${sc.toFixed(4)}) translateY(${driftY.toFixed(1)}px)`;
+    } else if (v.type === 'archival_photo') {
+      const rot = -3.2 + 2.4 * easeInOutQuad(localT / span);
+      hero.style.transform = `scale(${(1.12 - 0.12 * ent).toFixed(4)}) rotate(${rot.toFixed(2)}deg) translateY(${driftY.toFixed(1)}px)`;
+    } else {
+      hero.style.transform = `translateY(${((1 - ent) * 62 + driftY).toFixed(1)}px) scale(${(0.94 + 0.06 * ent).toFixed(4)})`;
+    }
+
+    // Dynamic per-widget animations
+    if (v.type === 'mesh_3d') {
+      const c3 = document.getElementById('hero-3d-canvas');
+      if (c3) drawHero3D(c3, t, v.mesh || 'turbine', p);
+    } else if (v.type === 'steps_card') {
+      const rows = hero.querySelectorAll('.step-row');
+      rows.forEach((row, idx) => {
+        const delay = 0.12 + idx * 0.45;
+        const pStep = easeOutCubic((localT - delay) / 0.28);
+        row.style.opacity = clamp(pStep, 0.15, 1).toFixed(3);
+        row.style.transform = `translateX(${((1 - pStep) * 70).toFixed(1)}px)`;
+      });
+    } else if (v.type === 'bar_chart') {
+      const fills = hero.querySelectorAll('.bar-fill');
+      fills.forEach((el, idx) => {
+        const targetPct = parseFloat(el.dataset.pct || '60');
+        const pBar = easeOutCubic((localT - idx * 0.14) / 0.48);
+        el.style.height = (targetPct * pBar * 0.72).toFixed(1) + '%';
+      });
+    } else if (v.type === 'dm_cta') {
+      const spanEl = document.getElementById('dm-typed');
+      if (spanEl) {
+        const kw = spanEl.dataset.kw || 'AI';
+        const chars = Math.min(kw.length, Math.floor(clamp((localT - 0.18) / 0.11, 0, kw.length + 1)));
+        const caret = (Math.floor(t * 3) % 2 === 0) ? '|' : '';
+        spanEl.textContent = kw.slice(0, chars) + caret;
+      }
+    } else if (v.type === 'hero_stat') {
+      const scEl = document.getElementById('stat-counter');
+      if (scEl) {
+        const raw = scEl.dataset.target || '';
+        const m = raw.match(/^([^0-9]*)([0-9][0-9,.]*)(.*)$/);
+        if (m) {
+          const numVal = parseFloat(m[2].replace(/,/g, ''));
+          if (!isNaN(numVal) && numVal > 0 && localT < 0.75) {
+            const cur = Math.round(numVal * easeOutCubic(localT / 0.62));
+            scEl.textContent = m[1] + cur.toLocaleString('en-US') + m[3];
+          } else {
+            scEl.textContent = raw;
+          }
+        }
+      }
+    }
+  }
+
+  renderCaption(t, isLight, p);
+};
+</script>
+</body>
+</html>

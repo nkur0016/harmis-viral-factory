@@ -1,0 +1,69 @@
+# 24/7 / 365-Day Cloud Factory: runs on GitHub Actions even when the laptop is OFF.
+# Generates 5 distinct viral Shorts/Reels daily, switches across LLM models automatically,
+# uploads to YouTube scheduled at 5 peak IST slots, and posts to Instagram if IG token is set.
+name: daily-factory
+on:
+  schedule:
+    - cron: "30 2 * * *"       # 08:00 IST every single day (365 days/year)
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Number of videos to generate today"
+        default: "5"
+jobs:
+  produce-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install FFmpeg + Python + Remotion deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q edge-tts python-dotenv requests pillow numpy soundfile google-genai google-api-python-client google-auth-oauthlib playwright
+          python -m playwright install chromium --with-deps
+          cd studio && npm ci --no-audit --no-fund
+      - name: Restore YouTube OAuth token
+        env: { YT_TOKEN: "${{ secrets.YOUTUBE_TOKEN_JSON }}" }
+        run: |
+          mkdir -p secrets
+          if [ -n "$YT_TOKEN" ]; then printf '%s' "$YT_TOKEN" > secrets/youtube_token.json; fi
+      - uses: actions/cache@v4
+        with:
+          path: |
+            production_log.db
+            topics_used.txt
+          key: harmis-state-${{ github.run_id }}
+          restore-keys: harmis-state-
+      - name: Refresh tokens + Plan + Render + Publish 5 videos
+        env:
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODELS: ${{ secrets.LLM_MODELS }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          CARTESIA_VOICE_ID: ${{ secrets.CARTESIA_VOICE_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python tools/fetch_studio_audio.py || true
+          python -m harmis.token_guard || true
+          python -m harmis.daily all
+      - name: Commit newly generated guides & updated topics
+        run: |
+          git config user.name "harmis-bot"
+          git config user.email "bot@neuralvortex.local"
+          git add topics.txt site/guides/ site/drops.json || true
+          git diff --cached --quiet || (git commit -m "daily: new guides & topics" && git push)

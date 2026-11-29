@@ -1,0 +1,183 @@
+# 24/7 / 365-Day 10-Channel Multi-Region Viral Media Network (50 Videos/Day)
+# Runs 5 US Hybrid Channels (1 Long-Form + 4 Staggered Shorts) + 5 India Channels (5 Shorts + IG Trial Reels + PDF Auto-DM)
+# Executes automatically in the cloud WITHOUT the laptop powered on; sends instant Telegram push notifications on every upload.
+name: 10-Channel Multi-Region Network (50 Videos/Day)
+
+on:
+  schedule:
+    # Runs once daily at 02:30 UTC (08:00 IST / 21:30 EST) so India 09:00 IST & US 08:00 EST slots schedule cleanly ahead of time
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Channel target (all, us, in, or single alias us1..in5)"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - us
+          - in
+          - us1
+          - us2
+          - us3
+          - us4
+          - us5
+          - in1
+          - in2
+          - in3
+          - in4
+          - in5
+      preview:
+        description: "Fast preview mode (1 short + short preview doc)"
+        required: true
+        default: false
+        type: boolean
+      privacy:
+        description: "YouTube upload privacy"
+        required: true
+        default: "public"
+        type: choice
+        options:
+          - public
+          - unlisted
+          - private
+      immediate:
+        description: "Publish immediately instead of staggered regional slots"
+        required: false
+        default: false
+        type: boolean
+      shorts_per_channel:
+        description: "Shorts count per channel per day (default 5, up to 15/day)"
+        required: false
+        default: "15"
+        type: string
+
+jobs:
+  produce-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { alias: us1, id: ch1_ancient_body, region: US, yt_sec: YT_TOKEN_US1, ig_sec: IG_TOKEN_US1 }
+          - { alias: us2, id: ch2_evidence_wall, region: US, yt_sec: YT_TOKEN_US2, ig_sec: IG_TOKEN_US2 }
+          - { alias: us3, id: ch3_deep_blueprint, region: US, yt_sec: YT_TOKEN_US3, ig_sec: IG_TOKEN_US3 }
+          - { alias: us4, id: ch4_abyss_cosmos, region: US, yt_sec: YT_TOKEN_US4, ig_sec: IG_TOKEN_US4 }
+          - { alias: us5, id: ch5_ai_saas_lab, region: US, yt_sec: YT_TOKEN_US5, ig_sec: IG_TOKEN_US5 }
+          - { alias: in1, id: in1_neuralvortex_ai, region: IN, yt_sec: YT_TOKEN_IN1, ig_sec: IG_TOKEN_IN1 }
+          - { alias: in2, id: in2_cyber_shield, region: IN, yt_sec: YT_TOKEN_IN2, ig_sec: IG_TOKEN_IN2 }
+          - { alias: in3, id: in3_paisa_blueprint, region: IN, yt_sec: YT_TOKEN_IN3, ig_sec: IG_TOKEN_IN3 }
+          - { alias: in4, id: in4_bharat_itihas, region: IN, yt_sec: YT_TOKEN_IN4, ig_sec: IG_TOKEN_IN4 }
+          - { alias: in5, id: in5_3d_vigyan, region: IN, yt_sec: YT_TOKEN_IN5, ig_sec: IG_TOKEN_IN5 }
+
+    if: >-
+      ${{
+        github.event_name == 'schedule' ||
+        inputs.target == 'all' ||
+        (inputs.target == 'us' && matrix.region == 'US') ||
+        (inputs.target == 'in' && matrix.region == 'IN') ||
+        inputs.target == matrix.alias
+      }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg & Editorial Fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation fonts-oswald fonts-ebgaramond
+
+      - name: Install Python dependencies & Playwright Chromium
+        run: |
+          pip install -q --upgrade pip
+          pip install -q skia-python numpy pillow scipy edge-tts requests pyyaml playwright google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv google-genai
+          playwright install chromium --with-deps
+
+      - name: Restore Isolated Channel OAuth & IG Tokens from Encrypted Secrets
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_CLIENT_ID_US: ${{ secrets.YOUTUBE_CLIENT_ID_US }}
+          YOUTUBE_CLIENT_SECRET_US: ${{ secrets.YOUTUBE_CLIENT_SECRET_US }}
+          YOUTUBE_CLIENT_ID_IN: ${{ secrets.YOUTUBE_CLIENT_ID_IN }}
+          YOUTUBE_CLIENT_SECRET_IN: ${{ secrets.YOUTUBE_CLIENT_SECRET_IN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CH_YT_TOKEN: ${{ secrets[matrix.yt_sec] }}
+          CH_IG_TOKEN: ${{ secrets[matrix.ig_sec] }}
+        run: |
+          mkdir -p secrets
+          python - << 'PY'
+          import os
+          from pathlib import Path
+          keys = [
+              "YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET",
+              "YOUTUBE_CLIENT_ID_US", "YOUTUBE_CLIENT_SECRET_US",
+              "YOUTUBE_CLIENT_ID_IN", "YOUTUBE_CLIENT_SECRET_IN",
+              "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY",
+              "CARTESIA_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID",
+          ]
+          lines = [f"{k}={os.environ.get(k, '')}" for k in keys if os.environ.get(k)]
+          Path(".env").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          if [ -n "$CH_YT_TOKEN" ]; then
+            printf '%s' "$CH_YT_TOKEN" > "secrets/yt_${{ matrix.id }}.json"
+            echo "Restored YouTube OAuth token for ${{ matrix.alias }}"
+          fi
+          if [ -n "$CH_IG_TOKEN" ]; then
+            printf '%s' "$CH_IG_TOKEN" > "secrets/ig_${{ matrix.id }}.json"
+            echo "Restored Instagram Graph token for ${{ matrix.alias }}"
+          fi
+
+      - name: Fetch Commercial-Free Studio Audio & Run Daily 5-Video Wave (${{ matrix.alias }})
+        run: |
+          python tools/fetch_studio_audio.py || true
+          EXTRA=""
+          if [ "${{ inputs.preview }}" = "true" ]; then
+            EXTRA="--preview --shorts-count 1"
+          elif [ -n "${{ inputs.shorts_per_channel }}" ]; then
+            EXTRA="--shorts-count ${{ inputs.shorts_per_channel }}"
+          fi
+          if [ "${{ inputs.immediate }}" = "true" ]; then
+            EXTRA="$EXTRA --immediate"
+          fi
+          if [ ! -f "secrets/yt_${{ matrix.id }}.json" ] && [ ! -f "secrets/ig_${{ matrix.id }}.json" ]; then
+            EXTRA="$EXTRA --no-upload"
+          fi
+          PRIV="${{ inputs.privacy || 'public' }}"
+          python -u -m harmis.network daily "${{ matrix.alias }}" --privacy "$PRIV" --workers 4 $EXTRA
+
+      - name: Notify Mobile on Failure
+        if: failure()
+        run: |
+          python - << 'PY'
+          import os
+          from harmis import store
+          run_url = f"{os.environ.get('GITHUB_SERVER_URL','')}/{os.environ.get('GITHUB_REPOSITORY','')}/actions/runs/{os.environ.get('GITHUB_RUN_ID','')}"
+          store.telegram(f"⚠️ Cloud Wave Failed [${{ matrix.alias }}]\nCheck logs on mobile: {run_url}")
+          PY
+
+      - name: Upload QA Contact Sheets & Receipts Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-${{ matrix.alias }}
+          path: |
+            output/network/${{ matrix.id }}/**/qa_sheet.jpg
+            output/network/${{ matrix.id }}/**/qa_report.json
+            output/network/${{ matrix.id }}/**/meta.json
+            output/network/${{ matrix.id }}/**/upload_receipt.json
+            output/network/${{ matrix.id }}/**/guide.pdf
+          retention-days: 7

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLM Studio — Interactive Podcast & Mind-Map</title>
+<style>
+  :root { --bg:#F8F9FC; --panel:#FFFFFF; --ink:#0F172A; --muted:#5B6575; --teal:#073B33; --blue:#1A73E8; --gold:#F5B800; --line:rgba(15,23,42,0.09); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,'Segoe UI',sans-serif; -webkit-font-smoothing:antialiased; }
+  .shell { max-width:1180px; margin:0 auto; padding:26px 28px 44px; }
+  .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1.5px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:20px; letter-spacing:-0.4px; }
+  .logo { width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#073B33,#1A73E8); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:900; }
+  .pill { padding:8px 16px; border-radius:99px; background:#E6F4EA; color:#0F5132; font-weight:700; font-size:13px; }
+  .grid { display:grid; grid-template-columns:280px 1fr 330px; gap:18px; margin-top:20px; }
+  .card { background:var(--panel); border:1.5px solid var(--line); border-radius:22px; padding:20px; box-shadow:0 12px 30px rgba(15,23,42,0.04); }
+  .h { font-size:12px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:var(--muted); margin-bottom:14px; display:flex; justify-content:space-between; }
+  .src { padding:12px 14px; border-radius:14px; background:#F3F5F9; margin-bottom:10px; display:flex; align-items:center; gap:10px; }
+  .src b { font-size:13.5px; display:block; }
+  .src span { font-size:11.5px; color:var(--muted); }
+  .ico { width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; color:#fff; flex-shrink:0; }
+  .i-pdf { background:#E63946; }
+  .i-yt { background:#1A73E8; }
+  .i-doc { background:#073B33; }
+  .mm-box { background:linear-gradient(155deg,#09191F,#0D2832); color:#fff; border-radius:20px; padding:22px; position:relative; overflow:hidden; }
+  .mm-title { font-size:12px; font-weight:800; letter-spacing:1.6px; color:var(--gold); text-transform:uppercase; }
+  .mm-h { font-size:24px; font-weight:800; margin-top:6px; letter-spacing:-0.6px; }
+  .mm-tree { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+  .node { background:rgba(255,255,255,0.09); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:12px 14px; }
+  .node b { font-size:14px; color:#fff; display:block; }
+  .node span { font-size:12px; color:rgba(255,255,255,0.72); }
+  .qa { margin-top:16px; background:#F6F8FB; border-radius:16px; padding:16px; border:1px solid var(--line); }
+  .qa p { font-size:14px; line-height:1.55; color:#1E293B; }
+  .cite { display:inline-block; background:#DBEAFE; color:#1D4ED8; font-weight:800; font-size:11px; padding:2px 7px; border-radius:99px; margin-left:4px; }
+  .pod { background:linear-gradient(150deg,#073B33,#0E5A4E); color:#fff; border-radius:20px; padding:20px; }
+  .pod-tag { display:inline-block; padding:4px 10px; border-radius:99px; background:rgba(245,184,0,0.22); color:var(--gold); font-size:11px; font-weight:800; letter-spacing:1px; }
+  .pod h3 { font-size:20px; margin-top:10px; letter-spacing:-0.4px; }
+  .pod p { font-size:12.5px; color:rgba(255,255,255,0.78); margin-top:4px; }
+  .waves { display:flex; align-items:center; gap:5px; height:48px; margin:18px 0 14px; }
+  .w { flex:1; border-radius:99px; background:var(--gold); }
+  .pod-ctrl { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; }
+  .join { background:#fff; color:var(--teal); padding:8px 14px; border-radius:99px; font-weight:800; font-size:12px; }
+  .tools { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  .tool { background:#F6F3EC; border-radius:14px; padding:12px; font-size:13px; font-weight:800; color:var(--ink); }
+  .tool span { display:block; font-size:11px; font-weight:600; color:var(--muted); margin-top:3px; }
+  @media (max-width: 640px) {
+    .shell { padding:50px 16px 36px; }
+    .top { padding-bottom:14px; }
+    .brand { font-size:17px; }
+    .grid { grid-template-columns:1fr; gap:14px; }
+    .mm-tree { grid-template-columns:1fr; }
+    .mm-h { font-size:20px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top">
+    <div class="brand"><div class="logo">N</div> NotebookLM · Study &amp; Podcast Studio</div>
+    <div class="pill">● Free Google Tool · ₹0 Forever</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="h"><span>Sources (3 / 50)</span><span>100% Cited</span></div>
+      <div class="src"><div class="ico i-pdf">PDF</div><div><b>OS_Full_Syllabus.pdf</b><span>142 pages · indexed</span></div></div>
+      <div class="src"><div class="ico i-yt">YT</div><div><b>2-Hr Exam Marathon</b><span>YouTube transcript</span></div></div>
+      <div class="src"><div class="ico i-doc">DOC</div><div><b>Class_Handouts.docx</b><span>28 pages · synced</span></div></div>
+      <div style="margin-top:14px;padding:12px;border-radius:14px;background:#FEF3C7;color:#92400E;font-size:12.5px;font-weight:700;">Zero Hallucinations: Answers strictly from your uploaded syllabus.</div>
+    </div>
+    <div class="card">
+      <div class="mm-box">
+        <div class="mm-title">Interactive Mind-Map · Generated in 18s</div>
+        <div class="mm-h">Operating Systems — High-Weightage Map</div>
+        <div class="mm-tree">
+          <div class="node"><b>CPU Scheduling</b><span>RR, SJF, Priority · 3 PYQs</span></div>
+          <div class="node"><b>Deadlocks (4 Cond.)</b><span>Banker's Algo + Prevention</span></div>
+          <div class="node"><b>Virtual Memory</b><span>Paging, Thrashing, LRU</span></div>
+          <div class="node"><b>Semaphores &amp; Sync</b><span>Producer-Consumer Traps</span></div>
+        </div>
+      </div>
+      <div class="qa">
+        <div class="h" style="margin-bottom:8px;"><span>Cited Exam Answer</span><span>Page-Verified</span></div>
+        <p><b>Deadlock occurs</b> only when all 4 Coffman conditions hold simultaneously: Mutual Exclusion <span class="cite">p.64</span>, Hold &amp; Wait <span class="cite">p.65</span>, No Preemption <span class="cite">p.66</span>, and Circular Wait <span class="cite">p.67</span>.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="h"><span>Studio Output</span><span>60s Ready</span></div>
+      <div class="pod">
+        <div class="pod-tag">AI AUDIO OVERVIEW · HINGLISH</div>
+        <h3>2-Host Revision Podcast</h3>
+        <p>8 min crisp exam walkthrough · Download MP3</p>
+        <div class="waves">
+          <div class="w" style="height:26%"></div><div class="w" style="height:64%"></div><div class="w" style="height:88%"></div>
+          <div class="w" style="height:45%"></div><div class="w" style="height:96%"></div><div class="w" style="height:55%"></div>
+          <div class="w" style="height:78%"></div><div class="w" style="height:35%"></div><div class="w" style="height:90%"></div>
+          <div class="w" style="height:60%"></div><div class="w" style="height:42%"></div><div class="w" style="height:82%"></div>
+        </div>
+        <div class="pod-ctrl"><span>02:14 / 07:48</span><span class="join">🎙️ Join Live Q&amp;A</span></div>
+      </div>
+      <div class="tools">
+        <div class="tool">Study Guide<span>Auto Cheat Sheet</span></div>
+        <div class="tool">15 Exam MCQs<span>With Page Cites</span></div>
+        <div class="tool">Timeline<span>Key Dates &amp; Steps</span></div>
+        <div class="tool">FAQ Brief<span>Viva Questions</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

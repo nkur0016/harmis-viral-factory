@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aarav Mehta — Product Engineer & AI Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#F6F3EC; --ink:#0D1317; --muted:#56606A; --teal:#083B33; --gold:#F5B800; --card:#FFFFFF; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1080px; margin:0 auto; padding:34px 40px 80px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding-bottom:36px; border-bottom:1.5px solid rgba(13,19,23,0.1); }
+  .brand { font-weight:800; font-size:22px; letter-spacing:-0.6px; display:flex; align-items:center; gap:10px; }
+  .brand span { width:12px; height:12px; border-radius:50%; background:var(--gold); display:inline-block; box-shadow:0 0 0 4px rgba(245,184,0,0.22); }
+  .navlinks { display:flex; gap:28px; font-weight:600; font-size:15px; color:var(--muted); align-items:center; }
+  .btn { background:var(--teal); color:#fff; padding:12px 24px; border-radius:99px; font-weight:700; font-size:15px; text-decoration:none; box-shadow:0 10px 24px rgba(8,59,51,0.22); }
+  .hero { padding:64px 0 56px; display:grid; grid-template-columns:1.25fr 0.75fr; gap:40px; align-items:center; }
+  .avail { display:inline-flex; align-items:center; gap:8px; padding:7px 16px; border-radius:99px; background:#E6F4EA; color:#0F5132; font-weight:700; font-size:13px; margin-bottom:20px; }
+  .avail i { width:8px; height:8px; border-radius:50%; background:#16A34A; display:inline-block; }
+  h1 { font-size:66px; line-height:1.03; letter-spacing:-2.6px; font-weight:800; }
+  h1 em { font-family:'Instrument Serif',serif; font-weight:400; font-style:italic; background:linear-gradient(180deg, transparent 58%, rgba(245,184,0,0.65) 58%); padding:0 8px; }
+  .lead { margin-top:22px; font-size:20px; line-height:1.55; color:var(--muted); max-width:560px; }
+  .cta-row { margin-top:30px; display:flex; gap:14px; align-items:center; }
+  .btn-lg { padding:16px 32px; font-size:16px; }
+  .btn-ghost { background:#fff; color:var(--ink); border:1.5px solid rgba(13,19,23,0.16); padding:15px 28px; border-radius:99px; font-weight:700; font-size:16px; }
+  .stat-card { background:var(--teal); color:#fff; border-radius:28px; padding:32px; box-shadow:0 28px 60px rgba(8,59,51,0.28); }
+  .stat-card .k { font-size:13px; letter-spacing:1.8px; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  .stat-card .v { font-size:52px; font-weight:800; letter-spacing:-2px; margin-top:8px; }
+  .stat-card .s { font-size:15px; color:rgba(255,255,255,0.75); margin-top:6px; line-height:1.45; }
+  .mini-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+  .mini { background:rgba(255,255,255,0.09); border-radius:16px; padding:14px 16px; }
+  .mini b { font-size:22px; display:block; }
+  .mini span { font-size:12px; color:rgba(255,255,255,0.7); }
+  .sec-h { font-size:14px; font-weight:800; letter-spacing:2.2px; text-transform:uppercase; color:var(--teal); margin-bottom:20px; }
+  .projects { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .proj { background:var(--card); border-radius:24px; padding:26px; border:1.5px solid rgba(13,19,23,0.08); box-shadow:0 14px 34px rgba(13,19,23,0.05); }
+  .tag { display:inline-block; padding:5px 12px; border-radius:99px; background:#FEF3C7; color:#92400E; font-weight:700; font-size:12px; margin-bottom:16px; }
+  .proj h3 { font-size:22px; font-weight:800; letter-spacing:-0.6px; }
+  .proj p { font-size:14.5px; color:var(--muted); margin-top:8px; line-height:1.5; }
+  .proj .bar { height:120px; border-radius:16px; margin-top:18px; position:relative; overflow:hidden; }
+  .b1 { background:linear-gradient(135deg,#083B33,#136F63); }
+  .b2 { background:linear-gradient(135deg,#1E1B4B,#4338CA); }
+  .b3 { background:linear-gradient(135deg,#7C2D12,#EA580C); }
+  .bar-chip { position:absolute; bottom:12px; left:12px; background:rgba(255,255,255,0.92); color:#0D1317; padding:6px 12px; border-radius:99px; font-size:12px; font-weight:800; }
+  .stack { margin-top:46px; background:#fff; border-radius:26px; padding:30px 34px; border:1.5px solid rgba(13,19,23,0.08); display:flex; justify-content:space-between; align-items:center; }
+  .stack h2 { font-size:28px; letter-spacing:-0.8px; }
+  .chips { display:flex; gap:10px; flex-wrap:wrap; }
+  .chip { padding:9px 16px; border-radius:99px; background:var(--bg); font-weight:700; font-size:13.5px; color:var(--ink); }
+  @media (max-width: 640px) {
+    .wrap { padding: 54px 20px 56px; }
+    nav { padding-bottom: 18px; }
+    .brand { font-size: 18px; }
+    .navlinks a:not(.btn) { display: none; }
+    .btn { padding: 9px 16px; font-size: 13px; }
+    .hero { grid-template-columns: 1fr; padding: 28px 0 28px; gap: 22px; }
+    .avail { font-size: 11.5px; padding: 6px 12px; margin-bottom: 14px; }
+    h1 { font-size: 40px; letter-spacing: -1.5px; }
+    .lead { font-size: 15.5px; margin-top: 14px; }
+    .cta-row { flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn-lg, .btn-ghost { padding: 12px 20px; font-size: 14px; }
+    .stat-card { padding: 22px; border-radius: 22px; }
+    .stat-card .v { font-size: 38px; }
+    .projects { grid-template-columns: 1fr; gap: 16px; }
+    .proj { padding: 20px; border-radius: 20px; }
+    .stack { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px; margin-top: 28px; }
+    .stack h2 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><span></span> aarav.mehta</div>
+    <div class="navlinks">
+      <a>Work</a><a>Case Studies</a><a>Writing</a>
+      <a class="btn">Book a Call →</a>
+    </div>
+  </nav>
+  <section class="hero">
+    <div>
+      <div class="avail"><i></i> Available for Q4 Freelance & Full-Time · Bengaluru</div>
+      <h1>Building <em>fast</em> AI products people love.</h1>
+      <p class="lead">Full-stack engineer & interface designer crafting high-converting web apps, automation tools, and clean design systems for Indian startups.</p>
+      <div class="cta-row">
+        <a class="btn btn-lg">View Live Projects →</a>
+        <a class="btn-ghost">Download Resume</a>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="k">SHIPPED IN 2026</div>
+      <div class="v">14 Apps</div>
+      <div class="s">From zero to live production in under a week using AI-first workflows.</div>
+      <div class="mini-grid">
+        <div class="mini"><b>99.9%</b><span>Uptime on CF</span></div>
+        <div class="mini"><b>₹0/mo</b><span>Hosting Cost</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="sec-h">Featured Shipped Work</div>
+  <section class="projects">
+    <div class="proj">
+      <span class="tag">FINTECH · UPI</span>
+      <h3>PulsePay Tracker</h3>
+      <p>Instant GST invoice + UPI settlement dashboard used by 1,200+ local merchants.</p>
+      <div class="bar b1"><span class="bar-chip">Live Demo ↗</span></div>
+    </div>
+    <div class="proj">
+      <span class="tag">AI STUDIO</span>
+      <h3>KalaNote AI</h3>
+      <p>Turns 2-hour Hindi/English college lectures into structured flashcards & audio notes.</p>
+      <div class="bar b2"><span class="bar-chip">Live Demo ↗</span></div>
+    </div>
+    <div class="proj">
+      <span class="tag">DESIGN SYSTEM</span>
+      <h3>ChaiUI Kit</h3>
+      <p>Open-source lightweight React & Tailwind components built for fast 4G mobile loads.</p>
+      <div class="bar b3"><span class="bar-chip">Live Demo ↗</span></div>
+    </div>
+  </section>
+  <section class="stack">
+    <div>
+      <h2>Ready to ship your next product?</h2>
+      <p style="color:var(--muted);margin-top:6px;">Fast mobile-first sites deployed globally on Cloudflare Edge.</p>
+    </div>
+    <div class="chips">
+      <span class="chip">React</span><span class="chip">Tailwind</span><span class="chip">Cloudflare Pages</span><span class="chip">AI Agents</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>
