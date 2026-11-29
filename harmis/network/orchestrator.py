@@ -20,7 +20,6 @@ from .auth import (
     sync_github_secrets,
     upload_episode,
 )
-from .brand_kit import build_all_brand_kits
 from .channels import (
     get_channel,
     mark_topic_done,
@@ -29,8 +28,6 @@ from .channels import (
     resolve_targets,
     shorts_output_root_for,
 )
-from .shorts_producer import produce_short, run_video_qa
-from .skia_producer import produce_episode
 
 
 def print_status(notify: bool = False) -> None:
@@ -100,6 +97,7 @@ def run_channels(
     burn_captions: bool = False,
 ) -> list[dict]:
     """Produce & optionally upload 16:9 interactive Skia documentaries for target channel(s)."""
+    from .skia_producer import produce_episode
     channels = resolve_targets(target)
     results = []
     for ch in channels:
@@ -155,6 +153,8 @@ def run_daily_wave(
     post_instagram: bool = True,
 ) -> list[dict]:
     """Execute the full regional daily wave (5 videos/channel: US Hybrid 1L+4S, India 5S+TrialReels+AutoDM)."""
+    from .shorts_producer import produce_short
+    from .skia_producer import produce_episode
     channels = resolve_targets(target)
     summary: list[dict] = []
 
@@ -172,6 +172,7 @@ def run_daily_wave(
         # 1. US Flagship Long-Form Documentary (1/day at slot index 1, e.g. 11:00 EST)
         do_long = (ch["long_per_day"] > 0) and (not skip_long)
         if do_long:
+            from .skia_producer import produce_episode
             long_mins = 1.2 if preview else float(ch.get("long_minutes", 10.0))
             long_dir = produce_episode(
                 ch["id"],
@@ -199,6 +200,7 @@ def run_daily_wave(
         short_slots = generate_staggered_slots(n_shorts, base_short_slots)
         batch = next_batch_topics(ch["id"], n_shorts)
 
+        from .shorts_producer import produce_short
         for idx, (s_topic, from_q) in enumerate(batch):
             s_dir = produce_short(
                 ch["id"],

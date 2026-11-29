@@ -21,7 +21,6 @@ import json
 from pathlib import Path
 
 from .auth import sync_github_secrets, upload_episode
-from .brand_kit import build_all_brand_kits
 from .orchestrator import (
     auth_ig_target,
     auth_target,
@@ -30,7 +29,6 @@ from .orchestrator import (
     run_channels,
     run_daily_wave,
 )
-from .shorts_producer import produce_short, run_video_qa
 
 
 def main() -> None:
@@ -102,6 +100,7 @@ def main() -> None:
 
     args = ap.parse_args()
     if args.cmd == "setup-brands":
+        from .brand_kit import build_all_brand_kits
         build_all_brand_kits()
         print_status()
     elif args.cmd == "status":
@@ -137,6 +136,7 @@ def main() -> None:
         )
         print(json.dumps(report, indent=2, ensure_ascii=False))
     elif args.cmd == "short":
+        from .shorts_producer import produce_short
         out = produce_short(
             args.channel,
             topic=args.topic,
@@ -181,6 +181,7 @@ def main() -> None:
     elif args.cmd == "upload":
         upload_episode(args.channel, Path(args.episode_dir), privacy=args.privacy, interactive=args.interactive)
     elif args.cmd == "qa":
+        from .shorts_producer import run_video_qa
         rep = run_video_qa(Path(args.work_dir))
         print(json.dumps(rep, indent=2))
     elif args.cmd == "publish-ready":

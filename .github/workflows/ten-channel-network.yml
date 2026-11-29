@@ -54,32 +54,51 @@ on:
         type: string
 
 jobs:
+  select-channels:
+    runs-on: ubuntu-latest
+    outputs:
+      channels: ${{ steps.filter.outputs.channels }}
+    steps:
+      - id: filter
+        env:
+          EVT_NAME: ${{ github.event_name }}
+          TARGET: ${{ github.event.inputs.target }}
+        run: |
+          python3 - << 'PY'
+          import json, os
+          all_ch = [
+              {"alias": "us1", "id": "ch1_ancient_body", "region": "US", "yt_sec": "YT_TOKEN_US1", "ig_sec": "IG_TOKEN_US1"},
+              {"alias": "us2", "id": "ch2_evidence_wall", "region": "US", "yt_sec": "YT_TOKEN_US2", "ig_sec": "IG_TOKEN_US2"},
+              {"alias": "us3", "id": "ch3_deep_blueprint", "region": "US", "yt_sec": "YT_TOKEN_US3", "ig_sec": "IG_TOKEN_US3"},
+              {"alias": "us4", "id": "ch4_abyss_cosmos", "region": "US", "yt_sec": "YT_TOKEN_US4", "ig_sec": "IG_TOKEN_US4"},
+              {"alias": "us5", "id": "ch5_ai_saas_lab", "region": "US", "yt_sec": "YT_TOKEN_US5", "ig_sec": "IG_TOKEN_US5"},
+              {"alias": "in1", "id": "in1_neuralvortex_ai", "region": "IN", "yt_sec": "YT_TOKEN_IN1", "ig_sec": "IG_TOKEN_IN1"},
+              {"alias": "in2", "id": "in2_cyber_shield", "region": "IN", "yt_sec": "YT_TOKEN_IN2", "ig_sec": "IG_TOKEN_IN2"},
+              {"alias": "in3", "id": "in3_paisa_blueprint", "region": "IN", "yt_sec": "YT_TOKEN_IN3", "ig_sec": "IG_TOKEN_IN3"},
+              {"alias": "in4", "id": "in4_bharat_itihas", "region": "IN", "yt_sec": "YT_TOKEN_IN4", "ig_sec": "IG_TOKEN_IN4"},
+              {"alias": "in5", "id": "in5_3d_vigyan", "region": "IN", "yt_sec": "YT_TOKEN_IN5", "ig_sec": "IG_TOKEN_IN5"},
+          ]
+          evt = os.environ.get("EVT_NAME", "")
+          tgt = (os.environ.get("TARGET") or "all").strip().lower()
+          if evt == "schedule" or tgt == "all":
+              sel = all_ch
+          elif tgt in ("us", "in"):
+              sel = [c for c in all_ch if c["region"].lower() == tgt]
+          else:
+              sel = [c for c in all_ch if c["alias"] == tgt or c["id"] == tgt]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"channels={json.dumps(sel)}\n")
+          PY
+
   produce-and-publish:
+    needs: select-channels
+    if: ${{ needs.select-channels.outputs.channels != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { alias: us1, id: ch1_ancient_body, region: US, yt_sec: YT_TOKEN_US1, ig_sec: IG_TOKEN_US1 }
-          - { alias: us2, id: ch2_evidence_wall, region: US, yt_sec: YT_TOKEN_US2, ig_sec: IG_TOKEN_US2 }
-          - { alias: us3, id: ch3_deep_blueprint, region: US, yt_sec: YT_TOKEN_US3, ig_sec: IG_TOKEN_US3 }
-          - { alias: us4, id: ch4_abyss_cosmos, region: US, yt_sec: YT_TOKEN_US4, ig_sec: IG_TOKEN_US4 }
-          - { alias: us5, id: ch5_ai_saas_lab, region: US, yt_sec: YT_TOKEN_US5, ig_sec: IG_TOKEN_US5 }
-          - { alias: in1, id: in1_neuralvortex_ai, region: IN, yt_sec: YT_TOKEN_IN1, ig_sec: IG_TOKEN_IN1 }
-          - { alias: in2, id: in2_cyber_shield, region: IN, yt_sec: YT_TOKEN_IN2, ig_sec: IG_TOKEN_IN2 }
-          - { alias: in3, id: in3_paisa_blueprint, region: IN, yt_sec: YT_TOKEN_IN3, ig_sec: IG_TOKEN_IN3 }
-          - { alias: in4, id: in4_bharat_itihas, region: IN, yt_sec: YT_TOKEN_IN4, ig_sec: IG_TOKEN_IN4 }
-          - { alias: in5, id: in5_3d_vigyan, region: IN, yt_sec: YT_TOKEN_IN5, ig_sec: IG_TOKEN_IN5 }
-
-    if: >-
-      ${{
-        github.event_name == 'schedule' ||
-        github.event.inputs.target == 'all' ||
-        (github.event.inputs.target == 'us' && matrix.region == 'US') ||
-        (github.event.inputs.target == 'in' && matrix.region == 'IN') ||
-        github.event.inputs.target == matrix.alias
-      }}
+        include: ${{ fromJson(needs.select-channels.outputs.channels) }}
 
     steps:
       - name: Checkout repository
@@ -117,8 +136,28 @@ jobs:
           CARTESIA_VOICE_ID: ${{ secrets.CARTESIA_VOICE_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          CH_YT_TOKEN: ${{ secrets[matrix.yt_sec] }}
-          CH_IG_TOKEN: ${{ secrets[matrix.ig_sec] }}
+          YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
+          YT_TOKEN_US2: ${{ secrets.YT_TOKEN_US2 }}
+          YT_TOKEN_US3: ${{ secrets.YT_TOKEN_US3 }}
+          YT_TOKEN_US4: ${{ secrets.YT_TOKEN_US4 }}
+          YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
+          YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
+          YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
+          YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
+          YT_TOKEN_IN4: ${{ secrets.YT_TOKEN_IN4 }}
+          YT_TOKEN_IN5: ${{ secrets.YT_TOKEN_IN5 }}
+          IG_TOKEN_US1: ${{ secrets.IG_TOKEN_US1 }}
+          IG_TOKEN_US2: ${{ secrets.IG_TOKEN_US2 }}
+          IG_TOKEN_US3: ${{ secrets.IG_TOKEN_US3 }}
+          IG_TOKEN_US4: ${{ secrets.IG_TOKEN_US4 }}
+          IG_TOKEN_US5: ${{ secrets.IG_TOKEN_US5 }}
+          IG_TOKEN_IN1: ${{ secrets.IG_TOKEN_IN1 }}
+          IG_TOKEN_IN2: ${{ secrets.IG_TOKEN_IN2 }}
+          IG_TOKEN_IN3: ${{ secrets.IG_TOKEN_IN3 }}
+          IG_TOKEN_IN4: ${{ secrets.IG_TOKEN_IN4 }}
+          IG_TOKEN_IN5: ${{ secrets.IG_TOKEN_IN5 }}
+          MAT_YT_SEC: ${{ matrix.yt_sec }}
+          MAT_IG_SEC: ${{ matrix.ig_sec }}
         run: |
           mkdir -p secrets
           python - << 'PY'
@@ -133,15 +172,13 @@ jobs:
           ]
           lines = [f"{k}={os.environ.get(k, '')}" for k in keys if os.environ.get(k)]
           Path(".env").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          yt_v = os.environ.get(os.environ.get("MAT_YT_SEC", ""), "")
+          if yt_v:
+              Path("secrets/yt_${{ matrix.id }}.json").write_text(yt_v, encoding="utf-8")
+          ig_v = os.environ.get(os.environ.get("MAT_IG_SEC", ""), "")
+          if ig_v:
+              Path("secrets/ig_${{ matrix.id }}.json").write_text(ig_v, encoding="utf-8")
           PY
-          if [ -n "$CH_YT_TOKEN" ]; then
-            printf '%s' "$CH_YT_TOKEN" > "secrets/yt_${{ matrix.id }}.json"
-            echo "Restored YouTube OAuth token for ${{ matrix.alias }}"
-          fi
-          if [ -n "$CH_IG_TOKEN" ]; then
-            printf '%s' "$CH_IG_TOKEN" > "secrets/ig_${{ matrix.id }}.json"
-            echo "Restored Instagram Graph token for ${{ matrix.alias }}"
-          fi
 
       - name: Fetch Commercial-Free Studio Audio & Run Daily 5-Video Wave (${{ matrix.alias }})
         run: |
