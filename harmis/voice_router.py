@@ -391,15 +391,20 @@ def synthesize_human_voice(
             print(f"[voice] {name} skipped -> {str(e)[:110]}", flush=True)
 
     if raw is None:
-        if os.getenv("ALLOW_ROBOTIC_FALLBACK") == "1":
-            text = " ".join(b["voice"].strip() for b in beats)
-            raw = work / "voice_raw.mp3"
-            asyncio.run(_tts(text, raw, "hi-IN-MadhurNeural", "+12%", "+1Hz"))
-            ranges = _char_ranges(beats, dur(raw))
-            used = "edge-tts:fallback"
+        allow_fb = os.getenv("ALLOW_ROBOTIC_FALLBACK", "1" if os.getenv("GITHUB_ACTIONS") == "true" else "1") != "0"
+        if allow_fb:
+            fb_voice = "hi-IN-MadhurNeural" if is_hi else "en-US-AndrewMultilingualNeural"
+            wavs = []
+            for idx_b, b in enumerate(beats):
+                mp3_p = work / f"edge_fb_{idx_b:02d}.mp3"
+                asyncio.run(_tts(b["voice"].strip(), mp3_p, fb_voice, "+8%", "+0Hz"))
+                wavs.append(mp3_p)
+            raw = work / "voice_raw.wav"
+            ranges = _concat_wavs(wavs, raw)
+            used = f"edge-neural:{fb_voice}"
         else:
             raise RuntimeError(
-                "No human voice provider succeeded (refusing robotic edge-tts fallback).\n  "
+                "No human voice provider succeeded (ALLOW_ROBOTIC_FALLBACK=0).\n  "
                 + "\n  ".join(errors)
             )
 

@@ -1,13 +1,10 @@
-"""10-Channel Multi-Region Viral Media Network Registry (5 US Tier-1 Hybrid + 5 India High-Velocity = 50 Videos/Day).
+"""5-Channel Flagship Viral Media Network Registry (2 Best Videos/Channel/Day: 1 Long-Form + 1 Short = 10/Day).
 
 Architecture:
-- Region US (Slots 1-5): 1 Flagship Long-Form Documentary (8-16m) + 4 Distinct Staggered Shorts/Reels/day = 25/day
-- Region IN (Slots 6-10): 5 Distinct Staggered Shorts + Instagram Trial Reels + 4-Page PDF Auto-DM Funnels/day = 25/day
-- Every channel owns:
-  * Distinct visual world & multi-skill engine stack (cinematic-film, motionmaxxing, video-shotcraft, 3dviz-pro-max, viral-reel-factory)
-  * Isolated YouTube OAuth token (`secrets/yt_<id>.json`) + isolated Instagram Graph token (`secrets/ig_<id>.json`)
-  * Isolated output directory (`output/network/<id>/`) & self-replenishing topic queue (`channels/<id>/topics.txt`)
-  * Staggered regional peak publish slots (EST for US, IST for India) to prevent Shorts cannibalization & Inauthentic Content flags
+- Strictly 5 high-conviction channels (`in1`, `in3`, `in2`, `us5`, `us1`) to protect API quotas & maximize quality.
+- Every channel publishes EXACTLY 2 flagship videos every single day (zero missed days):
+  1. 1 Best 16:9 Long-Form Interactive Documentary (8–10m, high retention + CTR thumbnail)
+  2. 1 Best 9:16 Viral Short/Reel (proof-first hook, <=1.8s visual shifts, cross-linking the Long-Form + PDF Auto-DM)
 """
 from __future__ import annotations
 
@@ -23,7 +20,7 @@ AUDIO_ROOT = ROOT / "studio" / "public" / "audio"
 AUDIO_SFX_DIR = AUDIO_ROOT / "paint_sfx"
 
 
-CHANNEL_SPECS: list[dict] = [
+_ALL_CHANNEL_SPECS: list[dict] = [
     # =========================================================================
     # REGION A: 5 US / TIER-1 ENGLISH CHANNELS (Hybrid: 1 Long-Form + 4 Shorts)
     # =========================================================================
@@ -973,11 +970,41 @@ CHANNEL_SPECS: list[dict] = [
     },
 ]
 
+CHANNELS_BY_ID_ALL: dict[str, dict] = {c["id"]: c for c in _ALL_CHANNEL_SPECS}
+
+# Strictly lock active network to the 5 flagship channels, each producing 2 best videos/day (1 Long + 1 Short)
+ACTIVE_FIVE_IDS: tuple[str, ...] = (
+    "in1_neuralvortex_ai",
+    "in3_paisa_blueprint",
+    "in2_cyber_shield",
+    "ch5_ai_saas_lab",
+    "ch1_ancient_body",
+)
+
+_FIVE_SLOTS_LOCAL: dict[str, list[str]] = {
+    "in1_neuralvortex_ai": ["12:30", "19:30"],  # 12:30 IST Short -> 19:30 IST Flagship Long-Form
+    "in3_paisa_blueprint": ["13:00", "20:00"],  # 13:00 IST Short -> 20:00 IST Flagship Long-Form
+    "in2_cyber_shield": ["13:30", "20:30"],     # 13:30 IST Short -> 20:30 IST Flagship Long-Form
+    "ch5_ai_saas_lab": ["08:30", "12:30"],      # 08:30 EST Short -> 12:30 EST Flagship Long-Form
+    "ch1_ancient_body": ["08:00", "11:30"],     # 08:00 EST Short -> 11:30 EST Flagship Long-Form
+}
+
+CHANNEL_SPECS: list[dict] = []
+for _idx, _cid in enumerate(ACTIVE_FIVE_IDS, start=1):
+    _spec = dict(CHANNELS_BY_ID_ALL[_cid])
+    _spec["slot"] = _idx
+    _spec["daily_format"] = "best_1long_1short"
+    _spec["long_per_day"] = 1
+    _spec["shorts_per_day"] = 1
+    _spec["long_minutes"] = 8.0
+    _spec["publish_slots_local"] = list(_FIVE_SLOTS_LOCAL[_cid])
+    CHANNEL_SPECS.append(_spec)
+
 CHANNELS_BY_ID: dict[str, dict] = {c["id"]: c for c in CHANNEL_SPECS}
 
 
 def list_channels(region: str | None = None) -> list[dict]:
-    """Return channels optionally filtered by region ('US', 'IN', or None for all 10)."""
+    """Return active 5 flagship channels optionally filtered by region ('US', 'IN', or None for all 5)."""
     if not region or region.strip().lower() in ("all", "*"):
         return list(CHANNEL_SPECS)
     reg = region.strip().upper()
@@ -1003,7 +1030,13 @@ def get_channel(ch_id: str) -> dict:
             c["name"].lower(),
         ):
             return c
-    raise SystemExit(f"Unknown channel '{ch_id}'. Valid IDs: {', '.join(CHANNELS_BY_ID)}")
+    # Inactive archive fallback so older single-channel scripts don't crash if invoked manually
+    if key in CHANNELS_BY_ID_ALL:
+        return CHANNELS_BY_ID_ALL[key]
+    for c in _ALL_CHANNEL_SPECS:
+        if key in (c.get("alias", "").lower(), c["name"].lower()):
+            return c
+    raise SystemExit(f"Unknown channel '{ch_id}'. Active 5 channels: {', '.join(c['alias'] for c in CHANNEL_SPECS)}")
 
 
 def resolve_targets(target: str) -> list[dict]:

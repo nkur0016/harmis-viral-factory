@@ -1,38 +1,29 @@
-# 24/7 / 365-Day 10-Channel Multi-Region Viral Media Network (50 Videos/Day)
-# Runs 5 US Hybrid Channels (1 Long-Form + 4 Staggered Shorts) + 5 India Channels (5 Shorts + IG Trial Reels + PDF Auto-DM)
-# Executes automatically in the cloud WITHOUT the laptop powered on; sends instant Telegram push notifications on every upload.
-name: 10-Channel Multi-Region Network (50 Videos/Day)
+# 24/7 / 365-Day 5-Channel Flagship Viral Network (2 Best Videos/Channel/Day: 1 Long-Form + 1 Short = 10/Day)
+# Strictly locked to 5 channels (`in1`, `in3`, `in2`, `us5`, `us1`) to protect API quotas while guaranteeing ZERO missed days:
+#   - 02:30 UTC (08:00 IST): Primary daily wave — produces & schedules 1 Best Long-Form + 1 Best Short per linked channel
+#   - 14:00 UTC (19:30 IST): Zero-Miss Self-Healing Watchdog — exits in 3s if today's 2 uploads already exist, or catches up automatically!
+name: 5-Channel Flagship Network (2 Best Videos/Day)
 
 on:
   schedule:
-    # Runs once daily at 02:30 UTC (08:00 IST / 21:30 EST) so India 09:00 IST & US 08:00 EST slots schedule cleanly ahead of time
     - cron: "30 2 * * *"
+    - cron: "0 14 * * *"
   workflow_dispatch:
     inputs:
       target:
-        description: "Channel target (all, us, in, or single alias us1..in5)"
+        description: "Channel target (all, us, in, or single alias in1, in3, in2, us5, us1)"
         required: true
         default: "all"
         type: choice
         options:
           - all
-          - us
           - in
-          - us1
-          - us2
-          - us3
-          - us4
-          - us5
-          - us6
-          - us7
+          - us
           - in1
-          - in2
           - in3
-          - in4
-          - in5
-          - in6
-          - in7
-          - in8
+          - in2
+          - us5
+          - us1
       preview:
         description: "Fast preview mode (1 short + short preview doc)"
         required: true
@@ -53,9 +44,9 @@ on:
         default: false
         type: boolean
       shorts_per_channel:
-        description: "Shorts count per channel per day (default 5, up to 15/day)"
+        description: "Shorts count per channel per day (default 1 = 1 Long + 1 Short)"
         required: false
-        default: "15"
+        default: "1"
         type: string
 
 jobs:
@@ -68,25 +59,25 @@ jobs:
         env:
           EVT_NAME: ${{ github.event_name }}
           TARGET: ${{ github.event.inputs.target }}
+          YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
+          YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
+          YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
+          YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
+          YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
+          IG_TOKEN_IN1: ${{ secrets.IG_TOKEN_IN1 }}
+          IG_TOKEN_IN3: ${{ secrets.IG_TOKEN_IN3 }}
+          IG_TOKEN_IN2: ${{ secrets.IG_TOKEN_IN2 }}
+          IG_TOKEN_US5: ${{ secrets.IG_TOKEN_US5 }}
+          IG_TOKEN_US1: ${{ secrets.IG_TOKEN_US1 }}
         run: |
           python3 - << 'PY'
           import json, os
           all_ch = [
-              {"alias": "us1", "id": "ch1_ancient_body", "region": "US", "yt_sec": "YT_TOKEN_US1", "ig_sec": "IG_TOKEN_US1"},
-              {"alias": "us2", "id": "ch2_evidence_wall", "region": "US", "yt_sec": "YT_TOKEN_US2", "ig_sec": "IG_TOKEN_US2"},
-              {"alias": "us3", "id": "ch3_deep_blueprint", "region": "US", "yt_sec": "YT_TOKEN_US3", "ig_sec": "IG_TOKEN_US3"},
-              {"alias": "us4", "id": "ch4_abyss_cosmos", "region": "US", "yt_sec": "YT_TOKEN_US4", "ig_sec": "IG_TOKEN_US4"},
-              {"alias": "us5", "id": "ch5_ai_saas_lab", "region": "US", "yt_sec": "YT_TOKEN_US5", "ig_sec": "IG_TOKEN_US5"},
               {"alias": "in1", "id": "in1_neuralvortex_ai", "region": "IN", "yt_sec": "YT_TOKEN_IN1", "ig_sec": "IG_TOKEN_IN1"},
-              {"alias": "in2", "id": "in2_cyber_shield", "region": "IN", "yt_sec": "YT_TOKEN_IN2", "ig_sec": "IG_TOKEN_IN2"},
               {"alias": "in3", "id": "in3_paisa_blueprint", "region": "IN", "yt_sec": "YT_TOKEN_IN3", "ig_sec": "IG_TOKEN_IN3"},
-              {"alias": "in4", "id": "in4_bharat_itihas", "region": "IN", "yt_sec": "YT_TOKEN_IN4", "ig_sec": "IG_TOKEN_IN4"},
-              {"alias": "in5", "id": "in5_3d_vigyan", "region": "IN", "yt_sec": "YT_TOKEN_IN5", "ig_sec": "IG_TOKEN_IN5"},
-              {"alias": "in6", "id": "darkpsych_hi", "region": "IN", "yt_sec": "YT_TOKEN_IN6", "ig_sec": "IG_TOKEN_IN6"},
-              {"alias": "in7", "id": "in7_smart_gadget_deals", "region": "IN", "yt_sec": "YT_TOKEN_IN7", "ig_sec": "IG_TOKEN_IN7"},
-              {"alias": "in8", "id": "in8_ai_builder_playbook", "region": "IN", "yt_sec": "YT_TOKEN_IN8", "ig_sec": "IG_TOKEN_IN8"},
-              {"alias": "us6", "id": "darkpsych_en", "region": "US", "yt_sec": "YT_TOKEN_US6", "ig_sec": "IG_TOKEN_US6"},
-              {"alias": "us7", "id": "ch7_autonomous_wealth", "region": "US", "yt_sec": "YT_TOKEN_US7", "ig_sec": "IG_TOKEN_US7"},
+              {"alias": "in2", "id": "in2_cyber_shield", "region": "IN", "yt_sec": "YT_TOKEN_IN2", "ig_sec": "IG_TOKEN_IN2"},
+              {"alias": "us5", "id": "ch5_ai_saas_lab", "region": "US", "yt_sec": "YT_TOKEN_US5", "ig_sec": "IG_TOKEN_US5"},
+              {"alias": "us1", "id": "ch1_ancient_body", "region": "US", "yt_sec": "YT_TOKEN_US1", "ig_sec": "IG_TOKEN_US1"},
           ]
           evt = os.environ.get("EVT_NAME", "")
           tgt = (os.environ.get("TARGET") or "all").strip().lower()
@@ -96,6 +87,11 @@ jobs:
               sel = [c for c in all_ch if c["region"].lower() == tgt]
           else:
               sel = [c for c in all_ch if c["alias"] == tgt or c["id"] == tgt]
+
+          # On scheduled runs, only spin up runners for channels that actually have linked OAuth/IG tokens (0 wasted quota!)
+          if evt == "schedule":
+              sel = [c for c in sel if os.environ.get(c["yt_sec"], "").strip() or os.environ.get(c["ig_sec"], "").strip()]
+
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"channels={json.dumps(sel)}\n")
           PY
@@ -104,7 +100,7 @@ jobs:
     needs: select-channels
     if: ${{ needs.select-channels.outputs.channels != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -119,22 +115,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install FFmpeg & Editorial Fonts
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation fonts-ebgaramond fonts-noto-core fonts-noto-cjk || sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation
-          sudo mkdir -p /usr/local/share/fonts/oswald
-          sudo curl -fsSL "https://github.com/google/fonts/raw/main/ofl/oswald/Oswald%5Bwght%5D.ttf" -o /usr/local/share/fonts/oswald/Oswald.ttf || true
-          sudo fc-cache -f || true
-
-      - name: Install Python dependencies & Playwright Chromium
-        run: |
-          pip install -q --upgrade pip
-          pip install -q skia-python numpy pillow scipy edge-tts requests pyyaml playwright google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv google-genai
-          playwright install chromium --with-deps
-
-      - name: Restore Isolated Channel OAuth & IG Tokens from Encrypted Secrets
+      - name: Restore Secrets & Check Zero-Miss Daily Upload Guard (${{ matrix.alias }})
+        id: guard
         env:
+          EVT_NAME: ${{ github.event_name }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_CLIENT_ID_US: ${{ secrets.YOUTUBE_CLIENT_ID_US }}
@@ -149,43 +133,28 @@ jobs:
           CARTESIA_VOICE_ID: ${{ secrets.CARTESIA_VOICE_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
-          YT_TOKEN_US2: ${{ secrets.YT_TOKEN_US2 }}
-          YT_TOKEN_US3: ${{ secrets.YT_TOKEN_US3 }}
-          YT_TOKEN_US4: ${{ secrets.YT_TOKEN_US4 }}
-          YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
           YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
-          YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
           YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
-          YT_TOKEN_IN4: ${{ secrets.YT_TOKEN_IN4 }}
-          YT_TOKEN_IN5: ${{ secrets.YT_TOKEN_IN5 }}
-          YT_TOKEN_IN6: ${{ secrets.YT_TOKEN_IN6 }}
-          YT_TOKEN_IN7: ${{ secrets.YT_TOKEN_IN7 }}
-          YT_TOKEN_IN8: ${{ secrets.YT_TOKEN_IN8 }}
-          YT_TOKEN_US6: ${{ secrets.YT_TOKEN_US6 }}
-          YT_TOKEN_US7: ${{ secrets.YT_TOKEN_US7 }}
-          IG_TOKEN_US1: ${{ secrets.IG_TOKEN_US1 }}
-          IG_TOKEN_US2: ${{ secrets.IG_TOKEN_US2 }}
-          IG_TOKEN_US3: ${{ secrets.IG_TOKEN_US3 }}
-          IG_TOKEN_US4: ${{ secrets.IG_TOKEN_US4 }}
-          IG_TOKEN_US5: ${{ secrets.IG_TOKEN_US5 }}
-          IG_TOKEN_US6: ${{ secrets.IG_TOKEN_US6 }}
-          IG_TOKEN_US7: ${{ secrets.IG_TOKEN_US7 }}
+          YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
+          YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
+          YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
           IG_TOKEN_IN1: ${{ secrets.IG_TOKEN_IN1 }}
-          IG_TOKEN_IN2: ${{ secrets.IG_TOKEN_IN2 }}
           IG_TOKEN_IN3: ${{ secrets.IG_TOKEN_IN3 }}
-          IG_TOKEN_IN4: ${{ secrets.IG_TOKEN_IN4 }}
-          IG_TOKEN_IN5: ${{ secrets.IG_TOKEN_IN5 }}
-          IG_TOKEN_IN6: ${{ secrets.IG_TOKEN_IN6 }}
-          IG_TOKEN_IN7: ${{ secrets.IG_TOKEN_IN7 }}
-          IG_TOKEN_IN8: ${{ secrets.IG_TOKEN_IN8 }}
+          IG_TOKEN_IN2: ${{ secrets.IG_TOKEN_IN2 }}
+          IG_TOKEN_US5: ${{ secrets.IG_TOKEN_US5 }}
+          IG_TOKEN_US1: ${{ secrets.IG_TOKEN_US1 }}
           MAT_YT_SEC: ${{ matrix.yt_sec }}
           MAT_IG_SEC: ${{ matrix.ig_sec }}
         run: |
+          pip install -q python-dotenv requests google-auth google-auth-oauthlib google-api-python-client
           mkdir -p secrets
           python - << 'PY'
-          import os
+          import datetime as dt, json, os
           from pathlib import Path
+          import requests
+          from google.auth.transport.requests import Request
+          from google.oauth2.credentials import Credentials
+
           keys = [
               "YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET",
               "YOUTUBE_CLIENT_ID_US", "YOUTUBE_CLIENT_SECRET_US",
@@ -195,15 +164,60 @@ jobs:
           ]
           lines = [f"{k}={os.environ.get(k, '')}" for k in keys if os.environ.get(k)]
           Path(".env").write_text("\n".join(lines) + "\n", encoding="utf-8")
-          yt_v = os.environ.get(os.environ.get("MAT_YT_SEC", ""), "")
+
+          yt_fp = Path("secrets/yt_${{ matrix.id }}.json")
+          yt_v = os.environ.get(os.environ.get("MAT_YT_SEC", ""), "").strip()
           if yt_v:
-              Path("secrets/yt_${{ matrix.id }}.json").write_text(yt_v, encoding="utf-8")
-          ig_v = os.environ.get(os.environ.get("MAT_IG_SEC", ""), "")
+              yt_fp.write_text(yt_v, encoding="utf-8")
+          ig_v = os.environ.get(os.environ.get("MAT_IG_SEC", ""), "").strip()
           if ig_v:
               Path("secrets/ig_${{ matrix.id }}.json").write_text(ig_v, encoding="utf-8")
+
+          # Zero-Miss Idempotency Guard: on scheduled runs, check if >=2 videos were already uploaded in the last 18h (costs 2 units)
+          skip = False
+          if os.environ.get("EVT_NAME") == "schedule" and yt_fp.exists():
+              try:
+                  creds = Credentials.from_authorized_user_file(str(yt_fp))
+                  if creds.expired and creds.refresh_token:
+                      creds.refresh(Request())
+                      yt_fp.write_text(creds.to_json(), encoding="utf-8")
+                  hdr = {"Authorization": f"Bearer {creds.token}"}
+                  ch_r = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "contentDetails", "mine": "true"}, headers=hdr, timeout=10)
+                  if ch_r.ok and ch_r.json().get("items"):
+                      up_pl = ch_r.json()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+                      pl_r = requests.get("https://www.googleapis.com/youtube/v3/playlistItems", params={"part": "snippet", "playlistId": up_pl, "maxResults": 5}, headers=hdr, timeout=10)
+                      if pl_r.ok:
+                          cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=18)
+                          recent = 0
+                          for it in pl_r.json().get("items", []):
+                              pub_s = (it.get("snippet") or {}).get("publishedAt", "")
+                              if pub_s:
+                                  pub_dt = dt.datetime.fromisoformat(pub_s.replace("Z", "+00:00"))
+                                  if pub_dt >= cutoff:
+                                      recent += 1
+                          print(f"[zero-miss-guard:${{ matrix.alias }}] Recent uploads in last 18h: {recent}")
+                          if recent >= 2:
+                              skip = True
+              except Exception as exc:
+                  print(f"[zero-miss-guard] Check note (proceeding safely): {exc}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"skip={'true' if skip else 'false'}\n")
           PY
 
-      - name: Fetch Commercial-Free Studio Audio & Run Daily 5-Video Wave (${{ matrix.alias }})
+      - name: Install FFmpeg, Fonts & Render Dependencies
+        if: ${{ steps.guard.outputs.skip != 'true' }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation fonts-oswald fonts-ebgaramond
+          pip install -q --upgrade pip
+          pip install -q skia-python numpy pillow scipy edge-tts requests pyyaml playwright google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv google-genai
+          playwright install chromium --with-deps
+
+      - name: Run Daily 2-Best-Videos Wave — 1 Long-Form + 1 Short (${{ matrix.alias }})
+        if: ${{ steps.guard.outputs.skip != 'true' }}
+        env:
+          ALLOW_ROBOTIC_FALLBACK: "1"
         run: |
           python tools/fetch_studio_audio.py || true
           EXTRA=""
@@ -211,6 +225,8 @@ jobs:
             EXTRA="--preview --shorts-count 1"
           elif [ -n "${{ inputs.shorts_per_channel }}" ]; then
             EXTRA="--shorts-count ${{ inputs.shorts_per_channel }}"
+          else
+            EXTRA="--shorts-count 1"
           fi
           if [ "${{ inputs.immediate }}" = "true" ]; then
             EXTRA="$EXTRA --immediate"
@@ -233,10 +249,10 @@ jobs:
           PY
 
       - name: Upload QA Contact Sheets & Receipts Artifact
-        if: always()
+        if: always() && steps.guard.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: daily-${{ matrix.alias }}
+          name: daily-${{ matrix.alias }}-${{ github.run_number }}
           path: |
             output/network/${{ matrix.id }}/**/qa_sheet.jpg
             output/network/${{ matrix.id }}/**/qa_report.json

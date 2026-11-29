@@ -196,6 +196,9 @@ def _instant_contextual_fallback(comment: str, video_title: str = "", video_deta
     return random.choice(en_options)[:260]
 
 
+_GEMINI_COMMENT_QUOTA_HIT = False
+
+
 def craft_reply(
     comment: str,
     video_title: str = "",
@@ -203,12 +206,13 @@ def craft_reply(
     video_link: str = "",
     max_sla_sec: float = 0.95,
 ) -> str | None:
-    """Sub-1.4s fast-path AI reply generator with instant 0.5ms contextual fallback."""
+    """Sub-1.4s fast-path AI reply generator with instant 0.5ms contextual fallback and 429 circuit-breaker."""
+    global _GEMINI_COMMENT_QUOTA_HIT
     if not comment or SPAM.search(comment):
         return None
 
     gk = (os.getenv("GEMINI_API_KEY") or GEMINI_API_KEY or "").strip()
-    if gk:
+    if gk and not _GEMINI_COMMENT_QUOTA_HIT:
         prompt = (
             f"{REPLY_SYSTEM}\n"
             f"Video: {video_title[:100]}\n"
@@ -229,7 +233,9 @@ def craft_reply(
                 },
                 timeout=max_sla_sec,
             )
-            if r.ok:
+            if r.status_code == 429:
+                _GEMINI_COMMENT_QUOTA_HIT = True
+            elif r.ok:
                 cands = r.json().get("candidates") or []
                 if cands:
                     parts = (cands[0].get("content") or {}).get("parts") or []
@@ -452,8 +458,12 @@ def reply_single_youtube_comment(
     }
 
 
-def run_youtube_channel(label: str, token_file: Path, catalog: dict[str, Any], max_replies: int = 25, dry_run: bool = False) -> int:
-    creds = load_yt_credentials(token_file)
+def _get_or_fetch_channel_id(label: str, creds: Credentials) -> str | None:
+    """Cache YouTube channel ID in SQLite so every comment sweep saves 50% read quota (1 unit vs 2 units)."""
+    _ensure_cache_table()
+    cached = _get_cached_video_context("yt_channel_id", label)
+    if cached and cached[0]:
+        return cached[0]
     ch_r = _HTTP.get(
         "https://www.googleapis.com/youtube/v3/channels",
         params={"part": "id", "mine": "true"},
@@ -463,8 +473,17 @@ def run_youtube_channel(label: str, token_file: Path, catalog: dict[str, Any], m
     ch_r.raise_for_status()
     items = ch_r.json().get("items") or []
     if not items:
+        return None
+    my_cid = str(items[0]["id"])
+    _save_cached_video_context("yt_channel_id", label, my_cid, "")
+    return my_cid
+
+
+def run_youtube_channel(label: str, token_file: Path, catalog: dict[str, Any], max_replies: int = 25, dry_run: bool = False) -> int:
+    creds = load_yt_credentials(token_file)
+    my_cid = _get_or_fetch_channel_id(label, creds)
+    if not my_cid:
         return 0
-    my_cid = items[0]["id"]
 
     th_r = _HTTP.get(
         "https://www.googleapis.com/youtube/v3/commentThreads",

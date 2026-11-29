@@ -1,9 +1,6 @@
 name: DarkPsych 2D Dual-Language Daily Factory (Hindi + English)
 
 on:
-  schedule:
-    # Daily 13:00 UTC (18:30 IST / 08:00 EST — peak dual-region drop window)
-    - cron: "0 13 * * *"
   workflow_dispatch:
     inputs:
       lang:

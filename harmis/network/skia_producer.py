@@ -125,25 +125,35 @@ async def _tts_edge(text: str, out_mp3: Path, voice: str) -> None:
     await comm.save(str(out_mp3))
 
 
+_GEMINI_LONG_TTS_DISABLED = False
+
+
 def synthesize_beat_wav(text: str, out_wav: Path, voice: str) -> float:
-    """Synthesize one beat to 48kHz mono WAV (Gemini Native Human Studio TTS first, Edge fallback only if API unavailable)."""
+    """Synthesize one beat to 48kHz mono WAV without draining Gemini's 15-RPD free TTS quota.
+    Reserves Gemini TTS quota for the 5 daily Shorts unless LONG_GEMINI_TTS=1 is explicitly set,
+    and immediately circuit-breaks on first quota error so 40-beat chapters never stall."""
+    global _GEMINI_LONG_TTS_DISABLED
+    import os
     tmp_wav = out_wav.with_suffix(".raw.wav")
-    try:
-        from ..paint_history.dark_psych_2d import _gemini_act_take
-        lang = "hi" if str(voice).lower().startswith("hi") else "en"
-        if _gemini_act_take([text], tmp_wav, lang=lang, voice_name="Charon"):
-            _run([
-                "ffmpeg", "-y", "-v", "error", "-i", str(tmp_wav),
-                "-af", "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_duration=0.04:start_threshold=-42dB,areverse",
-                "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(out_wav),
-            ])
-            tmp_wav.unlink(missing_ok=True)
-            return _ffprobe_duration(out_wav)
-    except Exception:
-        pass
+    if os.getenv("LONG_GEMINI_TTS") == "1" and not _GEMINI_LONG_TTS_DISABLED:
+        try:
+            from ..paint_history.dark_psych_2d import _gemini_act_take
+            lang = "hi" if str(voice).lower().startswith("hi") else "en"
+            if _gemini_act_take([text], tmp_wav, lang=lang, voice_name="Charon"):
+                _run([
+                    "ffmpeg", "-y", "-v", "error", "-i", str(tmp_wav),
+                    "-af", "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_duration=0.04:start_threshold=-42dB,areverse",
+                    "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(out_wav),
+                ])
+                tmp_wav.unlink(missing_ok=True)
+                return _ffprobe_duration(out_wav)
+            _GEMINI_LONG_TTS_DISABLED = True
+        except Exception:
+            _GEMINI_LONG_TTS_DISABLED = True
 
     tmp_mp3 = out_wav.with_suffix(".mp3")
-    voices = [voice, "en-US-ChristopherNeural"] if voice != "en-US-ChristopherNeural" else [voice]
+    fb_voice = "hi-IN-MadhurNeural" if str(voice).lower().startswith("hi") else "en-US-ChristopherNeural"
+    voices = [voice, fb_voice] if voice != fb_voice else [voice]
     last_err = None
     for v in voices:
         try:
@@ -455,11 +465,22 @@ def _plan_chapter_llm(ch: dict, topic: str, ch_idx: int, total_ch: int, target_b
         "Final climax, verifiable breakthrough reveal, and cliffhanger bridge to tomorrow's episode",
     ]
     act_role = act_roles[min(ch_idx, len(act_roles) - 1)]
+    is_hi = str(ch.get("language", "")).lower().startswith("hi")
+    vo_lang_rule = (
+        '- Write ALL "vo" narration lines in natural, high-retention conversational Indian Hinglish (Roman script so both Hindi & tech words flow seamlessly for Indian TTS, e.g. "Aaj se sirf paanch saal pehle..." — keep all visual card headlines/labels/options in crisp uppercase English/Roman ASCII so Skia typography renders cleanly).'
+        if is_hi
+        else '- Speak numbers as natural English words in "vo" (e.g., "nineteen twenty-nine", "six hundred") so TTS reads smoothly.'
+    )
+    quiz_example = (
+        '"Pause karke comment mein guess karo: [short question]? Three, two, one — [clear reveal of right answer]."'
+        if is_hi
+        else '"Pause and guess before the countdown ends: [short question]? Three, two, one — [clear reveal of right answer]."'
+    )
     prompt = f"""You are an elite Vox / Johnny Harris / Veritasium senior documentary writer for the YouTube channel "{ch['name']}" (niche: {ch['niche']}).
 Write Chapter {ch_idx + 1} of {total_ch} for a 100% ORIGINAL, deeply researched, highly interactive explainer video on:
 TOPIC: "{topic}"
 CHAPTER FOCUS: {act_role}
-REQUIRED BEATS: exactly {target_beats} beats (each spoken VO line MUST be 16–28 words so it paces rapidly at ~6–10 seconds with punchy energy; zero fluff, zero clichés).
+REQUIRED BEATS: exactly {target_beats} beats (each spoken VO line MUST be 16–26 words so visuals shift every ~5–8 seconds with punchy proof-first energy; zero fluff, zero clichés).
 
 Allowed visual types (vary them dynamically so NO two adjacent beats use the same visual type; include AT LEAST ONE "quiz" beat and ONE "counter" or "comparison" beat):
 1. "hook_title": {{"visual":"hook_title","vo":"...","headline":"MAX 4 WORDS","sub":"MAX 6 WORDS","stamp":"2 WORDS"}}
@@ -467,14 +488,14 @@ Allowed visual types (vary them dynamically so NO two adjacent beats use the sam
 3. "paper_doc": {{"visual":"paper_doc","vo":"...","header":["AGENCY OR BOOK TITLE","DATE & ARCHIVE REF"],"sentence":"One factual 12-18 word quote or finding.","highlight":"exact 4-6 word substring of sentence","stamp":"2 WORDS"}}
 4. "counter": {{"visual":"counter","vo":"...","value":1250,"prefix":"","suffix":" UNITS","caption":"SHORT FACT LABEL"}}
 5. "comparison": {{"visual":"comparison","vo":"...","title":"SHORT CHART TITLE","bars":[["ITEM A",100," units"],["ITEM B",25," units"],["ITEM C",5," units"]]}}
-6. "quiz": {{"visual":"quiz","vo":"Pause and guess before the countdown ends: [short question]? Three, two, one — [clear reveal of right answer].","question":"SHORT QUESTION?","options":["A: ...","B: ...","C: ..."],"correct_idx":1,"reveal_word":"three"}}
+6. "quiz": {{"visual":"quiz","vo":{quiz_example},"question":"SHORT QUESTION?","options":["A: ...","B: ...","C: ..."],"correct_idx":1,"reveal_word":"one"}}
 7. "timeline": {{"visual":"timeline","vo":"...","milestones":[["YEAR1","Event 1"],["YEAR2","Event 2"],["YEAR3","Event 3"],["YEAR4","Event 4"]]}}
 8. "schematic": {{"visual":"schematic","vo":"...","title":"MECHANISM TITLE","kind":"arch|depth|helix","callouts":["LABEL 1","LABEL 2","LABEL 3"]}}
 9. "finale_cta": {{"visual":"finale_cta","vo":"...","headline":"MAX 4 WORDS","sub":"TEASE NEXT EPISODE","stamp":"CASE CLOSED"}}
 
 RULES:
-- Every fact, year, and number must be historically or scientifically accurate.
-- Speak numbers as natural English words in "vo" (e.g., "nineteen twenty-nine", "six hundred") so TTS reads smoothly.
+- Every fact, year, and number must be historically, technically, or economically accurate.
+{vo_lang_rule}
 - In "quiz", make sure "reveal_word" appears literally inside "vo" right where the answer begins (after "three, two, one").
 - Return STRICT JSON ONLY:
 {{"title":"Short Chapter Title","commons_query":"3-5 word Wikimedia Commons search query","beats":[...]}}

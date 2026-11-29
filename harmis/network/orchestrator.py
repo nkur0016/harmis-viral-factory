@@ -33,8 +33,8 @@ from .channels import (
 def print_status(notify: bool = False) -> None:
     rows = network_status()
     n_total = len(rows)
-    daily_target = n_total * 5
-    print(f"\n=== {n_total}-CHANNEL MULTI-REGION VIRAL NETWORK STATUS ({daily_target}+ VIDEOS/DAY) ===")
+    daily_target = n_total * 2
+    print(f"\n=== {n_total}-CHANNEL FLAGSHIP NETWORK STATUS (2 BEST VIDEOS/DAY: 1 LONG + 1 SHORT = {daily_target}/DAY) ===")
     print(f"{'SLOT':<5} {'REG':<4} {'ALIAS':<6} {'BRAND':<20} {'DAILY':<7} {'YT OAUTH':<9} {'IG GRAPH':<9} {'LINKED CHANNEL / IG'}")
     print("-" * 116)
     yt_linked = 0
@@ -57,14 +57,14 @@ def print_status(notify: bool = False) -> None:
             f"{r['format']:<7} {yt_st:<9} {ig_st:<9} {info_str}"
         )
     print("-" * 116)
-    print(f"Summary: YouTube {yt_linked}/{n_total} linked (+ LiveCut = 16 total) | Instagram {ig_linked}/{n_total} linked | Target Daily Output: {daily_target}+ videos/day\n")
+    print(f"Summary: YouTube {yt_linked}/{n_total} linked | Instagram {ig_linked}/{n_total} linked | Daily Target: {daily_target} best videos/day (1 Long + 1 Short per channel)\n")
     if notify:
         from .. import store
         linked = [f"{r['alias']}({r['youtube_title'].strip() or r['brand']})" for r in rows if r["connected"]]
         pending = [r["alias"] for r in rows if not r["connected"]]
         msg = (
-            f"📊 Harmis Cloud Network Status\n"
-            f"YouTube Linked ({len(linked)}/{n_total} + LiveCut): {', '.join(linked) if linked else 'none'}\n"
+            f"📊 Harmis 5-Channel Network Status (2 Best Videos/Day)\n"
+            f"YouTube Linked ({len(linked)}/{n_total}): {', '.join(linked) if linked else 'none'}\n"
             f"Pending OAuth: {', '.join(pending) if pending else 'none'}"
         )
         store.telegram(msg)
@@ -196,9 +196,9 @@ def run_daily_wave(
                     lf_entry["error"] = str(exc)
             ch_report["long_form"] = lf_entry
 
-        # 2. Staggered Viral Shorts / Instagram Trial Reels (supports 5 to 15+ videos/day per channel)
+        # 2. Best Daily Viral Short / Instagram Trial Reel (1 Short/day cross-linking the Long-Form)
         n_shorts = shorts_override if shorts_override is not None else int(ch["shorts_per_day"])
-        base_short_slots = [slots[0], *slots[2:]] if do_long and len(slots) >= 5 else slots
+        base_short_slots = [slots[0], *slots[2:]] if do_long and len(slots) >= 2 else slots
         short_slots = generate_staggered_slots(n_shorts, base_short_slots)
         batch = next_batch_topics(ch["id"], n_shorts)
 
@@ -359,7 +359,7 @@ def publish_ready_batch(
 
         # 2. Check 9:16 Shorts outputs
         s_root = shorts_output_root_for(ch["id"])
-        short_slots = [slots[0], *slots[2:]] if ch["long_per_day"] and len(slots) >= 5 else slots
+        short_slots = [slots[0], *slots[2:]] if ch["long_per_day"] and len(slots) >= 2 else slots
         slot_cursor = 0
         for d in _collect_dirs(s_root):
             if not d.is_dir() or not (d / "video.mp4").exists() or not (d / "meta.json").exists():

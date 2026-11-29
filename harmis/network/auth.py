@@ -557,7 +557,9 @@ def upload_episode(
             print(f"[upload:{ch['alias']}] Thumbnail skipped (verify phone in YouTube Studio): {exc}")
 
     caption_ok = False
-    if srt.exists():
+    # Skip 400-unit captions.insert by default to preserve YouTube Data API v3 daily quota
+    # (Shorts have burned-in kinetic captions and YouTube auto-captions Long-Form for 0 units).
+    if srt.exists() and os.getenv("YOUTUBE_UPLOAD_SRT") == "1":
         try:
             yt.captions().insert(
                 part="snippet",

@@ -155,18 +155,21 @@ function mainKeyboard(): Record<string, unknown> {
 	return {
 		inline_keyboard: [
 			[
-				{ text: "🚀 Run in1 (NeuralVortex)", callback_data: "cmd:run:in1" },
+				{ text: "🚀 Run in1 (1L+1S)", callback_data: "cmd:run:in1" },
+				{ text: "🚀 Run in3 (1L+1S)", callback_data: "cmd:run:in3" },
+			],
+			[
 				{ text: "🚀 Run us5 (AI Systems)", callback_data: "cmd:run:us5" },
-			],
-			[
 				{ text: "🚀 Run us1 (Ancient Lab)", callback_data: "cmd:run:us1" },
-				{ text: "🎬 Preview in1", callback_data: "cmd:preview:in1" },
 			],
 			[
-				{ text: "⚡ Full 10-Ch Daily Wave", callback_data: "cmd:run:all" },
-				{ text: "📊 Cloud Status", callback_data: "cmd:runs" },
+				{ text: "⚡ 5-Ch Daily Wave (1L+1S)", callback_data: "cmd:run:all" },
+				{ text: "💬 Auto-Comment Sweep", callback_data: "cmd:comments" },
 			],
-			[{ text: "🔐 Refresh OAuth Tokens", callback_data: "cmd:tokens" }],
+			[
+				{ text: "📊 Cloud Status", callback_data: "cmd:runs" },
+				{ text: "🔐 Refresh OAuth Tokens", callback_data: "cmd:tokens" },
+			],
 		],
 	};
 }

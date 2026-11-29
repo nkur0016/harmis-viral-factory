@@ -3,8 +3,6 @@
 # Supports English primary (high-RPM global) and optional Hindi/Hinglish per run.
 name: paint-history-factory
 on:
-  schedule:
-    - cron: "30 5 * * 1,3,5"    # Mon, Wed, Fri at 11:00 IST (05:30 UTC)
   workflow_dispatch:
     inputs:
       topic:
