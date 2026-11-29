@@ -112,7 +112,10 @@ jobs:
       - name: Install FFmpeg & Editorial Fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation fonts-oswald fonts-ebgaramond
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation fonts-ebgaramond fonts-noto-core fonts-noto-cjk || sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation
+          sudo mkdir -p /usr/local/share/fonts/oswald
+          sudo curl -fsSL "https://github.com/google/fonts/raw/main/ofl/oswald/Oswald%5Bwght%5D.ttf" -o /usr/local/share/fonts/oswald/Oswald.ttf || true
+          sudo fc-cache -f || true
 
       - name: Install Python dependencies & Playwright Chromium
         run: |
@@ -201,6 +204,7 @@ jobs:
       - name: Notify Mobile on Failure
         if: failure()
         run: |
+          pip install -q requests python-dotenv || true
           python - << 'PY'
           import os
           from harmis import store
