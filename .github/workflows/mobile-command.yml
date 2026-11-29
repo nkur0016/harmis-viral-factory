@@ -179,20 +179,7 @@ jobs:
         run: |
           set -e
           if [ "$CMD_ACTION" = "status" ]; then
-            python - << 'PY'
-            from harmis.network.auth import network_status
-            from harmis import store
-            rows = network_status()
-            linked = [f"{r['alias']}({r['brand']})" for r in rows if r["connected"]]
-            pending = [r["alias"] for r in rows if not r["connected"]]
-            msg = (
-                f"📊 Harmis Cloud Network Status\n"
-                f"YouTube Linked ({len(linked)}/10): {', '.join(linked) if linked else 'none'}\n"
-                f"Pending OAuth: {', '.join(pending) if pending else 'none'}"
-            )
-            print(msg)
-            store.telegram(msg)
-            PY
+            python -c 'from harmis.network.auth import network_status; from harmis import store; rows = network_status(); linked = [f"{r[\"alias\"]}({r[\"brand\"]})" for r in rows if r["connected"]]; pending = [r["alias"] for r in rows if not r["connected"]]; msg = f"📊 Harmis Cloud Network Status\nYouTube Linked ({len(linked)}/10): {\", \".join(linked) if linked else \"none\"}\nPending OAuth: {\", \".join(pending) if pending else \"none\"}"; print(msg); store.telegram(msg)'
             exit 0
           fi
 

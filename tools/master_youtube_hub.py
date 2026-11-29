@@ -780,9 +780,9 @@ def render_dashboard_html() -> str:
         action_btn = (
             f'<a href="/upload/{sid}?limit=2" style="background:#2563eb;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;margin-right:8px">Upload Next 2 Now</a>'
             f'<a href="/upload/{sid}?limit=6" style="background:#0f766e;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;margin-right:8px">Upload Full Wave (6)</a>'
-            f'<a href="/auth/{sid}" style="background:#475569;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:13px">Re-Connect Channel</a>'
+            f'<a href="/auth/{sid}?pop=1" style="background:#475569;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:13px">Re-Connect Channel</a>'
         ) if connected else (
-            f'<a href="/auth/{sid}" style="background:#dc2626;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block">1-Click Connect & Auto-Upload Now &rarr;</a>'
+            f'<a href="/auth/{sid}?pop=1" style="background:#dc2626;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block">1-Click Connect & Auto-Upload Now &rarr;</a>'
         )
         cards.append(f"""
         <div style="border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin-bottom:16px;background:#fff">
@@ -932,8 +932,16 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             slot_id = info["slot_id"]
             try:
                 ch_info = exchange_code_and_save(slot_id, code, info["verifier"])
+                def _bg_cloud_sync_and_upload(sid: str, wn: int) -> None:
+                    try:
+                        sys.path.insert(0, str(HARMIS_ROOT))
+                        from harmis.network.auth import sync_github_secrets
+                        sync_github_secrets(repo="nkur0016/harmis-viral-factory")
+                    except Exception as se:
+                        log_msg(f"[{sid}] GitHub secret auto-sync note: {se}")
+                    run_upload_wave(sid, wn)
                 wave_n = SLOTS[slot_id]["initial_wave"]
-                threading.Thread(target=run_upload_wave, args=(slot_id, wave_n), daemon=True).start()
+                threading.Thread(target=_bg_cloud_sync_and_upload, args=(slot_id, wave_n), daemon=True).start()
                 self._send(
                     200,
                     f"<html><head><meta http-equiv='refresh' content='3;url=/'></head><body style='font-family:system-ui;padding:32px'>"
