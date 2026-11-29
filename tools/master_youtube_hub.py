@@ -308,7 +308,8 @@ def _scan_network_channel_dir(slot_id: str, ch_dir_name: str, default_cat: str, 
     if not base.exists():
         return items
     mp4s = []
-    for mp4 in sorted(base.rglob("video.mp4")):
+    candidates = list(base.glob("*/video.mp4")) + list((base / "shorts").glob("*/video.mp4"))
+    for mp4 in sorted(candidates):
         if "chunks" in mp4.parts or any(p.startswith("chapter_") for p in mp4.parts):
             continue
         if mp4.stat().st_size < 100_000:
