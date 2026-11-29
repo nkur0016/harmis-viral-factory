@@ -62,10 +62,10 @@ YT_SCOPES = [
 ]
 
 IG_PUBLIC_ACKS = [
-    "Poori details + direct link DM mein bhej diya hai, inbox check karo 📩🔥",
-    "Sent! Is video ka step-by-step guide aapke DM mein hai ✅",
-    "DM check karo — exact link aur steps bhej diye hain 🚀",
-    "Bhej diya! Inbox kholo, poora blueprint wahan mil jayega 🔥",
+    "Pehle @neuralvortex_ai ko Follow kar lo, phir DM/Message Requests check karo — is video ka exact link bhej diya hai 📩🔥",
+    "Sent! @neuralvortex_ai ko Follow karte hi aapke DM mein is video ka step-by-step guide mil jayega ✅",
+    "Follow karke DM check karo — is video ke exact links aur PDF bhej diye hain 🚀",
+    "Bhej diya! @neuralvortex_ai ko Follow kar lena aur inbox kholo, poora blueprint wahan hai 🔥📩",
 ]
 
 
@@ -268,7 +268,7 @@ def run_instagram_account(acc: dict[str, str], catalog: dict[str, Any], max_repl
                 db_row=db_row,
                 catalog=catalog,
             )
-            wants = viewer_wants_details(ctext, resolved["cta_keyword"])
+            wants = bool(resolved.get("has_guide")) and viewer_wants_details(ctext, resolved["cta_keyword"])
             dm_sent = False
 
             if wants:
@@ -396,11 +396,13 @@ def ensure_youtube_starter_comments(yt, my_cid: str, catalog: dict[str, Any], dr
             db_row=(row[1], row[2], row[3], row[4]),
             catalog=catalog,
         )
+        if not resolved.get("has_guide") or not resolved.get("link"):
+            continue
         kw = resolved["cta_keyword"] or "GUIDE"
         link = resolved["link"]
         starter_txt = (
             f'🔥 Free Step-by-Step Guide (PDF): {link}\n'
-            f'💬 Neeche "{kw}" comment karo direct details ke liye — aur roz ₹0 AI workflows ke liye Subscribe karo! 🚀'
+            f'💬 Pehle Subscribe karo aur neeche "{kw}" comment karo (ya Instagram @neuralvortex_ai par Follow karke "{kw}" DM karo) — poora blueprint turant mil jayega! 🚀'
         )
         if dry_run:
             print(f"[DRY-RUN YT-STARTER] {vid} ({v_title[:40]}): {starter_txt}")
@@ -474,10 +476,10 @@ def run_youtube_channel(label: str, token_file: Path, catalog: dict[str, Any], m
             catalog=catalog,
         )
 
-        if viewer_wants_details(ctext, resolved["cta_keyword"]):
+        if resolved.get("has_guide") and viewer_wants_details(ctext, resolved["cta_keyword"]):
             reply_txt = resolved["yt_reply"]
         else:
-            reply_txt = craft_reply(ctext, resolved["title"], resolved["details"], resolved["link"])
+            reply_txt = craft_reply(ctext, resolved["title"], resolved["details"], resolved["link"] if resolved.get("has_guide") else "")
 
         if reply_txt:
             if dry_run:

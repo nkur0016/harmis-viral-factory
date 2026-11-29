@@ -17,7 +17,7 @@ from .config import DRIVE_VAULT_DIR, OUTPUT_DIR, ROOT
 SITE_GUIDES_DIR = ROOT / "site" / "guides"
 CATALOG_SITE_PATH = SITE_GUIDES_DIR / "catalog.json"
 CATALOG_VAULT_PATH = DRIVE_VAULT_DIR / "catalog" / "video_details_catalog.json"
-DEFAULT_VAULT_URL = "https://neuralvortex-ai.github.io/vault/"
+DEFAULT_VAULT_URL = "https://nkur0016.github.io/vault/"
 
 DETAIL_INTENT_RE = re.compile(
     r"\b("
@@ -163,22 +163,51 @@ def extract_details_from_text(title: str = "", body: str = "") -> dict[str, Any]
 
     builtin = BUILTIN_KEYWORD_PACKS.get(kw)
     if not builtin:
-        up = combined.upper()
         for candidate_kw, pack in BUILTIN_KEYWORD_PACKS.items():
-            if candidate_kw in ("AI", "FREE", "LINK", "GUIDE", "PROMPT"):
+            if candidate_kw in ("AI", "FREE", "LINK", "GUIDE", "PROMPT", "ANYTHING"):
                 continue
-            if re.search(rf"\b{re.escape(candidate_kw)}\b", up):
+            # Require contextual domain match in title/body so ordinary words like 'safe' or 'build' never misfire on unrelated videos
+            if candidate_kw == "BUILD" and not re.search(r"\b(website|site|deploy|bolt|landing)\b", combined, re.I):
+                continue
+            if candidate_kw == "VOICE" and not re.search(r"\b(voice|elevenlabs|tts|audio)\b", combined, re.I):
+                continue
+            if candidate_kw == "NOTES" and not re.search(r"\b(notebooklm|podcast|lecture|mind-?map)\b", combined, re.I):
+                continue
+            if candidate_kw == "AGENT" and not re.search(r"\b(n8n|agent|workflow|automati)\b", combined, re.I):
+                continue
+            if candidate_kw == "STUDENT" and not re.search(r"\b(college|student|github\s+pack|perks)\b", combined, re.I):
+                continue
+            if candidate_kw == "GOOGLE" and not re.search(r"\b(google\s+ai|ai\s+studio|gemini\s+cli)\b", combined, re.I):
+                continue
+            if candidate_kw == "DEEPFAKE" and not re.search(r"\b(deepfake|arup|210\s*crore|fake\s+video\s+call)\b", combined, re.I):
+                continue
+            if re.search(rf"\b{re.escape(candidate_kw)}\b", combined, re.I):
                 builtin = pack
                 kw = kw or candidate_kw
                 break
 
-    primary_url = urls[0] if urls else (builtin["pdf_url"] if builtin else DEFAULT_VAULT_URL)
-    summary = _clean_lines(body) or (builtin["details"] if builtin else "")
-    resolved_title = (title or "").strip() or (builtin["title"] if builtin else "Video Resource & Step-by-Step Guide")
+    # Normalize any legacy 404 vault URLs to the live public vault
+    urls = [
+        re.sub(
+            r"https?://(?:neuralvortex-ai\.github\.io/(?:vault|guides)|nkur0016\.github\.io/harmis-viral-factory)/?",
+            DEFAULT_VAULT_URL,
+            u,
+            flags=re.I,
+        )
+        for u in urls
+    ]
+
+    has_guide = bool(urls or kw or builtin)
+    primary_url = urls[0] if urls else (builtin["pdf_url"] if builtin else "")
+    summary = _clean_lines(body) if has_guide else ""
+    if has_guide and not summary and builtin:
+        summary = builtin["details"]
+    resolved_title = (title or "").strip() or (builtin["title"] if builtin else "")
 
     return {
+        "has_guide": has_guide,
         "title": resolved_title[:120],
-        "cta_keyword": kw or "LINK",
+        "cta_keyword": kw,
         "primary_url": primary_url,
         "all_urls": urls[:4],
         "details": summary[:280],
@@ -310,11 +339,12 @@ def resolve_for_video(
     comment_text: str = "",
     db_row: tuple | None = None,
     catalog: dict[str, Any] | None = None,
-) -> dict[str, str]:
-    """Return exact {title, cta_keyword, link, details, dm_text, yt_reply} for a specific video + viewer comment."""
+) -> dict[str, Any]:
+    """Return exact {has_guide, title, cta_keyword, link, details, dm_text, yt_reply} for a specific video."""
     # 1. Start from live description/caption extraction
     live = extract_details_from_text(title, description_or_caption)
-    res_title = live["title"]
+    has_guide = bool(live.get("has_guide"))
+    res_title = live["title"] or title
     res_kw = live["cta_keyword"]
     res_link = live["primary_url"]
     res_details = live["details"]
@@ -322,10 +352,17 @@ def resolve_for_video(
     # 2. Override with explicit DB row if logged at publish time: (cta_keyword, dm_message, link, meta)
     if db_row:
         db_kw, db_dm, db_link, db_meta = db_row[0], db_row[1], db_row[2], db_row[3]
+        if db_kw or db_link:
+            has_guide = True
         if db_kw:
             res_kw = str(db_kw).upper()
         if db_link:
-            res_link = str(db_link)
+            res_link = re.sub(
+                r"https?://(?:neuralvortex-ai\.github\.io/(?:vault|guides)|nkur0016\.github\.io/harmis-viral-factory)/?",
+                DEFAULT_VAULT_URL,
+                str(db_link),
+                flags=re.I,
+            )
         if db_dm:
             res_details = str(db_dm).replace("{link}", res_link)
         if db_meta:
@@ -336,23 +373,8 @@ def resolve_for_video(
             except Exception:
                 pass
 
-    # 3. Check if viewer explicitly typed one of our specific pack keywords (do NOT overwrite a specific video keyword with generic words like 'link'/'guide')
-    up_comment = (comment_text or "").upper()
-    generic_kws = {"LINK", "GUIDE", "PROMPT", "FREE", "AI"}
-    for kw, pack in BUILTIN_KEYWORD_PACKS.items():
-        if re.search(rf"\b{re.escape(kw)}\b", up_comment):
-            if res_link == DEFAULT_VAULT_URL:
-                res_link = pack["pdf_url"]
-            if not res_details:
-                res_details = pack["details"]
-            if res_title == "Video Resource & Step-by-Step Guide":
-                res_title = pack["title"]
-            if res_kw in generic_kws or not res_kw:
-                res_kw = kw
-            break
-
-    # 4. Fuzzy-match against catalog if title is known and link is still generic
-    if title and res_link == DEFAULT_VAULT_URL:
+    # 3. Fuzzy-match against catalog ONLY by THIS video's own title (never let a viewer comment hijack another video's pack!)
+    if title and not res_link:
         cat = catalog or (
             json.loads(CATALOG_SITE_PATH.read_text(encoding="utf-8"))
             if CATALOG_SITE_PATH.exists()
@@ -365,16 +387,38 @@ def resolve_for_video(
             if ratio > best_ratio:
                 best_ratio = ratio
                 best_entry = entry
-        if best_entry and best_ratio >= 0.52:
-            res_link = best_entry.get("primary_url") or res_link
+        if best_entry and best_ratio >= 0.62 and best_entry.get("primary_url"):
+            has_guide = True
+            res_link = re.sub(
+                r"https?://(?:neuralvortex-ai\.github\.io/(?:vault|guides)|nkur0016\.github\.io/harmis-viral-factory)/?",
+                DEFAULT_VAULT_URL,
+                str(best_entry.get("primary_url")),
+                flags=re.I,
+            )
             res_details = res_details or best_entry.get("details", "")
-            res_kw = best_entry.get("cta_keyword") or res_kw
+            res_kw = res_kw or str(best_entry.get("cta_keyword") or "GUIDE").upper()
+
+    if has_guide and not res_link:
+        bp = BUILTIN_KEYWORD_PACKS.get(res_kw)
+        res_link = bp["pdf_url"] if bp else DEFAULT_VAULT_URL
+
+    if not has_guide:
+        return {
+            "has_guide": False,
+            "title": res_title,
+            "cta_keyword": "",
+            "link": "",
+            "details": "",
+            "dm_text": "",
+            "yt_reply": "",
+        }
 
     detail_block = f"\n📌 Quick Steps: {res_details}" if res_details else ""
     dm_text = (
+        f"👋 Pehle @neuralvortex_ai ko FOLLOW zaroor kar lena!\n\n"
         f"🎁 {res_title}{detail_block}\n\n"
-        f"🔗 Direct Link / Guide: {res_link}\n"
-        f"Koi bhi step atke toh yahin reply kar dena 🚀"
+        f"🔗 Direct PDF / Official Link:\n{res_link}\n\n"
+        f"Koi bhi step atke toh yahin DM mein pooch sakte ho 🚀"
     ).strip()
 
     # Clean newlines and stray URLs out of inline summary so YouTube replies never cut a URL in half
@@ -383,13 +427,14 @@ def resolve_for_video(
     if clean_inline.lower().startswith(res_title[:30].lower()):
         clean_inline = clean_inline[len(res_title):].strip(" -|•:🎁🔗")
     short_detail = f" ({clean_inline[:95].rstrip()})" if clean_inline else ""
-    yt_reply = f"Ye rahi is video ki poori detail{short_detail} 👉 {res_link} 🔥 (Pinned comment/Description mein bhi save hai!)"
+    yt_reply = f"Ye rahi is video ki poori detail{short_detail} 👉 {res_link} 🔥 Subscribe zaroor kar lena!"
     if len(yt_reply) > 280:
-        yt_reply = f"Ye rahi is video ki exact Free PDF Guide & steps 👉 {res_link} 🔥"
+        yt_reply = f"Ye rahi is video ki exact Free PDF Guide & steps 👉 {res_link} 🔥 Subscribe zaroor kar lena!"
 
     return {
+        "has_guide": True,
         "title": res_title,
-        "cta_keyword": res_kw,
+        "cta_keyword": res_kw or "GUIDE",
         "link": res_link,
         "details": res_details,
         "dm_text": dm_text[:950],

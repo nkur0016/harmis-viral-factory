@@ -1,21 +1,37 @@
-# Free GitHub Pages hosting for the "Free AI Tools Vault" link-in-bio site (site/ folder).
+# Free GitHub Pages sync: mirrors `site/` (PDF guides + catalog.json + drops.json)
+# into public repository `nkur0016/vault` (`https://nkur0016.github.io/vault/`) so Pages stays 100% FREE
+# even while `nkur0016/harmis-viral-factory` remains private.
 name: pages
 on:
   push:
     branches: [main]
     paths: ["site/**"]
   workflow_dispatch: {}
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+
 jobs:
-  deploy:
+  sync-public-vault:
     runs-on: ubuntu-latest
-    environment: { name: github-pages }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
-      - uses: actions/deploy-pages@v4
+      - name: Checkout private factory site
+        uses: actions/checkout@v4
+
+      - name: Sync site/ into public nkur0016/vault Pages repo
+        env:
+          VAULT_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$VAULT_PAT" ]; then
+            echo "GH_PAT secret not set; skipping vault sync."
+            exit 0
+          fi
+          git clone "https://x-access-token:${VAULT_PAT}@github.com/nkur0016/vault.git" /tmp/vault
+          rsync -av --exclude='.git' site/ /tmp/vault/
+          cd /tmp/vault
+          git config user.name "Harmis Cloud Vault"
+          git config user.email "harmis-cloud@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Public vault already up-to-date."
+          else
+            git commit -m "Auto-sync PDF guides & video catalog"
+            git push origin HEAD
+          fi

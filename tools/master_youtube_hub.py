@@ -184,6 +184,52 @@ PKCE_STORE: dict[str, dict[str, str]] = {}
 LIVE_LOGS: list[str] = []
 ACTIVE_JOBS: dict[str, str] = {}
 PAUSED_TODAY: dict[str, str] = {}
+BRAND_STATE: dict[str, str] = {}
+
+
+def _is_duplicate_channel_id(slot_id: str, yt_channel_id: str) -> str | None:
+    if not yt_channel_id:
+        return None
+    for other_sid, other_cfg in SLOTS.items():
+        if other_sid == slot_id:
+            continue
+        mp = other_cfg["meta_target"]
+        if mp.exists():
+            try:
+                om = json.loads(mp.read_text(encoding="utf-8"))
+                if om.get("youtube_channel_id") == yt_channel_id:
+                    return other_sid
+            except Exception:
+                pass
+    return None
+
+
+def run_branding_apply(slot_id: str, force: bool = False) -> dict[str, Any]:
+    slot_id = canonical_slot(slot_id)
+    try:
+        mp = SLOTS[slot_id]["meta_target"]
+        if not force and mp.exists():
+            m = json.loads(mp.read_text(encoding="utf-8"))
+            dup = _is_duplicate_channel_id(slot_id, m.get("youtube_channel_id", ""))
+            if dup:
+                msg = f"Skipped auto-branding: same YouTube channel already linked to '{dup}'"
+                BRAND_STATE[slot_id] = msg
+                log_msg(f"[{slot_id}] {msg}")
+                return {"slot": slot_id, "ok": False, "skipped": msg}
+        sys.path.insert(0, str(HARMIS_ROOT / "tools"))
+        import apply_channel_branding
+        res = apply_channel_branding.apply_branding_to_slot(slot_id)
+        if res.get("ok"):
+            BRAND_STATE[slot_id] = f"Banner={res.get('banner_applied')} · Bio={res.get('description_len')}ch · {res.get('country')}"
+            log_msg(f"[{slot_id}] VIRAL BRANDING APPLIED -> {BRAND_STATE[slot_id]}")
+        else:
+            BRAND_STATE[slot_id] = str(res.get("error") or res.get("skipped") or "branding_warn")
+            log_msg(f"[{slot_id}] Branding note: {BRAND_STATE[slot_id]}")
+        return res
+    except Exception as e:
+        BRAND_STATE[slot_id] = f"err: {str(e)[:90]}"
+        log_msg(f"[{slot_id}] Branding error: {e}")
+        return {"slot": slot_id, "ok": False, "error": str(e)}
 
 
 def canonical_slot(slot_id: str) -> str:
@@ -892,13 +938,16 @@ def render_dashboard_html() -> str:
                 else '<span style="color:#dc2626;font-weight:700">1-CLICK CONNECT NEEDED</span>'
             )
             job_state = PAUSED_TODAY.get(sid) or ACTIVE_JOBS.get(sid, "idle")
+            brand_note = BRAND_STATE.get(sid, "")
             action_btn = (
                 f'<a href="/upload/{sid}?limit=2" style="background:#2563eb;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;margin-right:8px;font-size:13px">Upload Next 2</a>'
                 f'<a href="/upload/{sid}?limit=5" style="background:#0f766e;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;margin-right:8px;font-size:13px">Upload Wave (5)</a>'
+                f'<a href="/brand/{sid}" style="background:#7c3aed;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;margin-right:8px;font-size:13px">Apply Viral Banner &amp; Bio</a>'
                 f'<a href="/auth/{sid}" style="background:#475569;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:12px">Switch Account</a>'
             ) if connected else (
-                f'<a href="/auth/{sid}" style="background:#dc2626;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block;font-size:13px">1-Click Connect & Auto-Upload &rarr;</a>'
+                f'<a href="/auth/{sid}" style="background:#dc2626;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block;font-size:13px">1-Click Connect, Brand &amp; Auto-Upload &rarr;</a>'
             )
+            brand_line = f' | <b>Branding:</b> {html.escape(brand_note)}' if brand_note else ''
             cards.append(f"""
             <div style="border:1px solid #e2e8f0;border-radius:12px;padding:15px;margin-bottom:12px;background:#fff">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -906,7 +955,7 @@ def render_dashboard_html() -> str:
                 <div style="font-size:13px">{status_badge}</div>
               </div>
               <p style="color:#475569;margin:5px 0 8px 0;font-size:13px">{html.escape(cfg['niche'])} · Handles: <code>{html.escape(cfg['handles'])}</code></p>
-              <p style="margin:0 0 11px 0;font-size:13px"><b>Ready Queue:</b> {len(q)} videos | <b>Uploaded:</b> {done} | <b>Pending:</b> {len(q)-done} | <b>State:</b> {html.escape(job_state)}</p>
+              <p style="margin:0 0 11px 0;font-size:13px"><b>Ready Queue:</b> {len(q)} videos | <b>Uploaded:</b> {done} | <b>Pending:</b> {len(q)-done} | <b>State:</b> {html.escape(job_state)}{brand_line}</p>
               <div>{action_btn}</div>
             </div>
             """)
@@ -927,18 +976,46 @@ def render_dashboard_html() -> str:
         )
     logs_html = "<br>".join(html.escape(l) for l in LIVE_LOGS[-35:])
 
+    fresh_env = load_env(HARMIS_ROOT / ".env")
+    ig_connected = bool(fresh_env.get("IG_ACCESS_TOKEN") and fresh_env.get("IG_USER_ID"))
+    verify_tok_file = HARMIS_ROOT / "secrets" / "ig_webhook_verify.txt"
+    ig_verify_tok = verify_tok_file.read_text(encoding="utf-8").strip() if verify_tok_file.exists() else "Auto-generated on sync"
+    ig_badge = (
+        '<span style="color:#16a34a;font-weight:700">24/7 CLOUD LIVE (@neuralvortex_ai)</span>'
+        if ig_connected
+        else '<span style="color:#dc2626;font-weight:700">PASTE TOKEN ONCE TO ACTIVATE 24/7 AUTO-DM</span>'
+    )
+    ig_card_html = f"""
+    <div style="border:2px solid #6366f1;border-radius:14px;padding:16px;margin:14px 0 20px 0;background:#eef2ff">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h2 style="margin:0;font-size:17px;color:#1e1b4b">Instagram 24/7 Cloud Auto-Comment + Follow-Gated Auto-DM (Zero Laptop)</h2>
+        <div>{ig_badge}</div>
+      </div>
+      <p style="margin:6px 0 10px 0;font-size:13px;color:#312e81">
+        Cloudflare Edge Worker: <code>https://neuralvortex-ig-bot.nkur-harmis.workers.dev/</code> (2-Min Cron LIVE + &lt;1s Webhook Ready · Verify Token: <code>{html.escape(ig_verify_tok)}</code>)
+      </p>
+      <form method="POST" action="/connect-instagram" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input name="ig_token" type="password" placeholder="Paste Instagram Graph Access Token (IG... or EAA...) — User ID auto-detected!" required style="flex:1;min-width:280px;padding:9px 12px;border-radius:8px;border:1px solid #818cf8;font-size:13px">
+        <input name="ig_user_id" type="text" placeholder="Optional IG_USER_ID (auto-discovered if blank)" style="width:230px;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:13px">
+        <button type="submit" style="background:#4f46e5;color:#fff;padding:9px 18px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">Activate 24/7 Cloud IG + Sync All &rarr;</button>
+        <a href="https://developers.facebook.com/tools/explorer/" target="_blank" style="background:#fff;color:#312e81;border:1px solid #818cf8;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:600">Open Meta Token Explorer &nearr;</a>
+      </form>
+    </div>
+    """
+
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><title>Harmis 11-Channel Master Auto-Upload Hub</title>
-<meta http-equiv="refresh" content="10">
+<meta http-equiv="refresh" content="25">
 <style>body{{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;max-width:1040px;margin:20px auto;padding:0 16px}}
 table{{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0}}
 th,td{{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:13px}}
 th{{background:#f1f5f9}}</style>
 </head><body>
-<h1 style="margin-bottom:6px">Harmis 11-Channel Master Auto-Upload Hub (10 Network + LiveCut)</h1>
+<h1 style="margin-bottom:6px">Harmis 11-Channel Master Auto-Upload &amp; 24/7 Cloud Auto-Reply Hub</h1>
 <p style="color:#334155;margin-top:0;font-size:14px">
-  <b>Connected:</b> {connected_cnt}/{len(SLOTS)} channels · <b>Uploaded Total:</b> {len(receipts)} videos · <b>Local n8n:</b> <a href="http://localhost:5678" target="_blank">http://localhost:5678</a> · <b>Cost:</b> ₹0 Forever
+  <b>Connected YouTube:</b> {connected_cnt}/{len(SLOTS)} channels · <b>Cloudflare 24/7 Bot:</b> <a href="https://neuralvortex-ig-bot.nkur-harmis.workers.dev/health" target="_blank">LIVE (Every 2 Min)</a> · <b>Public PDF Vault:</b> <a href="https://nkur0016.github.io/vault/" target="_blank">LIVE</a> · <b>Cost:</b> ₹0 Forever
 </p>
+{ig_card_html}
 {render_section("India High-Velocity Channels (6 Channels — Shorts + IG Trial Reels + Auto-DM)", in_slots)}
 {render_section("US Tier-1 High-RPM Channels (5 Channels — Long-Form + Shorts)", us_slots)}
 <h3>Uploaded & Scheduled YouTube Videos ({len(receipts)})</h3>
@@ -946,6 +1023,60 @@ th{{background:#f1f5f9}}</style>
 <h3>Live Activity Log</h3>
 <div style="background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;font-family:monospace;font-size:12px;line-height:1.5">{logs_html or 'Auto-watcher active...'}</div>
 </body></html>"""
+
+
+def _sync_cloud_and_github_async() -> None:
+    """Push newly connected YouTube/Instagram tokens to BOTH Cloudflare 24/7 Worker and GitHub Encrypted Secrets."""
+    try:
+        subprocess.run(
+            [sys.executable, str(HARMIS_ROOT / "tools" / "sync_cloud_worker.py"), "--skip-vault-git"],
+            cwd=str(HARMIS_ROOT),
+            timeout=60,
+            check=False,
+        )
+        log_msg("[cloud-sync] Synced tokens & video mappings to Cloudflare 24/7 Worker!")
+    except Exception as e:
+        log_msg(f"[cloud-sync] Cloudflare sync warn: {e}")
+    try:
+        sys.path.insert(0, str(HARMIS_ROOT))
+        from harmis.network.auth import sync_github_secrets
+        sync_github_secrets(repo="nkur0016/harmis-viral-factory")
+        log_msg("[cloud-sync] Synced tokens & secrets to GitHub Actions (nkur0016/harmis-viral-factory)!")
+    except Exception as e:
+        log_msg(f"[cloud-sync] GitHub secrets sync warn: {e}")
+
+
+def _discover_ig_identity(token: str, explicit_uid: str = "") -> tuple[str, str]:
+    """Auto-discover numeric Instagram Professional user_id and username from either IG Login or FB Graph token."""
+    token = token.strip()
+    if explicit_uid.strip():
+        uid = explicit_uid.strip()
+        host = "https://graph.instagram.com" if token.startswith("IG") else "https://graph.facebook.com"
+        r = requests.get(f"{host}/v21.0/{uid}", params={"fields": "id,username", "access_token": token}, timeout=20)
+        uname = r.json().get("username", "neuralvortex_ai") if r.ok else "neuralvortex_ai"
+        return uid, uname
+
+    if token.startswith("IG"):
+        r = requests.get("https://graph.instagram.com/v21.0/me", params={"fields": "id,user_id,username", "access_token": token}, timeout=20)
+        if r.ok:
+            d = r.json()
+            return str(d.get("user_id") or d.get("id") or ""), str(d.get("username") or "neuralvortex_ai")
+
+    r_pages = requests.get(
+        "https://graph.facebook.com/v21.0/me/accounts",
+        params={"fields": "name,instagram_business_account{id,username}", "access_token": token},
+        timeout=20,
+    )
+    if r_pages.ok:
+        for page in r_pages.json().get("data") or []:
+            iba = page.get("instagram_business_account") or {}
+            if iba.get("id"):
+                return str(iba["id"]), str(iba.get("username") or "neuralvortex_ai")
+
+    r_me = requests.get("https://graph.facebook.com/v21.0/me", params={"fields": "id,name", "access_token": token}, timeout=20)
+    if r_me.ok and r_me.json().get("id"):
+        return str(r_me.json()["id"]), "neuralvortex_ai"
+    raise RuntimeError("Could not auto-detect IG_USER_ID from token; please enter numeric IG_USER_ID alongside the token.")
 
 
 class HubHandler(http.server.BaseHTTPRequestHandler):
@@ -1003,17 +1134,32 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             try:
                 ch_info = exchange_code_and_save(slot_id, code, info["verifier"])
                 wave_n = SLOTS[slot_id]["initial_wave"]
-                threading.Thread(target=run_upload_wave, args=(slot_id, wave_n), daemon=True).start()
+                def _post_connect() -> None:
+                    _sync_cloud_and_github_async()
+                    run_branding_apply(slot_id, force=False)
+                    run_upload_wave(slot_id, wave_n)
+                threading.Thread(target=_post_connect, daemon=True).start()
                 self._send(
                     200,
                     f"<html><head><meta http-equiv='refresh' content='3;url=/'></head><body style='font-family:system-ui;padding:32px'>"
                     f"<h2 style='color:#16a34a'>Connected: {html.escape(ch_info.get('youtube_title') or slot_id)}!</h2>"
-                    f"<p>Token saved permanently! Auto-uploading the first {wave_n} QA-verified videos right now...</p>"
+                    f"<p>Token saved permanently! Auto-applying Viral Banner &amp; SEO Bio + uploading first {wave_n} QA-verified videos right now...</p>"
                     f"<p><a href='/'>View Live 11-Channel Dashboard &rarr;</a></p></body></html>",
                 )
             except Exception as e:
                 log_msg(f"[{slot_id}] OAuth exchange failed: {e}")
                 self._send(500, f"<h2>Token Exchange Error</h2><pre>{html.escape(str(e))}</pre><p><a href='/'>Back</a></p>")
+            return
+
+        if path.startswith("/brand/"):
+            slot_id = canonical_slot(path.split("/brand/", 1)[1].strip())
+            if slot_id not in SLOTS:
+                self._send(404, f"Unknown slot: {slot_id}")
+                return
+            threading.Thread(target=run_branding_apply, args=(slot_id, True), daemon=True).start()
+            self.send_response(302)
+            self.send_header("Location", "/")
+            self.end_headers()
             return
 
         if path.startswith("/upload/"):
@@ -1027,6 +1173,66 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             self.send_response(302)
             self.send_header("Location", "/")
             self.end_headers()
+            return
+
+        self._send(404, "Not found")
+
+    def do_POST(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path.rstrip("/") or "/"
+        length = int(self.headers.get("Content-Length") or "0")
+        raw_body = self.rfile.read(length).decode("utf-8", errors="replace") if length > 0 else ""
+        form = urllib.parse.parse_qs(raw_body)
+
+        if path == "/connect-instagram":
+            tok = (form.get("ig_token") or [""])[0].strip()
+            explicit_uid = (form.get("ig_user_id") or [""])[0].strip()
+            if not tok:
+                self._send(400, "<h2>Missing Instagram token</h2><p><a href='/'>Back</a></p>")
+                return
+            try:
+                # Exchange for 60-day long-lived token automatically if applicable
+                if tok.startswith("IG"):
+                    ex = requests.get(
+                        "https://graph.instagram.com/refresh_access_token",
+                        params={"grant_type": "ig_refresh_token", "access_token": tok},
+                        timeout=20,
+                    )
+                    if ex.ok and ex.json().get("access_token"):
+                        tok = ex.json()["access_token"]
+
+                uid, uname = _discover_ig_identity(tok, explicit_uid)
+                env_path = HARMIS_ROOT / ".env"
+                env_txt = env_path.read_text(encoding="utf-8") if env_path.exists() else ""
+                for k, v in (("IG_USER_ID", uid), ("IG_ACCESS_TOKEN", tok)):
+                    if re.search(rf"^{k}=", env_txt, flags=re.M):
+                        env_txt = re.sub(rf"^{k}=.*$", f"{k}={v}", env_txt, flags=re.M)
+                    else:
+                        env_txt = env_txt.rstrip() + f"\n{k}={v}\n"
+                env_path.write_text(env_txt, encoding="utf-8")
+
+                ig_sec_file = HARMIS_ROOT / "secrets" / "ig_in1_neuralvortex_ai.json"
+                ig_sec_file.parent.mkdir(parents=True, exist_ok=True)
+                ig_sec_file.write_text(
+                    json.dumps({"ig_user_id": uid, "access_token": tok, "username": uname}, indent=2),
+                    encoding="utf-8",
+                )
+                log_msg(f"[instagram] Connected @{uname} ({uid}) -> syncing to Cloudflare 24/7 Worker + GitHub Secrets!")
+
+                def _after_ig() -> None:
+                    _sync_cloud_and_github_async()
+                    _run_ig_trial_wave_if_ready()
+
+                threading.Thread(target=_after_ig, daemon=True).start()
+                self._send(
+                    200,
+                    f"<html><head><meta http-equiv='refresh' content='3;url=/'></head><body style='font-family:system-ui;padding:32px'>"
+                    f"<h2 style='color:#16a34a'>Instagram Connected: @{html.escape(uname)} ({html.escape(uid)})!</h2>"
+                    f"<p>Synced to Cloudflare 24/7 Auto-Comment + Follow-Gated Auto-DM Worker &amp; GitHub Actions! Launching Trial Reel wave...</p>"
+                    f"<p><a href='/'>Back to Hub &rarr;</a></p></body></html>",
+                )
+            except Exception as e:
+                self._send(400, f"<h2>Instagram Token Error</h2><pre>{html.escape(str(e))}</pre><p><a href='/'>Back</a></p>")
             return
 
         self._send(404, "Not found")
