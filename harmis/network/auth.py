@@ -29,7 +29,7 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-from ..config import IG_GRAPH, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET
+from ..config import IG_GRAPH, SECRETS_DIR, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET
 from .channels import (
     CHANNEL_SPECS,
     channel_dir,
