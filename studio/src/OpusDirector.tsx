@@ -133,36 +133,56 @@ const PhysicalCursor: React.FC<{ x: number; y: number; scale?: number; pressed?:
   );
 };
 
-/* ---------------- 2.5D PageCam (Real 2x/3K Retina Capture + Specular Light Sweep) ---------------- */
+/* ---------------- 2.5D PageCam (Real 2x/3K Retina Capture + 3s Mid-Beat Whip Zoom + Literal Proof Badge) ---------------- */
 const PageCam: React.FC<{
   src: string;
   rx: number; ry: number; rz?: number;
   scale: number; tx: number; ty: number;
   sweep?: number;
   width?: number;
-}> = ({ src, rx, ry, rz = 0, scale, tx, ty, sweep = -1, width = 1040 }) => (
-  <div style={{
-    position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center",
-    perspective: 1400,
-  }}>
+  proofBadge?: string;
+}> = ({ src, rx, ry, rz = 0, scale, tx, ty, sweep = -1, width = 1040, proofBadge }) => {
+  const f = useCurrentFrame();
+  // Automatic <= 2.8s mid-shot micro-hook camera punch if shot runs > 84 frames (~2.8s)
+  const midPunch = f >= 46 ? pr(f, 46, 10, E.snapSettle) : 0;
+  const effScale = scale * (1 + midPunch * 0.085);
+  const effTy = ty - midPunch * 28;
+  return (
     <div style={{
-      width, borderRadius: 28, overflow: "hidden", position: "relative",
-      background: "#0B0E14",
-      boxShadow: "0 55px 120px rgba(13,21,24,0.34), 0 12px 30px rgba(13,21,24,0.18), 0 0 0 1.5px rgba(13,21,24,0.08)",
-      transform: `translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${scale})`,
-      transformStyle: "preserve-3d",
+      position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center",
+      perspective: 1400,
     }}>
-      <Img src={staticFile(src)} style={{ width: "100%", display: "block" }} />
-      {sweep >= 0 && sweep <= 1 && (
-        <div style={{
-          position: "absolute", inset: 0, pointerEvents: "none",
-          background: "linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.42) 50%, transparent 68%)",
-          transform: `translateX(${interpolate(sweep, [0, 1], [-120, 140])}%)`,
-        }} />
-      )}
+      <div style={{
+        width, borderRadius: 28, overflow: "hidden", position: "relative",
+        background: "#0B0E14",
+        boxShadow: "0 55px 120px rgba(13,21,24,0.34), 0 12px 30px rgba(13,21,24,0.18), 0 0 0 1.5px rgba(13,21,24,0.08)",
+        transform: `translate3d(${tx}px, ${effTy}px, 0) rotateX(${rx - midPunch * 2.5}deg) rotateY(${ry + midPunch * 3}deg) rotateZ(${rz}deg) scale(${effScale})`,
+        transformStyle: "preserve-3d",
+      }}>
+        <Img src={staticFile(src)} style={{ width: "100%", display: "block" }} />
+        {midPunch > 0.05 && (
+          <div style={{
+            position: "absolute", right: 24, top: 24, zIndex: 15,
+            padding: "10px 22px", borderRadius: 99,
+            background: GOLD, color: INK,
+            boxShadow: "0 14px 32px rgba(0,0,0,0.28)",
+            fontFamily: MONO, fontWeight: 700, fontSize: 22,
+            opacity: midPunch, transform: `scale(${interpolate(midPunch, [0, 1], [1.22, 1])})`,
+          }}>
+            {proofBadge ?? "● LIVE VERIFIED"}
+          </div>
+        )}
+        {sweep >= 0 && sweep <= 1 && (
+          <div style={{
+            position: "absolute", inset: 0, pointerEvents: "none",
+            background: "linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.42) 50%, transparent 68%)",
+            transform: `translateX(${interpolate(sweep, [0, 1], [-120, 140])}%)`,
+          }} />
+        )}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 /* ---------------- Speech-Rhythmed Display Headline ---------------- */
 const BeatHeadline: React.FC<{ top: number; small?: string; big: string; accentWord?: string; dark?: boolean }> = ({

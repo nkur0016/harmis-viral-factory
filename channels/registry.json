@@ -110,46 +110,9 @@
     "ig_token_file": "secrets/ig_in2_cyber_shield.json"
   },
   {
-    "id": "ch5_ai_saas_lab",
-    "alias": "us5",
-    "slot": 4,
-    "region": "US",
-    "timezone": "America/New_York",
-    "daily_format": "best_1long_1short",
-    "daily_videos": 2,
-    "long_per_day": 1,
-    "shorts_per_day": 1,
-    "publish_slots_local": [
-      "08:30",
-      "12:30"
-    ],
-    "name": "AI Systems Lab",
-    "handles": [
-      "@AISystemsLabHQ",
-      "@SaaSWorkflowLab",
-      "@BuildWithAILab"
-    ],
-    "niche": "US AI Automation Workflows, Free Developer Stacks & Tech Economics ($15-$30 RPM)",
-    "skills": [
-      "motionmaxxing",
-      "video-shotcraft",
-      "cinematic-film"
-    ],
-    "look": "charcoal",
-    "short_style": "motionmaxxing_shotcraft",
-    "engine": "skia_cinematic",
-    "language": "en",
-    "voice": "en-US-AndrewMultilingualNeural",
-    "auto_dm": true,
-    "pdf_guide": true,
-    "dm_keyword": "STACK",
-    "token_file": "secrets/yt_ch5_ai_saas_lab.json",
-    "ig_token_file": "secrets/ig_ch5_ai_saas_lab.json"
-  },
-  {
     "id": "ch1_ancient_body",
     "alias": "us1",
-    "slot": 5,
+    "slot": 4,
     "region": "US",
     "timezone": "America/New_York",
     "daily_format": "best_1long_1short",

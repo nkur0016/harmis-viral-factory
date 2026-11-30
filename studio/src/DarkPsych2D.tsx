@@ -22,6 +22,17 @@ export type DPMode =
   | "power_flip"
   | "kinetic_noir";
 
+export type CameraMove = "snap_zoom" | "push_in" | "pull_out" | "pan_left" | "pan_right" | "whip_shake";
+
+export interface DPSubShot {
+  offset: number;
+  image: string;
+  splitImage?: string;
+  camera?: CameraMove;
+  flash?: boolean;
+  tag?: string;
+}
+
 export interface DPBeat {
   id: number;
   start: number;
@@ -30,8 +41,9 @@ export interface DPBeat {
   caption?: string; // clean display caption (Devanagari/Hinglish or English)
   mode: DPMode;
   image: string; // relative to studio/public/
-  camera?: "snap_zoom" | "push_in" | "pull_out" | "pan_left" | "pan_right" | "whip_shake";
+  camera?: CameraMove;
   glitchIn?: boolean;
+  subShots?: DPSubShot[];
   // badge_wheel
   badges?: string[];
   // word_flash_drama / kinetic_noir
@@ -115,36 +127,50 @@ const NoirBackdrop: React.FC<{
   globalSec: number;
   shakeAmp: number;
 }> = ({ beat, localSec, beatDur, globalSec, shakeAmp }) => {
-  const prog = clamp01(localSec / Math.max(0.25, beatDur));
-  let scale = 1.05;
+  // Enforce <=1.8s visual frame-change law via beat.subShots
+  const subs = beat.subShots && beat.subShots.length > 0
+    ? beat.subShots
+    : [{ offset: 0, image: beat.image, camera: beat.camera, flash: beat.glitchIn }];
+  let activeIdx = 0;
+  for (let i = 0; i < subs.length; i++) {
+    if (localSec >= subs[i].offset) activeIdx = i;
+  }
+  const activeSub = subs[activeIdx];
+  const nextOffset = activeIdx + 1 < subs.length ? subs[activeIdx + 1].offset : beatDur;
+  const subLocalSec = Math.max(0, localSec - activeSub.offset);
+  const subDur = Math.max(0.25, nextOffset - activeSub.offset);
+  const prog = clamp01(subLocalSec / subDur);
+
+  let scale = 1.06;
   let tx = 0;
   let ty = 0;
-  let rot = 0;
+  const rot = 0;
+  const cam = activeSub.camera || beat.camera || "push_in";
 
-  switch (beat.camera || "push_in") {
+  switch (cam) {
     case "snap_zoom":
-      scale = interpolate(easeOutExpo(clamp01(localSec / 0.35)), [0, 1], [1.24, 1.05]) + prog * 0.05;
+      scale = interpolate(easeOutExpo(clamp01(subLocalSec / 0.28)), [0, 1], [1.26, 1.06]) + prog * 0.05;
       break;
     case "push_in":
-      scale = interpolate(prog, [0, 1], [1.03, 1.15]);
+      scale = interpolate(prog, [0, 1], [1.04, 1.17]);
       break;
     case "pull_out":
-      scale = interpolate(prog, [0, 1], [1.16, 1.03]);
+      scale = interpolate(prog, [0, 1], [1.18, 1.04]);
       break;
     case "pan_left":
-      scale = 1.12;
-      tx = interpolate(prog, [0, 1], [34, -34]);
+      scale = 1.14;
+      tx = interpolate(prog, [0, 1], [38, -38]);
       break;
     case "pan_right":
-      scale = 1.12;
-      tx = interpolate(prog, [0, 1], [-34, 34]);
+      scale = 1.14;
+      tx = interpolate(prog, [0, 1], [-38, 38]);
       break;
     case "whip_shake":
-      scale = 1.10;
-      if (localSec < 0.28) {
-        const u = 1 - localSec / 0.28;
-        tx = Math.sin(globalSec * 85) * 20 * u;
-        ty = Math.cos(globalSec * 67) * 14 * u;
+      scale = 1.12;
+      if (subLocalSec < 0.24) {
+        const u = 1 - subLocalSec / 0.24;
+        tx = Math.sin(globalSec * 92) * 24 * u;
+        ty = Math.cos(globalSec * 71) * 15 * u;
       }
       break;
   }
@@ -152,32 +178,87 @@ const NoirBackdrop: React.FC<{
   // Organic subtle dark-thriller breathing + impact shake
   const hx = Math.sin(globalSec * 1.1) * 4.2 + (shakeAmp > 0 ? Math.sin(globalSec * 78) * shakeAmp : 0);
   const hy = Math.cos(globalSec * 0.87) * 3.4 + (shakeAmp > 0 ? Math.cos(globalSec * 61) * shakeAmp : 0);
-  const glitchOn = Boolean(beat.glitchIn && localSec < 0.16);
+  const cutFlashOn = Boolean((activeSub.flash || (activeIdx > 0)) && subLocalSec < 0.14);
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#06070B", overflow: "hidden" }}>
-      <Img
-        src={staticFile(beat.image)}
-        style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          filter: glitchOn
-            ? "contrast(1.32) saturate(1.4) hue-rotate(-10deg)"
-            : "contrast(1.08) saturate(1.10)",
-          transform: `translate3d(${(tx + hx).toFixed(1)}px, ${(ty + hy).toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotate(${rot}deg)`,
-        }}
-      />
-
-      {/* Crimson chromatic glitch flash on cut arrival */}
-      {glitchOn && (
-        <AbsoluteFill
+      {activeSub.splitImage ? (
+        /* 2-Panel Graphic-Novel Split-Screen Cut (Manipulator vs Target Reaction) */
+        <AbsoluteFill style={{ display: "flex", flexDirection: "row" }}>
+          <div style={{ width: "50%", height: "100%", overflow: "hidden", position: "relative", borderRight: `4px solid ${CRIMSON}` }}>
+            <Img
+              src={staticFile(activeSub.image)}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                filter: "contrast(1.14) saturate(1.12)",
+                transform: `translate3d(${(tx * 0.6 + hx).toFixed(1)}px, ${hy.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`,
+              }}
+            />
+          </div>
+          <div style={{ width: "50%", height: "100%", overflow: "hidden", position: "relative", borderLeft: "2px solid rgba(255,255,255,0.2)" }}>
+            <Img
+              src={staticFile(activeSub.splitImage)}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                filter: "contrast(1.14) saturate(1.12)",
+                transform: `translate3d(${(-tx * 0.6 + hx).toFixed(1)}px, ${hy.toFixed(1)}px, 0) scale(${(scale * 1.02).toFixed(4)})`,
+              }}
+            />
+          </div>
+        </AbsoluteFill>
+      ) : (
+        <Img
+          src={staticFile(activeSub.image)}
           style={{
-            background: "linear-gradient(180deg, rgba(225,29,72,0.28), transparent 40%, rgba(245,158,11,0.18))",
-            mixBlendMode: "screen",
-            opacity: 1 - localSec / 0.16,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            filter: cutFlashOn
+              ? "contrast(1.30) saturate(1.35) brightness(1.08)"
+              : "contrast(1.10) saturate(1.12)",
+            transform: `translate3d(${(tx + hx).toFixed(1)}px, ${(ty + hy).toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotate(${rot}deg)`,
           }}
         />
+      )}
+
+      {/* Optical shutter / crimson flash on every sub-shot cut */}
+      {cutFlashOn && (
+        <AbsoluteFill
+          style={{
+            background: "linear-gradient(135deg, rgba(225,29,72,0.34), rgba(255,255,255,0.16) 45%, rgba(245,158,11,0.22))",
+            mixBlendMode: "screen",
+            opacity: 1 - subLocalSec / 0.14,
+          }}
+        />
+      )}
+
+      {/* Subtle top-right forensic shot-change indicator */}
+      {activeSub.tag && (
+        <div
+          style={{
+            position: "absolute",
+            top: 32,
+            right: 44,
+            zIndex: 4,
+            backgroundColor: "rgba(6, 8, 14, 0.82)",
+            border: "1.5px solid rgba(225,29,72,0.65)",
+            borderRadius: 8,
+            padding: "6px 16px",
+            fontFamily: FONT_SANS,
+            fontSize: 18,
+            fontWeight: 900,
+            letterSpacing: 2.4,
+            color: "#E2E8F0",
+            boxShadow: "0 6px 20px rgba(0,0,0,0.7)",
+          }}
+        >
+          <span style={{ color: CRIMSON, marginRight: 8 }}>●</span>
+          {activeSub.tag}
+        </div>
       )}
 
       {/* Dark noir radial vignette & bottom caption scrim */}

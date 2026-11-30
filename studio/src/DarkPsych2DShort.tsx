@@ -44,58 +44,94 @@ const VerticalBackdrop: React.FC<{
   beatDur: number;
   globalSec: number;
 }> = ({ beat, localSec, beatDur, globalSec }) => {
-  const prog = clamp01(localSec / Math.max(0.25, beatDur));
-  let scale = 1.1;
+  const subs = beat.subShots && beat.subShots.length > 0
+    ? beat.subShots
+    : [{ offset: 0, image: beat.image, camera: beat.camera, flash: beat.glitchIn }];
+  let activeIdx = 0;
+  for (let i = 0; i < subs.length; i++) {
+    if (localSec >= subs[i].offset) activeIdx = i;
+  }
+  const activeSub = subs[activeIdx];
+  const nextOffset = activeIdx + 1 < subs.length ? subs[activeIdx + 1].offset : beatDur;
+  const subLocalSec = Math.max(0, localSec - activeSub.offset);
+  const subDur = Math.max(0.25, nextOffset - activeSub.offset);
+  const prog = clamp01(subLocalSec / subDur);
+
+  let scale = 1.12;
   let tx = 0;
   let ty = 0;
-  if (beat.camera === "snap_zoom") {
-    scale = interpolate(easeOutExpo(clamp01(localSec / 0.35)), [0, 1], [1.28, 1.08]);
-  } else if (beat.camera === "push_in") {
-    scale = interpolate(prog, [0, 1], [1.05, 1.22]);
-  } else if (beat.camera === "pull_out") {
-    scale = interpolate(prog, [0, 1], [1.22, 1.06]);
-  } else if (beat.camera === "pan_left") {
-    scale = 1.18;
-    tx = interpolate(prog, [0, 1], [34, -34]);
-  } else if (beat.camera === "pan_right") {
-    scale = 1.18;
-    tx = interpolate(prog, [0, 1], [-34, 34]);
-  } else if (beat.camera === "whip_shake") {
-    const decay = Math.exp(-localSec * 9);
-    scale = 1.16;
-    tx = Math.sin(localSec * 65) * 18 * decay;
-    ty = Math.cos(localSec * 52) * 11 * decay;
+  const cam = activeSub.camera || beat.camera || "push_in";
+  if (cam === "snap_zoom") {
+    scale = interpolate(easeOutExpo(clamp01(subLocalSec / 0.28)), [0, 1], [1.30, 1.09]);
+  } else if (cam === "push_in") {
+    scale = interpolate(prog, [0, 1], [1.06, 1.24]);
+  } else if (cam === "pull_out") {
+    scale = interpolate(prog, [0, 1], [1.24, 1.06]);
+  } else if (cam === "pan_left") {
+    scale = 1.2;
+    tx = interpolate(prog, [0, 1], [38, -38]);
+  } else if (cam === "pan_right") {
+    scale = 1.2;
+    tx = interpolate(prog, [0, 1], [-38, 38]);
+  } else if (cam === "whip_shake") {
+    const decay = Math.exp(-subLocalSec * 10);
+    scale = 1.17;
+    tx = Math.sin(subLocalSec * 70) * 20 * decay;
+    ty = Math.cos(subLocalSec * 55) * 12 * decay;
   }
 
-  const glitch = beat.glitchIn && localSec < 0.16 ? 1 - localSec / 0.16 : 0;
+  const glitch = (activeSub.flash || activeIdx > 0) && subLocalSec < 0.14 ? 1 - subLocalSec / 0.14 : 0;
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#06070B", overflow: "hidden" }}>
-      <Img
-        src={staticFile(beat.image)}
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          transform: `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${scale.toFixed(4)})`,
-          filter: "contrast(1.12) saturate(1.08) brightness(0.76)",
-        }}
-      />
-      {glitch > 0.05 && (
+      {activeSub.splitImage ? (
+        /* Vertical 2-Panel Top/Bottom Manga Cut for 9:16 Shorts! */
+        <AbsoluteFill style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ width: "100%", height: "50%", overflow: "hidden", position: "relative", borderBottom: `4px solid ${CRIMSON}` }}>
+            <Img
+              src={staticFile(activeSub.image)}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                transform: `translate(${(tx * 0.6).toFixed(1)}px, 0px) scale(${scale.toFixed(4)})`,
+                filter: "contrast(1.14) saturate(1.1) brightness(0.8)",
+              }}
+            />
+          </div>
+          <div style={{ width: "100%", height: "50%", overflow: "hidden", position: "relative" }}>
+            <Img
+              src={staticFile(activeSub.splitImage)}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                transform: `translate(${(-tx * 0.6).toFixed(1)}px, 0px) scale(${scale.toFixed(4)})`,
+                filter: "contrast(1.14) saturate(1.1) brightness(0.8)",
+              }}
+            />
+          </div>
+        </AbsoluteFill>
+      ) : (
         <Img
-          src={staticFile(beat.image)}
+          src={staticFile(activeSub.image)}
           style={{
             position: "absolute",
             inset: 0,
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            transform: `translate(${(tx + glitch * 18).toFixed(1)}px, ${ty.toFixed(1)}px) scale(${scale.toFixed(4)})`,
-            opacity: glitch * 0.42,
+            transform: `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${scale.toFixed(4)})`,
+            filter: "contrast(1.14) saturate(1.1) brightness(0.78)",
+          }}
+        />
+      )}
+      {glitch > 0.05 && (
+        <AbsoluteFill
+          style={{
+            background: "linear-gradient(135deg, rgba(225,29,72,0.38), rgba(255,255,255,0.18), rgba(245,158,11,0.22))",
             mixBlendMode: "screen",
-            filter: "hue-rotate(-30deg) saturate(3)",
+            opacity: glitch,
           }}
         />
       )}

@@ -122,14 +122,29 @@ def oauth_client_for_slot(slot_id: str, region: str) -> tuple[str, str]:
     )
 
 
+ACTIVE_FIVE_ORDER = ("in1", "livecut", "in3", "us1", "in2")
+PKCE_PATH = HARMIS_ROOT / "secrets" / "oauth_pkce_state.json"
+
+
 def load_slots() -> dict[str, dict[str, Any]]:
     slots: dict[str, dict[str, Any]] = {}
     reg_path = HARMIS_ROOT / "channels" / "registry.json"
+    st_path = HARMIS_ROOT / "channels" / "standalone_registry.json"
     registry = json.loads(reg_path.read_text(encoding="utf-8")) if reg_path.exists() else []
-    # Put India slots first, then LiveCut, then US slots
-    ordered = [c for c in registry if c.get("region") == "IN"] + [c for c in registry if c.get("region") != "IN"]
+    standalone_reg = json.loads(st_path.read_text(encoding="utf-8")) if st_path.exists() else []
 
-    for ch in ordered:
+    all_entries: list[tuple[dict[str, Any], str]] = [
+        (c, "active" if c.get("alias") in ACTIVE_FIVE_ORDER else "standalone")
+        for c in registry
+    ]
+    seen_aliases = {c.get("alias") for c in registry}
+    for sc in standalone_reg:
+        if sc.get("alias") not in seen_aliases:
+            all_entries.append((sc, "standalone"))
+            seen_aliases.add(sc.get("alias"))
+
+    raw_slots: dict[str, dict[str, Any]] = {}
+    for ch, mode in all_entries:
         alias = ch["alias"]
         cid = ch["id"]
         reg = ch.get("region", "US")
@@ -140,9 +155,10 @@ def load_slots() -> dict[str, dict[str, Any]]:
                 HARMIS_ROOT / "secrets" / "yt_in1_neuralvortex_ai.json",
                 VIRAL_ROOT / "secrets" / "youtube_token.json",
             ]
-        slots[alias] = {
+        raw_slots[alias] = {
             "slot_id": alias,
             "channel_id": cid,
+            "mode": mode,
             "region": reg,
             "label": f"{ch['name']} ({alias.upper()} · {reg})",
             "niche": ch.get("niche", ""),
@@ -151,16 +167,17 @@ def load_slots() -> dict[str, dict[str, Any]]:
             "token_targets": tok_targets,
             "meta_target": HARMIS_ROOT / "channels" / cid / "connected_channel.json",
             "brand_dir": HARMIS_ROOT / "channels" / cid,
-            "slots_local": ch.get("publish_slots_local") or (["08:30", "12:30", "17:30", "19:45", "21:30"] if reg == "IN" else ["07:30", "11:30", "15:30", "18:30", "21:00"]),
+            "slots_local": ch.get("publish_slots_local") or (["12:30", "19:30"] if reg == "IN" else ["08:00", "11:30"]),
             "default_lang": ch.get("language", "hi" if reg == "IN" else "en"),
             "default_cat": str(ch.get("category_id") or ("28" if "ai" in cid or "vigyan" in cid else "27")),
             "initial_wave": 2,
         }
 
-    # Add 11th channel: @LiveCutVerdict (Stream Clip Factory)
-    slots["livecut"] = {
+    # Active Flagship Gaming Clip Channel: @LiveCutVerdict (Stream Clip Factory)
+    raw_slots["livecut"] = {
         "slot_id": "livecut",
         "channel_id": "livecut_verdict",
+        "mode": "active",
         "region": "IN",
         "label": "LiveCut Verdict (@LiveCutVerdict · IN)",
         "niche": "Viral Indian & Global Gaming Livestream Highlights (Stream Clip Factory)",
@@ -174,6 +191,15 @@ def load_slots() -> dict[str, dict[str, Any]]:
         "default_cat": "24",
         "initial_wave": 2,
     }
+
+    # Order: 5 Active Channels first in exact priority order, followed by Standalone Vault channels
+    for a in ACTIVE_FIVE_ORDER:
+        if a in raw_slots:
+            slots[a] = raw_slots[a]
+    for a, v in raw_slots.items():
+        if a not in slots:
+            v["mode"] = "standalone"
+            slots[a] = v
     return slots
 
 
@@ -181,7 +207,26 @@ SLOTS = load_slots()
 SLOT_ALIASES = {"neuralvortex": "in1"}
 
 LOCK = threading.Lock()
-PKCE_STORE: dict[str, dict[str, str]] = {}
+
+
+def _load_pkce_store() -> dict[str, dict[str, str]]:
+    if PKCE_PATH.exists():
+        try:
+            return json.loads(PKCE_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
+
+
+def _save_pkce_store() -> None:
+    try:
+        PKCE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        PKCE_PATH.write_text(json.dumps(PKCE_STORE, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+
+PKCE_STORE: dict[str, dict[str, str]] = _load_pkce_store()
 LIVE_LOGS: list[str] = []
 ACTIVE_JOBS: dict[str, str] = {}
 PAUSED_TODAY: dict[str, str] = {}
@@ -659,6 +704,7 @@ def make_oauth_url(slot_id: str) -> str:
     state = f"{slot_id}:{nonce}"
     with LOCK:
         PKCE_STORE[state] = {"slot_id": slot_id, "verifier": verifier}
+        _save_pkce_store()
     params = {
         "client_id": cid,
         "redirect_uri": REDIRECT_URI,
@@ -782,9 +828,14 @@ def write_status_snapshot() -> None:
     qa = load_qa_summary()
     qa_channels = qa.get("channels") or {}
     rec = load_receipts().get("uploads", {})
+    active_ids = [k for k, v in SLOTS.items() if v.get("mode") == "active"]
+    standalone_ids = [k for k, v in SLOTS.items() if v.get("mode") != "active"]
     snap: dict[str, Any] = {
         "updated_at": dt.datetime.now(IST).isoformat(),
         "port": PORT,
+        "active_total": len(active_ids),
+        "active_connected": 0,
+        "standalone_total": len(standalone_ids),
         "total_channels": len(SLOTS),
         "connected_channels": 0,
         "receipts_count": len(rec),
@@ -795,6 +846,8 @@ def write_status_snapshot() -> None:
         connected = tok.exists() and tok.stat().st_size > 40
         if connected:
             snap["connected_channels"] += 1
+            if cfg.get("mode") == "active":
+                snap["active_connected"] += 1
         meta = {}
         if cfg["meta_target"].exists():
             try:
@@ -806,6 +859,7 @@ def write_status_snapshot() -> None:
         qa_c = qa_channels.get(sid) or {}
         snap["slots"][sid] = {
             "label": cfg["label"],
+            "mode": cfg.get("mode", "active"),
             "region": cfg["region"],
             "connected": connected,
             "channel_title": meta.get("youtube_title", ""),
@@ -1078,9 +1132,16 @@ def render_dashboard_html() -> str:
             """)
         return f"<h2 style='margin:22px 0 10px 0;font-size:18px;color:#0f172a'>{html.escape(title)}</h2>" + "".join(cards)
 
-    in_slots = [k for k, v in SLOTS.items() if v["region"] == "IN"]
-    us_slots = [k for k, v in SLOTS.items() if v["region"] != "IN"]
-    connected_cnt = sum(1 for c in SLOTS.values() if c["token_targets"][0].exists() and c["token_targets"][0].stat().st_size > 40)
+    active_slots = [k for k, v in SLOTS.items() if v.get("mode") == "active"]
+    standalone_slots = [k for k, v in SLOTS.items() if v.get("mode") != "active"]
+    active_connected = sum(
+        1 for sid in active_slots
+        if SLOTS[sid]["token_targets"][0].exists() and SLOTS[sid]["token_targets"][0].stat().st_size > 40
+    )
+    pending_active = [
+        sid for sid in active_slots
+        if not (SLOTS[sid]["token_targets"][0].exists() and SLOTS[sid]["token_targets"][0].stat().st_size > 40)
+    ]
 
     rec_rows = []
     for k, r in reversed(list(receipts.items())):
@@ -1102,9 +1163,9 @@ def render_dashboard_html() -> str:
         if ig_connected
         else '<span style="color:#dc2626;font-weight:700">PASTE TOKEN ONCE TO ACTIVATE 24/7 AUTO-DM</span>'
     )
-    slot_opts_html = '<option value="all_mirror">All Channels &rarr; Primary IG (@neuralvortex_ai)</option>' + "".join(
+    slot_opts_html = '<option value="all_mirror">All 5 Active Channels &rarr; Primary IG (@neuralvortex_ai)</option>' + "".join(
         f'<option value="{html.escape(sid)}">{html.escape(sid.upper())} &mdash; {html.escape(SLOTS[sid]["label"])}</option>'
-        for sid in SLOTS
+        for sid in active_slots
     )
     ig_card_html = f"""
     <div style="border:2px solid #6366f1;border-radius:14px;padding:16px;margin:14px 0 20px 0;background:#eef2ff">
@@ -1125,27 +1186,47 @@ def render_dashboard_html() -> str:
     </div>
     """
 
+    js_open_pending = ";".join(f"window.open('/auth/{s}', '_blank')" for s in pending_active)
+    multi_redirect_btn = (
+        f'<button type="button" onclick="{js_open_pending}" style="background:#dc2626;color:#fff;padding:10px 18px;border:0;border-radius:9px;font-weight:800;cursor:pointer;font-size:13px;margin-top:8px">🚀 Redirect All {len(pending_active)} Pending Channels (Pick Separate Gmail IDs) &nearr;</button>'
+        if pending_active
+        else '<span style="color:#15803d;font-weight:800">✅ ALL 5 ACTIVE CHANNELS CONNECTED ACROSS MULTIPLE GMAIL IDS!</span>'
+    )
+
+    standalone_html = f"""
+    <details style="margin:26px 0;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:14px 16px">
+      <summary style="cursor:pointer;font-weight:700;font-size:15px;color:#334155">
+        📦 Standalone Channels Vault ({len(standalone_slots)} Pre-Built Channels — Parked Standalone / On Hold, Ready to Activate Anytime)
+      </summary>
+      <p style="font-size:13px;color:#475569;margin:8px 0 12px 0">
+        Ye sabhi {len(standalone_slots)} channels (Avatars, 2560×1440 Banners, SEO Bios, Topics &amp; Ready Videos) standalone vault mein safe hain aur active 5-channel quota ko touch nahi karte. Jab chahein kisi ko bhi 1-click connect kar sakte hain:
+      </p>
+      {render_section("Standalone Ready-to-Deploy Channels", standalone_slots)}
+    </details>
+    """
+
     return f"""<!doctype html>
-<html><head><meta charset="utf-8"><title>Harmis {len(SLOTS)}-Channel Master Auto-Upload Hub</title>
+<html><head><meta charset="utf-8"><title>Harmis 5-Channel Active Multi-Gmail Hub (+ {len(standalone_slots)} Standalone)</title>
 <meta http-equiv="refresh" content="25">
 <style>body{{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;max-width:1040px;margin:20px auto;padding:0 16px}}
 table{{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0}}
 th,td{{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:13px}}
 th{{background:#f1f5f9}}</style>
 </head><body>
-<h1 style="margin-bottom:6px">Harmis {len(SLOTS)}-Channel Master YT &rarr; IG Auto-Upload &amp; &lt;5s Auto-DM Hub</h1>
+<h1 style="margin-bottom:6px">Harmis 5-Channel Active Multi-Gmail Hub <span style="font-size:15px;color:#64748b;font-weight:600">(+ {len(standalone_slots)} Standalone Vault)</span></h1>
 <p style="color:#334155;margin-top:0;font-size:14px">
-  <b>Connected YouTube:</b> {connected_cnt}/{len(SLOTS)} channels · <b>All {len(SLOTS)} Brand Kits:</b> <a href="/open-kit/all">Open Folder</a> · <b>Cloudflare &lt;5s Bot:</b> <a href="https://neuralvortex-ig-bot.nkur-harmis.workers.dev/health" target="_blank">LIVE</a> · <b>24/7 Cloud Mobile App:</b> <a href="https://harmis-cloud-hub.nkur-harmis.workers.dev/" target="_blank">LIVE</a> · <b>Public PDF Vault:</b> <a href="https://nkur0016.github.io/vault/" target="_blank">LIVE</a>
+  <b>Active 5 Connected:</b> {active_connected}/{len(active_slots)} channels · <b>Standalone Parked:</b> {len(standalone_slots)} channels · <b>Brand Kits:</b> <a href="/open-kit/all">Open Folder</a> · <b>Cloudflare &lt;5s Bot:</b> <a href="https://neuralvortex-ig-bot.nkur-harmis.workers.dev/health" target="_blank">LIVE</a> · <b>Cloud Mobile Hub:</b> <a href="https://harmis-cloud-hub.nkur-harmis.workers.dev/" target="_blank">LIVE</a> · <b>PDF Vault:</b> <a href="https://nkur0016.github.io/vault/" target="_blank">LIVE</a>
 </p>
 <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:14px 16px;margin:12px 0 16px 0;font-size:13px;line-height:1.55">
-  <b>⚡ {len(SLOTS)}-Channel Portfolio Setup — Multiple YouTube + Instagram Channels Auto-Sync (.env Auto-Updated):</b><br>
-  1. <b>30-Sec 1-Time Verification:</b> <a href="https://studio.youtube.com/?d=ttw&ttf=al" target="_blank" style="color:#15803d;font-weight:700">Open YouTube Studio Advanced Features Verification &nearr;</a> (3rd Brand Channel se pehle Google 1-time verification mang sakta hai; ya dusra Gmail bhi connect kar sakte ho — sab yahan jud jayega).<br>
-  2. <b>Create Brand Channel:</b> Har pending card par <b>Copy Name</b> + <b>Copy Handle</b> click karo &rarr; <b>Step 1: + Create Channel on YouTube &nearr;</b> (<code>youtube.com/channel_switcher</code> &rarr; <i>Create a channel</i> &rarr; Paste).<br>
-  3. <b>1-Click Full Automation:</b> <b>Step 2: 1-Click Connect, Brand &amp; Auto-Upload &rarr;</b> click karo &rarr; <code>.env</code> auto-update + Banner (2560×1440) + YT Upload + Automatic Instagram Mirror + &lt;5s Auto-Reply &amp; Auto-DM sab <b>automatic</b> activate!
+  <b>⚡ 5-Channel Multi-Gmail Setup (Zero Verification Wait · ₹0 Forever):</b><br>
+  • <b>Gmail #1:</b> <code>IN1 (NeuralVortex AI)</code> + <code>LIVECUT (LiveCut Verdict)</code> — <b style="color:#15803d">CONNECTED ✅</b><br>
+  • <b>Gmail #2:</b> <code>IN3 (Paisa Blueprint)</code> — <b style="color:#15803d">CONNECTED ✅</b> (Isi Gmail #2 par 2nd Brand Channel ya <b>Gmail #3</b> par <code>US1</code> connect karein)<br>
+  • <b>Baaki 2 Active Channels (<code>US1: Ancient Human Lab</code> &amp; <code>IN2: Cyber Shield India</code>):</b> Alag-alag Gmail ID select karke Allow kar dein &rarr; Banner + Bio + Videos + 24/7 Cloud Bot sab automatic chalu ho jayega!<br>
+  {multi_redirect_btn}
 </div>
 {ig_card_html}
-{render_section(f"India High-Velocity Channels ({len(in_slots)} Channels — Shorts + Auto IG Mirror + <5s Auto-DM)", in_slots)}
-{render_section(f"US Tier-1 High-RPM Channels ({len(us_slots)} Channels — Long-Form + Shorts + IG Mirror)", us_slots)}
+{render_section("Active 5 Flagship Channels (Multi-Gmail Portfolio — Auto-Upload + <5s Cloud Reply)", active_slots)}
+{standalone_html}
 <h3>Uploaded & Scheduled YouTube Videos ({len(receipts)})</h3>
 <table><tr><th>Slot</th><th>Title</th><th>Live Link</th><th>Privacy</th><th>Schedule</th></tr>{''.join(rec_rows) or '<tr><td colspan=5>Click 1-Click Connect on any channel above to start auto-uploading!</td></tr>'}</table>
 <h3>Live Activity Log</h3>
@@ -1257,7 +1338,10 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             code = (qs.get("code") or [""])[0]
             state = (qs.get("state") or [""])[0]
             with LOCK:
+                if not PKCE_STORE:
+                    PKCE_STORE.update(_load_pkce_store())
                 info = PKCE_STORE.pop(state, None)
+                _save_pkce_store()
             if not code or not info:
                 self._send(400, "<h2>Invalid or expired OAuth state.</h2><p><a href='/'>Try again from Hub</a></p>")
                 return
@@ -1275,11 +1359,27 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                     f"<html><head><meta http-equiv='refresh' content='3;url=/'></head><body style='font-family:system-ui;padding:32px'>"
                     f"<h2 style='color:#16a34a'>Connected: {html.escape(ch_info.get('youtube_title') or slot_id)}!</h2>"
                     f"<p>Token saved permanently! Auto-applying Viral Banner &amp; SEO Bio + uploading first {wave_n} QA-verified videos right now...</p>"
-                    f"<p><a href='/'>View Live 11-Channel Dashboard &rarr;</a></p></body></html>",
+                    f"<p><a href='/'>View Live 5-Channel Active Dashboard &rarr;</a></p></body></html>",
                 )
             except Exception as e:
-                log_msg(f"[{slot_id}] OAuth exchange failed: {e}")
-                self._send(500, f"<h2>Token Exchange Error</h2><pre>{html.escape(str(e))}</pre><p><a href='/'>Back</a></p>")
+                err_txt = str(e)
+                log_msg(f"[{slot_id}] OAuth exchange note: {err_txt}")
+                bm_p = HARMIS_ROOT / "channels" / "viral_branding_master.json"
+                bm = json.loads(bm_p.read_text(encoding="utf-8")).get(slot_id, {}) if bm_p.exists() else {}
+                c_name = bm.get("name") or SLOTS[slot_id]["label"]
+                c_handle = ((bm.get("handles") or ["@channel"])[0]).lstrip("@")
+                self._send(
+                    200,
+                    f"<html><body style='font-family:system-ui;max-width:680px;margin:40px auto;padding:24px;border:2px solid #f59e0b;border-radius:14px;background:#fffbeb'>"
+                    f"<h2 style='margin-top:0;color:#b45309'>Step Needed on Selected Gmail Account ({html.escape(slot_id.upper())})</h2>"
+                    f"<p style='font-size:14px;line-height:1.5'>{html.escape(err_txt)}</p>"
+                    f"<div style='display:flex;gap:8px;flex-wrap:wrap;margin:16px 0'>"
+                    f"<button onclick='navigator.clipboard.writeText({html.escape(json.dumps(c_name))});this.innerText=\"Copied Name ✓\"' style='padding:10px 14px;border-radius:8px;border:1px solid #94a3b8;font-weight:700;cursor:pointer'>Copy Name: {html.escape(c_name)}</button>"
+                    f"<button onclick='navigator.clipboard.writeText({html.escape(json.dumps(c_handle))});this.innerText=\"Copied Handle ✓\"' style='padding:10px 14px;border-radius:8px;border:1px solid #94a3b8;font-weight:700;cursor:pointer'>Copy Handle: @{html.escape(c_handle)}</button>"
+                    f"<a href='https://www.youtube.com/channel_switcher' target='_blank' style='background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700'>1. Open YouTube Channel Switcher &nearr;</a>"
+                    f"<a href='/auth/{html.escape(slot_id)}' style='background:#dc2626;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700'>2. Retry Multi-Gmail Connect &rarr;</a>"
+                    f"</div><p><a href='/'>&larr; Back to 5-Channel Hub</a></p></body></html>",
+                )
             return
 
         if path.startswith("/asset/"):

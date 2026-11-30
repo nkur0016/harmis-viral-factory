@@ -1,5 +1,5 @@
 {
-  "count": 129,
+  "count": 132,
   "default_vault_url": "https://nkur0016.github.io/vault/",
   "entries": [
     {
@@ -97,8 +97,35 @@
       "slug": "google",
       "title": "4 Official FREE Google AI Tools Setup Kit",
       "cta_keyword": "GOOGLE",
-      "primary_url": "https://nkur0016.github.io/vault/guides/google-ai-plus-students.pdf",
-      "details": "1) Google AI Studio (aistudio.google.com)  2) NotebookLM  3) Google Labs  4) Gemini CLI + 1-Yr Student Plan (gemini.google/students).",
+      "primary_url": "https://nkur0016.github.io/vault/guides/google-free-ai-tools-2026.pdf",
+      "details": "1) Google AI Studio (aistudio.google.com)  2) NotebookLM  3) Google Labs  4) Open-Source Gemini CLI (github.com/google-gemini/gemini-cli).",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:CODE",
+      "slug": "code",
+      "title": "Claude + Free MCP Servers 2026 Setup Kit",
+      "cta_keyword": "CODE",
+      "primary_url": "https://nkur0016.github.io/vault/guides/claude-mcp-free-stack-2026.pdf",
+      "details": "1) modelcontextprotocol.io  2) Paste claude_desktop_config.json  3) Connect Filesystem, GitHub & Fetch at ₹0.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:DESIGN",
+      "slug": "design",
+      "title": "₹25K Agency 3D Motion Websites for ₹0",
+      "cta_keyword": "DESIGN",
+      "primary_url": "https://nkur0016.github.io/vault/guides/free-3d-web-motion-stack-2026.pdf",
+      "details": "1) GSAP + ScrollTrigger (gsap.com)  2) Senior Motion Prompt in Google AI Studio  3) Free deploy on Vercel / Cloudflare Pages.",
+      "channel": "in1"
+    },
+    {
+      "key": "pack:RESEARCH",
+      "slug": "research",
+      "title": "10-Hour Deep Research in 2 Min (₹0 Stack)",
+      "cta_keyword": "RESEARCH",
+      "primary_url": "https://nkur0016.github.io/vault/guides/perplexity-deepseek-research-kit-2026.pdf",
+      "details": "1) Google Scholar PDFs  2) DeepSeek R1 reasoning  3) NotebookLM page-verified citations (0 fake references).",
       "channel": "in1"
     },
     {
@@ -510,9 +537,9 @@
       "key": "meta:english_master",
       "slug": "english_master",
       "title": "5 Dark Psychology Tricks People Secretly Use on You (And How to Break Them)",
-      "cta_keyword": "",
+      "cta_keyword": "SHIELD",
       "primary_url": "",
-      "details": "",
+      "details": "5 Dark Psychology Tricks People Secretly Use on You (And How to Break Them)",
       "channel": "network"
     },
     {
@@ -583,7 +610,7 @@
       "slug": "2026-11-23_how-4-official-free-google-ai-tools-replace",
       "title": "How 4 Official Free Google AI Tools Replace a $150/Month Stack",
       "cta_keyword": "GOOGLE",
-      "primary_url": "https://nkur0016.github.io/vault/guides/google-ai-plus-students.pdf",
+      "primary_url": "https://nkur0016.github.io/vault/guides/google-free-ai-tools-2026.pdf",
       "details": "How 4 Official Free Google AI Tools Replace a $150/Month Stack — an interactive documentary investigation by AI Systems Lab. CHAPTERS: 00:00 The $150/Month SaaS Trap & Zero-Dollar Alternative INTERACT",
       "channel": "ch5_ai_saas_lab"
     },
@@ -853,8 +880,8 @@
       "slug": "opus_v5_day02_claude_mcp",
       "title": "Free Claude + MCP Setup Jo Poora Project Khud Code Kare (₹0) #shorts",
       "cta_keyword": "CODE",
-      "primary_url": "",
-      "details": "",
+      "primary_url": "https://nkur0016.github.io/vault/guides/claude-mcp-free-stack-2026.pdf",
+      "details": "1) modelcontextprotocol.io  2) Paste claude_desktop_config.json  3) Connect Filesystem, GitHub & Fetch at ₹0.",
       "channel": "network"
     },
     {
@@ -871,8 +898,8 @@
       "slug": "opus_v5_day04_deep_research",
       "title": "10 Ghante Ki Deep Research 2 Min Mein FREE (Zero Fake Citations) #shorts",
       "cta_keyword": "RESEARCH",
-      "primary_url": "",
-      "details": "",
+      "primary_url": "https://nkur0016.github.io/vault/guides/perplexity-deepseek-research-kit-2026.pdf",
+      "details": "1) Google Scholar PDFs  2) DeepSeek R1 reasoning  3) NotebookLM page-verified citations (0 fake references).",
       "channel": "network"
     },
     {

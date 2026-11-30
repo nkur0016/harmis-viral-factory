@@ -972,20 +972,24 @@ _ALL_CHANNEL_SPECS: list[dict] = [
 
 CHANNELS_BY_ID_ALL: dict[str, dict] = {c["id"]: c for c in _ALL_CHANNEL_SPECS}
 
-# Strictly lock active network to the 5 flagship channels, each producing 2 best videos/day (1 Long + 1 Short)
+# Strictly lock active portfolio to 5 total YouTube channels:
+# 4 Harmis Flagship Channels (`in1`, `in3`, `in2`, `us1`) + 1 Stream Clip Factory Channel (`livecut`) = 5 Active Channels!
+# Remaining 11 pre-built channels stay cleanly parked in Standalone Vault (`channels/standalone_registry.json`).
 ACTIVE_FIVE_IDS: tuple[str, ...] = (
     "in1_neuralvortex_ai",
     "in3_paisa_blueprint",
     "in2_cyber_shield",
-    "ch5_ai_saas_lab",
     "ch1_ancient_body",
+)
+
+STANDALONE_HOLD_IDS: tuple[str, ...] = tuple(
+    c["id"] for c in _ALL_CHANNEL_SPECS if c["id"] not in ACTIVE_FIVE_IDS
 )
 
 _FIVE_SLOTS_LOCAL: dict[str, list[str]] = {
     "in1_neuralvortex_ai": ["12:30", "19:30"],  # 12:30 IST Short -> 19:30 IST Flagship Long-Form
     "in3_paisa_blueprint": ["13:00", "20:00"],  # 13:00 IST Short -> 20:00 IST Flagship Long-Form
     "in2_cyber_shield": ["13:30", "20:30"],     # 13:30 IST Short -> 20:30 IST Flagship Long-Form
-    "ch5_ai_saas_lab": ["08:30", "12:30"],      # 08:30 EST Short -> 12:30 EST Flagship Long-Form
     "ch1_ancient_body": ["08:00", "11:30"],     # 08:00 EST Short -> 11:30 EST Flagship Long-Form
 }
 
@@ -999,6 +1003,8 @@ for _idx, _cid in enumerate(ACTIVE_FIVE_IDS, start=1):
     _spec["long_minutes"] = 8.0
     _spec["publish_slots_local"] = list(_FIVE_SLOTS_LOCAL[_cid])
     CHANNEL_SPECS.append(_spec)
+
+STANDALONE_SPECS: list[dict] = [dict(CHANNELS_BY_ID_ALL[_cid]) for _cid in STANDALONE_HOLD_IDS]
 
 CHANNELS_BY_ID: dict[str, dict] = {c["id"]: c for c in CHANNEL_SPECS}
 
@@ -1230,4 +1236,33 @@ def save_registry() -> Path:
         for c in CHANNEL_SPECS
     ]
     reg.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    standalone_reg = CHANNELS_DIR / "standalone_registry.json"
+    standalone_summary = [
+        {
+            "id": c["id"],
+            "alias": c["alias"],
+            "slot": c["slot"],
+            "region": c["region"],
+            "timezone": c["timezone"],
+            "mode": "standalone_hold",
+            "publish_slots_local": c["publish_slots_local"],
+            "name": c["name"],
+            "handles": c["handles"],
+            "niche": c["niche"],
+            "skills": c["skills"],
+            "look": c["look"],
+            "short_style": c["short_style"],
+            "engine": c["engine"],
+            "language": c["language"],
+            "voice": c["voice"],
+            "auto_dm": c["auto_dm"],
+            "pdf_guide": c["pdf_guide"],
+            "dm_keyword": c["dm_keyword"],
+            "token_file": f"secrets/yt_{c['id']}.json",
+            "ig_token_file": f"secrets/ig_{c['id']}.json",
+        }
+        for c in STANDALONE_SPECS
+    ]
+    standalone_reg.write_text(json.dumps(standalone_summary, indent=2, ensure_ascii=False), encoding="utf-8")
     return reg

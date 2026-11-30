@@ -1,0 +1,404 @@
+[
+  {
+    "id": "ch2_evidence_wall",
+    "alias": "us2",
+    "slot": 2,
+    "region": "US",
+    "timezone": "America/New_York",
+    "mode": "standalone_hold",
+    "publish_slots_local": [
+      "08:30",
+      "11:30",
+      "13:00",
+      "16:30",
+      "20:00"
+    ],
+    "name": "The Evidence Wall",
+    "handles": [
+      "@TheEvidenceWallDocs",
+      "@CaseboardHistory",
+      "@RedStringArchive"
+    ],
+    "niche": "Historical Investigations, Archival Mysteries & Real Financial Turning Points",
+    "skills": [
+      "cinematic-film",
+      "motionmaxxing"
+    ],
+    "look": "wall",
+    "short_style": "evidence_board",
+    "engine": "skia_cinematic",
+    "language": "en",
+    "voice": "en-US-GuyNeural",
+    "auto_dm": false,
+    "pdf_guide": false,
+    "dm_keyword": "FILES",
+    "token_file": "secrets/yt_ch2_evidence_wall.json",
+    "ig_token_file": "secrets/ig_ch2_evidence_wall.json"
+  },
+  {
+    "id": "ch3_deep_blueprint",
+    "alias": "us3",
+    "slot": 3,
+    "region": "US",
+    "timezone": "America/New_York",
+    "mode": "standalone_hold",
+    "publish_slots_local": [
+      "09:00",
+      "12:00",
+      "13:30",
+      "17:00",
+      "20:30"
+    ],
+    "name": "Blueprint Unpacked",
+    "handles": [
+      "@BlueprintUnpacked",
+      "@EngineeringUnpackedHQ",
+      "@MegaBlueprintDocs"
+    ],
+    "niche": "Ancient Mega-Engineering, Failure Analysis & Hidden Mechanisms",
+    "skills": [
+      "cinematic-film",
+      "3dviz-pro-max"
+    ],
+    "look": "blueprint",
+    "short_style": "blueprint_3d",
+    "engine": "skia_cinematic",
+    "language": "en",
+    "voice": "en-US-AndrewNeural",
+    "auto_dm": false,
+    "pdf_guide": false,
+    "dm_keyword": "BLUEPRINT",
+    "token_file": "secrets/yt_ch3_deep_blueprint.json",
+    "ig_token_file": "secrets/ig_ch3_deep_blueprint.json"
+  },
+  {
+    "id": "ch4_abyss_cosmos",
+    "alias": "us4",
+    "slot": 4,
+    "region": "US",
+    "timezone": "America/New_York",
+    "mode": "standalone_hold",
+    "publish_slots_local": [
+      "09:30",
+      "12:30",
+      "14:00",
+      "17:30",
+      "21:00"
+    ],
+    "name": "Abyss & Cosmos",
+    "handles": [
+      "@AbyssAndCosmos",
+      "@ExtremePhysicsDocs",
+      "@DeepAbyssCosmos"
+    ],
+    "niche": "Deep Ocean Mysteries, Space Survival Physics & Extreme Earth",
+    "skills": [
+      "cinematic-film",
+      "3dviz-pro-max"
+    ],
+    "look": "night",
+    "short_style": "cosmos_3d",
+    "engine": "skia_cinematic",
+    "language": "en",
+    "voice": "en-US-BrianNeural",
+    "auto_dm": false,
+    "pdf_guide": false,
+    "dm_keyword": "COSMOS",
+    "token_file": "secrets/yt_ch4_abyss_cosmos.json",
+    "ig_token_file": "secrets/ig_ch4_abyss_cosmos.json"
+  },
+  {
+    "id": "ch5_ai_saas_lab",
+    "alias": "us5",
+    "slot": 5,
+    "region": "US",
+    "timezone": "America/New_York",
+    "mode": "standalone_hold",
+    "publish_slots_local": [
+      "10:00",
+      "13:00",
+      "14:30",
+      "18:00",
+      "21:30"
+    ],
+    "name": "AI Systems Lab",
+    "handles": [
+      "@AISystemsLabHQ",
+      "@SaaSWorkflowLab",
+      "@BuildWithAILab"
+    ],
+    "niche": "US AI Automation Workflows, Free Developer Stacks & Tech Economics ($15-$30 RPM)",
+    "skills": [
+      "motionmaxxing",
+      "video-shotcraft",
+      "cinematic-film"
+    ],
+    "look": "charcoal",
+    "short_style": "motionmaxxing_shotcraft",
+    "engine": "skia_cinematic",
+    "language": "en",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "STACK",
+    "token_file": "secrets/yt_ch5_ai_saas_lab.json",
+    "ig_token_file": "secrets/ig_ch5_ai_saas_lab.json"
+  },
+  {
+    "id": "in4_bharat_itihas",
+    "alias": "in4",
+    "slot": 9,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "mode": "standalone_hold",
+    "publish_slots_local": [
+      "09:15",
+      "12:45",
+      "16:15",
+      "19:15",
+      "21:45"
+    ],
+    "name": "Bharat Itihas Lab",
+    "handles": [
+      "@BharatItihasLab",
+      "@AncientIndiaUnpacked",
+      "@ItihasChroniclesIN"
+    ],
+    "niche": "Ancient Indian Engineering, Lost Civilizations, Maritime Empires & Real History (Hinglish)",
+    "skills": [
+      "cinematic-film",
+      "viral-reel-factory"
+    ],
+    "look": "slate",
+    "short_style": "archival_slate",
+    "engine": "archival_slate",
+    "language": "hi",
+    "voice": "hi-IN-MadhurNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "HISTORY",
+    "token_file": "secrets/yt_in4_bharat_itihas.json",
+    "ig_token_file": "secrets/ig_in4_bharat_itihas.json"
+  },
+  {
+    "id": "in5_3d_vigyan",
+    "alias": "in5",
+    "slot": 10,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "mode": "standalone_hold",
+    "publish_slots_local": [
+      "09:45",
+      "13:15",
+      "16:45",
+      "19:45",
+      "22:15"
+    ],
+    "name": "3D Vigyan Lab",
+    "handles": [
+      "@3DVigyanLab",
+      "@Science3DHindi",
+      "@HowItWorks3DIN"
+    ],
+    "niche": "3D Science, How Machines Work, Space Physics & Human Body Cutaways (Hinglish)",
+    "skills": [
+      "3dviz-pro-max",
+      "cinematic-film",
+      "motionmaxxing"
+    ],
+    "look": "blueprint",
+    "short_style": "vigyan_3d",
+    "engine": "vigyan_3d_lab",
+    "language": "hi",
+    "voice": "hi-IN-SwaraNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "3D",
+    "token_file": "secrets/yt_in5_3d_vigyan.json",
+    "ig_token_file": "secrets/ig_in5_3d_vigyan.json"
+  },
+  {
+    "id": "darkpsych_hi",
+    "alias": "in6",
+    "slot": 11,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "mode": "standalone_hold",
+    "publish_slots_local": [
+      "08:30",
+      "12:00",
+      "15:30",
+      "18:45",
+      "21:15"
+    ],
+    "name": "Core Mind Hindi",
+    "handles": [
+      "@CoreMindHindi",
+      "@MindDecodeIN",
+      "@DarkPsychBharat"
+    ],
+    "niche": "Dark Psychology 2D Explainers, Persuasion Defense & Body Language Secrets (Hindi)",
+    "skills": [
+      "cinematic-film",
+      "motionmaxxing",
+      "viral-reel-factory"
+    ],
+    "look": "wall",
+    "short_style": "editorial_alert",
+    "engine": "editorial_alert",
+    "language": "hi",
+    "voice": "hi-IN-MadhurNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "MIND",
+    "token_file": "secrets/yt_darkpsych_hi.json",
+    "ig_token_file": "secrets/ig_darkpsych_hi.json"
+  },
+  {
+    "id": "in7_smart_gadget_deals",
+    "alias": "in7",
+    "slot": 12,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "mode": "standalone_hold",
+    "publish_slots_local": [
+      "10:15",
+      "13:45",
+      "17:15",
+      "20:00",
+      "22:30"
+    ],
+    "name": "Smart Gadget Lab",
+    "handles": [
+      "@SmartGadgetLabIN",
+      "@GadgetVerdictHindi",
+      "@TopTechFindsIN"
+    ],
+    "niche": "Smart Gadgets, Bluetooth Party Speakers, Sonic Grooming & Flipkart Best-Value Finds (Hinglish)",
+    "skills": [
+      "video-shotcraft",
+      "motionmaxxing",
+      "viral-reel-factory"
+    ],
+    "look": "studio",
+    "short_style": "blueprint_keynote",
+    "engine": "blueprint_v3",
+    "language": "hi",
+    "voice": "hi-IN-MadhurNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "DEAL",
+    "token_file": "secrets/yt_in7_smart_gadget_deals.json",
+    "ig_token_file": "secrets/ig_in7_smart_gadget_deals.json"
+  },
+  {
+    "id": "in8_ai_builder_playbook",
+    "alias": "in8",
+    "slot": 13,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "mode": "standalone_hold",
+    "publish_slots_local": [
+      "08:45",
+      "12:15",
+      "15:45",
+      "19:00",
+      "21:45"
+    ],
+    "name": "AI Builder Playbook",
+    "handles": [
+      "@AIBuilderPlaybookIN",
+      "@NoCodeBharatLab",
+      "@AutomateWithAI_IN"
+    ],
+    "niche": "No-Code AI App Building, Open-Source GitHub Tools & Freelance Automation Workflows (Hinglish)",
+    "skills": [
+      "video-shotcraft",
+      "motionmaxxing",
+      "viral-reel-factory"
+    ],
+    "look": "studio",
+    "short_style": "blueprint_keynote",
+    "engine": "blueprint_v3",
+    "language": "hi",
+    "voice": "hi-IN-MadhurNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "BUILD",
+    "token_file": "secrets/yt_in8_ai_builder_playbook.json",
+    "ig_token_file": "secrets/ig_in8_ai_builder_playbook.json"
+  },
+  {
+    "id": "darkpsych_en",
+    "alias": "us6",
+    "slot": 14,
+    "region": "US",
+    "timezone": "America/New_York",
+    "mode": "standalone_hold",
+    "publish_slots_local": [
+      "08:15",
+      "11:15",
+      "13:45",
+      "17:15",
+      "20:15"
+    ],
+    "name": "Mind Forensics",
+    "handles": [
+      "@MindForensicsHQ",
+      "@DarkPsychDecoded",
+      "@BehavioralLabUS"
+    ],
+    "niche": "Behavioral Psychology, Persuasion Forensics & Cognitive Biases 2D Animated Explainers",
+    "skills": [
+      "cinematic-film",
+      "motionmaxxing"
+    ],
+    "look": "wall",
+    "short_style": "evidence_board",
+    "engine": "skia_cinematic",
+    "language": "en",
+    "voice": "en-US-ChristopherNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "PSYCH",
+    "token_file": "secrets/yt_darkpsych_en.json",
+    "ig_token_file": "secrets/ig_darkpsych_en.json"
+  },
+  {
+    "id": "ch7_autonomous_wealth",
+    "alias": "us7",
+    "slot": 15,
+    "region": "US",
+    "timezone": "America/New_York",
+    "mode": "standalone_hold",
+    "publish_slots_local": [
+      "09:15",
+      "12:15",
+      "15:00",
+      "18:15",
+      "21:15"
+    ],
+    "name": "Autonomous Leverage",
+    "handles": [
+      "@AutonomousLeverageHQ",
+      "@OnePersonSystems",
+      "@AILeverageCasebook"
+    ],
+    "niche": "Solo-Founder AI Systems, High-Margin Micro-SaaS Architecture & Business Case Studies",
+    "skills": [
+      "motionmaxxing",
+      "video-shotcraft",
+      "cinematic-film"
+    ],
+    "look": "charcoal",
+    "short_style": "motionmaxxing_shotcraft",
+    "engine": "skia_cinematic",
+    "language": "en",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "SYSTEM",
+    "token_file": "secrets/yt_ch7_autonomous_wealth.json",
+    "ig_token_file": "secrets/ig_ch7_autonomous_wealth.json"
+  }
+]
