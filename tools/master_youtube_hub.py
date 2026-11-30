@@ -1715,6 +1715,8 @@ def credential_auto_watcher() -> None:
         try:
             ready_slots = _mirror_discovered_tokens()
             for sid in ready_slots:
+                if SLOTS[sid].get("mode") != "active":
+                    continue
                 if not has_daily_run_today(sid) and sid not in PAUSED_TODAY:
                     log_msg(f"[auto-watcher] New daily auto-wave for '{sid}'...")
                     threading.Thread(target=run_upload_wave, args=(sid, SLOTS[sid]["initial_wave"]), daemon=True).start()
