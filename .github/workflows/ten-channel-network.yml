@@ -209,7 +209,7 @@ jobs:
         if: ${{ steps.guard.outputs.skip != 'true' }}
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation fonts-ebgaramond fonts-noto-core || sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 libfreetype6 fonts-dejavu fonts-liberation fonts-ebgaramond fonts-noto-core || sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 fonts-dejavu fonts-liberation
           sudo mkdir -p /usr/local/share/fonts/oswald
           sudo curl -fsSL "https://github.com/google/fonts/raw/main/ofl/oswald/Oswald%5Bwght%5D.ttf" -o /usr/local/share/fonts/oswald/Oswald.ttf || true
           sudo fc-cache -f || true
