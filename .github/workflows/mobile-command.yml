@@ -75,7 +75,7 @@ jobs:
           if [ "${{ inputs.action }}" = "status" ] || [ "${{ inputs.action }}" = "refresh_tokens" ]; then
             pip install -q python-dotenv requests pyyaml google-auth google-auth-oauthlib google-api-python-client
           else
-            pip install -q skia-python numpy pillow scipy edge-tts requests pyyaml playwright google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv google-genai
+            pip install -q skia-python numpy "pillow>=10.0,<12.0" scipy edge-tts requests pyyaml playwright instagrapi google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv google-genai
             playwright install chromium --with-deps
           fi
 
@@ -95,6 +95,9 @@ jobs:
           CARTESIA_VOICE_ID: ${{ secrets.CARTESIA_VOICE_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
+          INSTAGRAM_PASSWORD: ${{ secrets.INSTAGRAM_PASSWORD }}
+          IG_SESSION_JSON: ${{ secrets.IG_SESSION_JSON }}
           YT_US1: ${{ secrets.YT_TOKEN_US1 }}
           YT_US2: ${{ secrets.YT_TOKEN_US2 }}
           YT_US3: ${{ secrets.YT_TOKEN_US3 }}
@@ -130,11 +133,16 @@ jobs:
               "YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET",
               "YOUTUBE_CLIENT_ID_US", "YOUTUBE_CLIENT_SECRET_US",
               "YOUTUBE_CLIENT_ID_IN", "YOUTUBE_CLIENT_SECRET_IN",
+              "INSTAGRAM_USERNAME", "INSTAGRAM_PASSWORD",
               "GEMINI_API_KEY", "YOUTUBE_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY",
               "CARTESIA_API_KEY", "CARTESIA_VOICE_ID", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID",
           ]
           lines = [f"{k}={os.environ.get(k, '')}" for k in keys if os.environ.get(k)]
           Path(".env").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+          ig_sess_v = os.environ.get("IG_SESSION_JSON", "").strip()
+          if ig_sess_v:
+              Path("secrets/ig_session_primary.json").write_text(ig_sess_v, encoding="utf-8")
 
           token_map = {
               "YT_US1": "secrets/yt_ch1_ancient_body.json",

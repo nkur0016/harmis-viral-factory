@@ -542,6 +542,15 @@ def run_youtube_channel(label: str, token_file: Path, catalog: dict[str, Any], m
     return replied_count
 
 
+def run_instagram_session_account(sess_file: Path, catalog: dict[str, Any], max_replies: int = 15, dry_run: bool = False) -> int:
+    """24/7 Follow-First Instagram Comment Reply + Follow-Gated Auto-DM Engine via persisted instagrapi session."""
+    if dry_run:
+        return 0
+    from .ig_follow_gate_engine import run_follow_gated_instagram_sweep
+    res = run_follow_gated_instagram_sweep(max_actions=max_replies, fix_starters=True)
+    return int(res.get("comments_replied", 0)) + int(res.get("unlocked_dms_sent", 0)) + int(res.get("dm_reminders_sent", 0))
+
+
 def run_all(max_per_account: int = 25, dry_run: bool = False, notify_always: bool = False) -> dict[str, Any]:
     t_all = time.perf_counter()
     catalog = get_fast_catalog()
@@ -556,15 +565,19 @@ def run_all(max_per_account: int = 25, dry_run: bool = False, notify_always: boo
     }
 
     ig_accs = discover_ig_accounts()
+    ig_sess_file = SECRETS_DIR / "ig_session_primary.json"
+    use_ig_sess = (not ig_accs) and ig_sess_file.exists() and ig_sess_file.stat().st_size > 100
     yt_toks = discover_yt_token_files()
-    report["instagram_accounts"] = len(ig_accs)
+    report["instagram_accounts"] = len(ig_accs) + (1 if use_ig_sess else 0)
     report["youtube_channels"] = len(yt_toks)
 
-    with ThreadPoolExecutor(max_workers=max(1, len(ig_accs) + len(yt_toks))) as pool:
+    with ThreadPoolExecutor(max_workers=max(1, len(ig_accs) + (1 if use_ig_sess else 0) + len(yt_toks))) as pool:
         ig_futs = {
             pool.submit(run_instagram_account, acc, catalog, max_per_account, dry_run): f"ig:{acc['label']}"
             for acc in ig_accs
         }
+        if use_ig_sess:
+            ig_futs[pool.submit(run_instagram_session_account, ig_sess_file, catalog, min(15, max_per_account), dry_run)] = "ig:session_primary"
         yt_futs = {
             pool.submit(run_youtube_channel, lbl, fp, catalog, max_per_account, dry_run): f"yt:{lbl}"
             for lbl, fp in yt_toks

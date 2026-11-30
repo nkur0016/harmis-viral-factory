@@ -18,7 +18,7 @@ production_log.db
 studio/node_modules/
 studio/out/
 studio/public/20*/
-studio/public/audio/
+studio/public/audio/*.wav
 studio/public/opus_*/
 studio/public/*.wav
 studio/public/*.mp4

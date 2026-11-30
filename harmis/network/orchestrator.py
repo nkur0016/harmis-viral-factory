@@ -191,6 +191,10 @@ def run_daily_wave(
                     lf_entry["url"] = rec["url"]
                     lf_entry["publish_at_utc"] = rec.get("publish_at_utc")
                     long_url = rec["url"]
+                    lf_ig = rec.get("instagram_mirror") or {}
+                    if lf_ig.get("ok"):
+                        lf_entry["ig_uploaded"] = True
+                        lf_entry["ig_url"] = lf_ig.get("url")
                 except Exception as exc:
                     print(f"[daily:{ch['alias']}] Long-form upload skipped: {exc}")
                     lf_entry["error"] = str(exc)
@@ -284,7 +288,9 @@ def run_daily_wave(
                 if s.get("yt_url"):
                     yt_links.append(f"• Short #{s['slot']}: {s['yt_url']}")
             qa_ok_n = sum(1 for s in ch_report["shorts"] if s.get("qa_passed"))
-            ig_ok_n = sum(1 for s in ch_report["shorts"] if s.get("ig_uploaded"))
+            ig_ok_n = sum(1 for s in ch_report["shorts"] if s.get("ig_uploaded")) + (
+                1 if (ch_report["long_form"] or {}).get("ig_uploaded") else 0
+            )
             errs = []
             if ch_report["long_form"] and ch_report["long_form"].get("error"):
                 errs.append(f"Long: {ch_report['long_form']['error'][:80]}")

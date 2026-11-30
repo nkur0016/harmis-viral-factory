@@ -453,6 +453,10 @@ def network_status() -> list[dict]:
         ig_mp = _ig_meta_path(ch["id"])
         meta = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
         ig_meta = json.loads(ig_mp.read_text(encoding="utf-8")) if ig_mp.exists() else {}
+        prim_ig_sess = SECRETS_DIR / "ig_session_primary.json"
+        has_ig_sess = ch["alias"] == "in1" and prim_ig_sess.exists() and prim_ig_sess.stat().st_size > 100
+        ig_conn = ig_tok.exists() or has_ig_sess
+        ig_uname = f"@{ig_meta['username']}" if ig_meta.get("username") else ("@neuralvortex_ai" if has_ig_sess else "—")
         rows.append({
             "slot": ch["slot"],
             "alias": ch["alias"],
@@ -464,10 +468,10 @@ def network_status() -> list[dict]:
             "look": ch["look"],
             "short_style": ch["short_style"],
             "connected": tok.exists(),
-            "ig_connected": ig_tok.exists(),
+            "ig_connected": ig_conn,
             "youtube_title": meta.get("youtube_title", "—"),
             "youtube_id": meta.get("youtube_channel_id", "—"),
-            "ig_username": f"@{ig_meta['username']}" if ig_meta.get("username") else "—",
+            "ig_username": ig_uname,
             "token_file": str(tok),
             "ig_token_file": str(ig_tok),
         })
@@ -625,9 +629,9 @@ def upload_episode(
         sched_line = f"\nScheduled UTC: {receipt['publish_at_utc']}" if receipt.get("publish_at_utc") else ""
         ig_st = (receipt.get("instagram_mirror") or {})
         ig_line = (
-            f"\nIG Mirror: LIVE (media_id={ig_st.get('media_id')})"
+            f"\nIG Reel LIVE: {ig_st.get('url') or ig_st.get('media_id')}"
             if ig_st.get("ok")
-            else "\nIG Mirror: Queued (auto-publishes on IG token)"
+            else "\nIG Mirror: Queued / Skipped"
         )
         msg = (
             f"🎬 YouTube + IG Auto-Sync Done! [{ch['alias'].upper()} | {ch['name']}]\n"
@@ -682,6 +686,12 @@ def sync_github_secrets(repo: str | None = None) -> list[str]:
             else:
                 print(f"[gh-sync] Failed {sec_name}: {r.stderr.strip()[:120]}")
 
+    prim_ig_sess = SECRETS_DIR / "ig_session_primary.json"
+    if prim_ig_sess.exists() and prim_ig_sess.stat().st_size > 100:
+        r = subprocess.run(base_cmd + ["IG_SESSION_JSON"], input=prim_ig_sess.read_text(encoding="utf-8"), text=True, capture_output=True)
+        if r.returncode == 0:
+            pushed.append("IG_SESSION_JSON")
+
     for env_key in (
         "YOUTUBE_CLIENT_ID",
         "YOUTUBE_CLIENT_SECRET",
@@ -690,8 +700,11 @@ def sync_github_secrets(repo: str | None = None) -> list[str]:
         "YOUTUBE_CLIENT_SECRET_US",
         "YOUTUBE_CLIENT_ID_IN",
         "YOUTUBE_CLIENT_SECRET_IN",
+        "INSTAGRAM_USERNAME",
+        "INSTAGRAM_PASSWORD",
+        "IG_USER_ID",
+        "IG_ACCESS_TOKEN",
         "GEMINI_API_KEY",
-        "YOUTUBE_API_KEY",
         "GROQ_API_KEY",
         "OPENROUTER_API_KEY",
         "CARTESIA_API_KEY",

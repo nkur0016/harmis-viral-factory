@@ -8,6 +8,7 @@ on:
   schedule:
     - cron: "30 2 * * *"
     - cron: "0 14 * * *"
+    - cron: "30 16 * * *"
   workflow_dispatch:
     inputs:
       target:
@@ -133,6 +134,9 @@ jobs:
           CARTESIA_VOICE_ID: ${{ secrets.CARTESIA_VOICE_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
+          INSTAGRAM_PASSWORD: ${{ secrets.INSTAGRAM_PASSWORD }}
+          IG_SESSION_JSON: ${{ secrets.IG_SESSION_JSON }}
           YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
           YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
           YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
@@ -159,11 +163,16 @@ jobs:
               "YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET",
               "YOUTUBE_CLIENT_ID_US", "YOUTUBE_CLIENT_SECRET_US",
               "YOUTUBE_CLIENT_ID_IN", "YOUTUBE_CLIENT_SECRET_IN",
+              "INSTAGRAM_USERNAME", "INSTAGRAM_PASSWORD",
               "GEMINI_API_KEY", "YOUTUBE_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY",
               "CARTESIA_API_KEY", "CARTESIA_VOICE_ID", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID",
           ]
           lines = [f"{k}={os.environ.get(k, '')}" for k in keys if os.environ.get(k)]
           Path(".env").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+          ig_sess_v = os.environ.get("IG_SESSION_JSON", "").strip()
+          if ig_sess_v:
+              Path("secrets/ig_session_primary.json").write_text(ig_sess_v, encoding="utf-8")
 
           yt_fp = Path("secrets/yt_${{ matrix.id }}.json")
           yt_v = os.environ.get(os.environ.get("MAT_YT_SEC", ""), "").strip()
@@ -209,12 +218,12 @@ jobs:
         if: ${{ steps.guard.outputs.skip != 'true' }}
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 libfreetype6 fonts-dejavu fonts-liberation fonts-ebgaramond fonts-noto-core || sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 fonts-dejavu fonts-liberation
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 libfreetype6 fonts-dejavu fonts-liberation fonts-noto-core fontconfig
           sudo mkdir -p /usr/local/share/fonts/oswald
           sudo curl -fsSL "https://github.com/google/fonts/raw/main/ofl/oswald/Oswald%5Bwght%5D.ttf" -o /usr/local/share/fonts/oswald/Oswald.ttf || true
           sudo fc-cache -f || true
           pip install -q --upgrade pip
-          pip install -q skia-python numpy pillow scipy edge-tts requests pyyaml playwright google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv google-genai
+          pip install -q skia-python numpy "pillow>=10.0,<12.0" scipy edge-tts requests pyyaml playwright instagrapi google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv google-genai
           playwright install chromium --with-deps
 
       - name: Run Daily 2-Best-Videos Wave — 1 Long-Form + 1 Short (${{ matrix.alias }})

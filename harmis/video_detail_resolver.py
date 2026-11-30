@@ -343,11 +343,22 @@ def build_and_save_catalog() -> dict[str, Any]:
 
 
 def viewer_wants_details(comment_text: str, video_keyword: str | None = None) -> bool:
-    """Return True if the comment contains the video's CTA keyword OR asks for details/links/PDF/steps."""
+    """Return True if the comment contains the video's CTA keyword (including human typos like 'Bulid' -> 'BUILD') OR asks for details/links/PDF/steps."""
     if not comment_text:
         return False
-    if video_keyword and re.search(rf"\b{re.escape(video_keyword)}\b", comment_text, re.I):
-        return True
+    if video_keyword:
+        kw_up = video_keyword.strip().upper()
+        if re.search(rf"\b{re.escape(kw_up)}\b", comment_text, re.I):
+            return True
+        if len(kw_up) >= 4:
+            for tok in re.findall(r"[A-Za-z0-9_]{3,20}", comment_text.upper()):
+                if SequenceMatcher(None, tok, kw_up).ratio() >= 0.75:
+                    return True
+    for known_kw in BUILTIN_KEYWORD_PACKS:
+        if len(known_kw) >= 4:
+            for tok in re.findall(r"[A-Za-z0-9_]{3,20}", comment_text.upper()):
+                if SequenceMatcher(None, tok, known_kw).ratio() >= 0.80:
+                    return True
     return bool(DETAIL_INTENT_RE.search(comment_text))
 
 
