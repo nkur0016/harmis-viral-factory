@@ -512,32 +512,33 @@ def build_queue_for_slot(slot_id: str) -> list[dict[str, Any]]:
             if it:
                 add_unique(it)
 
-        # Harmis AI/Tech core videos (non-cyber)
+        # Harmis AI/Tech core videos (non-cyber, including Long-Form masterclasses & documentaries)
         ho = HARMIS_ROOT / "output"
         for d in sorted(ho.iterdir()):
             if not d.is_dir() or d.name in ("network", "paint_history", "test_render") or d.name in CYBER_SLUGS:
                 continue
-            mp4 = d / "video.mp4"
+            mp4 = d / "video.mp4" if (d / "video.mp4").exists() else (d / "longform.mp4")
             if not mp4.exists() or mp4.stat().st_size < 500_000:
                 continue
             if "github-student-pack" in d.name and d.name != "2026-11-20_student-pack-story":
                 continue
-            sj = d / "script.json"
+            sj = d / "script.json" if (d / "script.json").exists() else (d / "meta.json")
             meta = json.loads(sj.read_text(encoding="utf-8")) if sj.exists() else {}
-            is_doc = "documentary" in d.name
+            is_doc = ("documentary" in d.name) or ("masterclass" in d.name) or (mp4.name == "longform.mp4")
             title = meta.get("yt_title") or meta.get("title") or d.name.replace("-", " ").title()
             if not is_doc and "#shorts" not in title.lower():
                 title = title[:91] + " #shorts"
             desc = meta.get("yt_description") or meta.get("caption") or f"{title}\n\nSubscribe @neuralvortex_ai for daily free AI tools! #shorts"
+            thumb_p = d / "cover.jpg" if (d / "cover.jpg").exists() else (d / "bg_01.png")
             add_unique({
                 "key": f"nv:harmis_{d.name}",
                 "source": f"Harmis Core ({d.name})",
                 "mp4": str(mp4),
-                "thumb": str(d / "cover.jpg") if (d / "cover.jpg").exists() else None,
+                "thumb": str(thumb_p) if thumb_p.exists() else None,
                 "title": clean_text(title, 100),
                 "description": clean_text(desc, 4900),
-                "tags": list(meta.get("tags") or meta.get("yt_tags") or ["free ai tools", "tech hindi", "neuralvortex ai", "shorts"]),
-                "comment": "",
+                "tags": list(meta.get("tags") or meta.get("yt_tags") or ["free ai tools", "tech hindi", "neuralvortex ai", "masterclass" if is_doc else "shorts"]),
+                "comment": "🔥 Free 4-Page PDF Guides & Official Tool Links Vault: https://nkur0016.github.io/vault/ — Comment 'AI', 'STUDENT' or 'SAFE' & Subscribe @neuralvortex_ai! 🚀" if is_doc else "",
                 "is_short": not is_doc,
                 "category_id": "28",
                 "lang": "hi",
@@ -1173,11 +1174,12 @@ def render_dashboard_html() -> str:
             tunnel_url = m_tun.group(0)
 
     fresh_env = load_env(HARMIS_ROOT / ".env")
-    ig_connected = bool(fresh_env.get("IG_ACCESS_TOKEN") and fresh_env.get("IG_USER_ID"))
+    ig_sess_ok = (HARMIS_ROOT / "secrets" / "ig_session_primary.json").exists()
+    ig_connected = bool((fresh_env.get("IG_ACCESS_TOKEN") and fresh_env.get("IG_USER_ID")) or ig_sess_ok)
     verify_tok_file = HARMIS_ROOT / "secrets" / "ig_webhook_verify.txt"
     ig_verify_tok = verify_tok_file.read_text(encoding="utf-8").strip() if verify_tok_file.exists() else "Auto-generated on sync"
     ig_badge = (
-        '<span style="color:#16a34a;font-weight:700">24/7 CLOUD LIVE (@neuralvortex_ai)</span>'
+        '<span style="color:#16a34a;font-weight:700">24/7 FOLLOW-GATED AUTO-DM LIVE (@neuralvortex_ai)</span>'
         if ig_connected
         else '<span style="color:#dc2626;font-weight:700">PASTE TOKEN ONCE TO ACTIVATE 24/7 AUTO-DM</span>'
     )
@@ -1691,6 +1693,18 @@ def credential_auto_watcher() -> None:
                 drain_pending_ig_mirrors(max_items=2)
             except Exception:
                 pass
+            try:
+                if (HARMIS_ROOT / "secrets" / "ig_session_primary.json").exists():
+                    sys.path.insert(0, str(HARMIS_ROOT))
+                    from harmis.ig_follow_gate_engine import run_follow_gated_instagram_sweep
+                    ig_sw = run_follow_gated_instagram_sweep(max_actions=15, fix_starters=True)
+                    if ig_sw.get("comments_replied") or ig_sw.get("unlocked_dms_sent") or ig_sw.get("follow_gate_dms_sent"):
+                        log_msg(
+                            f"[ig-follow-gate] Replied={ig_sw.get('comments_replied')} | "
+                            f"FollowGateDM={ig_sw.get('follow_gate_dms_sent')} | UnlockedDM={ig_sw.get('unlocked_dms_sent')}"
+                        )
+            except Exception as ig_e:
+                log_msg(f"[ig-follow-gate] warn: {str(ig_e)[:140]}")
         except Exception as e:
             log_msg(f"[auto-watcher] loop warn: {str(e)[:160]}")
         time.sleep(30)

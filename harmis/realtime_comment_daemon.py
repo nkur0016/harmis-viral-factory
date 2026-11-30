@@ -246,9 +246,13 @@ def run_benchmark() -> dict[str, Any]:
 
 
 def run_forever(yt_interval_sec: float = 0.8, ig_interval_sec: float = 3.0) -> None:
+    from .comment_bot import run_instagram_session_account
+    from .config import SECRETS_DIR
+
     watcher = ZeroQuotaYouTubeWatcher()
     last_ig = 0.0
-    print(f"[Sub5sDaemon] Started (<5s SLA | YT zero-quota poll={yt_interval_sec}s | IG poll={ig_interval_sec}s)", flush=True)
+    last_ig_sess = 0.0
+    print(f"[Sub5sDaemon] Started (<5s SLA | YT zero-quota poll={yt_interval_sec}s | IG Graph={ig_interval_sec}s | IG Session=120s)", flush=True)
     while True:
         t0 = time.perf_counter()
         try:
@@ -267,6 +271,16 @@ def run_forever(yt_interval_sec: float = 0.8, ig_interval_sec: float = 3.0) -> N
                         run_instagram_account(acc, cat, max_replies=15, dry_run=False)
                     except Exception:
                         pass
+            elif (now - last_ig_sess) >= 120.0:
+                ig_sess_file = SECRETS_DIR / "ig_session_primary.json"
+                if ig_sess_file.exists() and ig_sess_file.stat().st_size > 100:
+                    last_ig_sess = now
+                    try:
+                        cnt = run_instagram_session_account(ig_sess_file, get_fast_catalog(), max_replies=15, dry_run=False)
+                        if cnt > 0:
+                            print(f"[Sub5sDaemon] IG Follow-Gated Auto-Reply/DM sent: {cnt}", flush=True)
+                    except Exception as e:
+                        print(f"[Sub5sDaemon] IG session sweep warn: {e}", flush=True)
 
         dt_s = time.perf_counter() - t0
         sleep_s = max(0.2, yt_interval_sec - dt_s)
