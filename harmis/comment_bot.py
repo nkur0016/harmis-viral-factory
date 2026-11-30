@@ -60,10 +60,9 @@ YT_SCOPES = [
 ]
 
 IG_PUBLIC_ACKS = [
-    "Poori details + direct link DM mein bhej diya hai, inbox check karo 📩🔥",
-    "Sent! Is video ka step-by-step guide aapke DM mein hai ✅",
-    "DM check karo — exact link aur steps bhej diye hain 🚀",
-    "Bhej diya! Inbox kholo, poora blueprint wahan mil jayega 🔥",
+    "DM check karo 📩! Pehle @neuralvortex_ai ko FOLLOW kar lo — follow karte hi is video ka Free PDF + Direct Link DM mein unlock ho jayega 🚀",
+    "Inbox check karo 📩! Step 1: @neuralvortex_ai ko FOLLOW karo 👉 Step 2: DM mein 'DONE' tap karo, turant poora PDF guide khul jayega 🔥",
+    "Follow-gated link aapke DM mein bhej diya hai 📩! Pehle @neuralvortex_ai ko FOLLOW kar lena, turant PDF unlock ho jayegi ✅",
 ]
 
 # Persistent HTTP keep-alive session (32-socket pool) + in-memory catalog cache for sub-second response
@@ -543,12 +542,8 @@ def run_youtube_channel(label: str, token_file: Path, catalog: dict[str, Any], m
 
 
 def run_instagram_session_account(sess_file: Path, catalog: dict[str, Any], max_replies: int = 15, dry_run: bool = False) -> int:
-    """24/7 Follow-First Instagram Comment Reply + Follow-Gated Auto-DM Engine via persisted instagrapi session."""
-    if dry_run:
-        return 0
-    from .ig_follow_gate_engine import run_follow_gated_instagram_sweep
-    res = run_follow_gated_instagram_sweep(max_actions=max_replies, fix_starters=True)
-    return int(res.get("comments_replied", 0)) + int(res.get("unlocked_dms_sent", 0)) + int(res.get("dm_reminders_sent", 0))
+    """Disabled: Unofficial instagrapi triggers Instagram challenge_required. Use Official Meta Graph API (IG_ACCESS_TOKEN) via Cloudflare Worker."""
+    return 0
 
 
 def run_all(max_per_account: int = 25, dry_run: bool = False, notify_always: bool = False) -> dict[str, Any]:

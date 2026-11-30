@@ -1,29 +1,26 @@
 # Runs in GitHub's cloud for FREE — works 24/7 even when the laptop / Antigravity is OFF.
-# Every 20 minutes: replies to new Instagram + YouTube comments, enforces Follow-First Auto-DM
-# on @neuralvortex_ai, and auto-unlocks exact per-video PDF guides as soon as viewers follow!
+# Uses ONLY Official YouTube Data API v3 & Official Meta Graph API (zero unofficial scraping / ban risk).
 name: comment-bot
 on:
   schedule:
-    - cron: "*/20 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch: {}
 jobs:
   reply:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q python-dotenv requests instagrapi pillow google-genai google-api-python-client google-auth-oauthlib
-      - name: Restore Active 5-Channel YouTube & Instagram Session Tokens
+      - run: pip install -q python-dotenv requests google-genai google-api-python-client google-auth-oauthlib
+      - name: Restore Active 5-Channel Official YouTube & Instagram Graph Tokens
         env:
           YT_PRIMARY: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YT_US1: ${{ secrets.YT_TOKEN_US1 }}
           YT_IN1: ${{ secrets.YT_TOKEN_IN1 }}
           YT_IN2: ${{ secrets.YT_TOKEN_IN2 }}
           YT_IN3: ${{ secrets.YT_TOKEN_IN3 }}
-          IG_SESSION_PRIMARY: ${{ secrets.IG_SESSION_PRIMARY_JSON }}
-          IG_SYNC_KEY: ${{ secrets.IG_BOT_SYNC_KEY }}
           IG_IN1: ${{ secrets.IG_TOKEN_IN1 }}
         run: |
           mkdir -p secrets
@@ -36,8 +33,6 @@ jobs:
               "YT_IN1": "secrets/yt_in1_neuralvortex_ai.json",
               "YT_IN2": "secrets/yt_in2_cyber_shield.json",
               "YT_IN3": "secrets/yt_in3_paisa_blueprint.json",
-              "IG_SESSION_PRIMARY": "secrets/ig_session_primary.json",
-              "IG_SYNC_KEY": "secrets/ig_bot_sync.key",
               "IG_IN1": "secrets/ig_in1_neuralvortex_ai.json",
           }
           for k, path in mapping.items():
@@ -50,15 +45,13 @@ jobs:
           path: production_log.db
           key: harmis-db-${{ github.run_id }}
           restore-keys: harmis-db-
-      - name: Run Multi-Channel Follow-First Auto-Comment & Auto-DM Engine
+      - name: Run Official Multi-Channel Follow-First Auto-Comment & Auto-DM Bot
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
-          INSTAGRAM_PASSWORD: ${{ secrets.INSTAGRAM_PASSWORD }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

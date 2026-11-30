@@ -764,29 +764,21 @@ def exchange_code_and_save(slot_id: str, code: str, verifier: str) -> dict[str, 
     picked_cid = it["id"]
     picked_title = it["snippet"].get("title", "")
 
-    # Guard against accidentally linking the exact same YouTube channel to two different niche slots!
-    for other_sid, other_cfg in SLOTS.items():
-        if other_sid == slot_id:
-            continue
-        mp = other_cfg["meta_target"]
-        if mp.exists() and other_cfg["token_targets"][0].exists():
-            try:
-                om = json.loads(mp.read_text(encoding="utf-8"))
-                if om.get("youtube_channel_id") == picked_cid:
-                    raise RuntimeError(
-                        f"YouTube channel '{picked_title}' ({picked_cid}) is ALREADY linked to slot '{other_sid}' ({other_cfg['label']})! "
-                        f"Please create/select a separate Brand Channel for '{cfg['label']}' at https://www.youtube.com/channel_switcher."
-                    )
-            except RuntimeError:
-                raise
-            except Exception:
-                pass
+    shared_with = _is_duplicate_channel_id(slot_id, picked_cid)
+    if shared_with:
+        log_msg(f"[{slot_id}] Linking slot '{slot_id}' onto approved account '{picked_title}' ({picked_cid}) in Multi-Niche Playlist Mode!")
 
     payload = json.dumps(authorized_json, indent=2)
     for target in cfg["token_targets"]:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(payload, encoding="utf-8")
         log_msg(f"[{slot_id}] Saved token -> {target}")
+
+    playlist_id = ""
+    try:
+        playlist_id = ensure_slot_playlist(yt, slot_id)
+    except Exception as ple:
+        log_msg(f"[{slot_id}] Playlist setup note: {str(ple)[:100]}")
 
     ch_info: dict[str, Any] = {
         "slot_id": slot_id,
@@ -796,6 +788,8 @@ def exchange_code_and_save(slot_id: str, code: str, verifier: str) -> dict[str, 
         "custom_url": it["snippet"].get("customUrl", ""),
         "subscribers": it.get("statistics", {}).get("subscriberCount", "0"),
         "videos": it.get("statistics", {}).get("videoCount", "0"),
+        "shared_account_mode": bool(shared_with),
+        "playlist_id": playlist_id,
     }
     cfg["meta_target"].parent.mkdir(parents=True, exist_ok=True)
     cfg["meta_target"].write_text(json.dumps(ch_info, indent=2), encoding="utf-8")
@@ -808,6 +802,38 @@ def exchange_code_and_save(slot_id: str, code: str, verifier: str) -> dict[str, 
     log_msg(f"[{slot_id}] Connected YouTube channel: {ch_info.get('youtube_title')} ({ch_info.get('youtube_channel_id')})")
     write_status_snapshot()
     return ch_info
+
+
+def ensure_slot_playlist(yt: Any, slot_id: str) -> str:
+    """Ensure a dedicated Niche Series Playlist exists on the connected YouTube account for `slot_id`."""
+    slot_id = canonical_slot(slot_id)
+    cfg = SLOTS[slot_id]
+    mp = cfg["meta_target"]
+    if mp.exists():
+        try:
+            m = json.loads(mp.read_text(encoding="utf-8"))
+            if m.get("playlist_id"):
+                return str(m["playlist_id"])
+        except Exception:
+            pass
+    bm_path = HARMIS_ROOT / "channels" / "viral_branding_master.json"
+    bm = json.loads(bm_path.read_text(encoding="utf-8")).get(slot_id, {}) if bm_path.exists() else {}
+    pl_title = f"{bm.get('name') or cfg['label'].split('(')[0].strip()} — Official Series"
+    pl_desc = (bm.get("tagline") or cfg["niche"] or pl_title)[:450]
+
+    existing = yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items") or []
+    for pl in existing:
+        if (pl.get("snippet") or {}).get("title", "").strip().lower() == pl_title.lower():
+            return str(pl["id"])
+
+    created = yt.playlists().insert(
+        part="snippet,status",
+        body={
+            "snippet": {"title": pl_title[:140], "description": pl_desc},
+            "status": {"privacyStatus": "public"},
+        },
+    ).execute()
+    return str(created["id"])
 
 
 def get_yt_service_for_slot(slot_id: str):
@@ -971,6 +997,18 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
                 except Exception as ce:
                     log_msg(f"[{slot_id}] First comment skipped: {str(ce)[:110]}")
 
+            playlist_added = False
+            try:
+                pl_id = ensure_slot_playlist(yt, slot_id)
+                if pl_id:
+                    yt.playlistItems().insert(
+                        part="snippet",
+                        body={"snippet": {"playlistId": pl_id, "resourceId": {"kind": "youtube#video", "videoId": vid}}},
+                    ).execute()
+                    playlist_added = True
+            except Exception as ple:
+                log_msg(f"[{slot_id}] Playlist add skipped: {str(ple)[:95]}")
+
             rec_entry = {
                 "slot_id": slot_id,
                 "key": item["key"],
@@ -984,6 +1022,7 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
                 "publish_at": publish_at,
                 "thumbnail_set": thumb_ok,
                 "comment_posted": comment_ok,
+                "playlist_added": playlist_added,
                 "uploaded_at": dt.datetime.now(IST).isoformat(),
             }
             save_receipt(item["key"], rec_entry)
@@ -1082,13 +1121,18 @@ def render_dashboard_html() -> str:
             ch_label = meta.get("custom_url") or meta.get("youtube_title") or "Authorized"
             yt_cid = meta.get("youtube_channel_id") or ""
             dup_of = _is_duplicate_channel_id(sid, yt_cid) if (connected and yt_cid) else None
-            dup_warn = (
-                f' <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">SAME CHANNEL AS {html.escape(dup_of.upper())} — SWITCH ACCOUNT</span>'
-                if dup_of
-                else ""
+            pl_id = meta.get("playlist_id") or ""
+            pl_badge = (
+                f' <a href="https://www.youtube.com/playlist?list={html.escape(pl_id)}" target="_blank" style="background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;text-decoration:none">PLAYLIST SERIES LIVE &nearr;</a>'
+                if pl_id
+                else (
+                    f' <span style="background:#e0e7ff;color:#3730a3;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">MULTI-SERIES ON {html.escape(ch_label)}</span>'
+                    if dup_of
+                    else ""
+                )
             )
             status_badge = (
-                f'<span style="color:#16a34a;font-weight:700">CONNECTED ({html.escape(ch_label)})</span>{dup_warn}'
+                f'<span style="color:#16a34a;font-weight:700">CONNECTED ({html.escape(ch_label)})</span>{pl_badge}'
                 if connected
                 else '<span style="color:#dc2626;font-weight:700">CREATE CHANNEL &rarr; 1-CLICK CONNECT</span>'
             )
@@ -1174,14 +1218,13 @@ def render_dashboard_html() -> str:
             tunnel_url = m_tun.group(0)
 
     fresh_env = load_env(HARMIS_ROOT / ".env")
-    ig_sess_ok = (HARMIS_ROOT / "secrets" / "ig_session_primary.json").exists()
-    ig_connected = bool((fresh_env.get("IG_ACCESS_TOKEN") and fresh_env.get("IG_USER_ID")) or ig_sess_ok)
+    ig_connected = bool(fresh_env.get("IG_ACCESS_TOKEN") and fresh_env.get("IG_USER_ID"))
     verify_tok_file = HARMIS_ROOT / "secrets" / "ig_webhook_verify.txt"
     ig_verify_tok = verify_tok_file.read_text(encoding="utf-8").strip() if verify_tok_file.exists() else "Auto-generated on sync"
     ig_badge = (
-        '<span style="color:#16a34a;font-weight:700">24/7 FOLLOW-GATED AUTO-DM LIVE (@neuralvortex_ai)</span>'
+        '<span style="color:#16a34a;font-weight:700">24/7 OFFICIAL FOLLOW-GATED AUTO-DM LIVE (@neuralvortex_ai)</span>'
         if ig_connected
-        else '<span style="color:#dc2626;font-weight:700">PASTE TOKEN ONCE TO ACTIVATE 24/7 AUTO-DM</span>'
+        else '<span style="color:#dc2626;font-weight:700">ACTION NEEDED: PASTE OFFICIAL IG GRAPH TOKEN TO ACTIVATE AUTO-DM</span>'
     )
     slot_opts_html = '<option value="all_mirror">All 5 Active Channels &rarr; Primary IG (@neuralvortex_ai)</option>' + "".join(
         f'<option value="{html.escape(sid)}">{html.escape(sid.upper())} &mdash; {html.escape(SLOTS[sid]["label"])}</option>'
@@ -1693,18 +1736,6 @@ def credential_auto_watcher() -> None:
                 drain_pending_ig_mirrors(max_items=2)
             except Exception:
                 pass
-            try:
-                if (HARMIS_ROOT / "secrets" / "ig_session_primary.json").exists():
-                    sys.path.insert(0, str(HARMIS_ROOT))
-                    from harmis.ig_follow_gate_engine import run_follow_gated_instagram_sweep
-                    ig_sw = run_follow_gated_instagram_sweep(max_actions=15, fix_starters=True)
-                    if ig_sw.get("comments_replied") or ig_sw.get("unlocked_dms_sent") or ig_sw.get("follow_gate_dms_sent"):
-                        log_msg(
-                            f"[ig-follow-gate] Replied={ig_sw.get('comments_replied')} | "
-                            f"FollowGateDM={ig_sw.get('follow_gate_dms_sent')} | UnlockedDM={ig_sw.get('unlocked_dms_sent')}"
-                        )
-            except Exception as ig_e:
-                log_msg(f"[ig-follow-gate] warn: {str(ig_e)[:140]}")
         except Exception as e:
             log_msg(f"[auto-watcher] loop warn: {str(e)[:160]}")
         time.sleep(30)

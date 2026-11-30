@@ -1,6 +1,6 @@
-# 🚀 LIVE SELF-UPGRADE & MAX-CONVERSION DIRECTIVES (Generation v4)
+# 🚀 LIVE SELF-UPGRADE & MAX-CONVERSION DIRECTIVES (Generation v5)
 
-*Auto-generated & synced across all Antigravity workspaces at `2026-11-29T16:09:30.947156+00:00` by `harmis.self_upgrader`.*
+*Auto-generated & synced across all Antigravity workspaces at `2026-11-30T16:03:28.475176+00:00` by `harmis.self_upgrader`.*
 
 ## 1. Mandatory Video, Short & Reel Conversion Rules (Every Render Must Upgrade)
 - 0.0s–2.2s Proof-First Interrupt: Show the finished live result / shocking contrast frame FIRST before speaking a single intro word.
@@ -19,7 +19,7 @@
 - Profit-Protected Buy-Box Floor: Maintain >=28% net ROI after Flipkart commission, shipping, 18% fee GST, and 10-11% RTO buffer.
 
 ## 4. Live Viral Outlier Benchmarks (Reverse-Engineer Pacing, Never Copy IP)
-- **This Anthropic Hackathon Winner Just Released His Entire Claude Code Setup for Free - ECC** — `28848.8` views/day · `3.16%` engagement (https://youtu.be/g3Mh8Hws-jo)
-- **How Casinos Trick Your Brain Into Spending More Money** — `512.4` views/day · `1.7%` engagement (https://youtu.be/ctt6V1aHqTA)
-- **The Psychology of People Who Manipulate Others | Dark Psychology Explained** — `1409.0` views/day · `1.56%` engagement (https://youtu.be/OySrLfTlOBA)
-- **The Ultimate Beginner’s Guide to Claude AI** — `30601.6` views/day · `1.51%` engagement (https://youtu.be/9oJySubZRSA)
+- **Why Your Food Packages Are Secretly |  Shrinking #animation #comics #wolfmindset** — `104.0` views/day · `9.62%` engagement (https://youtu.be/cl4KAMIuYMU)
+- **Unlimited Claude Code For Free (Runs On Your Computer)** — `32179.9` views/day · `1.86%` engagement (https://youtu.be/K8lVHiFnN2A)
+- **The Ultimate Beginner’s Guide to Claude AI** — `30722.9` views/day · `1.51%` engagement (https://youtu.be/9oJySubZRSA)
+- **The Psychology of People Who Manipulate Others | Dark Psychology Explained** — `799.7` views/day · `1.51%` engagement (https://youtu.be/OySrLfTlOBA)

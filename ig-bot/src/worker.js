@@ -24,11 +24,9 @@ const BUILTIN_PACKS = {
 };
 
 const PUBLIC_DETAIL_REPLIES = [
-  "Poori details + direct link DM mein bhej diya hai 📩🔥",
-  "Bhej diya! Inbox check karo — is video ka exact guide wahan hai ✅",
-  "DM kar diya, check karo 🚀",
-  "Sent! Pehle follow kar lena, turant poori detail khul jayegi 😉📩",
-  "Inbox mein is video ke steps + PDF bhej diye hain 🔥",
+  "DM check karo 📩! Pehle @neuralvortex_ai ko FOLLOW kar lo aur DM mein 'Follow kar liya ✅' button daba do — turant Free PDF + Direct Link khul jayega 🚀",
+  "Inbox check karo 📩! Step 1: @neuralvortex_ai ko FOLLOW karo 👉 Step 2: DM mein button tap karo, turant is video ka PDF guide unlock ho jayega 🔥",
+  "Follow-gated link aapke DM mein bhej diya hai 📩! Pehle @neuralvortex_ai ko FOLLOW kar lena, turant poori detail khul jayegi ✅",
 ];
 
 const SPAM_RE = /(http:\/\/|https:\/\/|www\.|t\.me\/|whatsapp\.com|crypto\s*pump|earn\s*\$|dm\s+me\s+for)/i;
@@ -48,12 +46,38 @@ export function normalizeVaultUrl(url) {
     .replace(/^https?:\/\/nkur0016\.github\.io\/harmis-viral-factory\/?/i, DEFAULT_VAULT);
 }
 
+function isFuzzyKeywordMatch(tok, kw) {
+  const a = String(tok || "").toUpperCase(), b = String(kw || "").toUpperCase();
+  if (!a || !b || Math.abs(a.length - b.length) > 2 || b.length < 4) return false;
+  if (a === b) return true;
+  // Handle common human adjacent-letter swaps (e.g. 'BULID' <-> 'BUILD')
+  for (let i = 0; i < a.length - 1; i++) {
+    const swapped = a.slice(0, i) + a[i + 1] + a[i] + a.slice(i + 2);
+    if (swapped === b) return true;
+  }
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = a[i - 1] === b[j - 1]
+        ? dp[i - 1][j - 1]
+        : 1 + Math.min(dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1]);
+    }
+  }
+  return dp[a.length][b.length] <= (b.length >= 6 ? 2 : 1);
+}
+
 export function viewerWantsGuide(commentText, videoKeyword = "") {
   const raw = String(commentText || "").trim();
   if (!raw) return false;
+  const tokens = raw.toUpperCase().match(/[A-Z0-9_]{3,20}/g) || [];
   if (videoKeyword) {
     const escaped = String(videoKeyword).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     if (new RegExp(`\\b${escaped}\\b`, "i").test(raw)) return true;
+    if (tokens.some((t) => isFuzzyKeywordMatch(t, videoKeyword))) return true;
+  }
+  for (const kw of Object.keys(BUILTIN_PACKS)) {
+    if (tokens.some((t) => isFuzzyKeywordMatch(t, kw))) return true;
   }
   return DETAIL_INTENT_RE.test(raw);
 }
@@ -342,7 +366,7 @@ async function handleIgComment(v, myId, env, ccfg) {
   const wants = viewerWantsGuide(rawText, pack.keyword);
   const atName = v.from?.username ? `@${v.from.username} ` : "";
 
-  if (wants && pack.hasGuide && pack.link) {
+  if (pack.hasGuide && pack.link) {
     const ops = [
       igGraphPost(igAuth.token, env.GRAPH_VERSION, `${v.id}/replies`, { message: atName + pick(PUBLIC_DETAIL_REPLIES) }),
       igGraphPost(igAuth.token, env.GRAPH_VERSION, "me/messages", { recipient: { comment_id: v.id }, message: followAsk(igAuth.handle, pack.title) }, true),
@@ -726,6 +750,22 @@ export default {
       }
       const res = await runCronSweep(env);
       return Response.json(res);
+    }
+
+    if (url.pathname === "/api/ig-gate-state") {
+      if (!(await checkAdminAuth(req, env))) {
+        return Response.json({ ok: false, error: "unauthorized" }, { status: 401 });
+      }
+      if (req.method === "GET") {
+        let st = {};
+        try { st = JSON.parse((await stateGet(env, "cloud:ig_gate_state")) || "{}"); } catch {}
+        return Response.json({ ok: true, state: st });
+      }
+      if (req.method === "POST") {
+        const body = await req.json().catch(() => ({}));
+        await statePut(env, "cloud:ig_gate_state", JSON.stringify(body.state || {}), 86400 * 90);
+        return Response.json({ ok: true });
+      }
     }
 
     if (req.method !== "POST") return new Response("ok");
