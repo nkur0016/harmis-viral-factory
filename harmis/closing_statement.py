@@ -47,7 +47,15 @@ def run_closing_statement(notify: bool = True, run_comment_sweep: bool = True) -
     except Exception as e:
         healed_actions.append(f"Token Guard check note: {e}")
 
-    # 1b. Evolve Self-Upgrade Conversion Genome & broadcast LIVE_UPGRADE_DIRECTIVES.md across all workspaces
+    # 1b. Evolve Self-Upgrade Conversion Genome + 30-Day Winner Double-Down Audit
+    winner_summary: dict[str, Any] = {}
+    try:
+        from .winner_analytics import run_winner_feedback_loop
+        winner_summary = run_winner_feedback_loop(target="all", inject_topics=True, notify=False)
+        healed_actions.append("30-Day Streak & Winner Double-Down audited")
+    except Exception as e:
+        healed_actions.append(f"Winner Analytics note: {e}")
+
     try:
         from .self_upgrader import run_self_upgrade
         up_res = run_self_upgrade(notify=False)

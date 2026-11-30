@@ -1,0 +1,160 @@
+{
+  "updated_at_utc": "2026-11-30T16:47:25.432609+00:00",
+  "policy": "30-Day / 30-Video Consistency + Automatic Top-Viewed Winner Double-Down (70% Winner Focus)",
+  "channels": {
+    "in1": {
+      "channel_id": "in1_neuralvortex_ai",
+      "brand_name": "NeuralVortex AI",
+      "account_handle": "@neuralvortex_ai",
+      "dm_keyword": "AI",
+      "phase": "30_DAY_MINDSET_DAY_2_OF_30",
+      "never_declare_flop_early": true,
+      "days_active_in_30d": 2,
+      "target_days": 30,
+      "videos_uploaded_30d": 21,
+      "active_dates_30d": [
+        "2026-11-29",
+        "2026-11-30"
+      ],
+      "top_winner_video": {
+        "video_id": "dlgLmifd_XA",
+        "url": "https://youtu.be/dlgLmifd_XA",
+        "title": "Free AI Se Agency-Level Live Website 5 Min Mein (₹0 Forever) #shorts",
+        "published_at": "2026-11-29T11:49:58Z",
+        "published_date": "2026-11-29",
+        "privacy": "public",
+        "views": 888,
+        "likes": 13,
+        "comments": 9,
+        "views_per_day": 735.9,
+        "winner_multiplier": 444.0
+      },
+      "last_scaled_winner_id": "dlgLmifd_XA",
+      "double_down_topics_injected": [
+        "Free AI Se High-Converting Business Landing Page 2 Min Mein (Zero Monthly Fees) #shorts",
+        "Personal Brand Ke Liye Digital Visiting Card Website Free AI Se (Agency Quality)",
+        "E-commerce Store Website Free AI Se 5 Minute Mein (Bina Shopify Ke ₹0 Forever)"
+      ]
+    },
+    "in3": {
+      "channel_id": "in3_paisa_blueprint",
+      "brand_name": "Paisa Blueprint",
+      "account_handle": "@PaisaBlueprintIN",
+      "dm_keyword": "CASE",
+      "phase": "30_DAY_MINDSET_DAY_2_OF_30",
+      "never_declare_flop_early": true,
+      "days_active_in_30d": 2,
+      "target_days": 30,
+      "videos_uploaded_30d": 13,
+      "active_dates_30d": [
+        "2026-11-29",
+        "2026-11-30"
+      ],
+      "top_winner_video": {
+        "video_id": "vyZznQmEy8A",
+        "url": "https://youtu.be/vyZznQmEy8A",
+        "title": "What Actually Happens at 11,000 Meters Inside the Mariana Trench #shorts",
+        "published_at": "2026-11-30T16:19:11Z",
+        "published_date": "2026-11-30",
+        "privacy": "public",
+        "views": 168,
+        "likes": 1,
+        "comments": 1,
+        "views_per_day": 336.0,
+        "winner_multiplier": 168.0
+      },
+      "last_scaled_winner_id": null,
+      "double_down_topics_injected": []
+    },
+    "in2": {
+      "channel_id": "in2_cyber_shield",
+      "brand_name": "Cyber Shield India",
+      "account_handle": "@CyberShieldIN",
+      "dm_keyword": "SAFE",
+      "phase": "30_DAY_MINDSET_DAY_2_OF_30",
+      "never_declare_flop_early": true,
+      "days_active_in_30d": 2,
+      "target_days": 30,
+      "videos_uploaded_30d": 21,
+      "active_dates_30d": [
+        "2026-11-29",
+        "2026-11-30"
+      ],
+      "top_winner_video": {
+        "video_id": "dlgLmifd_XA",
+        "url": "https://youtu.be/dlgLmifd_XA",
+        "title": "Free AI Se Agency-Level Live Website 5 Min Mein (₹0 Forever) #shorts",
+        "published_at": "2026-11-29T11:49:58Z",
+        "published_date": "2026-11-29",
+        "privacy": "public",
+        "views": 885,
+        "likes": 13,
+        "comments": 9,
+        "views_per_day": 736.4,
+        "winner_multiplier": 442.5
+      },
+      "last_scaled_winner_id": null,
+      "double_down_topics_injected": []
+    },
+    "us5": {
+      "channel_id": "ch5_ai_saas_lab",
+      "brand_name": "AI Systems Lab",
+      "account_handle": "@AISystemsLabHQ",
+      "dm_keyword": "STACK",
+      "phase": "30_DAY_MINDSET_DAY_2_OF_30",
+      "never_declare_flop_early": true,
+      "days_active_in_30d": 2,
+      "target_days": 30,
+      "videos_uploaded_30d": 13,
+      "active_dates_30d": [
+        "2026-11-29",
+        "2026-11-30"
+      ],
+      "top_winner_video": {
+        "video_id": "vyZznQmEy8A",
+        "url": "https://youtu.be/vyZznQmEy8A",
+        "title": "What Actually Happens at 11,000 Meters Inside the Mariana Trench #shorts",
+        "published_at": "2026-11-30T16:19:11Z",
+        "published_date": "2026-11-30",
+        "privacy": "public",
+        "views": 168,
+        "likes": 1,
+        "comments": 1,
+        "views_per_day": 336.0,
+        "winner_multiplier": 168.0
+      },
+      "last_scaled_winner_id": null,
+      "double_down_topics_injected": []
+    },
+    "us1": {
+      "channel_id": "ch1_ancient_body",
+      "brand_name": "Ancient Human Lab",
+      "account_handle": "@AncientHumanLab",
+      "dm_keyword": "BODY",
+      "phase": "30_DAY_MINDSET_DAY_2_OF_30",
+      "never_declare_flop_early": true,
+      "days_active_in_30d": 2,
+      "target_days": 30,
+      "videos_uploaded_30d": 13,
+      "active_dates_30d": [
+        "2026-11-29",
+        "2026-11-30"
+      ],
+      "top_winner_video": {
+        "video_id": "vyZznQmEy8A",
+        "url": "https://youtu.be/vyZznQmEy8A",
+        "title": "What Actually Happens at 11,000 Meters Inside the Mariana Trench #shorts",
+        "published_at": "2026-11-30T16:19:11Z",
+        "published_date": "2026-11-30",
+        "privacy": "public",
+        "views": 168,
+        "likes": 1,
+        "comments": 1,
+        "views_per_day": 336.0,
+        "winner_multiplier": 168.0
+      },
+      "last_scaled_winner_id": null,
+      "double_down_topics_injected": []
+    }
+  }
+}

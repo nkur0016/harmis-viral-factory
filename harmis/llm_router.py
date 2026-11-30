@@ -322,5 +322,11 @@ def generate(prompt: str, system: str = "", json_mode: bool = False, temperature
     raise RuntimeError("All LLM providers failed:\n  " + "\n  ".join(errors))
 
 
+def chat_json(prompt: str, system: str = "", temperature: float = 0.7):
+    """Convenience wrapper around `generate(..., json_mode=True)` returning parsed JSON dict/list."""
+    raw = generate(prompt, system=system, json_mode=True, temperature=temperature)
+    return json.loads(raw)
+
+
 if __name__ == "__main__":
     print(generate('Reply with JSON: {"status":"ok"}', json_mode=True))

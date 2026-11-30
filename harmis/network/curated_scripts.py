@@ -963,16 +963,12 @@ CURATED_SHORTS: dict[str, list[dict]] = {
 
 
 def get_curated_short(ch_id: str, slot_index: int = 0, topic: str | None = None) -> dict | None:
-    """Return a deeply researched curated script for `ch_id` if available (by topic match or slot index)."""
+    """Return a deeply researched curated script for `ch_id` ONLY when `topic` explicitly matches."""
     bank = CURATED_SHORTS.get(ch_id)
-    if not bank:
+    if not bank or not topic:
         return None
-    if topic:
-        t_low = topic.strip().lower()
-        for item in bank:
-            if item["topic"].strip().lower() == t_low:
-                return dict(item)
-        return None
-    if 0 <= slot_index < len(bank):
-        return dict(bank[slot_index])
+    t_low = topic.strip().lower()
+    for item in bank:
+        if item["topic"].strip().lower() == t_low:
+            return dict(item)
     return None

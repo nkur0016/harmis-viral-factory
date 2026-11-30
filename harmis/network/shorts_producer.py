@@ -124,10 +124,16 @@ def plan_short_script(ch: dict, topic: str, slot_index: int = 0) -> dict:
     )
 
     system = (
-        f"You are a senior viral short-form reverse-engineering director for '{ch['name']}' ({ch['region']} region, niche: {ch['niche']}). "
-        f"Current year is 2026: use up-to-date 2026 tool/product names. "
-        f"CRITICAL ORIGINALITY & 3-SECOND RULE: Every single beat MUST be 2.4s-3.0s (8-12 spoken words) and its `visual` object MUST 100% literally depict "
-        f"the exact real-world number, company, mechanism, comparison, or step spoken in THAT exact 3-second line — NEVER output generic labels like 'Standard 1x / Optimized 4x'. "
+        f"You are a senior High-RPM & Repeatable-Watch viral short-form director for '{ch['name']}' "
+        f"(handle: {ch['handles'][0]}, {ch['region']} region, niche: {ch['niche']}). "
+        f"Current year is 2026: use up-to-date 2026 tool, finance, software, and benchmark names. "
+        f"PILLAR 1 — HIGH-RPM + REPEATABLE WATCH ('REPETITIVE WATCH CONTENT') LAW: "
+        f"(1) Pack high-CPM advertiser intent keywords ({', '.join(ch.get('keywords', [])[:5])}) naturally into title, voiceover & caption. "
+        f"(2) Build DENSE REWATCH TRIGGERS: Beat 6 (`bar_chart`) and Beat 7 (`steps_card`) MUST contain dense, concrete numbers/steps/prices that viewers pause & rewatch 2-3x to absorb! "
+        f"(3) SEAMLESS INFINITE LOOP: Beat 10's final spoken words MUST include the CTA ('Comment {ch['dm_keyword']}') AND end with an open bridge phrase that connects grammatically right back into Beat 0's first word so viewers watch 140%+ APV! "
+        f"CRITICAL 3-SECOND VISUAL SYNC: Every beat MUST be 2.4s-3.0s (8-12 spoken words) and its `visual` object MUST literally depict "
+        f"the exact real-world number, company, mechanism, or step spoken in THAT exact 3-second line — NEVER output generic labels. "
+        f"Strictly use THIS account's details ONLY (brand '{ch['name']}', handle '{ch['handles'][0]}', keyword '{ch['dm_keyword']}'). "
         f"Return ONLY valid JSON with real, verifiable facts."
     )
     prompt = f"""Reverse-engineer top viral Reels in this niche and create a 33-second 11-beat YouTube Short & Instagram Reel script (~2.8s per beat!).
@@ -502,7 +508,7 @@ def _render_frame_chunk(args: tuple) -> int:
     stage_uri, spec, frames_dir, start_f, end_f, fps = args
     frames_dir = Path(frames_dir)
     with sync_playwright() as p:
-        browser = p.chromium.launch(args=["--disable-gpu-sandbox", "--font-render-hinting=none"])
+        browser = p.chromium.launch(args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu-sandbox", "--font-render-hinting=none"])
         page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
         page.goto(stage_uri, wait_until="load")
         page.evaluate("(s) => window.initSpec(s)", spec)
@@ -565,7 +571,7 @@ def _render_pdf_guide(ch: dict, plan: dict, slug: str, work_dir: Path) -> Path |
 
     pdf_path = work_dir / "guide.pdf"
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"])
         page = browser.new_page()
         page.set_content(doc_html)
         page.pdf(path=str(pdf_path), format="A4", print_background=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})

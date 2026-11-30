@@ -81,12 +81,14 @@ def run_self_upgrade(notify: bool = False) -> dict[str, Any]:
     outliers.sort(key=lambda x: (x.get("engagement_pct", 0), x.get("views_per_day", 0)), reverse=True)
     top_refs = outliers[:4]
 
-    # 2. Synthesize upgraded conversion formulas using LLM router (with rock-solid expert baseline)
+    # 2. Synthesize upgraded conversion formulas using LLM router (with 3-Pillar High-RPM Empire baseline)
     hook_formulas = [
-        "0.0s–2.2s Proof-First Interrupt: Show the finished live result / shocking contrast frame FIRST before speaking a single intro word.",
+        "Pillar 1 (High-RPM + Repeatable Watch): Every Instagram Reel & YouTube video MUST target High-CPM buyer niches (AI SaaS, Business/Wealth Math, FinTech Security, Longevity) with dense pause-to-read cheat-sheets + seamless Beat-N -> Beat-0 loop.",
+        "0.0s–2.2s Proof-First Interrupt: Show the finished live result / shocking ₹-$ contrast frame FIRST before speaking a single intro word.",
         "Specificity Beat Generalities: Use exact numbers & timeframes ('5 Min Mein ₹0 Live Website', '38,000 VPM + 6 Heads') — never vague claims.",
         "1.8s Visual State Change Rule: Swap visual layer, zoom vector, prop callout, or character expression every 1.5s–2.0s; zero static 4s holds.",
-        "Mid-Video Open Loop (at 45% mark): Tease the #1 non-obvious step ('Lekin 90% log step #3 miss kar dete hain...') to lock >78% APV retention.",
+        "Pillar 2 (12–15 Competitor Pattern Radar): Never invent random ideas; extract winning hook/title/rewatch patterns from 12–15 top niche competitors (`harmis.competitor_radar`) with 0% IP copying.",
+        "Pillar 3 (30-Day Consistency + Winner Double-Down): Never declare a channel flop early; publish daily for 30 days (`harmis.winner_analytics`) and shift 70%+ topics into sequels of our #1 highest-viewed video!",
     ]
     cta_formulas = [
         "Single-Keyword Value Exchange CTA: 'Comment [1-WORD KEYWORD] — is video ka exact step-by-step PDF + link turant aapke DM mein aa jayega!'",

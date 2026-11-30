@@ -395,13 +395,40 @@ def synthesize_human_voice(
         if allow_fb:
             fb_voice = "hi-IN-MadhurNeural" if is_hi else "en-US-AndrewMultilingualNeural"
             wavs = []
+            edge_ok = True
             for idx_b, b in enumerate(beats):
                 mp3_p = work / f"edge_fb_{idx_b:02d}.mp3"
-                asyncio.run(_tts(b["voice"].strip(), mp3_p, fb_voice, "+8%", "+0Hz"))
-                wavs.append(mp3_p)
-            raw = work / "voice_raw.wav"
-            ranges = _concat_wavs(wavs, raw)
-            used = f"edge-neural:{fb_voice}"
+                try:
+                    asyncio.run(_tts(b["voice"].strip(), mp3_p, fb_voice, "+8%", "+0Hz"))
+                    if not mp3_p.exists() or mp3_p.stat().st_size <= 800:
+                        edge_ok = False
+                        break
+                    wavs.append(mp3_p)
+                except Exception as edge_exc:
+                    errors.append(f"edge:{str(edge_exc)[:80]}")
+                    edge_ok = False
+                    break
+            if edge_ok and len(wavs) == len(beats):
+                raw = work / "voice_raw.wav"
+                ranges = _concat_wavs(wavs, raw)
+                used = f"edge-neural:{fb_voice}"
+            else:
+                from gtts import gTTS
+                wavs = []
+                g_lang = "hi" if is_hi else "en"
+                g_tld = "co.in" if is_hi else "com"
+                for idx_b, b in enumerate(beats):
+                    raw_mp3 = work / f"gtts_raw_{idx_b:02d}.mp3"
+                    fast_mp3 = work / f"gtts_fb_{idx_b:02d}.mp3"
+                    gTTS(text=b["voice"].strip() or "Watch closely.", lang=g_lang, tld=g_tld, slow=False).save(str(raw_mp3))
+                    run([
+                        "ffmpeg", "-y", "-v", "error", "-i", raw_mp3,
+                        "-af", "atempo=1.14", "-ar", "48000", "-ac", "1", fast_mp3,
+                    ])
+                    wavs.append(fast_mp3)
+                raw = work / "voice_raw.wav"
+                ranges = _concat_wavs(wavs, raw)
+                used = f"gtts-cloud:{g_lang}-{g_tld}"
         else:
             raise RuntimeError(
                 "No human voice provider succeeded (ALLOW_ROBOTIC_FALLBACK=0).\n  "

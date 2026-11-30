@@ -323,7 +323,7 @@ def build_all_brand_kits() -> list[Path]:
     save_registry()
     written: list[Path] = []
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"])
         page = browser.new_page()
         for ch in CHANNEL_SPECS:
             cdir = channel_dir(ch["id"])
@@ -453,7 +453,7 @@ def render_episode_thumbnail(
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"])
         page = browser.new_page(viewport={"width": 1280, "height": 720})
         page.set_content(html_doc)
         page.screenshot(path=str(out_path), type="jpeg", quality=92)

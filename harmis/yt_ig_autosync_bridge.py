@@ -241,7 +241,7 @@ def _publish_ig_instagrapi_reel(
     if sess_file.exists() and sess_file.stat().st_size > 100:
         cl.load_settings(sess_file)
         try:
-            cl.get_timeline_feed()
+            cl.account_info()
         except Exception:
             if u and p:
                 cl.login(u, p)
@@ -350,12 +350,23 @@ def on_youtube_uploaded(
             cat = build_and_save_catalog()
     else:
         cat = build_and_save_catalog()
+    # Resolve per-channel isolated identity (handle, default CTA keyword, language, High-RPM tags)
+    ch_spec: dict[str, Any] = {}
+    try:
+        from .network.channels import get_channel
+        ch_spec = get_channel(channel_id or slot_alias)
+    except Exception:
+        ch_spec = {}
+    default_ch_kw = str(ch_spec.get("dm_keyword") or "AI").upper()
+    default_ch_handle = (ch_spec.get("handles") or ["@neuralvortex_ai"])[0]
+    is_english_slot = str(ch_spec.get("region") or "").upper() == "US" or str(ch_spec.get("language") or "").lower().startswith("en")
+
     resolved = resolve_for_video(title=title, description_or_caption=description, catalog=cat)
     kw = (
         os.getenv(f"IG_DM_KEYWORD_{slot_alias.upper()}")
         or env_map.get(f"IG_DM_KEYWORD_{slot_alias.upper()}")
-        or resolved["cta_keyword"]
-        or "AI"
+        or (default_ch_kw if slot_alias.upper() != "IN1" else resolved["cta_keyword"])
+        or default_ch_kw
     ).upper()
     link = resolved["link"]
     dm_text = resolved["dm_text"]
@@ -374,6 +385,9 @@ def on_youtube_uploaded(
 
     result: dict[str, Any] = {
         "slot": slot_alias,
+        "channel_id": ch_spec.get("id") or channel_id,
+        "brand_name": ch_spec.get("name") or slot_alias,
+        "account_handle": default_ch_handle,
         "yt_video_id": yt_video_id,
         "yt_url": yt_url,
         "cta_keyword": kw,
@@ -385,20 +399,38 @@ def on_youtube_uploaded(
     if not auto_mirror or not mp4_path.exists():
         return result
 
-    # 3. Build high-converting Instagram Reel caption + First CTA Comment
-    ig_handle = env_map.get(f"IG_HANDLE_{slot_alias.upper()}", "@neuralvortex_ai")
+    # 3. Build High-RPM + Repeatable-Watch (Save + Rewatch Loop) Instagram Reel caption isolated to THIS account
+    ig_handle = env_map.get(f"IG_HANDLE_{slot_alias.upper()}") or default_ch_handle
+    rpm_tags = " ".join(
+        f"#{str(k).title().replace(' ', '').replace('-', '')}"
+        for k in (ch_spec.get("keywords") or ["AISystems", "SaaSAutomation", "WealthBlueprint"])[:5]
+    )
     base_caption = (ig_caption_override or description or title).strip()
     if f'"{kw}"' not in base_caption.upper() and f" {kw} " not in base_caption.upper():
-        ig_caption = (
-            f"{title}\n\n"
-            f"👇 Comment \"{kw}\" — is video ki poori step-by-step detail + direct link 5 second mein aapke DM mein aa jayega! 📩🔥\n"
-            f"(Pehle {ig_handle} ko Follow zaroor kar lena taaki Auto-DM unlock ho jaye ✅)\n\n"
-            f"{base_caption[:1200]}"
-        )
+        if is_english_slot:
+            ig_caption = (
+                f"{title}\n\n"
+                f"🔁 Save & Rewatch Step #2 so you don't miss the exact framework.\n"
+                f"👇 Comment \"{kw}\" — we'll DM you the complete 4-page blueprint + verified links instantly!\n"
+                f"(Follow {ig_handle} first so Auto-DM unlocks immediately ✅)\n\n"
+                f"{base_caption[:1100]}\n\n{rpm_tags}"
+            )
+        else:
+            ig_caption = (
+                f"{title}\n\n"
+                f"🔁 Is Reel ko SAVE & REWATCH kar lo taaki Step #2 aur numbers miss na hon!\n"
+                f"👇 Comment \"{kw}\" — is video ki poori step-by-step PDF detail + direct link 5 second mein aapke DM mein aa jayega! 📩🔥\n"
+                f"(Pehle {ig_handle} ko Follow zaroor kar lena taaki Auto-DM unlock ho jaye ✅)\n\n"
+                f"{base_caption[:1100]}\n\n{rpm_tags}"
+            )
     else:
         ig_caption = base_caption[:2100]
 
-    first_comment = f"📌 Comment \"{kw}\" neeche likho — poora guide + direct link turant DM mein bhej raha hoon! 🚀📩"
+    first_comment = (
+        f"📌 Save this breakdown & comment \"{kw}\" below — sending the full step-by-step blueprint straight to your DM! 🚀"
+        if is_english_slot
+        else f"📌 Is checklist ko Save karo aur neeche \"{kw}\" likho — poora guide + direct link turant DM mein bhej raha hoon! 🚀📩"
+    )
     reel_mp4 = _ensure_vertical_mp4(mp4_path, yt_video_id)
 
     # 4. Attempt automatic Instagram Reel publish (Graph API -> Zernio -> Pending Auto-Drain Queue)

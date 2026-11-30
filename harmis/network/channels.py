@@ -972,13 +972,13 @@ _ALL_CHANNEL_SPECS: list[dict] = [
 
 CHANNELS_BY_ID_ALL: dict[str, dict] = {c["id"]: c for c in _ALL_CHANNEL_SPECS}
 
-# Strictly lock active portfolio to 5 total YouTube channels:
-# 4 Harmis Flagship Channels (`in1`, `in3`, `in2`, `us1`) + 1 Stream Clip Factory Channel (`livecut`) = 5 Active Channels!
-# Remaining 11 pre-built channels stay cleanly parked in Standalone Vault (`channels/standalone_registry.json`).
+# Strictly lock active portfolio to 5 High-RPM Flagship Channels (`in1`, `in3`, `in2`, `us5`, `us1`):
+# Every channel publishes 2 Best Videos/Day (1 Long-Form + 1 Short-Form) with isolated account details & Repeatable-Watch structure.
 ACTIVE_FIVE_IDS: tuple[str, ...] = (
     "in1_neuralvortex_ai",
     "in3_paisa_blueprint",
     "in2_cyber_shield",
+    "ch5_ai_saas_lab",
     "ch1_ancient_body",
 )
 
@@ -990,7 +990,31 @@ _FIVE_SLOTS_LOCAL: dict[str, list[str]] = {
     "in1_neuralvortex_ai": ["12:30", "19:30"],  # 12:30 IST Short -> 19:30 IST Flagship Long-Form
     "in3_paisa_blueprint": ["13:00", "20:00"],  # 13:00 IST Short -> 20:00 IST Flagship Long-Form
     "in2_cyber_shield": ["13:30", "20:30"],     # 13:30 IST Short -> 20:30 IST Flagship Long-Form
-    "ch1_ancient_body": ["08:00", "11:30"],     # 08:00 EST Short -> 11:30 EST Flagship Long-Form
+    "ch5_ai_saas_lab": ["09:30", "13:00"],      # 09:30 EST Short -> 13:00 EST Flagship Long-Form ($18-$32 RPM)
+    "ch1_ancient_body": ["08:00", "11:30"],     # 08:00 EST Short -> 11:30 EST Flagship Long-Form ($14-$24 RPM)
+}
+
+_HIGH_RPM_PROFILES: dict[str, dict[str, str]] = {
+    "in1_neuralvortex_ai": {
+        "rpm_tier": "HIGH_RPM_AI_SAAS_DEV (₹350–₹900 / $6–$14 Global)",
+        "repeatable_watch": "3-Tool Exact Setup Stack + Pause-to-Read Prompt/CLI Card + Seamless Loop",
+    },
+    "in3_paisa_blueprint": {
+        "rpm_tier": "HIGH_RPM_WEALTH_BIZ_FINANCE (₹450–₹1,100 / $7–$16 Global)",
+        "repeatable_watch": "Unit-Economics Margin Card + 3-Step Revenue Flywheel + Seamless Loop",
+    },
+    "in2_cyber_shield": {
+        "rpm_tier": "HIGH_RPM_FINTECH_SECURITY (₹320–₹850 / $5–$13 Global)",
+        "repeatable_watch": "Scam vs Lock Split-Screen + 3-Setting Banking/Phone Checklist + Loop",
+    },
+    "ch5_ai_saas_lab": {
+        "rpm_tier": "TIER1_US_B2B_SAAS_CLOUD ($18–$32 RPM)",
+        "repeatable_watch": "$150-vs-$0 Architecture Table + Copy-Paste CLI Stack + Seamless Loop",
+    },
+    "ch1_ancient_body": {
+        "rpm_tier": "TIER1_US_LONGEVITY_BIOSYSTEMS ($14–$24 RPM)",
+        "repeatable_watch": "Ancient-vs-Modern Biomarker Chart + 3 Measurable Body Mechanisms + Loop",
+    },
 }
 
 CHANNEL_SPECS: list[dict] = []
@@ -1002,6 +1026,9 @@ for _idx, _cid in enumerate(ACTIVE_FIVE_IDS, start=1):
     _spec["shorts_per_day"] = 1
     _spec["long_minutes"] = 8.0
     _spec["publish_slots_local"] = list(_FIVE_SLOTS_LOCAL[_cid])
+    _rpm_prof = _HIGH_RPM_PROFILES.get(_cid, {})
+    _spec["rpm_tier"] = _rpm_prof.get("rpm_tier", "HIGH_RPM")
+    _spec["repeatable_watch"] = _rpm_prof.get("repeatable_watch", "Dense 3-Step Checklist + Loop")
     CHANNEL_SPECS.append(_spec)
 
 STANDALONE_SPECS: list[dict] = [dict(CHANNELS_BY_ID_ALL[_cid]) for _cid in STANDALONE_HOLD_IDS]
@@ -1110,7 +1137,7 @@ def ensure_topics_file(ch_id: str) -> Path:
 
 
 def replenish_channel_topics(ch_id: str, min_unused: int = 8) -> int:
-    """Auto-replenish +15 fresh verifiable topics via LLM router when unused topics run low."""
+    """Auto-replenish +15 High-RPM Repeatable-Watch topics via 12–15 Competitor Pattern Radar first (zero manual guesswork)."""
     ch = get_channel(ch_id)
     tf = ensure_topics_file(ch["id"])
     lines = [ln.strip() for ln in tf.read_text(encoding="utf-8").splitlines() if ln.strip()]
@@ -1118,13 +1145,22 @@ def replenish_channel_topics(ch_id: str, min_unused: int = 8) -> int:
     if len(unused) >= min_unused:
         return 0
     try:
+        from ..competitor_radar import refresh_topics_from_competitors
+        rep = refresh_topics_from_competitors(ch["id"], capture_screens=False, append_to_queue=True)
+        added_n = int(rep.get("appended_to_topics_txt") or 0)
+        if added_n > 0:
+            print(f"[topics:{ch['id']}] Competitor Radar replenished +{added_n} High-RPM repeatable topics")
+            return added_n
+    except Exception as rad_exc:
+        print(f"[topics:{ch['id']}] Competitor Radar fallback ({str(rad_exc)[:80]})")
+    try:
         from ..llm_router import generate
         lang_hint = "English (US Tier-1 audience)" if ch["region"] == "US" else "natural Roman Hinglish (Indian audience)"
         prompt = (
-            f"Generate 15 fresh, verifiable, high-CTR viral video topics for YouTube/Instagram channel "
-            f"'{ch['name']}' in niche: {ch['niche']}.\n"
+            f"Generate 15 fresh, verifiable, High-RPM, Repeatable-Watch ('repetitive watch content') video topics for "
+            f"'{ch['name']}' ({ch['handles'][0]}) in niche: {ch['niche']} ({ch.get('rpm_tier', 'HIGH_RPM')}).\n"
             f"Language: {lang_hint}.\n"
-            f"Rules: Zero fabricated claims, zero medical/financial personal advice, concrete surprising hooks.\n"
+            f"Rules: High advertiser CPM keywords, 3-step pause-worthy frameworks viewers rewatch 2-3x, zero IP copying.\n"
             f"Avoid duplicating any of these recent topics: {lines[-20:]}\n"
             f"Return JSON: {{\"topics\": [\"topic 1\", ...]}}"
         )
