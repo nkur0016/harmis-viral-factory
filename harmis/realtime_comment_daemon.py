@@ -167,6 +167,16 @@ class ZeroQuotaYouTubeWatcher:
                 f"[SUB-5S YT:{label}] Video={vid} | Replied in {res['latency_ms']}ms -> {res['reply'][:90]}",
                 flush=True,
             )
+            try:
+                from . import store as _store
+                _store.telegram(
+                    f"⚡ <5s Auto-Reply Sent! [{label.upper()} · {res['latency_ms']}ms]\n"
+                    f"💬 Viewer: {ctext[:110]}\n"
+                    f"✅ Reply: {res['reply'][:180]}\n"
+                    f"🔗 https://youtube.com/shorts/{vid}"
+                )
+            except Exception:
+                pass
         return results
 
     def step(self) -> dict[str, Any]:

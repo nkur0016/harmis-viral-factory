@@ -70,7 +70,7 @@ def _ensure_vertical_mp4(mp4_path: Path, video_id: str) -> Path:
                 h = int(streams[0].get("height") or 1920)
                 if h >= w:
                     return mp4_path
-                # Widescreen 16:9 -> render fast 50s 9:16 vertical Reel cut
+                # Widescreen 16:9 Long-Form -> render full-length (up to 14m30s IG limit) 1080x1920 vertical video!
                 TEMP_DIR.mkdir(parents=True, exist_ok=True)
                 out_reel = TEMP_DIR / f"ig_reel_{video_id}.mp4"
                 if out_reel.exists() and out_reel.stat().st_size > 50000:
@@ -83,12 +83,12 @@ def _ensure_vertical_mp4(mp4_path: Path, video_id: str) -> Path:
                 )
                 subprocess.run(
                     [
-                        "ffmpeg", "-y", "-ss", "0", "-t", "50", "-i", str(mp4_path),
-                        "-filter_complex", vf, "-c:v", "libx264", "-preset", "veryfast",
-                        "-crf", "22", "-c:a", "aac", "-b:a", "128k", str(out_reel),
+                        "ffmpeg", "-y", "-ss", "0", "-t", "870", "-i", str(mp4_path),
+                        "-filter_complex", vf, "-c:v", "libx264", "-preset", "superfast",
+                        "-crf", "23", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_reel),
                     ],
                     capture_output=True,
-                    timeout=120,
+                    timeout=300,
                     check=False,
                 )
                 if out_reel.exists() and out_reel.stat().st_size > 50000:
@@ -198,6 +198,83 @@ def _publish_ig_graph_reel(
         comment_posted = cr.ok
 
     return {"ok": True, "method": "ig_graph_api", "media_id": media_id, "trial_reel": is_trial, "first_comment": comment_posted}
+
+
+def resolve_ig_session_for_slot(slot_alias: str, channel_id: str = "") -> Path | None:
+    """Resolve persisted instagrapi mobile session file for zero-laptop cloud Reel & Long-Form uploads."""
+    env_map = _load_dotenv_dict()
+    up = slot_alias.upper()
+    candidates = []
+    if channel_id:
+        candidates.append(SECRETS_DIR / f"ig_session_{channel_id}.json")
+    candidates.append(SECRETS_DIR / f"ig_session_{slot_alias.lower()}.json")
+    mirror_all = (os.getenv("IG_MIRROR_ALL_TO_PRIMARY") or env_map.get("IG_MIRROR_ALL_TO_PRIMARY") or "false").lower() == "true"
+    if up in ("IN1", "NEURALVORTEX") or mirror_all:
+        candidates.append(SECRETS_DIR / "ig_session_primary.json")
+    for fp in candidates:
+        if fp.exists() and fp.stat().st_size > 100:
+            return fp
+    # If username + password exist for primary and slot is in1/neuralvortex, allow fresh session creation
+    u = (os.getenv("INSTAGRAM_USERNAME") or env_map.get("INSTAGRAM_USERNAME") or "").strip()
+    p = (os.getenv("INSTAGRAM_PASSWORD") or env_map.get("INSTAGRAM_PASSWORD") or "").strip()
+    if u and p and (up in ("IN1", "NEURALVORTEX") or mirror_all):
+        return SECRETS_DIR / "ig_session_primary.json"
+    return None
+
+
+def _publish_ig_instagrapi_reel(
+    sess_file: Path,
+    mp4: Path,
+    caption: str,
+    first_comment: str = "",
+) -> dict[str, Any]:
+    """Publish 9:16 Short Reel or vertical-framed Long-Form Video directly via persisted mobile session."""
+    from instagrapi import Client
+
+    env_map = _load_dotenv_dict()
+    u = (os.getenv("INSTAGRAM_USERNAME") or env_map.get("INSTAGRAM_USERNAME") or "").strip()
+    p = (os.getenv("INSTAGRAM_PASSWORD") or env_map.get("INSTAGRAM_PASSWORD") or "").strip()
+
+    cl = Client()
+    cl.delay_range = [1, 2]
+    sess_file.parent.mkdir(parents=True, exist_ok=True)
+    if sess_file.exists() and sess_file.stat().st_size > 100:
+        cl.load_settings(sess_file)
+        try:
+            cl.get_timeline_feed()
+        except Exception:
+            if u and p:
+                cl.login(u, p)
+                cl.dump_settings(sess_file)
+    elif u and p:
+        cl.login(u, p)
+        cl.dump_settings(sess_file)
+    else:
+        raise RuntimeError(f"Missing IG session {sess_file} and INSTAGRAM_USERNAME/PASSWORD")
+
+    media = cl.clip_upload(mp4, caption=caption[:2150])
+    cl.dump_settings(sess_file)
+    media_id = str(media.pk)
+    code = str(getattr(media, "code", "") or "")
+    ig_url = f"https://www.instagram.com/reel/{code}/" if code else "https://www.instagram.com/neuralvortex_ai/"
+
+    comment_posted = False
+    if first_comment:
+        try:
+            cl.media_comment(media.id, first_comment[:950])
+            comment_posted = True
+        except Exception:
+            pass
+
+    return {
+        "ok": True,
+        "method": "instagrapi_session",
+        "media_id": media_id,
+        "code": code,
+        "url": ig_url,
+        "trial_reel": False,
+        "first_comment": comment_posted,
+    }
 
 
 def _enqueue_pending_ig_mirror(job: dict[str, Any]) -> None:
@@ -363,6 +440,53 @@ def on_youtube_uploaded(
         except Exception as e:
             result["ig_error"] = str(e)
 
+    # Tier 2: Persisted Mobile Session (`instagrapi` — zero Meta App Review needed, works 24/7 in GitHub Cloud!)
+    sess_file = resolve_ig_session_for_slot(slot_alias, channel_id=channel_id)
+    if sess_file:
+        try:
+            ig_res = _publish_ig_instagrapi_reel(
+                sess_file=sess_file,
+                mp4=reel_mp4,
+                caption=ig_caption,
+                first_comment=first_comment,
+            )
+            mid = ig_res["media_id"]
+            register_post_for_autodm(
+                slug=slug,
+                platform="instagram",
+                remote_id=mid,
+                title=title,
+                cta_keyword=kw,
+                dm_text=dm_text,
+                link=link,
+            )
+            if ig_res.get("code"):
+                register_post_for_autodm(
+                    slug=slug,
+                    platform="instagram",
+                    remote_id=str(ig_res["code"]),
+                    title=title,
+                    cta_keyword=kw,
+                    dm_text=dm_text,
+                    link=link,
+                )
+            IG_MEDIA_MAP_PATH.parent.mkdir(parents=True, exist_ok=True)
+            mmap = json.loads(IG_MEDIA_MAP_PATH.read_text(encoding="utf-8")) if IG_MEDIA_MAP_PATH.exists() else {}
+            mmap[mid] = {"keyword": kw, "title": title, "link": link, "url": ig_res.get("url"), "details": resolved["details"]}
+            IG_MEDIA_MAP_PATH.write_text(json.dumps(mmap, indent=2, ensure_ascii=False), encoding="utf-8")
+
+            result["instagram"] = ig_res
+            if notify_telegram:
+                store.telegram(
+                    f"📲 Auto YT -> IG Reel LIVE! [{slot_alias.upper()}]\n"
+                    f"• YouTube: {yt_url}\n"
+                    f"• Instagram Reel: {ig_res.get('url')} (Keyword: {kw})\n"
+                    f"• Auto-Reply + Auto-DM: ACTIVE ✅"
+                )
+            return result
+        except Exception as se:
+            result["ig_session_error"] = str(se)
+
     # Try Zernio fallback if ZERNIO_API_KEY is configured
     z_key = (os.getenv("ZERNIO_API_KEY") or env_map.get("ZERNIO_API_KEY") or "").strip()
     if z_key:
@@ -399,6 +523,14 @@ def on_youtube_uploaded(
     }
     _enqueue_pending_ig_mirror(queued_job)
     result["instagram"] = {"ok": False, "queued_for_auto_drain": True, "queue_path": str(IG_QUEUE_PATH)}
+    if notify_telegram:
+        store.telegram(
+            f"🎬 YouTube Upload LIVE + <5s Auto-Reply ACTIVE! [{slot_alias.upper()}]\n"
+            f"• Title: {title[:90]}\n"
+            f"• YouTube: {yt_url}\n"
+            f"• <5s Keyword: \"{kw}\" -> {link}\n"
+            f"• Instagram Mirror: Queued ({reel_mp4.name}) — paste IG Graph token once on http://localhost:8765/ to auto-publish!"
+        )
     return result
 
 
