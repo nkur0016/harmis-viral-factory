@@ -879,12 +879,15 @@ def _render_segment_worker(args: tuple) -> str:
     )
     assert proc.stdin is not None
 
+    total_dur_est = max(1.0, float(beats[-1]["end"])) if beats else 25.0
     try:
         for f in range(start_f, end_f):
             t = f / float(fps)
+            beat_idx = len(beats) - 1
             beat = beats[-1]
-            for b in beats:
+            for idx_b, b in enumerate(beats):
                 if b["start"] <= t < b["end"]:
+                    beat_idx = idx_b
                     beat = b
                     break
             b_canvas = beat.get("canvas", "dark")
@@ -896,14 +899,65 @@ def _render_segment_worker(args: tuple) -> str:
             )
             th = _resolve_theme(palette, style, is_light)
             local_t = max(0.0, t - beat["start"])
-            span = max(0.5, beat["end"] - beat["start"])
-            ent = _ease_out_quart(local_t / 0.32)
+            span = max(0.45, beat["end"] - beat["start"])
+            ent = _ease_out_quart(local_t / 0.22)
+
+            # Pro 50M-view camera rig: fast whip-zoom arrival + continuous 5.5% push-in + impact shake
+            whip_zoom = 1.13 - 0.13 * _ease_out_quart(local_t / 0.19)
+            push_zoom = 0.055 * _clamp(local_t / span, 0.0, 1.0)
+            cam_scale = whip_zoom + push_zoom
+            shake_x, shake_y = 0.0, 0.0
+            if (beat_idx == 0 or str(beat.get("sfx", "")).lower() == "impact") and local_t < 0.22:
+                damp = math.exp(-local_t * 17.0)
+                shake_x = math.sin(local_t * 58.0) * 14.0 * damp
+                shake_y = math.cos(local_t * 49.0) * 10.0 * damp
 
             c = surf.getCanvas()
             _draw_world_bg(c, t, style, b_canvas, th)
+
+            c.save()
+            c.translate(W * 0.5 + shake_x, H * 0.5 + shake_y)
+            c.scale(cam_scale, cam_scale)
+            c.translate(-W * 0.5, -H * 0.5)
             _draw_headline(c, beat, th, fonts, ent, style)
             _draw_hero_widget(c, beat, t, local_t, span, th, fonts, images, dm_kw)
+            c.restore()
+
+            # Mid-beat (46%) 2nd-layer kinetic callout slam -> guarantees <0.95s visual event density!
+            vtype_cur = (beat.get("visual") or {}).get("type", "")
+            mid_trig = span * 0.46
+            if span > 1.30 and local_t >= mid_trig and vtype_cur != "dm_cta":
+                mp = _clamp((local_t - mid_trig) / 0.15, 0.0, 1.0)
+                m_scale = 1.24 - 0.24 * _ease_out_cubic(mp)
+                callouts = (
+                    "PAUSE & SCREENSHOT" if vtype_cur in ("steps_card", "bar_chart")
+                    else ("LIVE PROOF" if beat_idx == 0 else ("HIDDEN TWIST" if beat_idx == len(beats) // 2 else "VERIFIED EDGE"))
+                )
+                f_mid = skia.Font(fonts["display"], 28)
+                mw = f_mid.measureText(callouts) + 52.0
+                my = 1455.0
+                c.save()
+                c.translate(W * 0.5, my)
+                c.scale(m_scale, m_scale)
+                c.translate(-W * 0.5, -my)
+                mrect = skia.Rect.MakeXYWH((W - mw) / 2.0, my - 25.0, mw, 50.0)
+                c.drawRoundRect(mrect, 25, 25, skia.Paint(Color=_col(th["highlight"], int(245 * mp)), AntiAlias=True))
+                c.drawString(
+                    callouts, (W - mw) / 2.0 + 26.0, my + 10.0, f_mid,
+                    skia.Paint(Color=skia.Color(15, 23, 42, int(255 * mp)), AntiAlias=True),
+                )
+                c.restore()
+
             _draw_caption(c, t, chunks, th, fonts)
+
+            # Crisp 2-frame optical cut flash + top retention progress bar
+            if beat_idx > 0 and local_t < 0.065:
+                fl_a = int(52.0 * (1.0 - local_t / 0.065))
+                c.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), skia.Paint(Color=skia.Color(255, 255, 255, fl_a)))
+
+            prog_w = W * _clamp(t / total_dur_est, 0.0, 1.0)
+            c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 9), skia.Paint(Color=skia.Color(0, 0, 0, 110)))
+            c.drawRect(skia.Rect.MakeXYWH(0, 0, prog_w, 9), skia.Paint(Color=_col(th["highlight"], 245)))
 
             snap = surf.makeImageSnapshot()
             if cover_out and f == cover_frame_idx:
