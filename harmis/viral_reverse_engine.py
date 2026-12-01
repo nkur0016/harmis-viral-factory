@@ -201,7 +201,11 @@ def reverse_engineer_dual_blueprint(
     parsed: dict[str, Any] = {}
     try:
         from .llm_router import chat_json
-        parsed = chat_json(user_prompt, system=sys_prompt, temperature=0.6) or {}
+        raw_parsed = chat_json(user_prompt, system=sys_prompt, temperature=0.6)
+        if isinstance(raw_parsed, list) and raw_parsed and isinstance(raw_parsed[0], dict):
+            parsed = raw_parsed[0]
+        elif isinstance(raw_parsed, dict):
+            parsed = raw_parsed
     except Exception:
         parsed = {}
 
