@@ -157,6 +157,19 @@ def generate_thumbnail_and_seo(
 
     short_est, short_utc = _compute_us_peak_publish_utc(ch_cfg["schedule_est"]["short_est"])
     long_est, long_utc = _compute_us_peak_publish_utc(ch_cfg["schedule_est"]["long_est"])
+    long_mins = max(8, int(round(float((render_manifest.get("long_output") or {}).get("duration_sec", 540.0)) / 60.0)))
+
+    credit_lines: list[str] = []
+    attr_p = run_dir / "assets_ref" / "attribution.json"
+    if attr_p.exists():
+        try:
+            creds = json.loads(attr_p.read_text(encoding="utf-8"))
+            for c in creds[:14]:
+                credit_lines.append(f"• {c.get('file')} — {c.get('artist')} ({c.get('license')})")
+        except Exception:
+            pass
+    if not credit_lines:
+        credit_lines.append("• Archival & engineering reference photographs via Wikimedia Commons (CC BY / CC BY-SA / Public Domain).")
 
     long_desc = "\n".join([
         f"{topic} — {angle}",
@@ -165,12 +178,15 @@ def generate_thumbnail_and_seo(
         "CHAPTERS:",
         *chapter_lines,
         "",
+        "IMAGE & REFERENCE CREDITS (Wikimedia Commons):",
+        *credit_lines,
+        "",
         "EDUCATIONAL & SYNTHETIC MEDIA DISCLOSURE:",
         "This documentary presents researched educational & mechanical analysis only (not personalized financial, medical, or legal advice). Visual simulations and narration include AI-assisted / procedural rendering.",
     ])
 
     short_desc = "\n".join([
-        f"{topic} — watch the full 9-minute 3D breakdown via the pinned Related Video above!",
+        f"{topic} — watch the full {long_mins}-minute breakdown via the pinned Related Video above!",
         f"{angle}",
         "#science #engineering #howitworks #3danimation #shorts",
     ])

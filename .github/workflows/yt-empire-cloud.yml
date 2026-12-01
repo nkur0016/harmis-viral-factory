@@ -91,7 +91,11 @@ jobs:
           YT_EMPIRE_FAST_ALIGN: "1"
         run: |
           CH="${{ inputs.channel || 'ch01_visual_curiosity' }}"
-          PRIV="${{ inputs.privacy || 'public' }}"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            PRIV="unlisted"
+          else
+            PRIV="${{ inputs.privacy || 'public' }}"
+          fi
           UP_FLAG=""
           if [ "${{ inputs.upload }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
             UP_FLAG="--upload"

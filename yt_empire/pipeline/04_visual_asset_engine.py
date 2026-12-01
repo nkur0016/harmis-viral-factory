@@ -194,12 +194,14 @@ def _fetch_topic_photos(queries: list[str], dst_dir: Path, limit: int = 14) -> l
                 "gsrnamespace": "6",
                 "gsrlimit": "12",
                 "prop": "imageinfo",
-                "iiprop": "url|size|mime",
+                "iiprop": "url|size|mime|extmetadata",
                 "iiurlwidth": "1440",
             }
             req = urllib.request.Request(COMMONS_API + "?" + urllib.parse.urlencode(params), headers={"User-Agent": COMMONS_UA})
             with urllib.request.urlopen(req, timeout=12) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
+            attr_path = dst_dir / "attribution.json"
+            credits: list[dict[str, str]] = json.loads(attr_path.read_text(encoding="utf-8")) if attr_path.exists() else []
             for page in (data.get("query") or {}).get("pages", []):
                 if len(saved) >= limit:
                     break
@@ -220,11 +222,15 @@ def _fetch_topic_photos(queries: list[str], dst_dir: Path, limit: int = 14) -> l
                 fp.write_bytes(raw)
                 try:
                     im = Image.open(fp).convert("RGB")
-                    # Darken extreme bright white wiki backgrounds slightly so border pan margin stays <180 luma
                     im.save(fp, quality=90)
                     saved.append(fp)
+                    ext = ii.get("extmetadata") or {}
+                    lic = re.sub(r"<[^>]+>", "", str((ext.get("LicenseShortName") or {}).get("value") or "CC / Public Domain")).strip()
+                    art = re.sub(r"<[^>]+>", "", str((ext.get("Artist") or {}).get("value") or "Wikimedia Commons Contributor")).strip()[:60]
+                    credits.append({"file": str(page.get("title") or fp.name), "artist": art, "license": lic})
                 except Exception:
                     fp.unlink(missing_ok=True)
+            attr_path.write_text(json.dumps(credits, indent=2), encoding="utf-8")
         except Exception:
             continue
     return saved
@@ -594,8 +600,8 @@ def _draw_scene_canvas(
         dr.rounded_rectangle([safe_x, prog_y, safe_x + safe_w, prog_y + 66], radius=16, fill=(bg[0], bg[1], bg[2], 235), outline=sec, width=2)
         prog_frac = idx / max(1.0, float(total_scenes))
         dr.rounded_rectangle([safe_x + 6, prog_y + 54, safe_x + 6 + int((safe_w - 12) * prog_frac), prog_y + 62], radius=4, fill=hi)
-        f_cta, cw, _ = _fit_font(dr, "TAP PINNED VIDEO FOR FULL 9-MIN BREAKDOWN", safe_w - 40, start_size=23, min_size=16, bold=True)
-        dr.text((safe_x + (safe_w - cw) // 2, prog_y + 14), "TAP PINNED VIDEO FOR FULL 9-MIN BREAKDOWN", font=f_cta, fill=ink)
+        f_cta, cw, _ = _fit_font(dr, "TAP PINNED VIDEO FOR FULL DEEP-DIVE", safe_w - 40, start_size=23, min_size=16, bold=True)
+        dr.text((safe_x + (safe_w - cw) // 2, prog_y + 14), "TAP PINNED VIDEO FOR FULL DEEP-DIVE", font=f_cta, fill=ink)
 
     else:
         # ==================== 16:9 HIGH-DIVERSITY DOCUMENTARY LAYOUTS (ZERO NARRATION TEXT WALL!) ====================

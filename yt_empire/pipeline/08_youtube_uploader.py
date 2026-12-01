@@ -125,8 +125,9 @@ def upload_hybrid_pair(
         return {"uploaded": False, "reason": "oauth_token_missing_notified_telegram"}
 
     yt = _build_yt_client(tok_file)
-    long_pub = meta["schedule"]["long_publish_at_utc"] if schedule_us_peak else None
-    short_pub = meta["schedule"]["short_publish_at_utc"] if schedule_us_peak else None
+    use_sched = schedule_us_peak and (privacy == "public")
+    long_pub = meta["schedule"]["long_publish_at_utc"] if use_sched else None
+    short_pub = meta["schedule"]["short_publish_at_utc"] if use_sched else None
 
     long_res = _upload_single_video(
         yt,
@@ -140,7 +141,7 @@ def upload_hybrid_pair(
     )
     long_url = f"https://youtu.be/{long_res['video_id']}"
 
-    short_desc = f"WATCH FULL 9-MIN 3D DOCUMENTARY: {long_url}\n\n" + meta["short_description"]
+    short_desc = f"WATCH FULL DOCUMENTARY BREAKDOWN: {long_url}\n\n" + meta["short_description"]
     short_res = _upload_single_video(
         yt,
         mp4_path=run_dir / "short_final.mp4",
@@ -166,10 +167,23 @@ def upload_hybrid_pair(
     }
     (run_dir / "08_upload_receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
 
-    telegram_bridge.send_telegram(
-        f"🏆 Tier-1 Hybrid Pair Uploaded! [{ch_cfg['name']}]\n"
-        f"• Long-Form (8m35s+): {long_url}\n"
-        f"• Funnel Short (60fps): {short_url}\n"
-        f"• Schedule: {meta['schedule']['long_publish_est']}"
-    )
+    if privacy == "unlisted":
+        telegram_bridge.ask_yes_no_via_telegram(
+            question_id=f"pub_{channel_id}_{long_res['video_id']}",
+            question_text=(
+                f"🎬 Unlisted Preview Ready [{ch_cfg['name']}]\n"
+                f"• Long-Form: {long_url}\n"
+                f"• Short-Form: {short_url}\n\n"
+                f"Kya ise US-Peak schedule par PUBLIC kar dein?"
+            ),
+            on_yes_workflow="yt-empire-cloud.yml",
+            on_yes_inputs={"channel": channel_id, "upload": "true", "privacy": "public"},
+        )
+    else:
+        telegram_bridge.send_telegram(
+            f"🏆 Tier-1 Hybrid Pair Uploaded! [{ch_cfg['name']}]\n"
+            f"• Long-Form: {long_url}\n"
+            f"• Funnel Short (60fps): {short_url}\n"
+            f"• Schedule: {meta['schedule']['long_publish_est']}"
+        )
     return receipt
