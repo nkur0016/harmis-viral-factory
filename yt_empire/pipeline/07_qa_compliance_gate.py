@@ -1,13 +1,15 @@
-"""Stage 07: Mandatory 2026 Quality & Anti-Demonetization Compliance Gate (`07_qa_compliance_gate.py`).
+"""Stage 07: Mandatory 2026 Non-Rubber-Stamping Quality & Compliance Gate (`07_qa_compliance_gate.py`).
 
-Executes deterministic FFprobe + Integrated Loudness (LUFS) + Pixel Motion + Topic Fidelity + Cross-Video N-Gram
-Originality checks and scores (1-10):
-  1. Technical Integrity (1080x1920@60fps 45–58.5s Short, 1920x1080@30fps >=510s Long, -14 LUFS ±1.6 dB, non-blank moving frames)
-  2. Hook & Retention Audit (zero banned intros/outros, Short word count 118–155, <=3.2s avg cuts, verified loop connector, >=2 mid-rolls)
-  3. High-RPM & Tier-1 Alignment (<60 char titles, $ / Tier-1 metrics, US Peak EST schedule, <=3-word thumbnail)
-  4. 2026 Inauthentic Content Compliance (Pass/Fail + 1-10 score: >=45% Short & >=50% Long topic-keyword overlap,
-     zero channel-name hallucination, <15% cross-video 4-gram overlap vs prior episodes, YMYL safety, AI disclosure flag)
-Marks `READY_FOR_UPLOAD` ONLY when ALL 4 scores >= 8.0 and Compliance == `PASS`.
+Executes deterministic FFprobe + Final-MP4 Integrated Loudness (LUFS) + Pixel Margin Clipping Audit +
+Visual Cut Ceiling + Loop Grammar + Cross-Video N-Gram Originality checks.
+HARD GATE INVARIANT:
+  `READY_FOR_UPLOAD` / `PASS` is IMPOSSIBLE if ANY critical hard gate fails:
+    - `|short_lufs + 14.0| <= 1.0` AND `|long_lufs + 14.0| <= 1.0` measured directly on FINAL `.mp4`
+    - `pix_fmt == "yuv420p"` on BOTH `short_final.mp4` and `long_final.mp4`
+    - `short_max_visual_cut_sec <= 3.0` AND `long_max_visual_cut_sec <= 12.0`
+    - `seamless_loop_grammar_ok` on `last_line + " " + first_line`
+    - `crop_safe_margins_unclipped` (outer camera-pan strips contain zero bright ink/text pixels)
+    - `distinct_long_layouts >= 6` and `zero_narration_text_wall`
 """
 from __future__ import annotations
 
@@ -18,6 +20,7 @@ from importlib import import_module
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 from PIL import Image, ImageChops, ImageStat
 
 from .common import ffprobe_json, load_channels_config, load_compliance_rules, run_cmd
@@ -30,7 +33,7 @@ def _measure_lufs(mp4_path: Path) -> float:
         text=True,
     )
     matches = re.findall(r"I:\s*([-0-9.]+)\s*LUFS", cp.stderr)
-    return float(matches[-1]) if matches else -14.0
+    return float(matches[-1]) if matches else -99.0
 
 
 def _sample_frame_stats(mp4_path: Path, dur: float, tmp_dir: Path) -> tuple[list[float], list[float]]:
@@ -50,6 +53,45 @@ def _sample_frame_stats(mp4_path: Path, dur: float, tmp_dir: Path) -> tuple[list
         diff = ImageChops.difference(a.resize((320, 180)), b.resize((320, 180)))
         deltas.append(round(sum(ImageStat.Stat(diff).mean) / 3.0, 2))
     return stds, deltas
+
+
+def _audit_crop_safe_margins(run_dir: Path) -> tuple[bool, dict[str, float]]:
+    """Verify supersampled canvases have ZERO bright text/box pixels inside the outer camera-pan margin strips."""
+    max_short_border = 0.0
+    for fp in sorted((run_dir / "assets_short").glob("*.jpg"))[:10]:
+        arr = np.asarray(Image.open(fp).convert("L"), dtype=np.float32)
+        left_p99 = float(np.percentile(arr[:, :216], 99.5))
+        right_p99 = float(np.percentile(arr[:, -216:], 99.5))
+        max_short_border = max(max_short_border, left_p99, right_p99)
+
+    max_long_border = 0.0
+    for fp in sorted((run_dir / "assets_long").glob("*.jpg"))[:12]:
+        arr = np.asarray(Image.open(fp).convert("L"), dtype=np.float32)
+        left_p99 = float(np.percentile(arr[:, :384], 99.5))
+        right_p99 = float(np.percentile(arr[:, -384:], 99.5))
+        max_long_border = max(max_long_border, left_p99, right_p99)
+
+    # Pure dark blurred backdrop stays well under 135 luma; bright `#F8FAFC` ink/outlines jump > 215!
+    ok = (max_short_border < 175.0) and (max_long_border < 175.0)
+    return ok, {"short_border_p995_luma": round(max_short_border, 1), "long_border_p995_luma": round(max_long_border, 1)}
+
+
+def _grammar_check_loop_bridge(last_line: str, first_line: str) -> tuple[bool, str]:
+    l_s = last_line.strip()
+    f_s = first_line.strip()
+    if not l_s or not f_s or l_s.endswith((".", "!", "?", ";", ":")):
+        return False, f"{l_s} -> {f_s}"
+    lw = (re.findall(r"[a-z']+", l_s.lower()) or [""])[-1]
+    fw = (re.findall(r"[a-z']+", f_s.lower()) or [""])[0]
+    preps = {"of", "in", "into", "from", "with", "for", "to", "at", "by", "on", "under", "across", "through"}
+    bad = (
+        (lw == fw)
+        or (lw in preps and fw in preps)
+        or (lw in {"why", "because", "how", "when", "where"} and fw in preps)
+        or (lw in {"the", "a", "an"} and fw in {"the", "a", "an", *preps})
+    )
+    bridge = f"{' '.join(l_s.split()[-6:])} { ' '.join(f_s.split()[:6])}"
+    return (not bad), bridge
 
 
 def _parse_fps(rate_str: str) -> float:
@@ -92,6 +134,8 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
     m02 = import_module("pipeline.02_script_and_storyboard")
     storyboard = json.loads((run_dir / "02_storyboard.json").read_text(encoding="utf-8"))
     meta = json.loads((run_dir / "metadata.json").read_text(encoding="utf-8"))
+    proj_manifest = json.loads((run_dir / "project_manifest.json").read_text(encoding="utf-8"))
+    vis_manifest = json.loads((run_dir / "04_visual_manifest.json").read_text(encoding="utf-8"))
     ch_cfg = load_channels_config()["channels"][storyboard["channel_id"]]
     topic = storyboard["topic"]
 
@@ -115,20 +159,25 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
     l_lufs = _measure_lufs(long_mp4)
     s_stds, s_deltas = _sample_frame_stats(short_mp4, s_dur, run_dir / "_qa_tmp")
     l_stds, l_deltas = _sample_frame_stats(long_mp4, l_dur, run_dir / "_qa_tmp")
+    margins_ok, margin_stats = _audit_crop_safe_margins(run_dir)
+
+    s_max_cut = float((proj_manifest.get("short_output") or {}).get("max_visual_cut_sec") or 99.0)
+    l_max_cut = float((proj_manifest.get("long_output") or {}).get("max_visual_cut_sec") or 99.0)
 
     tech_checks = {
         "short_1080x1920": (s_w == 1080 and s_h == 1920),
         "short_yuv420p_tv_range": (s_vs.get("pix_fmt") == "yuv420p"),
         "short_60fps": (58.0 <= s_fps <= 61.0),
         "short_duration_45_to_58s": (45.0 <= s_dur <= 58.5),
-        "short_audio_lufs_minus14_pm1": (-15.0 <= s_lufs <= -13.0 and bool(s_as)),
+        "short_audio_lufs_minus14_pm1": (abs(s_lufs + 14.0) <= 1.0 and bool(s_as)),
         "short_non_blank_and_moving": (min(s_stds) >= 12.0 and max(s_deltas) >= 3.0),
         "long_1920x1080": (l_w == 1920 and l_h == 1080),
         "long_yuv420p_tv_range": (l_vs.get("pix_fmt") == "yuv420p"),
         "long_30fps_plus": (l_fps >= 29.5),
         "long_duration_over_510s": (l_dur >= 510.0),
-        "long_audio_lufs_minus14_pm1": (-15.0 <= l_lufs <= -13.0 and bool(l_as)),
+        "long_audio_lufs_minus14_pm1": (abs(l_lufs + 14.0) <= 1.0 and bool(l_as)),
         "long_non_blank_and_moving": (min(l_stds) >= 12.0 and max(l_deltas) >= 2.5),
+        "crop_safe_margins_unclipped": margins_ok,
         "thumbnail_1280x720_exists": thumb_png.exists() and Image.open(thumb_png).size == (1280, 720),
     }
     tech_score = round(10.0 * (sum(1 for v in tech_checks.values() if v) / len(tech_checks)), 2)
@@ -141,14 +190,14 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
 
     banned_hits = [b for b in rules["banned_intro_outro_phrases"] if b in all_spoken]
     s_words = len(short_text.split())
-    s_max_cut = max(float(s["end_sec"]) - float(s["start_sec"]) for s in short_scenes)
-    loop_ok, _ = m02.verify_seamless_loop(short_scenes[-1]["narration_line"], short_scenes[0]["narration_line"])
+    loop_ok, loop_bridge = _grammar_check_loop_bridge(short_scenes[-1]["narration_line"], short_scenes[0]["narration_line"])
     midrolls_n = sum(1 for s in long_scenes if s.get("is_midroll_break"))
 
     hook_checks = {
         "zero_banned_intros_or_outros": len(banned_hits) == 0,
         "short_word_count_in_118_155": (118 <= s_words <= 155),
-        "short_avg_cut_under_3_2s": (s_dur / max(1, len(short_scenes))) <= 3.2,
+        "short_max_visual_cut_le_3_0s": (s_max_cut <= 3.0),
+        "long_max_visual_cut_le_12_0s": (l_max_cut <= 12.0),
         "seamless_loop_connector_verified": loop_ok,
         "long_has_midroll_breaks": midrolls_n >= 2,
         "long_has_6_acts_and_chapters": len(meta.get("chapters") or []) >= 5,
@@ -166,7 +215,8 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
     rpm_score = round(10.0 * (sum(1 for v in rpm_checks.values() if v) / len(rpm_checks)), 2)
 
     ymyl_hits = [p for p in rules["ymyl_prohibited_advice_phrases"] if p in all_spoken]
-    distinct_modes = len({s.get("visual_mode") for s in short_scenes})
+    distinct_short_layouts = len(vis_manifest.get("distinct_short_layouts") or [])
+    distinct_long_layouts = len(vis_manifest.get("distinct_long_layouts") or [])
     s_topic_ov = m02.compute_topic_overlap(short_text, topic)
     l_topic_ov = m02.compute_topic_overlap(long_text, topic)
     ch_name_hallucinated = ch_cfg["name"].lower() in all_spoken
@@ -177,7 +227,9 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
         "long_matches_selected_topic": l_topic_ov >= 0.40,
         "zero_channel_name_hallucination": not ch_name_hallucinated,
         "cross_video_4gram_under_15pct": cross_overlap < 0.15,
-        "non_repetitive_visual_modes": distinct_modes >= 4,
+        "diverse_short_layouts_ge_5": distinct_short_layouts >= 5,
+        "diverse_long_layouts_ge_6": distinct_long_layouts >= 6,
+        "zero_narration_text_wall": bool(vis_manifest.get("zero_narration_text_wall")),
         "ymyl_no_personal_advice": len(ymyl_hits) == 0,
         "ai_synthetic_disclosure_true": meta.get("contains_altered_or_synthetic_media") is True,
         "made_for_kids_false": meta.get("self_declared_made_for_kids") is False,
@@ -185,18 +237,21 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
     comp_score = round(10.0 * (sum(1 for v in comp_checks.values() if v) / len(comp_checks)), 2)
     compliance_verdict = "PASS" if all(comp_checks.values()) else "FAIL"
 
+    # STRICT NON-RUBBER-STAMPING HARD GATES: ALL technical + cut-rate + loop + compliance checks MUST be True!
+    hard_blockers_ok = all(tech_checks.values()) and all(hook_checks.values()) and all(rpm_checks.values()) and (compliance_verdict == "PASS")
     min_req = float(rules["metadata_defaults"]["minimum_qa_score_out_of_10"])
     all_passed = (
-        tech_score >= min_req
+        hard_blockers_ok
+        and tech_score >= min_req
         and hook_score >= min_req
         and rpm_score >= min_req
         and comp_score >= min_req
-        and compliance_verdict == "PASS"
     )
 
     report = {
         "status": "READY_FOR_UPLOAD" if all_passed else "NEEDS_AUTO_FIX",
         "verdict": "PASS" if all_passed else "FAIL",
+        "hard_blockers_all_passed": hard_blockers_ok,
         "scores_out_of_10": {
             "technical_integrity": tech_score,
             "hook_and_retention": hook_score,
@@ -206,13 +261,30 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
         "inauthentic_content_2026_compliance": compliance_verdict,
         "measured_metrics": {
             "short": {
-                "width": s_w, "height": s_h, "fps": s_fps, "duration_sec": round(s_dur, 2),
-                "word_count": s_words, "topic_overlap": s_topic_ov, "integrated_lufs": s_lufs, "max_cut_sec": round(s_max_cut, 2),
+                "width": s_w,
+                "height": s_h,
+                "pix_fmt": s_vs.get("pix_fmt"),
+                "fps": s_fps,
+                "duration_sec": round(s_dur, 2),
+                "word_count": s_words,
+                "topic_overlap": s_topic_ov,
+                "integrated_lufs": s_lufs,
+                "max_visual_cut_sec": round(s_max_cut, 2),
+                "loop_bridge_text": loop_bridge,
             },
             "long": {
-                "width": l_w, "height": l_h, "fps": l_fps, "duration_sec": round(l_dur, 2),
-                "topic_overlap": l_topic_ov, "integrated_lufs": l_lufs, "midroll_breaks": midrolls_n,
+                "width": l_w,
+                "height": l_h,
+                "pix_fmt": l_vs.get("pix_fmt"),
+                "fps": l_fps,
+                "duration_sec": round(l_dur, 2),
+                "topic_overlap": l_topic_ov,
+                "integrated_lufs": l_lufs,
+                "max_visual_cut_sec": round(l_max_cut, 2),
+                "midroll_breaks": midrolls_n,
+                "distinct_visual_layouts": distinct_long_layouts,
             },
+            "margin_safety": margin_stats,
             "cross_video_4gram_jaccard": cross_overlap,
         },
         "detailed_checks": {

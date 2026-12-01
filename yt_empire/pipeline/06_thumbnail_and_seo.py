@@ -55,36 +55,45 @@ def render_ctr_thumbnail(ch_cfg: dict[str, Any], three_words: list[str], metric_
     ink = vis_mod._hex(p["ink"])
 
     W, H = 1280, 720
-    im = Image.new("RGBA", (W, H), bg)
+    im = Image.new("RGB", (W, H), bg[:3])
+    ref_imgs = sorted((run_dir / "assets_ref").glob("ref_*.jpg"))
+    if ref_imgs:
+        try:
+            rp = vis_mod._fit_photo_cover(ref_imgs[0], W, H)
+            from PIL import ImageEnhance, ImageFilter
+            rp = ImageEnhance.Brightness(rp.filter(ImageFilter.GaussianBlur(radius=6))).enhance(0.32)
+            im = Image.blend(im, rp, alpha=0.65)
+        except Exception:
+            pass
+    im = im.convert("RGBA")
     dr = ImageDraw.Draw(im, "RGBA")
 
-    fx, fy = int(W * 0.74), int(H * 0.52)
+    fx, fy = int(W * 0.76), int(H * 0.52)
     for r_i in range(7, 0, -1):
-        rad = 52 * r_i
+        rad = 50 * r_i
         dr.ellipse([fx - rad, fy - rad, fx + rad, fy + rad], fill=(acc[0], acc[1], acc[2], 26))
 
     for ring in range(-3, 4):
         pts = []
-        r_rad = 1.18 - abs(ring) * 0.09
+        r_rad = 1.15 - abs(ring) * 0.09
         for deg in range(0, 370, 10):
             rad_a = math.radians(deg)
-            px, py = vis_mod._project_3d(r_rad * math.cos(rad_a), ring * 0.33, r_rad * math.sin(rad_a), fx, fy, 0.62, 0.36, 175.0)
+            px, py = vis_mod._project_3d(r_rad * math.cos(rad_a), ring * 0.33, r_rad * math.sin(rad_a), fx, fy, 0.62, 0.36, 165.0)
             pts.append((px, py))
         dr.line(pts, fill=hi if ring == 0 else sec, width=7 if ring == 0 else 4)
-    dr.ellipse([fx - 38, fy - 38, fx + 38, fy + 38], fill=acc, outline=ink, width=6)
+    dr.ellipse([fx - 36, fy - 36, fx + 36, fy + 36], fill=acc, outline=ink, width=6)
 
-    f_badge = vis_mod._load_font(34, bold=True)
-    f_big = vis_mod._load_font(120, bold=True)
-
-    dr.rounded_rectangle([64, 58, 430, 122], radius=12, fill=acc)
+    f_badge, bw, _ = vis_mod._fit_font(dr, metric_badge[:18].upper(), 420, start_size=34, min_size=22, bold=True)
+    dr.rounded_rectangle([64, 58, 64 + bw + 48, 122], radius=12, fill=acc)
     dr.text((88, 70), metric_badge[:18].upper(), font=f_badge, fill=ink)
 
-    words_clean = [w.upper()[:11] for w in three_words[:3] if w.strip()] or ["$20T", "SINGLE", "FAILURE"]
+    words_clean = [w.upper()[:11] for w in three_words[:3] if w.strip()] or ["550", "CABLES", "SEVERED"]
     y_cursor = 165
     for idx, word in enumerate(words_clean[:3]):
+        f_w, _, _ = vis_mod._fit_font(dr, word, 620, start_size=116, min_size=64, bold=True)
         fill_c = hi if idx == len(words_clean[:3]) - 1 else ink
-        dr.text((68, y_cursor + 6), word, font=f_big, fill=(0, 0, 0, 210))
-        dr.text((64, y_cursor), word, font=f_big, fill=fill_c)
+        dr.text((68, y_cursor + 6), word, font=f_w, fill=(0, 0, 0, 215))
+        dr.text((64, y_cursor), word, font=f_w, fill=fill_c)
         y_cursor += 150
 
     png_p = run_dir / "thumbnail.png"

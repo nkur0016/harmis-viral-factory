@@ -132,12 +132,44 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Autonomous 5-Channel Faceless YouTube Empire Runner")
     ap.add_argument("--channel", default="all", help="Channel ID (`ch01_visual_curiosity`..`ch05_animated_explainers` or `all`)")
     ap.add_argument("--topic", default="", help="Optional custom topic override")
+    ap.add_argument("--resume-stage04-dir", default="", help="Re-run Stages 04..07 on an existing run_dir with cached audio")
     ap.add_argument("--upload", action="store_true", help="Upload to YouTube via Stage 08 OAuth")
     ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
     ap.add_argument("--immediate", action="store_true", help="Publish immediately instead of US Peak EST schedule")
     ap.add_argument("--workers", type=int, default=4, help="Parallel FFmpeg encode workers")
     ap.add_argument("--notify", action="store_true", help="Send Telegram completion summary")
     args = ap.parse_args()
+
+    if args.resume_stage04_dir:
+        rdir = Path(args.resume_stage04_dir).resolve()
+        m04 = import_module("pipeline.04_visual_asset_engine")
+        m05 = import_module("pipeline.05_video_renderer_ffmpeg")
+        m06 = import_module("pipeline.06_thumbnail_and_seo")
+        m07 = import_module("pipeline.07_qa_compliance_gate")
+        topic_res = json.loads((rdir / "01_topic_selection.json").read_text(encoding="utf-8"))
+        sb = json.loads((rdir / "02_storyboard.json").read_text(encoding="utf-8"))
+        aud = json.loads((rdir / "03_audio_manifest.json").read_text(encoding="utf-8"))
+        cid = sb["channel_id"]
+        print(f"[yt_empire] Stage 04 (Resume): Rendering high-diversity crop-safe visual canvases for {cid}...", flush=True)
+        m04.generate_visual_assets(cid, sb, rdir)
+        sb = json.loads((rdir / "02_storyboard.json").read_text(encoding="utf-8"))
+        print("[yt_empire] Stage 05 (Resume): Encoding 60fps Short (<=3s cuts) + 30fps Long (<=12s cuts)...", flush=True)
+        manifest = m05.render_short_and_long_videos(cid, sb, aud, rdir, workers=args.workers)
+        print("[yt_empire] Stage 06 (Resume): Building 1280x720 CTR thumbnail & Tier-1 SEO metadata...", flush=True)
+        m06.generate_thumbnail_and_seo(cid, topic_res, sb, manifest, rdir)
+        print("[yt_empire] Stage 07 (Resume): Running strict non-rubber-stamping QA & Compliance Gate...", flush=True)
+        qa_report = m07.run_qa_and_compliance_gate(rdir)
+        print(f"[yt_empire] QA Verdict: {qa_report['verdict']} | Scores: {qa_report['scores_out_of_10']}", flush=True)
+        if args.notify and qa_report.get("verdict") == "PASS":
+            telegram_bridge.send_telegram(
+                f"✅ yt_empire Broadcast Pair Verified [{cid}]\n"
+                f"• Topic: {topic_res['selected_topic']}\n"
+                f"• Short (60fps yuv420p): {manifest['short_output']['duration_sec']}s (LUFS {qa_report['measured_metrics']['short']['integrated_lufs']}, max cut {manifest['short_output']['max_visual_cut_sec']}s)\n"
+                f"• Long (30fps yuv420p): {manifest['long_output']['duration_sec']}s (LUFS {qa_report['measured_metrics']['long']['integrated_lufs']}, max cut {manifest['long_output']['max_visual_cut_sec']}s)\n"
+                f"• QA Scores: {qa_report['scores_out_of_10']}"
+            )
+        print(json.dumps({"run_dir": str(rdir), "qa_report": qa_report}, indent=2))
+        return
 
     all_cfg = load_channels_config()["channels"]
     if args.channel.strip().lower() == "all":

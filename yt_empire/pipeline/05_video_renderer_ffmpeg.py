@@ -2,23 +2,26 @@
 
 Builds broadcast-ready outputs matching exact 2026 technical specifications with ZERO `libass`/`fontconfig`
 hangs on Windows or Linux (explicit `fontfile` `drawtext` burned directly inside parallel segment workers +
-instant lossless `-c:v copy` mux!):
-  - Short-Form (`short_final.mp4`): 1080x1920 (9:16), 60fps, H.264 (crf 18 / NVENC CQ 19, yuv420p), AAC 192k,
-    word-by-word highlighted kinetic captions (`#FACC15` active word highlight in UI-safe center zone `y=980..1080`),
-    dynamic 60fps camera motion on every <=2.8s cut, seamless loop match.
-  - Long-Form (`long_final.mp4`): 1920x1080 (16:9), 30fps, H.264 (crf 18 / NVENC CQ 19, yuv420p), AAC 192k,
-    >=515s (8m35s+) continuous pan/zoom camera motion (zero frozen frames >3s), lower-third key-term callouts.
+instant lossless `-c:v copy -c:a copy` mux!):
+  - Short-Form (`short_final.mp4`): 1080x1920 (9:16), 60fps, H.264 (`yuv420p`, TV range `bt709`), AAC 192k (`-14.0 LUFS`),
+    word-by-word highlighted kinetic captions (`#FACC15` active word highlight in UI-safe center zone `y=975..1075`),
+    automatic B-cut sub-splitting so EVERY visual cut is strictly `<= 3.0s`!
+  - Long-Form (`long_final.mp4`): 1920x1080 (16:9), 30fps, H.264 (`yuv420p`, TV range `bt709`), AAC 192k (`-14.0 LUFS`),
+    `>=510s` (8m30s+) continuous pan/zoom camera motion with automatic B-cut sub-splitting so EVERY visual cut is `<= 12.0s`!
 """
 from __future__ import annotations
 
 import concurrent.futures
 import json
+import math
 import os
 import re
 from pathlib import Path
 from typing import Any
 
 from .common import ffprobe_duration, load_capabilities, run_cmd
+
+ALT_MOTIONS = ["zoom_pull_back", "pan_right_scan", "orbit_tilt", "zoom_push_in"]
 
 
 def _resolve_bold_font_for_ffmpeg() -> str:
@@ -33,23 +36,20 @@ def _resolve_bold_font_for_ffmpeg() -> str:
     ]
     for fp in candidates:
         if Path(fp).exists():
-            # FFmpeg filter syntax requires escaping ':' as '\:'
             return fp.replace("\\", "/").replace(":", r"\:")
     return ""
 
 
 def _esc_drawtext(txt: str) -> str:
     s = str(txt or "")
-    # Preserve apostrophes as typographic right-quote (’) so "BODY'S" renders as "BODY’S", never "BODYS"
-    s = s.replace("'", "\u2019").replace("\\", "").replace(":", " -").replace('"', "").replace("%", "%").replace(",", "")
+    s = s.replace("'", "\u2019").replace("\\", "").replace(":", " -").replace('"', "").replace(",", "")
     s = s.replace("%", r"\%")
     return re.sub(r"\s+", " ", s).strip()
 
 
-def _extract_scene_word_chunks(scene: dict[str, Any]) -> list[dict[str, Any]]:
+def _extract_scene_word_chunks(scene: dict[str, Any], dur: float) -> list[dict[str, Any]]:
     """Return 2-3 word timed chunks + active highlighted word within a single scene's local [0, dur] timeline."""
-    t0, t1 = float(scene["start_sec"]), float(scene["end_sec"])
-    dur = max(0.4, t1 - t0)
+    dur = max(0.4, dur)
     words = [w for w in scene["narration_line"].split() if w.strip()]
     if not words:
         return []
@@ -82,7 +82,7 @@ def _extract_scene_word_chunks(scene: dict[str, Any]) -> list[dict[str, Any]]:
 
 def _render_single_segment_worker(task: tuple[str, str, float, int, int, int, str, str, str]) -> str:
     img_path, out_seg, dur, out_w, out_h, fps, motion, vcodec, extra_vf = task
-    dur = max(0.5, dur)
+    dur = max(0.45, dur)
     if motion == "zoom_push_in":
         crop_vf = f"crop={out_w}:{out_h}:'(iw-{out_w})*0.5 + (iw-{out_w})*0.38*sin(2*PI*t/{dur*2:.2f})':'(ih-{out_h})*(0.85 - 0.70*t/{dur:.2f})'"
     elif motion == "pan_right_scan":
@@ -143,34 +143,54 @@ def render_short_and_long_videos(
     font_esc = _resolve_bold_font_for_ffmpeg()
     font_opt = f"fontfile='{font_esc}':" if font_esc else ""
 
-    # ==================== 1. RENDER SHORT-FORM (1080x1920 @ 60fps, Center-Safe Kinetic Captions) ====================
+    # ==================== 1. RENDER SHORT-FORM (1080x1920 @ 60fps, Every Visual Cut <= 3.0s!) ====================
     s_seg_dir = run_dir / "_segs_short"
+    for old_f in s_seg_dir.glob("*.mp4"):
+        old_f.unlink(missing_ok=True)
     s_seg_dir.mkdir(parents=True, exist_ok=True)
     short_scenes = storyboard["short"]["scenes"]
     s_tasks = []
+    short_seg_durs: list[float] = []
     total_word_events = 0
+    s_seg_idx = 0
 
     for idx, sc in enumerate(short_scenes):
         dur = max(0.8, float(sc["end_sec"]) - float(sc["start_sec"]))
-        seg_out = s_seg_dir / f"seg_{idx:03d}.mp4"
-        evts = _extract_scene_word_chunks(sc)
+        evts = _extract_scene_word_chunks(sc, dur)
         total_word_events += len(evts)
-        dt_filters: list[str] = []
-        for ev in evts:
-            phr = _esc_drawtext(ev["phrase"])
-            act = _esc_drawtext(ev["active_word"])
-            st, en = ev["start"], ev["end"]
-            # Line 1 (center safe zone y=980): full 3-word chunk in crisp white with dark pill box
-            dt_filters.append(
-                f"drawtext={font_opt}text='{phr}':fontsize=62:fontcolor=white:borderw=5:bordercolor=black:"
-                f"box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=975:enable='between(t,{st:.3f},{en:.3f})'"
-            )
-            # Line 2 (center safe zone y=1068): active spoken word highlighted in vivid #FACC15 gold!
-            dt_filters.append(
-                f"drawtext={font_opt}text='{act}':fontsize=74:fontcolor=0xFACC15:borderw=6:bordercolor=black:"
-                f"x=(w-text_w)/2:y=1068:enable='between(t,{st:.3f},{en:.3f})'"
-            )
-        s_tasks.append((sc["image_path"], str(seg_out), dur, 1080, 1920, 60, sc["camera_motion"], vcodec, ",".join(dt_filters)))
+
+        # Sub-split any scene > 2.85s into <= 2.85s distinct visual cuts (primary + B-cut) so max_visual_cut_sec <= 3.0s!
+        n_cuts = max(1, math.ceil(dur / 2.85))
+        cut_len = dur / n_cuts
+        for c_i in range(n_cuts):
+            win_s = c_i * cut_len
+            win_e = dur if c_i == n_cuts - 1 else (c_i + 1) * cut_len
+            sub_d = max(0.45, win_e - win_s)
+            short_seg_durs.append(round(sub_d, 3))
+
+            img_use = sc.get("alt_image_path") if (c_i % 2 == 1 and sc.get("alt_image_path")) else sc["image_path"]
+            mot_use = sc["camera_motion"] if c_i == 0 else ALT_MOTIONS[(idx + c_i) % len(ALT_MOTIONS)]
+            dt_filters: list[str] = []
+            for ev in evts:
+                ov_s = max(win_s, ev["start"])
+                ov_e = min(win_e, ev["end"])
+                if ov_e - ov_s < 0.03:
+                    continue
+                loc_s = round(ov_s - win_s, 3)
+                loc_e = round(ov_e - win_s, 3)
+                phr = _esc_drawtext(ev["phrase"])
+                act = _esc_drawtext(ev["active_word"])
+                dt_filters.append(
+                    f"drawtext={font_opt}text='{phr}':fontsize=60:fontcolor=white:borderw=5:bordercolor=black:"
+                    f"box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=975:enable='between(t,{loc_s:.3f},{loc_e:.3f})'"
+                )
+                dt_filters.append(
+                    f"drawtext={font_opt}text='{act}':fontsize=72:fontcolor=0xFACC15:borderw=6:bordercolor=black:"
+                    f"x=(w-text_w)/2:y=1068:enable='between(t,{loc_s:.3f},{loc_e:.3f})'"
+                )
+            seg_out = s_seg_dir / f"seg_{s_seg_idx:03d}.mp4"
+            s_tasks.append((img_use, str(seg_out), sub_d, 1080, 1920, 60, mot_use, vcodec, ",".join(dt_filters)))
+            s_seg_idx += 1
 
     with concurrent.futures.ProcessPoolExecutor(max_workers=max_w) as pool:
         s_segs = list(pool.map(_render_single_segment_worker, s_tasks))
@@ -186,25 +206,34 @@ def render_short_and_long_videos(
         "-shortest", "-movflags", "+faststart", str(short_final),
     ])
 
-    # ==================== 2. RENDER LONG-FORM (1920x1080 @ 30fps, >=515s) ====================
+    # ==================== 2. RENDER LONG-FORM (1920x1080 @ 30fps, Every Visual Cut <= 12.0s!) ====================
     l_seg_dir = run_dir / "_segs_long"
+    for old_f in l_seg_dir.glob("*.mp4"):
+        old_f.unlink(missing_ok=True)
     l_seg_dir.mkdir(parents=True, exist_ok=True)
     long_scenes = storyboard["long"]["scenes"]
 
     l_tasks = []
+    long_seg_durs: list[float] = []
     seg_counter = 0
-    for sc in long_scenes:
+    for idx, sc in enumerate(long_scenes):
         t0, t1 = float(sc["start_sec"]), float(sc["end_sec"])
         dur = max(1.0, t1 - t0)
-        callout_txt = _esc_drawtext(f"{sc['headline']}  |  {sc['sub_callout']}")[:58]
-        sub_splits = [(dur / 2.0, sc["camera_motion"]), (dur - dur / 2.0, "orbit_tilt")] if dur > 11.2 else [(dur, sc["camera_motion"])]
-        for sub_d, m_kind in sub_splits:
+        callout_txt = _esc_drawtext(f"{sc['headline']}  |  {sc['sub_callout']}")[:54]
+        n_lcuts = max(1, math.ceil(dur / 11.2))
+        lcut_len = dur / n_lcuts
+        for lc_i in range(n_lcuts):
+            sub_d = dur - lc_i * lcut_len if lc_i == n_lcuts - 1 else lcut_len
+            sub_d = max(0.8, sub_d)
+            long_seg_durs.append(round(sub_d, 3))
+            img_l = sc.get("alt_image_path") if (lc_i % 2 == 1 and sc.get("alt_image_path")) else sc["image_path"]
+            m_kind = sc["camera_motion"] if lc_i == 0 else ALT_MOTIONS[(idx + lc_i) % len(ALT_MOTIONS)]
             seg_out = l_seg_dir / f"lseg_{seg_counter:03d}.mp4"
             dt_long = (
-                f"drawtext={font_opt}text='{callout_txt}':fontsize=38:fontcolor=0xF8FAFC:borderw=3:bordercolor=black:"
-                f"box=1:boxcolor=0x090E1A@0.78:boxborderw=16:x=(w-text_w)/2:y=h-96:enable='between(t,0.15,{max(0.4, sub_d - 0.15):.2f})'"
+                f"drawtext={font_opt}text='{callout_txt}':fontsize=36:fontcolor=0xF8FAFC:borderw=3:bordercolor=black:"
+                f"box=1:boxcolor=0x090E1A@0.78:boxborderw=16:x=(w-text_w)/2:y=h-92:enable='between(t,0.15,{max(0.4, sub_d - 0.15):.2f})'"
             )
-            l_tasks.append((sc["image_path"], str(seg_out), sub_d, 1920, 1080, 30, m_kind, vcodec, dt_long))
+            l_tasks.append((img_l, str(seg_out), sub_d, 1920, 1080, 30, m_kind, vcodec, dt_long))
             seg_counter += 1
 
     with concurrent.futures.ProcessPoolExecutor(max_workers=max_w) as pool:
@@ -229,6 +258,8 @@ def render_short_and_long_videos(
             "resolution": "1080x1920",
             "fps": 60,
             "duration_sec": round(ffprobe_duration(short_final), 2),
+            "segments_rendered": len(s_segs),
+            "max_visual_cut_sec": round(max(short_seg_durs) if short_seg_durs else 0.0, 2),
             "word_highlight_events": total_word_events,
         },
         "long_output": {
@@ -237,6 +268,7 @@ def render_short_and_long_videos(
             "fps": 30,
             "duration_sec": round(ffprobe_duration(long_final), 2),
             "segments_rendered": len(l_segs),
+            "max_visual_cut_sec": round(max(long_seg_durs) if long_seg_durs else 0.0, 2),
         },
     }
     (run_dir / "project_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
