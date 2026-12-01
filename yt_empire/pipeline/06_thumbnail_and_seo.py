@@ -68,9 +68,12 @@ def render_ctr_thumbnail(ch_cfg: dict[str, Any], three_words: list[str], metric_
     im = im.convert("RGBA")
     dr = ImageDraw.Draw(im, "RGBA")
 
-    fx, fy = int(W * 0.76), int(H * 0.52)
-    dr.ellipse([fx - 235, fy - 235, fx + 235, fy + 235], fill=(bg[0], bg[1], bg[2], 185), outline=acc, width=8)
-    vis_mod._draw_layered_cross_section(dr, (fx - 220, fy - 210, fx + 275, fy + 210), ch_cfg["niche"].lower() + " cable", 1, bg, acc, sec, hi, ink)
+    fx, fy = int(W * 0.77), int(H * 0.52)
+    dr.ellipse([fx - 240, fy - 240, fx + 240, fy + 240], fill=(bg[0], bg[1], bg[2], 205), outline=acc, width=9)
+    for frac, col, w_ring in [(0.82, sec, 12), (0.60, acc, 12), (0.38, (217, 119, 6, 255), 12), (0.18, hi, 14)]:
+        rr = int(240 * frac)
+        dr.ellipse([fx - rr, fy - rr, fx + rr, fy + rr], fill=bg if frac < 0.2 else None, outline=col, width=w_ring)
+    dr.ellipse([fx - 22, fy - 22, fx + 22, fy + 22], fill=hi)
 
     f_badge, bw, _ = vis_mod._fit_font(dr, metric_badge[:18].upper(), 420, start_size=34, min_size=22, bold=True)
     dr.rounded_rectangle([64, 58, 64 + bw + 48, 122], radius=12, fill=acc)

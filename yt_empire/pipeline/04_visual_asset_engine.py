@@ -128,7 +128,7 @@ def _wrap_lines(dr: ImageDraw.ImageDraw, text: str, font, max_width: int, max_li
 def _extract_key_chips(scene: dict[str, Any], topic: str) -> list[tuple[str, str]]:
     """Extract 3 concise telemetry chips (stat + 2-3 word label) — NEVER paste narration walls!"""
     txt = f"{scene.get('sub_callout', '')} {scene.get('narration_line', '')}"
-    matches = re.findall(r"(\$?[0-9][0-9,.]*(?:\s*(?:million|billion|trillion|km|kilometers|meters|mm|tbps|ms|%))?)", txt, flags=re.I)
+    matches = re.findall(r"(\$?[0-9][0-9,.]*\+?(?:\s*(?:T\+|B\+|M\+|T|B|M|million|billion|trillion|km|kilometers|meters|mm|tbps|ms|%))?)", txt, flags=re.I)
     chips: list[tuple[str, str]] = []
     seen: set[str] = set()
     labels = ["PRIMARY METRIC", "SCALE FACTOR", "SYSTEM BOUND"]
