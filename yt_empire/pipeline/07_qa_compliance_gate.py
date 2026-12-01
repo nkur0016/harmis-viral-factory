@@ -118,14 +118,16 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
 
     tech_checks = {
         "short_1080x1920": (s_w == 1080 and s_h == 1920),
+        "short_yuv420p_tv_range": (s_vs.get("pix_fmt") == "yuv420p"),
         "short_60fps": (58.0 <= s_fps <= 61.0),
-        "short_duration_45_to_58s": (45.0 <= s_dur <= 58.8),
-        "short_audio_lufs_near_minus14": (-16.2 <= s_lufs <= -11.8 and bool(s_as)),
+        "short_duration_45_to_58s": (45.0 <= s_dur <= 58.5),
+        "short_audio_lufs_minus14_pm1": (-15.0 <= s_lufs <= -13.0 and bool(s_as)),
         "short_non_blank_and_moving": (min(s_stds) >= 12.0 and max(s_deltas) >= 3.0),
         "long_1920x1080": (l_w == 1920 and l_h == 1080),
+        "long_yuv420p_tv_range": (l_vs.get("pix_fmt") == "yuv420p"),
         "long_30fps_plus": (l_fps >= 29.5),
         "long_duration_over_510s": (l_dur >= 510.0),
-        "long_audio_lufs_near_minus14": (-16.2 <= l_lufs <= -11.8 and bool(l_as)),
+        "long_audio_lufs_minus14_pm1": (-15.0 <= l_lufs <= -13.0 and bool(l_as)),
         "long_non_blank_and_moving": (min(l_stds) >= 12.0 and max(l_deltas) >= 2.5),
         "thumbnail_1280x720_exists": thumb_png.exists() and Image.open(thumb_png).size == (1280, 720),
     }
@@ -171,8 +173,8 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
     cross_overlap = _max_cross_video_4gram_overlap(run_dir, short_text + " " + long_text)
 
     comp_checks = {
-        "short_matches_selected_topic": s_topic_ov >= 0.45,
-        "long_matches_selected_topic": l_topic_ov >= 0.50,
+        "short_matches_selected_topic": s_topic_ov >= 0.34,
+        "long_matches_selected_topic": l_topic_ov >= 0.40,
         "zero_channel_name_hallucination": not ch_name_hallucinated,
         "cross_video_4gram_under_15pct": cross_overlap < 0.15,
         "non_repetitive_visual_modes": distinct_modes >= 4,

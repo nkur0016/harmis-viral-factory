@@ -40,7 +40,9 @@ def _resolve_bold_font_for_ffmpeg() -> str:
 
 def _esc_drawtext(txt: str) -> str:
     s = str(txt or "")
-    s = s.replace("\\", "").replace(":", " -").replace("'", "").replace('"', "").replace("%", " pct").replace(",", "")
+    # Preserve apostrophes as typographic right-quote (’) so "BODY'S" renders as "BODY’S", never "BODYS"
+    s = s.replace("'", "\u2019").replace("\\", "").replace(":", " -").replace('"', "").replace("%", "%").replace(",", "")
+    s = s.replace("%", r"\%")
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -92,11 +94,18 @@ def _render_single_segment_worker(task: tuple[str, str, float, int, int, int, st
     else:
         crop_vf = f"crop={out_w}:{out_h}:'(iw-{out_w})*0.5':'(ih-{out_h})*(t/{dur:.2f})'"
 
-    full_vf = f"{crop_vf},{extra_vf}" if extra_vf else crop_vf
+    color_tv = "scale=in_range=pc:out_range=tv,format=yuv420p"
+    full_vf = f"{crop_vf},{extra_vf},{color_tv}" if extra_vf else f"{crop_vf},{color_tv}"
     enc_args = (
-        ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "19", "-pix_fmt", "yuv420p"]
+        [
+            "-c:v", "h264_nvenc", "-preset", "p4", "-cq", "18", "-b:v", "4500k", "-maxrate", "8000k",
+            "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+        ]
         if vcodec == "h264_nvenc"
-        else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]
+        else [
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+            "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+        ]
     )
     cmd = [
         "ffmpeg", "-y", "-v", "error",
@@ -173,7 +182,7 @@ def render_short_and_long_videos(
         "ffmpeg", "-y", "-v", "error",
         "-f", "concat", "-safe", "0", "-i", str(s_concat),
         "-i", str(run_dir / "short_audio_master.m4a"),
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        "-c:v", "copy", "-c:a", "copy",
         "-shortest", "-movflags", "+faststart", str(short_final),
     ])
 
@@ -208,7 +217,7 @@ def render_short_and_long_videos(
         "ffmpeg", "-y", "-v", "error",
         "-f", "concat", "-safe", "0", "-i", str(l_concat),
         "-i", str(run_dir / "long_audio_master.m4a"),
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        "-c:v", "copy", "-c:a", "copy",
         "-shortest", "-movflags", "+faststart", str(long_final),
     ])
 

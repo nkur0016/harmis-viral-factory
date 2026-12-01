@@ -139,28 +139,58 @@ def _silence_wav(path: Path, sec: float) -> Path:
 
 
 def _mix_and_master_lufs(voice_wav: Path, sfx_wav: Path, bgm_wav: Path, out_m4a: Path, total_dur: float, seamless_loop: bool = False) -> float:
-    """Mix voice + SFX + -22 dB ducked BGM and two-pass / precision normalize to -14.0 LUFS, -1.0 dBTP."""
-    # -22 dB linear gain = 10^(-22/20) = 0.0794
-    loop_af = ""
-    if seamless_loop:
-        # Micro 35ms fade-in/out zero-crossing guard so loop boundary has 0 click and 0 dead gap
-        loop_af = f",afade=t=in:st=0:d=0.025,afade=t=out:st={max(0.1, total_dur - 0.035):.3f}:d=0.035"
+    """Mix voice + SFX + -22 dB ducked BGM and run TRUE 2-PASS EBU R128 `loudnorm` to hit exact -14.0 LUFS (±0.2 dB) & -1.0 dBTP."""
+    import re
+    import subprocess
 
-    fc = (
+    premix_wav = out_m4a.with_suffix(".premix.wav")
+    fc_pre = (
         f"[0:a]highpass=f=75,equalizer=f=180:t=q:w=1.0:g=2.0,equalizer=f=3200:t=q:w=1.1:g=2.2,"
         f"acompressor=threshold=-16dB:ratio=2.5:attack=8:release=120:makeup=2.0,apad=whole_dur={total_dur:.3f},atrim=0:{total_dur:.3f}[vo];"
         f"[2:a]atrim=0:{total_dur:.3f},highpass=f=55,equalizer=f=2500:t=q:w=1.2:g=-4.0,volume=0.079[bgm_pre];"
         f"[bgm_pre][vo]sidechaincompress=threshold=0.02:ratio=3.5:attack=10:release=180[bgm];"
         f"[1:a]atrim=0:{total_dur:.3f},volume=0.55[sfx];"
-        f"[vo][bgm][sfx]amix=inputs=3:duration=first:normalize=0,"
-        f"loudnorm=I=-14.0:TP=-1.0:LRA=7:linear=true{loop_af}[out]"
+        f"[vo][bgm][sfx]amix=inputs=3:duration=first:normalize=0[mix]"
     )
     run_cmd([
         "ffmpeg", "-y", "-v", "error",
         "-i", str(voice_wav), "-i", str(sfx_wav), "-i", str(bgm_wav),
-        "-filter_complex", fc,
-        "-map", "[out]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", str(out_m4a),
+        "-filter_complex", fc_pre,
+        "-map", "[mix]", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(premix_wav),
     ])
+
+    # Pass 1: Measure exact integrated loudness & true peak JSON
+    p1 = subprocess.run(
+        [
+            "ffmpeg", "-hide_banner", "-nostats", "-i", str(premix_wav),
+            "-af", "loudnorm=I=-14.0:TP=-1.0:LRA=7:print_format=json",
+            "-f", "null", "-",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    m_json = re.search(r"\{\s*\"input_i\"[\s\S]*?\}", p1.stderr)
+    ln_filter = "loudnorm=I=-14.0:TP=-1.0:LRA=7"
+    if m_json:
+        try:
+            stats = json.loads(m_json.group(0))
+            ln_filter = (
+                f"loudnorm=I=-14.0:TP=-1.0:LRA=7:"
+                f"measured_I={stats['input_i']}:measured_TP={stats['input_tp']}:"
+                f"measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}:"
+                f"offset={stats['target_offset']}:linear=true"
+            )
+        except Exception:
+            pass
+
+    loop_af = f",afade=t=in:st=0:d=0.020,afade=t=out:st={max(0.1, total_dur - 0.030):.3f}:d=0.030" if seamless_loop else ""
+    run_cmd([
+        "ffmpeg", "-y", "-v", "error",
+        "-i", str(premix_wav),
+        "-af", f"{ln_filter}{loop_af}",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", str(out_m4a),
+    ])
+    premix_wav.unlink(missing_ok=True)
     return ffprobe_duration(out_m4a)
 
 

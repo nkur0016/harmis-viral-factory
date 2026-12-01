@@ -202,7 +202,7 @@ Live Benchmark Reference Hits (decode pattern ONLY, zero copying): {live_refs[:6
 Previously Used Topics (DO NOT REPEAT): {list(used_topics)[-10:]}
 
 Propose 3 high-velocity US Tier-1 YouTube Hybrid topics (suitable for BOTH a 50s looping Short AND a 9-minute deep-dive Long-Form).
-Use USD ($) stakes or concrete physical/economic numbers where natural. Strictly educational/analytical (no personal YMYL advice).
+CRITICAL FACTUALITY RULE: Every dollar ($) figure or scientific number in the topic MUST be a real, verifiable fact (e.g., actual cost of a Syncardia Total Artificial Heart ~$1.4M, actual deep-sea saturation diver pay, actual submarine cable repair cost—NEVER invent fake "$50M heartbeat" metaphors). Strictly educational/analytical (no personal YMYL advice).
 Score each 1.0-10.0 on tier1_rpm_demand, curiosity_vvsa_gap, evergreen_repeat_watch, and provide a 1-sentence unique_angle.
 Return JSON: {{"candidates": [{{"topic":"...","tier1_rpm_demand":9.4,"curiosity_vvsa_gap":9.6,"evergreen_repeat_watch":9.3,"unique_angle":"..."}}]}}"""
             res = llm_json(prompt, system="You are a Principal US Tier-1 YouTube Growth Strategist. Output valid JSON only.")
