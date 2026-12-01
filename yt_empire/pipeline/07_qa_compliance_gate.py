@@ -26,14 +26,17 @@ from PIL import Image, ImageChops, ImageStat
 from .common import ffprobe_json, load_channels_config, load_compliance_rules, run_cmd
 
 
-def _measure_lufs(mp4_path: Path) -> float:
+def _measure_lufs_and_tp(mp4_path: Path) -> tuple[float, float]:
     cp = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-nostats", "-i", str(mp4_path), "-af", "ebur128=framelog=verbose", "-f", "null", "-"],
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", str(mp4_path), "-af", "ebur128=peak=true:framelog=verbose", "-f", "null", "-"],
         capture_output=True,
         text=True,
     )
     matches = re.findall(r"I:\s*([-0-9.]+)\s*LUFS", cp.stderr)
-    return float(matches[-1]) if matches else -99.0
+    tp_matches = re.findall(r"Peak:\s*([-0-9.]+)\s*dBFS", cp.stderr)
+    lufs = float(matches[-1]) if matches else -99.0
+    tp = float(tp_matches[-1]) if tp_matches else 0.0
+    return lufs, tp
 
 
 def _sample_frame_stats(mp4_path: Path, dur: float, tmp_dir: Path) -> tuple[list[float], list[float]]:
@@ -155,8 +158,8 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
     s_w, s_h, s_fps = int(s_vs.get("width", 0)), int(s_vs.get("height", 0)), _parse_fps(s_vs.get("r_frame_rate", "0/1"))
     l_w, l_h, l_fps = int(l_vs.get("width", 0)), int(l_vs.get("height", 0)), _parse_fps(l_vs.get("r_frame_rate", "0/1"))
 
-    s_lufs = _measure_lufs(short_mp4)
-    l_lufs = _measure_lufs(long_mp4)
+    s_lufs, s_tp = _measure_lufs_and_tp(short_mp4)
+    l_lufs, l_tp = _measure_lufs_and_tp(long_mp4)
     s_stds, s_deltas = _sample_frame_stats(short_mp4, s_dur, run_dir / "_qa_tmp")
     l_stds, l_deltas = _sample_frame_stats(long_mp4, l_dur, run_dir / "_qa_tmp")
     margins_ok, margin_stats = _audit_crop_safe_margins(run_dir)
@@ -170,12 +173,14 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
         "short_60fps": (58.0 <= s_fps <= 61.0),
         "short_duration_45_to_58s": (45.0 <= s_dur <= 58.5),
         "short_audio_lufs_minus14_pm1": (abs(s_lufs + 14.0) <= 1.0 and bool(s_as)),
+        "short_true_peak_le_minus1": (s_tp <= -1.0),
         "short_non_blank_and_moving": (min(s_stds) >= 12.0 and max(s_deltas) >= 3.0),
         "long_1920x1080": (l_w == 1920 and l_h == 1080),
         "long_yuv420p_tv_range": (l_vs.get("pix_fmt") == "yuv420p"),
         "long_30fps_plus": (l_fps >= 29.5),
         "long_duration_over_510s": (l_dur >= 510.0),
         "long_audio_lufs_minus14_pm1": (abs(l_lufs + 14.0) <= 1.0 and bool(l_as)),
+        "long_true_peak_le_minus1": (l_tp <= -1.0),
         "long_non_blank_and_moving": (min(l_stds) >= 12.0 and max(l_deltas) >= 2.5),
         "crop_safe_margins_unclipped": margins_ok,
         "thumbnail_1280x720_exists": thumb_png.exists() and Image.open(thumb_png).size == (1280, 720),
@@ -195,7 +200,7 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
 
     hook_checks = {
         "zero_banned_intros_or_outros": len(banned_hits) == 0,
-        "short_word_count_in_118_155": (118 <= s_words <= 155),
+        "short_word_count_in_125_145": (125 <= s_words <= 145),
         "short_max_visual_cut_le_3_0s": (s_max_cut <= 3.0),
         "long_max_visual_cut_le_12_0s": (l_max_cut <= 12.0),
         "seamless_loop_connector_verified": loop_ok,
@@ -269,6 +274,7 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
                 "word_count": s_words,
                 "topic_overlap": s_topic_ov,
                 "integrated_lufs": s_lufs,
+                "true_peak_dbtp": s_tp,
                 "max_visual_cut_sec": round(s_max_cut, 2),
                 "loop_bridge_text": loop_bridge,
             },
@@ -280,6 +286,7 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
                 "duration_sec": round(l_dur, 2),
                 "topic_overlap": l_topic_ov,
                 "integrated_lufs": l_lufs,
+                "true_peak_dbtp": l_tp,
                 "max_visual_cut_sec": round(l_max_cut, 2),
                 "midroll_breaks": midrolls_n,
                 "distinct_visual_layouts": distinct_long_layouts,

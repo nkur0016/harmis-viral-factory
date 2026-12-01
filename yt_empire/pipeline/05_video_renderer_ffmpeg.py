@@ -64,9 +64,15 @@ def _extract_scene_word_chunks(scene: dict[str, Any], dur: float) -> list[dict[s
         word_times.append({"word": w.upper(), "start": round(ws, 3), "end": round(we, 3)})
 
     events: list[dict[str, Any]] = []
-    chunk_sz = 3
-    for i in range(0, len(word_times), chunk_sz):
-        grp = word_times[i : i + chunk_sz]
+    idx_w = 0
+    while idx_w < len(word_times):
+        # Group 2 words if 3 words would exceed 21 chars (prevents any right-edge caption clipping!)
+        grp3 = word_times[idx_w : idx_w + 3]
+        if len(grp3) == 3 and len(" ".join(x["word"] for x in grp3)) > 21:
+            grp = word_times[idx_w : idx_w + 2]
+        else:
+            grp = grp3
+        idx_w += len(grp)
         phrase = " ".join(x["word"] for x in grp)
         for active_idx, item in enumerate(grp):
             st = item["start"]
@@ -83,16 +89,17 @@ def _extract_scene_word_chunks(scene: dict[str, Any], dur: float) -> list[dict[s
 def _render_single_segment_worker(task: tuple[str, str, float, int, int, int, str, str, str]) -> str:
     img_path, out_seg, dur, out_w, out_h, fps, motion, vcodec, extra_vf = task
     dur = max(0.45, dur)
+    # Clamp vertical crop offset strictly inside [0.24*(ih-out_h) .. 0.76*(ih-out_h)] so top headers & lower fact cards NEVER clip or collide with center captions!
     if motion == "zoom_push_in":
-        crop_vf = f"crop={out_w}:{out_h}:'(iw-{out_w})*0.5 + (iw-{out_w})*0.38*sin(2*PI*t/{dur*2:.2f})':'(ih-{out_h})*(0.85 - 0.70*t/{dur:.2f})'"
+        crop_vf = f"crop={out_w}:{out_h}:'(iw-{out_w})*0.5 + (iw-{out_w})*0.36*sin(2*PI*t/{dur*2:.2f})':'(ih-{out_h})*(0.74 - 0.48*t/{dur:.2f})'"
     elif motion == "pan_right_scan":
-        crop_vf = f"crop={out_w}:{out_h}:'(iw-{out_w})*(t/{dur:.2f})':'(ih-{out_h})*0.5'"
+        crop_vf = f"crop={out_w}:{out_h}:'(iw-{out_w})*(0.10 + 0.80*t/{dur:.2f})':'(ih-{out_h})*0.50'"
     elif motion == "orbit_tilt":
-        crop_vf = f"crop={out_w}:{out_h}:'(iw-{out_w})*(0.5+0.45*cos(PI*t/{dur:.2f}))':'(ih-{out_h})*(0.5+0.42*sin(PI*t/{dur:.2f}))'"
+        crop_vf = f"crop={out_w}:{out_h}:'(iw-{out_w})*(0.50+0.38*cos(PI*t/{dur:.2f}))':'(ih-{out_h})*(0.50+0.24*sin(PI*t/{dur:.2f}))'"
     elif motion == "zoom_pull_back":
-        crop_vf = f"crop={out_w}:{out_h}:'(iw-{out_w})*(1.0 - t/{dur:.2f})':'(ih-{out_h})*(0.15 + 0.70*t/{dur:.2f})'"
+        crop_vf = f"crop={out_w}:{out_h}:'(iw-{out_w})*(0.90 - 0.80*t/{dur:.2f})':'(ih-{out_h})*(0.26 + 0.48*t/{dur:.2f})'"
     else:
-        crop_vf = f"crop={out_w}:{out_h}:'(iw-{out_w})*0.5':'(ih-{out_h})*(t/{dur:.2f})'"
+        crop_vf = f"crop={out_w}:{out_h}:'(iw-{out_w})*0.50':'(ih-{out_h})*(0.26 + 0.48*t/{dur:.2f})'"
 
     color_tv = "scale=in_range=pc:out_range=tv,format=yuv420p"
     full_vf = f"{crop_vf},{extra_vf},{color_tv}" if extra_vf else f"{crop_vf},{color_tv}"
@@ -180,13 +187,15 @@ def render_short_and_long_videos(
                 loc_e = round(ov_e - win_s, 3)
                 phr = _esc_drawtext(ev["phrase"])
                 act = _esc_drawtext(ev["active_word"])
+                p_fs = min(56, max(34, int(920 / max(1.0, len(phr) * 0.62))))
+                a_fs = min(70, max(44, int(920 / max(1.0, len(act) * 0.65))))
                 dt_filters.append(
-                    f"drawtext={font_opt}text='{phr}':fontsize=60:fontcolor=white:borderw=5:bordercolor=black:"
-                    f"box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=975:enable='between(t,{loc_s:.3f},{loc_e:.3f})'"
+                    f"drawtext={font_opt}text='{phr}':fontsize={p_fs}:fontcolor=white:borderw=5:bordercolor=black:"
+                    f"box=1:boxcolor=black@0.58:boxborderw=16:x=(w-text_w)/2:y=972:enable='between(t,{loc_s:.3f},{loc_e:.3f})'"
                 )
                 dt_filters.append(
-                    f"drawtext={font_opt}text='{act}':fontsize=72:fontcolor=0xFACC15:borderw=6:bordercolor=black:"
-                    f"x=(w-text_w)/2:y=1068:enable='between(t,{loc_s:.3f},{loc_e:.3f})'"
+                    f"drawtext={font_opt}text='{act}':fontsize={a_fs}:fontcolor=0xFACC15:borderw=6:bordercolor=black:"
+                    f"x=(w-text_w)/2:y=1058:enable='between(t,{loc_s:.3f},{loc_e:.3f})'"
                 )
             seg_out = s_seg_dir / f"seg_{s_seg_idx:03d}.mp4"
             s_tasks.append((img_use, str(seg_out), sub_d, 1080, 1920, 60, mot_use, vcodec, ",".join(dt_filters)))

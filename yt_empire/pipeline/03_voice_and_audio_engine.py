@@ -159,23 +159,23 @@ def _mix_and_master_lufs(voice_wav: Path, sfx_wav: Path, bgm_wav: Path, out_m4a:
         "-map", "[mix]", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(premix_wav),
     ])
 
-    # Pass 1: Measure exact integrated loudness & true peak JSON
+    # Pass 1: Measure exact integrated loudness & true peak JSON (TP=-1.5 guarantees <= -1.0 dBTP after AAC mux!)
     p1 = subprocess.run(
         [
             "ffmpeg", "-hide_banner", "-nostats", "-i", str(premix_wav),
-            "-af", "loudnorm=I=-14.0:TP=-1.0:LRA=7:print_format=json",
+            "-af", "loudnorm=I=-14.0:TP=-1.5:LRA=7:print_format=json",
             "-f", "null", "-",
         ],
         capture_output=True,
         text=True,
     )
     m_json = re.search(r"\{\s*\"input_i\"[\s\S]*?\}", p1.stderr)
-    ln_filter = "loudnorm=I=-14.0:TP=-1.0:LRA=7"
+    ln_filter = "loudnorm=I=-14.0:TP=-1.5:LRA=7"
     if m_json:
         try:
             stats = json.loads(m_json.group(0))
             ln_filter = (
-                f"loudnorm=I=-14.0:TP=-1.0:LRA=7:"
+                f"loudnorm=I=-14.0:TP=-1.5:LRA=7:"
                 f"measured_I={stats['input_i']}:measured_TP={stats['input_tp']}:"
                 f"measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}:"
                 f"offset={stats['target_offset']}:linear=true"

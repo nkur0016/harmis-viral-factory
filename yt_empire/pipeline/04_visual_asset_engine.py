@@ -43,11 +43,11 @@ LONG_LAYOUT_ROTATION = [
 
 SHORT_LAYOUT_ROTATION = [
     "callout_plate",
-    "metric_hud",
-    "3d_cutaway",
     "comparison_chart",
     "layered_cross_section",
-    "timeline_flow",
+    "global_route_telemetry",
+    "metric_hud",
+    "depth_pressure_profile",
 ]
 
 
@@ -140,9 +140,14 @@ def _extract_key_chips(scene: dict[str, Any], topic: str) -> list[tuple[str, str
     if not chips:
         chips.append(("VERIFIED SPEC", str(scene.get("sub_callout") or "TIER-1 DATA").upper()[:18]))
     while len(chips) < 3:
+        dom_words = [
+            w.upper()
+            for w in re.findall(r"[A-Za-z]{4,}", topic)
+            if w.lower() not in {"what", "happens", "when", "where", "which", "single", "inside", "every", "would", "break", "all"}
+        ]
         fallback_lbls = [
             ("SIGNAL MODE", str(scene.get("headline") or "ACTIVE")[:16].upper()),
-            ("DOMAIN", " ".join(re.findall(r"[A-Za-z]{4,}", topic)[:2]).upper()[:16] or "INFRASTRUCTURE"),
+            ("DOMAIN", " ".join(dom_words[:2])[:18] or "INFRASTRUCTURE"),
         ]
         chips.append(fallback_lbls[len(chips) - 1])
     return chips[:3]
@@ -463,7 +468,7 @@ def _draw_scene_canvas(
     #STRICT CROP-SAFE BOUNDING BOX:
     # Worst-case crop offset on 1296->1080 is 216px; on 2304->1920 is 384px!
     safe_x = 240 if is_short else 410
-    safe_y = 245 if is_short else 235
+    safe_y = 315 if is_short else 235
     safe_w = width - 2 * safe_x
     safe_h = height - 2 * safe_y
 
@@ -475,7 +480,7 @@ def _draw_scene_canvas(
         dr.line([(safe_x, gy), (safe_x + safe_w, gy)], fill=(sec[0], sec[1], sec[2], 18), width=1)
 
     f_small = _load_font(25 if is_short else 23, bold=True)
-    f_body = _load_font(28 if is_short else 25, bold=False)
+    f_body = _load_font(35 if is_short else 25, bold=is_short)
 
     # ==================== ZONE A: CROP-SAFE TOP HEADER ====================
     pill_txt = f"{scene['scene_id']}  •  {scene.get('sub_callout', 'VERIFIED DATA')}"[:34]
@@ -486,12 +491,12 @@ def _draw_scene_canvas(
     dr.text((px0 + 24, safe_y + 11), pill_txt, font=f_pill, fill=hi)
 
     head_txt = str(scene.get("headline", "SYSTEM MECHANISM")).upper()
-    f_head, hw, _ = _fit_font(dr, head_txt, safe_w - 32, start_size=64 if is_short else 54, min_size=28, bold=True)
+    f_head, hw, _ = _fit_font(dr, head_txt, safe_w - 32, start_size=62 if is_short else 54, min_size=28, bold=True)
     head_clamped = _clamp_text(dr, head_txt, f_head, safe_w - 32)
     bb_h = dr.textbbox((0, 0), head_clamped, font=f_head)
     hw_c = bb_h[2] - bb_h[0]
     hx = safe_x + (safe_w - hw_c) // 2 if is_short else safe_x
-    hy = safe_y + 66
+    hy = safe_y + 64
     dr.text((hx + 3, hy + 4), head_clamped, font=f_head, fill=(0, 0, 0, 190))
     dr.text((hx, hy), head_clamped, font=f_head, fill=ink)
 
@@ -502,8 +507,9 @@ def _draw_scene_canvas(
         if scene.get("visual_mode") in ("comparison_chart", "timeline_flow") and variant_offset == 0:
             layout_used = scene["visual_mode"]
 
-        hero_y1 = safe_y + 156
-        hero_y2 = safe_y + 756
+        # Upper Hero Card stays strictly in y=468..992 (screen_y <= 896) -> ZERO overlap with center captions at y=972..1130!
+        hero_y1 = safe_y + 153
+        hero_y2 = safe_y + 677
         hero_h = hero_y2 - hero_y1
         hero_cx = width / 2.0
         hero_cy = (hero_y1 + hero_y2) / 2.0
@@ -518,29 +524,29 @@ def _draw_scene_canvas(
                     pct = max(0.15, min(0.95, float(b_obj.get("pct", 68)) / 100.0))
                     bars.append((lbl.upper(), pct, [acc, sec, hi][b_i % 3]))
             if not bars:
-                bars = [(str(scene.get("sub_callout", "PEAK CAPACITY"))[:22], 0.90, hi), ("BASELINE THRESHOLD", 0.36, sec)]
+                bars = [(str(scene.get("sub_callout", "PEAK CAPACITY"))[:22], 0.90, hi), ("SATELLITE BACKUP (0.3%)", 0.14, sec)]
             row_step = hero_h // (len(bars) + 1)
             for bi, (lbl, frac, bcol) in enumerate(bars):
-                ry = hero_y1 + 44 + bi * row_step
+                ry = hero_y1 + 38 + bi * row_step
                 f_b, _, _ = _fit_font(dr, lbl, safe_w - 84, start_size=26, min_size=18, bold=True)
                 dr.text((safe_x + 36, ry), _clamp_text(dr, lbl, f_b, safe_w - 84), font=f_b, fill=ink)
                 bmax = safe_w - 72
-                dr.rounded_rectangle([safe_x + 36, ry + 38, safe_x + 36 + bmax, ry + 72], radius=10, fill=bg)
-                dr.rounded_rectangle([safe_x + 36, ry + 38, safe_x + 36 + int(bmax * frac), ry + 72], radius=10, fill=bcol)
+                dr.rounded_rectangle([safe_x + 36, ry + 36, safe_x + 36 + bmax, ry + 70], radius=10, fill=bg)
+                dr.rounded_rectangle([safe_x + 36, ry + 36, safe_x + 36 + int(bmax * frac), ry + 70], radius=10, fill=bcol)
 
         elif layout_used == "metric_hud":
             chips = _extract_key_chips(scene, topic)
             val_txt = chips[0][1][:14]
-            rad = min(safe_w * 0.28, hero_h * 0.34)
+            rad = min(safe_w * 0.27, hero_h * 0.35)
             dr.ellipse([hero_cx - rad, hero_cy - rad, hero_cx + rad, hero_cy + rad], fill=bg, outline=acc, width=8)
             dr.arc([hero_cx - rad - 14, hero_cy - rad - 14, hero_cx + rad + 14, hero_cy + rad + 14], start=-90, end=180 + (idx * 29) % 140, fill=hi, width=9)
-            f_m, mw, mh = _fit_font(dr, val_txt, int(rad * 1.62), start_size=68, min_size=26, bold=True)
+            f_m, mw, mh = _fit_font(dr, val_txt, int(rad * 1.62), start_size=66, min_size=26, bold=True)
             dr.text((hero_cx - mw / 2, hero_cy - mh / 2 - 6), val_txt, font=f_m, fill=hi)
 
         elif layout_used == "timeline_flow":
             raw_steps = [str(x).upper()[:12] for x in (scene.get("steps") or [])[:4] if str(x).strip()]
             if len(raw_steps) < 3:
-                raw_steps = [str(scene.get("headline", "SIGNAL"))[:11], "TRANSMIT", "AMPLIFY", "VERIFY"]
+                raw_steps = ["LOCATE", "GRAPNEL LIFT", "FIBER SPLICE", "ARMOR SEAL"]
             sx0 = safe_x + 74
             span = safe_w - 148
             dr.line([(sx0, hero_cy), (sx0 + span, hero_cy)], fill=sec, width=7)
@@ -557,31 +563,37 @@ def _draw_scene_canvas(
         elif layout_used == "layered_cross_section":
             _draw_layered_cross_section(dr, (safe_x + 18, hero_y1 + 18, safe_x + safe_w - 18, hero_y2 - 18), topic_low, idx, bg, acc, sec, hi, ink)
 
-        elif layout_used == "callout_plate" and ref_photos:
-            rp = _fit_photo_cover(ref_photos[(idx + variant_offset) % len(ref_photos)], safe_w - 48, hero_h - 48)
-            im.paste(rp, (safe_x + 24, hero_y1 + 24))
-            dr.rounded_rectangle([safe_x + 24, hero_y1 + 24, safe_x + safe_w - 24, hero_y2 - 24], radius=16, outline=hi, width=4)
+        elif layout_used == "global_route_telemetry":
+            _draw_global_route_telemetry(dr, (safe_x + 12, hero_y1 + 12, safe_x + safe_w - 12, hero_y2 - 12), idx, bg, acc, sec, hi, ink)
+
+        elif layout_used == "depth_pressure_profile":
+            _draw_depth_pressure_profile(dr, (safe_x + 12, hero_y1 + 12, safe_x + safe_w - 12, hero_y2 - 12), scene, idx, bg, acc, sec, hi, ink)
+
+        elif ref_photos:
+            rp = _fit_photo_cover(ref_photos[(idx + variant_offset) % len(ref_photos)], safe_w - 44, hero_h - 44)
+            im.paste(rp, (safe_x + 22, hero_y1 + 22))
+            dr.rounded_rectangle([safe_x + 22, hero_y1 + 22, safe_x + safe_w - 22, hero_y2 - 22], radius=16, outline=hi, width=4)
 
         else:
             _draw_topic_3d_model(dr, topic_low, idx + variant_offset, hero_cx, hero_cy, min(safe_w * 0.33, hero_h * 0.36), acc, sec, hi, ink)
 
-        # ==================== 9:16 LOWER TELEMETRY & FUNNEL DECK ====================
-        bot_y1 = safe_y + 1110
-        bot_y2 = safe_y + safe_h - 110
-        dr.rounded_rectangle([safe_x, bot_y1, safe_x + safe_w, bot_y2], radius=24, fill=(surf[0], surf[1], surf[2], 228), outline=acc, width=3)
+        # ==================== 9:16 LOWER TELEMETRY & FUNNEL DECK (canvas_y = 1448..1738 -> screen_y >= 1156, ZERO caption overlap!) ====================
+        bot_y1 = 1448
+        bot_y2 = 1738
+        dr.rounded_rectangle([safe_x, bot_y1, safe_x + safe_w, bot_y2], radius=24, fill=(surf[0], surf[1], surf[2], 232), outline=acc, width=3)
         dr.rectangle([safe_x, bot_y1, safe_x + 14, bot_y2], fill=hi)
-        dr.text((safe_x + 34, bot_y1 + 26), f"VERIFIED FACT  •  {idx:02d}/{total_scenes:02d}", font=f_small, fill=hi)
+        dr.text((safe_x + 34, bot_y1 + 22), f"KEY TAKEAWAY  •  {idx:02d}/{total_scenes:02d}", font=f_small, fill=hi)
         fact_txt = scene.get("footer_fact") or scene.get("sub_callout", "")
-        fact_lines = _wrap_lines(dr, fact_txt, f_body, safe_w - 72, max_lines=3)
-        fy_t = bot_y1 + 74
+        fact_lines = _wrap_lines(dr, fact_txt, f_body, safe_w - 68, max_lines=3)
+        fy_t = bot_y1 + 68
         for fln in fact_lines:
             dr.text((safe_x + 34, fy_t), fln, font=f_body, fill=ink)
-            fy_t += 42
+            fy_t += 52
 
-        prog_y = bot_y2 + 24
-        dr.rounded_rectangle([safe_x, prog_y, safe_x + safe_w, prog_y + 68], radius=16, fill=(bg[0], bg[1], bg[2], 235), outline=sec, width=2)
+        prog_y = bot_y2 + 22
+        dr.rounded_rectangle([safe_x, prog_y, safe_x + safe_w, prog_y + 66], radius=16, fill=(bg[0], bg[1], bg[2], 235), outline=sec, width=2)
         prog_frac = idx / max(1.0, float(total_scenes))
-        dr.rounded_rectangle([safe_x + 6, prog_y + 56, safe_x + 6 + int((safe_w - 12) * prog_frac), prog_y + 64], radius=4, fill=hi)
+        dr.rounded_rectangle([safe_x + 6, prog_y + 54, safe_x + 6 + int((safe_w - 12) * prog_frac), prog_y + 62], radius=4, fill=hi)
         f_cta, cw, _ = _fit_font(dr, "TAP PINNED VIDEO FOR FULL 9-MIN BREAKDOWN", safe_w - 40, start_size=23, min_size=16, bold=True)
         dr.text((safe_x + (safe_w - cw) // 2, prog_y + 14), "TAP PINNED VIDEO FOR FULL 9-MIN BREAKDOWN", font=f_cta, fill=ink)
 

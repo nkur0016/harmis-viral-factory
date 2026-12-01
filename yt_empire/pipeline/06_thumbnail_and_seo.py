@@ -69,19 +69,8 @@ def render_ctr_thumbnail(ch_cfg: dict[str, Any], three_words: list[str], metric_
     dr = ImageDraw.Draw(im, "RGBA")
 
     fx, fy = int(W * 0.76), int(H * 0.52)
-    for r_i in range(7, 0, -1):
-        rad = 50 * r_i
-        dr.ellipse([fx - rad, fy - rad, fx + rad, fy + rad], fill=(acc[0], acc[1], acc[2], 26))
-
-    for ring in range(-3, 4):
-        pts = []
-        r_rad = 1.15 - abs(ring) * 0.09
-        for deg in range(0, 370, 10):
-            rad_a = math.radians(deg)
-            px, py = vis_mod._project_3d(r_rad * math.cos(rad_a), ring * 0.33, r_rad * math.sin(rad_a), fx, fy, 0.62, 0.36, 165.0)
-            pts.append((px, py))
-        dr.line(pts, fill=hi if ring == 0 else sec, width=7 if ring == 0 else 4)
-    dr.ellipse([fx - 36, fy - 36, fx + 36, fy + 36], fill=acc, outline=ink, width=6)
+    dr.ellipse([fx - 235, fy - 235, fx + 235, fy + 235], fill=(bg[0], bg[1], bg[2], 185), outline=acc, width=8)
+    vis_mod._draw_layered_cross_section(dr, (fx - 220, fy - 210, fx + 275, fy + 210), ch_cfg["niche"].lower() + " cable", 1, bg, acc, sec, hi, ink)
 
     f_badge, bw, _ = vis_mod._fit_font(dr, metric_badge[:18].upper(), 420, start_size=34, min_size=22, bold=True)
     dr.rounded_rectangle([64, 58, 64 + bw + 48, 122], radius=12, fill=acc)

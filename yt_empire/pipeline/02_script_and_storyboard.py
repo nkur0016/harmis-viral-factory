@@ -134,8 +134,8 @@ Return STRICT JSON ONLY:
             overlap = compute_topic_overlap(" ".join(x["narration"] for x in cleaned_list), topic)
             loop_ok, _ = verify_seamless_loop(cleaned_list[-1]["narration"], cleaned_list[0]["narration"])
 
-            if not (118 <= total_words <= 148):
-                last_err = f"word_count={total_words} (must be 124..145)"
+            if not (125 <= total_words <= 145):
+                last_err = f"word_count={total_words} (must be 125..145)"
                 print(f"[02_script] Short attempt {attempt}: {last_err}", flush=True)
                 continue
             if overlap < 0.34:
