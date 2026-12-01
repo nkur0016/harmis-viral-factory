@@ -390,9 +390,11 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
         nb["voice"] = spoken
         norm_beats.append(nb)
 
-    voice_master, ranges, used_provider = synthesize_human_voice(norm_beats, audio_dir, speed=1.06, lang=lang)
+    voice_master, ranges, used_provider = synthesize_human_voice(
+        norm_beats, audio_dir, speed=1.08, lang=lang, channel_alias=ch["alias"]
+    )
     total_dur = _ffprobe_duration(voice_master) + 0.35
-    print(f"[shorts_audio:{ch['alias']}] human voice via {used_provider} ({total_dur:.2f}s across {len(norm_beats)} beats)", flush=True)
+    print(f"[shorts_audio:{ch['alias']}] VIRAL SOUND & VOICE via {used_provider} ({total_dur:.2f}s across {len(norm_beats)} beats)", flush=True)
 
     timed_beats: list[dict] = []
     caption_chunks: list[dict] = []
@@ -424,7 +426,9 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
         sf_key = str(b.get("sfx", "whoosh")).lower()
         vtype = (b.get("visual") or {}).get("type", "")
         if idx == 0:
-            layers = [("pro_air_whoosh.mp3", 0.42, 0.0), ("pro_shimmer.mp3", 0.28, 0.24)]
+            layers = [("bass_hit.mp3", 0.44, 0.0), ("pro_air_whoosh.mp3", 0.42, 0.02), ("pro_shimmer.mp3", 0.28, 0.24)]
+        elif idx == len(norm_beats) // 2:
+            layers = [("cinema_riser.wav", 0.34, 0.0), ("pro_hit_exciting.mp3", 0.42, 0.35)]
         elif vtype == "vs_split":
             layers = [("pro_sweep_short.mp3", 0.34, 0.0), ("pro_marker_line.mp3", 0.44, 0.30), ("pro_hit_exciting.mp3", 0.38, 0.62)]
         elif vtype == "dm_cta":
@@ -452,10 +456,28 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
             c1 = start + (d * acc / tot_w)
             caption_chunks.append({"start": round(c0, 3), "end": round(c1, 3), "text": c_txt})
 
-    # Prefer user-approved 10/10 warm acoustic studio groove (bgm_walking_963.mp3) across all Reels/Shorts!
+    # Niche-matched 100% Viral Sound BGM per channel (techhouse / hiphop / mystery / dark-cinematic / curious)
     final_mix = audio_dir / "final_mix.m4a"
-    opus_bgm = ROOT / "studio" / "public" / "audio" / "bgm_walking_963.mp3"
-    bgm = opus_bgm if opus_bgm.exists() else bgm_path_for(ch["id"], is_short=True)
+    viral_bgm_map = {
+        "in1": "bgm_techhouse_130.mp3",
+        "in2": "bgm_hiphop.mp3",
+        "in3": "bgm_tonight.mp3",
+        "in4": "paint_sfx/bgm_mystery.mp3",
+        "in5": "bgm_tonight.mp3",
+        "in6": "paint_sfx/bgm_mystery.mp3",
+        "in7": "bgm_techhouse_130.mp3",
+        "in8": "bgm_techhouse_130.mp3",
+        "us1": "paint_sfx/bgm_curious.mp3",
+        "us2": "paint_sfx/bgm_mystery.mp3",
+        "us3": "bgm_tonight.mp3",
+        "us4": "bgm_dream_837.mp3",
+        "us5": "bgm_techhouse_130.mp3",
+        "us6": "paint_sfx/bgm_mystery.mp3",
+        "us7": "bgm_techhouse_130.mp3",
+    }
+    rel_bgm = viral_bgm_map.get(ch["alias"], ch.get("short_bgm") or "bgm_tonight.mp3")
+    cand_bgm = ROOT / "studio" / "public" / "audio" / rel_bgm
+    bgm = cand_bgm if cand_bgm.exists() else bgm_path_for(ch["id"], is_short=True)
 
     inputs = ["-i", str(voice_master)]
     f_parts = [f"[0:a]apad=whole_dur={total_dur:.2f}[vpad]"]
@@ -710,7 +732,7 @@ def produce_short(
 
     beats = _enforce_3s_beats([dict(b) for b in plan["beats"]])
     if preview_max_sec and preview_max_sec > 0:
-        beats = beats[:4]
+        beats = beats[:6]
 
     # Attach real Wikimedia Commons archival photo if any beat uses archival_photo (or evidence/slate world)
     needs_photo = any((b.get("visual") or {}).get("type") == "archival_photo" for b in beats)

@@ -1,0 +1,195 @@
+{
+  "audited_at": "2026-12-01T05:48:34.528644+00:00",
+  "system": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "cpu_cores": 8,
+    "python_executable": "C:\\Users\\kurve\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "python_version": "3.12.10",
+    "free_disk_gb": {
+      "D:\\": 533.76,
+      "C:\\": 85.71,
+      "/": 533.76
+    },
+    "gpu": "NVIDIA GeForce GTX 1650, 4096 MiB, 560.70",
+    "h264_nvenc_available": true
+  },
+  "cli_tools": {
+    "python": {
+      "installed": true,
+      "path": "C:\\Users\\kurve\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "version": "Python 3.12.10"
+    },
+    "pip": {
+      "installed": true,
+      "path": "C:\\Users\\kurve\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "version": "pip 25.0.1 from C:\\Users\\kurve\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pip (python 3.12)"
+    },
+    "node": {
+      "installed": true,
+      "path": "C:\\Program Files\\nodejs\\node.EXE",
+      "version": "v26.13.0"
+    },
+    "npm": {
+      "installed": true,
+      "path": "C:\\Program Files\\nodejs\\npm.CMD",
+      "version": null
+    },
+    "ffmpeg": {
+      "installed": true,
+      "path": "C:\\Users\\kurve\\AppData\\Local\\Microsoft\\WinGet\\Packages\\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-N-120858-gae448e00af-win64-gpl/bin\\ffmpeg.EXE",
+      "version": "ffmpeg version N-120858-gae448e00af-20250831 Copyright (c) 2000-2025 the FFmpeg developers"
+    },
+    "ffprobe": {
+      "installed": true,
+      "path": "C:\\Users\\kurve\\AppData\\Local\\Microsoft\\WinGet\\Packages\\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-N-120858-gae448e00af-win64-gpl/bin\\ffprobe.EXE",
+      "version": "ffprobe version N-120858-gae448e00af-20250831 Copyright (c) 2007-2025 the FFmpeg developers"
+    },
+    "magick": {
+      "installed": false,
+      "path": null,
+      "version": null
+    },
+    "docker": {
+      "installed": true,
+      "path": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+      "version": "Docker version 28.4.0, build d8eb465"
+    },
+    "git": {
+      "installed": true,
+      "path": "C:\\Program Files\\Git\\cmd\\git.EXE",
+      "version": "git version 2.52.0.windows.1"
+    },
+    "gh": {
+      "installed": true,
+      "path": "C:\\Program Files\\GitHub CLI\\gh.EXE",
+      "version": "gh version 2.105.0 (2026-11-17)"
+    },
+    "yt-dlp": {
+      "installed": true,
+      "path": "C:\\Users\\kurve\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\yt-dlp.EXE",
+      "version": "2026.10.26"
+    },
+    "ollama": {
+      "installed": true,
+      "path": "C:\\Users\\kurve\\AppData\\Local\\Programs\\Ollama\\ollama.EXE",
+      "version": "ollama version is 0.40.19"
+    },
+    "nvidia-smi": {
+      "installed": true,
+      "path": "C:\\Windows\\system32\\nvidia-smi.EXE",
+      "version": "NVIDIA GeForce GTX 1650, 4096 MiB, 560.70"
+    }
+  },
+  "python_packages": {
+    "faster-whisper": true,
+    "openai-whisper": false,
+    "skia-python": true,
+    "playwright": true,
+    "edge-tts": true,
+    "gtts": true,
+    "pillow": true,
+    "numpy": true,
+    "scipy": true,
+    "matplotlib": false,
+    "opencv-python": true,
+    "moviepy": true,
+    "mediapipe": false,
+    "manim": false,
+    "soundfile": true,
+    "google-api-python-client": true,
+    "google-genai": true,
+    "instagrapi": true
+  },
+  "credentials_inventory_names_only": {
+    "dotenv_keys_configured": [
+      "YOUTUBE_CLIENT_ID",
+      "YOUTUBE_CLIENT_SECRET",
+      "INSTAGRAM_USERNAME",
+      "INSTAGRAM_PASSWORD",
+      "TELEGRAM_BOT_TOKEN",
+      "TELEGRAM_CHAT_ID",
+      "CARTESIA_VOICE_ID",
+      "CARTESIA_API_KEY",
+      "GEMINI_API_KEY",
+      "YOUTUBE_API_KEY",
+      "AUTO_MIRROR_YT_TO_IG",
+      "IG_MIRROR_ALL_TO_PRIMARY",
+      "SUB5S_COMMENT_SLA_MS",
+      "CLOUD_HUB_URL",
+      "IG_WEBHOOK_URL",
+      "YT_CHANNEL_ID_IN1",
+      "YT_HANDLE_IN1",
+      "YT_TOKEN_FILE_IN1",
+      "IG_HANDLE_IN1",
+      "IG_TOKEN_FILE_IN1",
+      "IG_DM_KEYWORD_IN1",
+      "YT_CHANNEL_ID_IN3",
+      "YT_HANDLE_IN3",
+      "YT_TOKEN_FILE_IN3",
+      "IG_HANDLE_IN3",
+      "IG_TOKEN_FILE_IN3",
+      "IG_DM_KEYWORD_IN3",
+      "YT_CHANNEL_ID_IN2",
+      "YT_HANDLE_IN2",
+      "YT_TOKEN_FILE_IN2",
+      "IG_HANDLE_IN2",
+      "IG_TOKEN_FILE_IN2",
+      "IG_DM_KEYWORD_IN2",
+      "YT_CHANNEL_ID_US1",
+      "YT_HANDLE_US1",
+      "YT_TOKEN_FILE_US1",
+      "IG_HANDLE_US1",
+      "IG_TOKEN_FILE_US1",
+      "IG_DM_KEYWORD_US1",
+      "YT_CHANNEL_ID_LIVECUT",
+      "YT_HANDLE_LIVECUT",
+      "YT_TOKEN_FILE_LIVECUT",
+      "IG_HANDLE_LIVECUT",
+      "IG_TOKEN_FILE_LIVECUT",
+      "IG_DM_KEYWORD_LIVECUT"
+    ],
+    "youtube_oauth_token_files": [
+      "yt_ch1_ancient_body.json",
+      "yt_ch2_evidence_wall.json",
+      "yt_ch3_deep_blueprint.json",
+      "yt_ch4_abyss_cosmos.json",
+      "yt_ch5_ai_saas_lab.json",
+      "yt_ch7_autonomous_wealth.json",
+      "yt_darkpsych_en.json",
+      "yt_darkpsych_hi.json",
+      "yt_in1_neuralvortex_ai.json",
+      "yt_in2_cyber_shield.json",
+      "yt_in3_paisa_blueprint.json",
+      "yt_in4_bharat_itihas.json",
+      "yt_in5_3d_vigyan.json",
+      "yt_in7_smart_gadget_deals.json",
+      "yt_in8_ai_builder_playbook.json"
+    ],
+    "instagram_session_or_token_files": [
+      "ig_session_primary.json"
+    ],
+    "cloud_hub_url": "https://harmis-cloud-hub.nkur-harmis.workers.dev",
+    "github_cloud_repo": "https://github.com/nkur0016/harmis-viral-factory"
+  },
+  "selected_fast_stack": {
+    "video_encoder": "h264_nvenc",
+    "fallback_encoder": "libx264",
+    "graphics_engine": "skia-python + pillow + playwright-chromium",
+    "caption_engine": "faster-whisper",
+    "tts_chain": [
+      "gemini-flash-studio-tts",
+      "cartesia-sonic",
+      "edge-tts",
+      "gtts-cloud-failover"
+    ],
+    "llm_chain": [
+      "gemini-2.5-flash",
+      "groq",
+      "openrouter",
+      "pollinations",
+      "ollama"
+    ]
+  }
+}

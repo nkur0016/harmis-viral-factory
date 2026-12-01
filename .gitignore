@@ -10,6 +10,9 @@ secrets/
 
 # heavy / generated media & local caches
 output/
+yt_empire/channels/
+yt_empire/secrets/
+yt_empire/.env
 temp_assets/
 .venv_tts/
 models/

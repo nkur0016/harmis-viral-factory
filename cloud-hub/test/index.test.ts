@@ -44,6 +44,10 @@ it("parses mobile remote commands accurately", () => {
 
 	const cmt = parseMobileCommand("sabhi comments aur auto dm reply karo");
 	expect(cmt.dispatch?.workflow).toBe("comment-bot.yml");
+
+	const emp = parseMobileCommand("/empire ch01_visual_curiosity");
+	expect(emp.dispatch?.workflow).toBe("yt-empire-cloud.yml");
+	expect(emp.dispatch?.inputs.channel).toBe("ch01_visual_curiosity");
 });
 
 it("serves installable PWA manifest with mobile share_target", async () => {

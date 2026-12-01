@@ -1,0 +1,78 @@
+{
+  "policy_version": "YouTube-2026-Inauthentic-Content-v2",
+  "strict_enforcement": true,
+  "banned_intro_outro_phrases": [
+    "welcome back",
+    "in this video",
+    "hey guys",
+    "what's up guys",
+    "thanks for watching",
+    "thank you for watching",
+    "don't forget to like and subscribe",
+    "smash that like button"
+  ],
+  "ymyl_prohibited_advice_phrases": [
+    "you should buy this stock",
+    "guaranteed financial return",
+    "personal financial advice",
+    "stop taking your prescribed",
+    "cure your disease at home",
+    "legal advice for your case",
+    "put all your money into"
+  ],
+  "demonetization_sensitive_terms_map": {
+    "suicide": "fatal collapse",
+    "killed": "eliminated",
+    "murdered": "eliminated",
+    "bomb": "explosive device",
+    "terrorist": "insurgent",
+    "porn": "explicit media"
+  },
+  "technical_specs": {
+    "short": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "min_duration_sec": 45.0,
+      "max_duration_sec": 58.5,
+      "max_visual_hold_sec": 3.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate_kbps": 192,
+      "target_lufs": -14.0,
+      "lufs_tolerance_db": 1.5,
+      "max_true_peak_dbtp": -1.0,
+      "bgm_duck_db": -22.0,
+      "caption_safe_zone_y_pct": [0.42, 0.66]
+    },
+    "long": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "min_duration_sec": 510.0,
+      "max_duration_sec": 1080.0,
+      "max_visual_hold_sec": 12.0,
+      "midroll_break_targets_sec": [150.0, 330.0, 510.0],
+      "midroll_pause_duration_sec": 0.8,
+      "rehook_interval_sec": 90.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate_kbps": 192,
+      "target_lufs": -14.0,
+      "lufs_tolerance_db": 1.5,
+      "max_true_peak_dbtp": -1.0,
+      "bgm_duck_db": -22.0
+    },
+    "thumbnail": {
+      "width": 1280,
+      "height": 720,
+      "max_words": 3
+    }
+  },
+  "metadata_defaults": {
+    "contains_altered_or_synthetic_media": true,
+    "self_declared_made_for_kids": false,
+    "minimum_transformative_pct": 60,
+    "minimum_qa_score_out_of_10": 8
+  }
+}

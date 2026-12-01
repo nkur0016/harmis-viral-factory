@@ -59,8 +59,22 @@ interface WorkflowRun {
 }
 
 interface DispatchPayload {
-	workflow: "ten-channel-network.yml" | "mobile-command.yml" | "token-keepalive.yml" | "comment-bot.yml" | "daily-closing.yml";
+	workflow:
+		| "ten-channel-network.yml"
+		| "mobile-command.yml"
+		| "token-keepalive.yml"
+		| "comment-bot.yml"
+		| "daily-closing.yml"
+		| "yt-empire-cloud.yml";
 	inputs: Record<string, string>;
+}
+
+interface PendingQuestion {
+	id?: string;
+	question?: string;
+	on_yes_workflow?: DispatchPayload["workflow"] | "";
+	on_yes_inputs?: Record<string, string>;
+	status?: string;
 }
 
 async function verifySecret(provided: string | null | undefined, expected: string | undefined): Promise<boolean> {
@@ -151,23 +165,48 @@ async function tgApi(method: string, body: Record<string, unknown>): Promise<voi
 	}
 }
 
+async function getRepoVar(name: string): Promise<string | null> {
+	try {
+		const resp = await githubFetch(`/actions/variables/${name}`);
+		if (!resp.ok) return null;
+		const data = (await resp.json()) as { value?: string };
+		return data.value ?? null;
+	} catch {
+		return null;
+	}
+}
+
+async function setRepoVar(name: string, value: string): Promise<boolean> {
+	const patch = await githubFetch(`/actions/variables/${name}`, {
+		method: "PATCH",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ name, value }),
+	});
+	if (patch.status === 204 || patch.ok) return true;
+	const create = await githubFetch(`/actions/variables`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ name, value }),
+	});
+	return create.ok;
+}
+
 function mainKeyboard(): Record<string, unknown> {
 	return {
 		inline_keyboard: [
+			[
+				{ text: "🏆 Run Tier-1 Empire (5-Ch)", callback_data: "cmd:empire:all" },
+				{ text: "⚡ Run ch01 (3D Science)", callback_data: "cmd:empire:ch01_visual_curiosity" },
+			],
 			[
 				{ text: "🚀 Run in1 (1L+1S)", callback_data: "cmd:run:in1" },
 				{ text: "🚀 Run in3 (1L+1S)", callback_data: "cmd:run:in3" },
 			],
 			[
-				{ text: "🚀 Run us5 (AI Systems)", callback_data: "cmd:run:us5" },
-				{ text: "🚀 Run us1 (Ancient Lab)", callback_data: "cmd:run:us1" },
-			],
-			[
-				{ text: "⚡ 5-Ch Daily Wave (1L+1S)", callback_data: "cmd:run:all" },
 				{ text: "💬 Auto-Comment Sweep", callback_data: "cmd:comments" },
+				{ text: "📊 Cloud Status", callback_data: "cmd:runs" },
 			],
 			[
-				{ text: "📊 Cloud Status", callback_data: "cmd:runs" },
 				{ text: "🔐 Refresh OAuth Tokens", callback_data: "cmd:tokens" },
 			],
 		],
@@ -213,6 +252,17 @@ export function parseMobileCommand(rawText: string): {
 		return {
 			kind: "dispatch",
 			dispatch: { workflow: "token-keepalive.yml", inputs: {} },
+		};
+	}
+
+	if (cmd === "/empire") {
+		const ch = arg1 || "all";
+		return {
+			kind: "dispatch",
+			dispatch: {
+				workflow: "yt-empire-cloud.yml",
+				inputs: { channel: ch, upload: "true", privacy: "public" },
+			},
 		};
 	}
 
@@ -389,10 +439,71 @@ async function handleTelegramUpdate(update: TelegramUpdate): Promise<void> {
 	}
 
 	let commandText = update.message?.text || "";
+	const trimmedLower = commandText.trim().toLowerCase();
+
+	// Bidirectional Zero-Laptop YES / NO Handler (buttons `yn:yes:<id>` OR plain text YES/NO/Haan/Nahi)
+	const isCbYn = Boolean(cb?.data?.startsWith("yn:"));
+	const isTextYes = /^(yes|y|haan|ha|ok|proceed|kar do|हाँ|हां)$/i.test(trimmedLower);
+	const isTextNo = /^(no|n|nahi|skip|cancel|mat karo|नहीं|ना)$/i.test(trimmedLower);
+	if (isCbYn || isTextYes || isTextNo) {
+		let isYes = isTextYes;
+		let explicitId = "";
+		if (isCbYn && cb?.data) {
+			const parts = cb.data.split(":");
+			isYes = parts[1] === "yes";
+			explicitId = parts[2] || "";
+		}
+		const pendingRaw = await getRepoVar("HARMIS_PENDING_Q");
+		let pending: PendingQuestion = {};
+		if (pendingRaw) {
+			try {
+				pending = JSON.parse(pendingRaw) as PendingQuestion;
+			} catch {
+				pending = {};
+			}
+		}
+		const qid = explicitId || pending.id || "latest";
+		await setRepoVar(
+			"HARMIS_LAST_DECISION",
+			JSON.stringify({
+				id: qid,
+				answer: isYes ? "YES" : "NO",
+				answered_at_utc: new Date().toISOString(),
+			}),
+		);
+		if (pending.id) {
+			await setRepoVar("HARMIS_PENDING_Q", JSON.stringify({ ...pending, status: isYes ? "APPROVED" : "SKIPPED" }));
+		}
+		if (isYes && pending.on_yes_workflow) {
+			const res = await dispatchWorkflow({
+				workflow: pending.on_yes_workflow,
+				inputs: pending.on_yes_inputs || {},
+			});
+			await tgApi("sendMessage", {
+				chat_id: chatId,
+				text: res.ok
+					? `✅ YES received (${qid})!\nCloud workflow auto-started: ${pending.on_yes_workflow}\nTrack live: ${res.actionsUrl}`
+					: `✅ YES saved (${qid}), dispatch note: ${res.detail}`,
+				reply_markup: mainKeyboard(),
+			});
+		} else {
+			await tgApi("sendMessage", {
+				chat_id: chatId,
+				text: isYes
+					? `✅ YES saved in Cloud (${qid})! Antigravity cloud agent has pulled your confirmation.`
+					: `🛑 NO saved in Cloud (${qid}) — skipped cleanly as instructed.`,
+				reply_markup: mainKeyboard(),
+			});
+		}
+		return;
+	}
+
 	if (cb?.data?.startsWith("cmd:")) {
 		const segs = cb.data.split(":");
 		if (segs[1] === "runs") commandText = "/runs";
 		else if (segs[1] === "tokens") commandText = "/tokens";
+		else if (segs[1] === "comments") commandText = "/comments";
+		else if (segs[1] === "empire") commandText = `/empire ${segs[2] || "all"}`;
 		else if (segs[1] === "run") commandText = `/run ${segs[2] || "in1"}`;
 		else if (segs[1] === "preview") commandText = `/preview ${segs[2] || "in1"}`;
 	}
@@ -737,7 +848,8 @@ export default {
 					wf !== "mobile-command.yml" &&
 					wf !== "token-keepalive.yml" &&
 					wf !== "comment-bot.yml" &&
-					wf !== "daily-closing.yml"
+					wf !== "daily-closing.yml" &&
+					wf !== "yt-empire-cloud.yml"
 				) {
 					return Response.json({ ok: false, error: "invalid_workflow" }, { status: 400 });
 				}

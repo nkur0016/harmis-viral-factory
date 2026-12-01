@@ -1,0 +1,112 @@
+# 24/7 Tier-1 Faceless YouTube Hybrid Empire (`yt_empire/` — Short 60fps + Long 8m35s+ US Peak Funnel)
+# Runs 100% in the cloud WITHOUT the laptop powered on; sends QA scores, upload links & YES/NO prompts to Telegram (@hnehalbot).
+name: 5-Channel Tier-1 YouTube Empire (Short + Long Funnel)
+
+on:
+  schedule:
+    - cron: "30 15 * * *"  # 15:30 UTC = 10:30 AM EST (prepares & schedules into 12:00-17:00 EST US Peak window!)
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel target (all or ch01_visual_curiosity .. ch05_animated_explainers)"
+        required: true
+        default: "ch01_visual_curiosity"
+        type: choice
+        options:
+          - all
+          - ch01_visual_curiosity
+          - ch02_dark_docs
+          - ch03_fast_tech_ai
+          - ch04_money_economics
+          - ch05_animated_explainers
+      upload:
+        description: "Auto-upload to YouTube (US Peak EST schedule)"
+        required: true
+        default: true
+        type: boolean
+      privacy:
+        description: "YouTube upload privacy"
+        required: true
+        default: "public"
+        type: choice
+        options:
+          - public
+          - unlisted
+          - private
+
+jobs:
+  run-tier1-empire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg & Python Pipeline Dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation fontconfig
+          pip install -q --upgrade pip
+          pip install -q pillow numpy requests "edge-tts>=7.0.2" gtts faster-whisper google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv
+
+      - name: Restore Secrets & Channel OAuth Tokens
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
+          YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
+          YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
+          YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
+        run: |
+          mkdir -p yt_empire/secrets
+          python - << 'PY'
+          import os
+          from pathlib import Path
+          env_keys = ["GEMINI_API_KEY", "GROQ_API_KEY", "YOUTUBE_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GH_PAT"]
+          lines = [f"{k}={os.environ[k]}" for k in env_keys if os.environ.get(k)]
+          Path("yt_empire/.env").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          tok_map = {
+              "YT_TOKEN_US1": "yt_empire/secrets/yt_ch1_ancient_body.json",
+              "YT_TOKEN_US5": "yt_empire/secrets/yt_ch5_ai_saas_lab.json",
+              "YT_TOKEN_IN1": "yt_empire/secrets/yt_in1_neuralvortex_ai.json",
+              "YT_TOKEN_IN3": "yt_empire/secrets/yt_in3_paisa_blueprint.json",
+          }
+          for k, dst in tok_map.items():
+              v = os.environ.get(k, "").strip()
+              if v:
+                  Path(dst).write_text(v, encoding="utf-8")
+          PY
+
+      - name: Execute Autonomous Tier-1 Empire Pipeline
+        env:
+          YT_EMPIRE_FAST_ALIGN: "1"
+        run: |
+          CH="${{ inputs.channel || 'ch01_visual_curiosity' }}"
+          PRIV="${{ inputs.privacy || 'public' }}"
+          UP_FLAG=""
+          if [ "${{ inputs.upload }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
+            UP_FLAG="--upload"
+          fi
+          python yt_empire/run_empire.py --channel "$CH" --privacy "$PRIV" --workers 4 --notify $UP_FLAG
+
+      - name: Upload QA Audit & Metadata Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yt-empire-${{ github.run_number }}
+          path: |
+            yt_empire/channels/**/qa_audit_report.json
+            yt_empire/channels/**/metadata.json
+            yt_empire/channels/**/storyboard.md
+            yt_empire/channels/**/thumbnail.jpg
+            yt_empire/channels/**/08_upload_receipt.json
+          retention-days: 7

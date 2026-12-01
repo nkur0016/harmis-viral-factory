@@ -1,0 +1,15 @@
+services:
+  yt-empire-autonomous:
+    image: python:3.12-slim
+    container_name: yt_empire_worker
+    working_dir: /app
+    volumes:
+      - ./:/app
+    env_file:
+      - .env
+    command: >
+      bash -c "apt-get update -qq &&
+      apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation &&
+      pip install -q pillow numpy requests edge-tts gtts faster-whisper google-api-python-client google-auth-oauthlib &&
+      python run_empire.py --channel all --upload --notify"
+    restart: "no"
