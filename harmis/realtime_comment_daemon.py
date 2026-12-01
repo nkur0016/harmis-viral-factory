@@ -151,6 +151,26 @@ class ZeroQuotaYouTubeWatcher:
             if creds.expired:
                 creds = load_yt_credentials(ch_data["token_file"])
                 ch_data["creds"] = creds
+
+            # Setting #14 (gjbhKYSvqf8): Automatic Comment Moderation & Anti-Spam/Scam Shield
+            low_c = ctext.lower()
+            spam_triggers = (
+                "whatsapp me", "telegram invest", "crypto pump", "forex signal",
+                "guaranteed profit", "sex video", "adult link", "bit.ly/", "tinyurl.com/", "t.me/+",
+            )
+            if any(st_w in low_c for st_w in spam_triggers):
+                try:
+                    requests.post(
+                        "https://www.googleapis.com/youtube/v3/comments/setModerationStatus",
+                        params={"id": cid, "moderationStatus": "heldForReview"},
+                        headers={"Authorization": f"Bearer {creds.token}"},
+                        timeout=6,
+                    )
+                    print(f"[MODERATION:{label}] Held spam comment {cid} for review", flush=True)
+                except Exception:
+                    pass
+                continue
+
             res = reply_single_youtube_comment(
                 creds=creds,
                 label=label,

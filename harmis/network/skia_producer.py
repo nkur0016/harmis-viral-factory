@@ -121,7 +121,7 @@ def fetch_commons_photos(query: str, dst_dir: Path, limit: int = 3) -> list[dict
 # ------------------------------------------------------------------ TTS Synthesis (Human Studio First -> Edge Fallback)
 async def _tts_edge(text: str, out_mp3: Path, voice: str) -> None:
     import edge_tts
-    comm = edge_tts.Communicate(text, voice=voice, rate="+5%")
+    comm = edge_tts.Communicate(text, voice=voice, rate="+10%", pitch="+1Hz")
     await comm.save(str(out_mp3))
 
 
@@ -129,20 +129,21 @@ _GEMINI_LONG_TTS_DISABLED = False
 
 
 def synthesize_beat_wav(text: str, out_wav: Path, voice: str) -> float:
-    """Synthesize one beat to 48kHz mono WAV with automatic cloud failover:
-    1) Optional Gemini studio take (`LONG_GEMINI_TTS=1`)
-    2) Microsoft Edge Neural TTS (`edge-tts`)
-    3) Google Cloud/Translate TTS (`gTTS` HTTP fallback — 100% immune to Azure datacenter 403 blocks!)
+    """Synthesize one beat to 48kHz mono WAV with Viral Human Studio Voice enabled by default (`LONG_GEMINI_TTS=1`):
+    1) Gemini 2.5 Flash Native Viral Studio TTS (`Fenrir` / `Charon` / `Puck`)
+    2) Punchy Neural Broadcast TTS (`+10%` viral cadence)
+    3) Cloud Datacenter Failover
     """
     global _GEMINI_LONG_TTS_DISABLED
     import os
     tmp_wav = out_wav.with_suffix(".raw.wav")
     is_hi = str(voice).lower().startswith("hi")
-    if os.getenv("LONG_GEMINI_TTS") == "1" and not _GEMINI_LONG_TTS_DISABLED:
+    if os.getenv("LONG_GEMINI_TTS", "1") != "0" and not _GEMINI_LONG_TTS_DISABLED:
         try:
             from ..paint_history.dark_psych_2d import _gemini_act_take
             lang = "hi" if is_hi else "en"
-            if _gemini_act_take([text], tmp_wav, lang=lang, voice_name="Charon"):
+            v_name = "Fenrir" if is_hi else "Charon"
+            if _gemini_act_take([text], tmp_wav, lang=lang, voice_name=v_name):
                 _run([
                     "ffmpeg", "-y", "-v", "error", "-i", str(tmp_wav),
                     "-af", "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_duration=0.04:start_threshold=-42dB,areverse",

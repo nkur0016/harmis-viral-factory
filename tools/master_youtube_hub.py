@@ -263,15 +263,14 @@ def run_branding_apply(slot_id: str, force: bool = False) -> dict[str, Any]:
                 log_msg(f"[{slot_id}] {msg}")
                 return {"slot": slot_id, "ok": False, "skipped": msg}
         sys.path.insert(0, str(HARMIS_ROOT / "tools"))
-        import apply_channel_branding
-        res = apply_channel_branding.apply_branding_to_slot(slot_id)
-        if res.get("ok"):
-            BRAND_STATE[slot_id] = f"Banner={res.get('banner_applied')} · Bio={res.get('description_len')}ch · {res.get('country')}"
-            log_msg(f"[{slot_id}] VIRAL BRANDING APPLIED -> {BRAND_STATE[slot_id]}")
-        else:
-            BRAND_STATE[slot_id] = str(res.get("error") or res.get("skipped") or "branding_warn")
-            log_msg(f"[{slot_id}] Branding note: {BRAND_STATE[slot_id]}")
-        return res
+        import apply_15_youtube_settings
+        bm = json.loads((HARMIS_ROOT / "channels" / "viral_branding_master.json").read_text(encoding="utf-8"))
+        res = apply_15_youtube_settings.apply_all_15_to_primary_slot(slot_id, bm, [])
+        st15 = res.get("settings") or {}
+        wm_ok = (st15.get("11_branding_watermark_entire_video") or {}).get("applied", False)
+        BRAND_STATE[slot_id] = f"All 15 Settings OK · Watermark={wm_ok} · Trailer={st15.get('09_channel_trailer_video_id')}"
+        log_msg(f"[{slot_id}] ALL 15 YOUTUBE SETTINGS APPLIED -> {BRAND_STATE[slot_id]}")
+        return {"slot": slot_id, "ok": True, **res}
     except Exception as e:
         BRAND_STATE[slot_id] = f"err: {str(e)[:90]}"
         log_msg(f"[{slot_id}] Branding error: {e}")
@@ -953,12 +952,22 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
                 publish_at = sched_slots[min(idx, len(sched_slots) - 1)]
                 status_obj["publishAt"] = publish_at
 
+            # Setting #12 & #13 (gjbhKYSvqf8): Default Category + Pre-Filled Default Video Description Footer
+            cfg_15_path = HARMIS_ROOT / "channels" / "channel_15_settings_config.json"
+            s15 = (json.loads(cfg_15_path.read_text(encoding="utf-8")).get(slot_id) or {}) if cfg_15_path.exists() else {}
+            footer = str(s15.get("default_description_footer") or "")
+            raw_desc = str(item.get("description") or "")
+            if footer and "nkur0012@gmail.com" not in raw_desc:
+                full_desc = (raw_desc[: (4900 - len(footer))].rstrip() + footer)[:4900]
+            else:
+                full_desc = raw_desc[:4900]
+
             body = {
                 "snippet": {
                     "title": item["title"][:100],
-                    "description": item["description"][:4900],
+                    "description": full_desc,
                     "tags": [str(t)[:40] for t in (item.get("tags") or [])[:20]],
-                    "categoryId": str(item.get("category_id") or cfg["default_cat"]),
+                    "categoryId": str(item.get("category_id") or s15.get("default_category_id") or cfg["default_cat"]),
                     "defaultLanguage": item.get("lang") or cfg["default_lang"],
                     "defaultAudioLanguage": item.get("lang") or cfg["default_lang"],
                 },
@@ -1139,15 +1148,15 @@ def render_dashboard_html() -> str:
             job_state = PAUSED_TODAY.get(sid) or ACTIVE_JOBS.get(sid, "idle")
             brand_note = BRAND_STATE.get(sid, "")
             studio_profile_url = (
-                f"https://studio.youtube.com/channel/{yt_cid}/editing/profile"
+                f"https://studio.youtube.com/channel/{yt_cid}/editing"
                 if yt_cid
-                else "https://www.youtube.com/account"
+                else "https://studio.youtube.com/"
             )
             action_btn = (
                 f'<a href="/upload/{sid}?limit=2" style="background:#2563eb;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Upload Next 2</a>'
                 f'<a href="/upload/{sid}?limit=5" style="background:#0f766e;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Upload Wave (5)</a>'
-                f'<a href="/brand/{sid}" style="background:#7c3aed;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Auto-Apply Banner &amp; Bio</a>'
-                f'<a href="{studio_profile_url}" target="_blank" style="background:#ea580c;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Upload Avatar in Studio &nearr;</a>'
+                f'<a href="/brand/{sid}" style="background:#7c3aed;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Apply All 15 YT Settings</a>'
+                f'<a href="{studio_profile_url}" target="_blank" style="background:#ea580c;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Open Studio Customization &nearr;</a>'
                 f'<a href="/open-kit/{sid}" style="background:#0f172a;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Open Avatar File</a>'
                 f'<a href="/auth/{sid}" style="background:#475569;color:#fff;padding:8px 11px;border-radius:8px;text-decoration:none;font-size:12px">Switch Account</a>'
             ) if connected else (

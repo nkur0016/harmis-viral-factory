@@ -19,7 +19,9 @@ from google.oauth2.credentials import Credentials
 import requests
 
 from .config import IG_GRAPH, ROOT, SECRETS_DIR
+from .network import channels as net_channels
 from .network.channels import CHANNEL_SPECS, channel_dir, save_registry
+from .voice_router import VIRAL_CHANNEL_VOICES
 
 BEGIN_MARKER = "# === BEGIN HARMIS MULTI-CHANNEL YT + IG REGISTRY (AUTO-UPDATED) ==="
 END_MARKER = "# === END HARMIS MULTI-CHANNEL YT + IG REGISTRY ==="
@@ -126,7 +128,8 @@ def sync_channels_to_dotenv() -> dict[str, Any]:
     base_lines, existing_kv = _parse_existing_env(env_path)
 
     all_slots: list[dict[str, Any]] = []
-    for c in CHANNEL_SPECS:
+    full_specs = getattr(net_channels, "_ALL_CHANNEL_SPECS", CHANNEL_SPECS)
+    for c in full_specs:
         all_slots.append({
             "alias": c["alias"],
             "id": c["id"],
@@ -136,7 +139,7 @@ def sync_channels_to_dotenv() -> dict[str, Any]:
             "dm_keyword": c.get("dm_keyword", "AI"),
             "yt_token_rel": f"secrets/yt_{c['id']}.json",
             "ig_token_rel": f"secrets/ig_{c['id']}.json",
-            "meta_path": channel_dir(c["id"]) / "connected_channel.json",
+            "meta_path": ROOT / "channels" / c["id"] / "connected_channel.json",
         })
 
     # Slot 16: LiveCut Verdict (`D:\stream-clip-factory`)
@@ -158,6 +161,12 @@ def sync_channels_to_dotenv() -> dict[str, Any]:
         "AUTO_MIRROR_YT_TO_IG=true",
         "IG_MIRROR_ALL_TO_PRIMARY=false",
         "SUB5S_COMMENT_SLA_MS=5000",
+        "VIRAL_SOUND_ONLY=true",
+        "VOICE_MODE=viral_human_only",
+        "LONG_GEMINI_TTS=1",
+        "ALLOW_ROBOTIC_FALLBACK=0",
+        "YT_BUSINESS_EMAIL=nkur0012@gmail.com",
+        "YT_DEFAULT_UPLOAD_VISIBILITY=private",
         "CLOUD_HUB_URL=https://harmis-cloud-hub.nkur-harmis.workers.dev",
         "IG_WEBHOOK_URL=https://neuralvortex-ig-bot.nkur-harmis.workers.dev",
         f"IG_USER_ID={existing_kv.get('IG_USER_ID', '')}",
@@ -182,11 +191,13 @@ def sync_channels_to_dotenv() -> dict[str, Any]:
         if not ig_handle.startswith("@"):
             ig_handle = f"@{ig_handle}"
 
+        v_voice = VIRAL_CHANNEL_VOICES.get(s["alias"], ("Fenrir", ""))[0]
         block.extend([
             f"# --- [{up}] {s['name']} ({s['region']}) ---",
             f"YT_CHANNEL_ID_{up}={yt_m['channel_id'] or existing_kv.get(f'YT_CHANNEL_ID_{up}', '')}",
             f"YT_HANDLE_{up}={yt_handle}",
             f"YT_TOKEN_FILE_{up}={s['yt_token_rel']}",
+            f"VIRAL_VOICE_{up}={existing_kv.get(f'VIRAL_VOICE_{up}') or v_voice}",
             f"IG_HANDLE_{up}={ig_handle}",
             f"IG_USER_ID_{up}={ig_m['user_id']}",
             f"IG_ACCESS_TOKEN_{up}={ig_m['token']}",

@@ -196,17 +196,41 @@ def _snap_ranges_to_pauses(wav_path: Path, beats: list[dict]) -> list[list[float
         return est
 
 
-def _try_gemini_tts(beats: list[dict], work: Path, lang: str = "hi"):
-    """Single-call continuous studio take via Gemini Flash TTS v1beta REST (1 RPD = 1 full Reel!).
-    Auto-fails over across gemini-3.8-flash-tts -> gemini-3.1-flash-tts-preview -> gemini-2.5-flash-preview-tts.
-    """
+VIRAL_CHANNEL_VOICES: dict[str, tuple[str, str]] = {
+    # alias/id -> (Gemini Native Viral Voice, Viral Persona Prompt Style)
+    "in1": ("Fenrir", "high-energy viral Indian AI & tech creator (10M-views Reels energy, punchy hook emphasis, crisp Hinglish)"),
+    "in2": ("Fenrir", "urgent, authoritative Indian cyber-safety investigative creator (dramatic scam-expose pacing, sharp Hinglish)"),
+    "in3": ("Charon", "charismatic Think-School / Dhruv-Rathee style Indian business storyteller (rich chest resonance, sharp numbers)"),
+    "in4": ("Charon", "cinematic Indian historical documentary narrator (deep awe-inspiring storytelling, zero newsreader tone)"),
+    "in5": ("Puck", "curious, fast-paced 3D science explainer creator in Hinglish (Veritasium meets Indian tech shorts)"),
+    "in6": ("Fenrir", "intense dark-psychology Hinglish storyteller (suspenseful micro-pauses, magnetic low-mid tone)"),
+    "in7": ("Fenrir", "fast, enthusiastic Indian gadget reviewer (unboxing punch, honest deal verdict energy)"),
+    "in8": ("Puck", "sharp Indian indie-hacker & AI builder showing live builds to a friend"),
+    "us1": ("Puck", "charismatic American science & evolution creator (Veritasium / Cleo Abram viral hook energy)"),
+    "us2": ("Charon", "gripping investigative archival documentary narrator (Johnny Harris / Fern suspenseful pacing)"),
+    "us3": ("Puck", "sharp 3D engineering & megastructure storyteller (Real Engineering / Jared Owen clarity + punch)"),
+    "us4": ("Charon", "cinematic deep-space & abyssal science narrator (Kurzgesagt / Lemmino atmospheric wonder)"),
+    "us5": ("Fenrir", "high-velocity Silicon Valley AI engineer (Fireship / Alex Hormozi rapid punchy authority)"),
+    "us6": ("Charon", "magnetic behavioral-psychology narrator (sharp vocal contrast, suspenseful beat landings)"),
+    "us7": ("Fenrir", "high-conviction solo-founder & leverage strategist (crisp, zero-fluff viral pacing)"),
+    "livecut": ("Fenrir", "hyped gaming & livestream verdict commentator (explosive reaction energy)"),
+}
+
+
+def _try_gemini_tts(beats: list[dict], work: Path, lang: str = "hi", channel_alias: str = ""):
+    """Single-call continuous studio take via Gemini 2.5 Flash Native Audio TTS (1 RPD = 1 full Viral Reel!)."""
     key = os.getenv("GEMINI_API_KEY")
     if not key:
         return None
-    default_voice = "Charon" if str(lang).lower().startswith("hi") else "Puck"
-    voice_name = os.getenv("GEMINI_TTS_VOICE", default_voice)
+    alias_key = str(channel_alias or "").strip().lower()
+    mapped_voice, persona_desc = VIRAL_CHANNEL_VOICES.get(
+        alias_key,
+        ("Fenrir", "energetic viral Indian Hinglish creator") if str(lang).lower().startswith("hi")
+        else ("Puck", "charismatic viral American creator (Veritasium / Fireship energy)"),
+    )
+    voice_name = os.getenv(f"VIRAL_VOICE_{alias_key.upper()}") or os.getenv("GEMINI_TTS_VOICE") or mapped_voice
     pref_model = os.getenv("GEMINI_TTS_MODEL", "")
-    models = [m for m in [pref_model, "gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"] if m]
+    models = [m for m in [pref_model, "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"] if m]
     seen, ordered = set(), []
     for m in models:
         if m not in seen:
@@ -214,24 +238,22 @@ def _try_gemini_tts(beats: list[dict], work: Path, lang: str = "hi"):
             ordered.append(m)
 
     script_lines = "\n".join(b["voice"].strip() for b in beats)
-    exp_dur = max(4.0, len(script_lines) / 14.5)
+    exp_dur = max(4.0, len(script_lines) / 15.2)
     if str(lang).lower().startswith("hi"):
         prompt = (
-            "Read the following Hindi/Hinglish Reel script verbatim in ONE natural, high-retention continuous studio take.\n"
-            "Voice persona: Warm, confident, energetic 25-year-old Indian male tech creator from Mumbai/Delhi explaining "
-            "a game-changing secret to a close friend. Authentic native Indian accent, warm baritone chest tone, "
-            "punchy hook inflection on every new 3-second line, crisp Hinglish pronunciation of English terms, "
-            "and a natural ~0.18s human breath pause between lines so every 3-second visual cut lands dead-on. "
-            "ZERO Western accent, ZERO robotic newsreader cadence. Do NOT add, translate, or skip any words:\n\n"
+            "Read the following Hindi/Hinglish Viral Reel script verbatim in ONE electric, high-retention studio take.\n"
+            f"Voice persona: {persona_desc}. Authentic native Indian accent, punchy viral hook attack on the first 2 seconds, "
+            "dynamic pitch variation on numbers and twist words, crisp Hinglish pronunciation of English tech/business terms, "
+            "fast viral Shorts tempo (~1.10x natural energy), and a tight ~0.14s human breath pause between lines so every cut lands dead-on. "
+            "ZERO Western accent, ZERO slow robotic newsreader cadence. Do NOT add, translate, or skip any words:\n\n"
             f"{script_lines}"
         )
     else:
         prompt = (
-            "Read the following YouTube Short / Instagram Reel script verbatim in ONE natural, high-retention continuous studio take.\n"
-            "Voice persona: Sharp, charismatic 27-year-old American documentary & tech creator (Veritasium / Fireship energy). "
-            "Crisp storytelling pacing, subtle vocal hook emphasis at the start of every 3-second line, warm chest resonance, "
-            "and a clean ~0.18s human breath pause between lines so every 3-second visual cut lands dead-on. "
-            "ZERO robotic TTS cadence. Do NOT add or skip any words:\n\n"
+            "Read the following Viral YouTube Short / Reel script verbatim in ONE electric, high-retention studio take.\n"
+            f"Voice persona: {persona_desc}. Immediate hook urgency in the first 2 seconds, dynamic vocal emphasis on numbers "
+            "and contrast words, fast viral Shorts tempo (~1.10x natural energy), warm chest presence, and a tight ~0.14s human breath pause "
+            "between lines so every visual cut lands dead-on. ZERO robotic TTS cadence. Do NOT add or skip any words:\n\n"
             f"{script_lines}"
         )
     last_err = None
@@ -311,13 +333,15 @@ def _try_openai_tts(beats: list[dict], work: Path):
     return raw, _char_ranges(beats, dur(raw)), f"openai-tts:{voice}"
 
 
-def _try_cartesia(beats: list[dict], work: Path, voice_id: str, speed: float):
+def _try_cartesia(beats: list[dict], work: Path, voice_id: str, speed: float, lang: str = "hi"):
     if not os.getenv("CARTESIA_API_KEY"):
         return None
     from .cartesia_tts import tts as ctts
     text = " ".join(b["voice"].strip() for b in beats)
     raw = work / "voice_raw.wav"
-    words = ctts(text, raw, voice_id=voice_id or DEV_FRIENDLY, speed=speed)
+    c_lang = "hi" if str(lang).lower().startswith("hi") else "en"
+    chosen_vid = os.getenv("CARTESIA_VOICE_ID") or voice_id or DEV_FRIENDLY
+    words = ctts(text, raw, voice_id=chosen_vid, language=c_lang, speed=speed)
     counts = [len([w for w in b["voice"].split() if re.search(r"\w", w)]) for b in beats]
     ranges, k = [], 0
     if words and sum(counts) == len(words):
@@ -327,7 +351,7 @@ def _try_cartesia(beats: list[dict], work: Path, voice_id: str, speed: float):
             k += c
     else:
         ranges = _char_ranges(beats, dur(raw))
-    return raw, ranges, f"cartesia:{(voice_id or DEV_FRIENDLY)[:8]}"
+    return raw, ranges, f"cartesia:{chosen_vid[:8]}"
 
 
 def _try_local_f5_hindi(beats: list[dict], work: Path, preset: str = "friendly", speed: float = 1.04):
@@ -355,12 +379,13 @@ def synthesize_human_voice(
     beats: list[dict],
     work: Path,
     voice_id: str = DEV_FRIENDLY,
-    speed: float = 1.04,
+    speed: float = 1.08,
     f5_preset: str = "friendly",
     preferred: str | None = None,
     lang: str = "hi",
+    channel_alias: str = "",
 ):
-    """Generate natural human-grade voiceover + mastered 48kHz stereo WAV + exact beat ranges."""
+    """Generate 100% viral human-grade voiceover + punchy mastered 48kHz stereo WAV + exact beat ranges."""
     work.mkdir(parents=True, exist_ok=True)
     preferred = (preferred or os.getenv("VOICE_PROVIDER", "")).strip().lower()
     is_hi = str(lang).lower().startswith("hi")
@@ -369,9 +394,9 @@ def synthesize_human_voice(
         ("voicestudio", lambda: _try_voicestudio_local(beats, work)),
         *([("sarvam", lambda: _try_sarvam(beats, work, speed))] if is_hi else []),
         ("elevenlabs", lambda: _try_elevenlabs(beats, work)),
-        ("gemini", lambda: _try_gemini_tts(beats, work, lang=lang)),
+        ("gemini", lambda: _try_gemini_tts(beats, work, lang=lang, channel_alias=channel_alias)),
+        ("cartesia", lambda: _try_cartesia(beats, work, voice_id, speed, lang=lang)),
         ("openai", lambda: _try_openai_tts(beats, work)),
-        ("cartesia", lambda: _try_cartesia(beats, work, voice_id, speed)),
         *([("f5-hindi", lambda: _try_local_f5_hindi(beats, work, preset=f5_preset, speed=speed))] if is_hi else []),
     ]
     if preferred:
@@ -384,68 +409,67 @@ def synthesize_human_voice(
             res = fn()
             if res is not None:
                 raw, ranges, used = res
-                print(f"[voice] HUMAN VOICE OK via {used} ({dur(raw):.2f}s, {len(ranges)} beats)", flush=True)
+                print(f"[voice] VIRAL HUMAN VOICE OK via {used} ({dur(raw):.2f}s, {len(ranges)} beats)", flush=True)
                 break
         except Exception as e:
             errors.append(f"{name}: {str(e)[:110]}")
             print(f"[voice] {name} skipped -> {str(e)[:110]}", flush=True)
 
     if raw is None:
-        allow_fb = os.getenv("ALLOW_ROBOTIC_FALLBACK", "1" if os.getenv("GITHUB_ACTIONS") == "true" else "1") != "0"
-        if allow_fb:
-            fb_voice = "hi-IN-MadhurNeural" if is_hi else "en-US-AndrewMultilingualNeural"
-            wavs = []
-            edge_ok = True
-            for idx_b, b in enumerate(beats):
-                mp3_p = work / f"edge_fb_{idx_b:02d}.mp3"
-                try:
-                    asyncio.run(_tts(b["voice"].strip(), mp3_p, fb_voice, "+8%", "+0Hz"))
-                    if not mp3_p.exists() or mp3_p.stat().st_size <= 800:
-                        edge_ok = False
-                        break
-                    wavs.append(mp3_p)
-                except Exception as edge_exc:
-                    errors.append(f"edge:{str(edge_exc)[:80]}")
+        # High-energy Neural Studio fallback ONLY (punchy +13% viral Reel cadence — never slow flat robotic gTTS unless cloud emergency)
+        fb_voice = "hi-IN-MadhurNeural" if is_hi else "en-US-AndrewMultilingualNeural"
+        wavs = []
+        edge_ok = True
+        for idx_b, b in enumerate(beats):
+            mp3_p = work / f"edge_fb_{idx_b:02d}.mp3"
+            try:
+                asyncio.run(_tts(b["voice"].strip(), mp3_p, fb_voice, "+13%", "+2Hz"))
+                if not mp3_p.exists() or mp3_p.stat().st_size <= 800:
                     edge_ok = False
                     break
-            if edge_ok and len(wavs) == len(beats):
-                raw = work / "voice_raw.wav"
-                ranges = _concat_wavs(wavs, raw)
-                used = f"edge-neural:{fb_voice}"
-            else:
-                from gtts import gTTS
-                wavs = []
-                g_lang = "hi" if is_hi else "en"
-                g_tld = "co.in" if is_hi else "com"
-                for idx_b, b in enumerate(beats):
-                    raw_mp3 = work / f"gtts_raw_{idx_b:02d}.mp3"
-                    fast_mp3 = work / f"gtts_fb_{idx_b:02d}.mp3"
-                    gTTS(text=b["voice"].strip() or "Watch closely.", lang=g_lang, tld=g_tld, slow=False).save(str(raw_mp3))
-                    run([
-                        "ffmpeg", "-y", "-v", "error", "-i", raw_mp3,
-                        "-af", "atempo=1.14", "-ar", "48000", "-ac", "1", fast_mp3,
-                    ])
-                    wavs.append(fast_mp3)
-                raw = work / "voice_raw.wav"
-                ranges = _concat_wavs(wavs, raw)
-                used = f"gtts-cloud:{g_lang}-{g_tld}"
+                wavs.append(mp3_p)
+            except Exception as edge_exc:
+                errors.append(f"edge:{str(edge_exc)[:80]}")
+                edge_ok = False
+                break
+        if edge_ok and len(wavs) == len(beats):
+            raw = work / "voice_raw.wav"
+            ranges = _concat_wavs(wavs, raw, gap_s=0.08)
+            used = f"viral-neural:{fb_voice}"
+        elif os.getenv("GITHUB_ACTIONS") == "true":
+            from gtts import gTTS
+            wavs = []
+            g_lang = "hi" if is_hi else "en"
+            g_tld = "co.in" if is_hi else "com"
+            for idx_b, b in enumerate(beats):
+                raw_mp3 = work / f"gtts_raw_{idx_b:02d}.mp3"
+                fast_mp3 = work / f"gtts_fb_{idx_b:02d}.mp3"
+                gTTS(text=b["voice"].strip() or "Watch closely.", lang=g_lang, tld=g_tld, slow=False).save(str(raw_mp3))
+                run([
+                    "ffmpeg", "-y", "-v", "error", "-i", raw_mp3,
+                    "-af", "atempo=1.18", "-ar", "48000", "-ac", "1", fast_mp3,
+                ])
+                wavs.append(fast_mp3)
+            raw = work / "voice_raw.wav"
+            ranges = _concat_wavs(wavs, raw, gap_s=0.08)
+            used = f"gtts-cloud:{g_lang}-{g_tld}"
         else:
             raise RuntimeError(
-                "No human voice provider succeeded (ALLOW_ROBOTIC_FALLBACK=0).\n  "
+                "No viral human voice provider succeeded.\n  "
                 + "\n  ".join(errors)
             )
 
-    # Warm studio broadcast mastering (preserves human chest warmth & breath — zero harshness)
+    # Viral Creator Vocal Mastering (-13.5 LUFS crisp mobile-speaker punch, chest warmth + 3.2kHz clarity)
     mastered = work / "voice_opus.wav"
     run([
         "ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
-        "highpass=f=75,"
-        "equalizer=f=170:t=q:w=1.0:g=2.2,"
-        "equalizer=f=420:t=q:w=1.2:g=-1.8,"
-        "equalizer=f=3100:t=q:w=1.1:g=2.4,"
-        "equalizer=f=7800:t=q:w=2.0:g=-1.6,"
-        "acompressor=threshold=-16dB:ratio=2.6:attack=10:release=135:makeup=2.2,"
-        "loudnorm=I=-14.0:TP=-1.2:LRA=5",
+        "highpass=f=80,"
+        "equalizer=f=155:t=q:w=1.0:g=2.6,"
+        "equalizer=f=410:t=q:w=1.2:g=-2.0,"
+        "equalizer=f=3250:t=q:w=1.0:g=3.0,"
+        "equalizer=f=8200:t=q:w=1.8:g=1.2,"
+        "acompressor=threshold=-17dB:ratio=3.0:attack=8:release=115:makeup=2.6,"
+        "loudnorm=I=-13.5:TP=-1.2:LRA=4.2",
         "-ar", "48000", "-ac", "2", mastered,
     ])
     return mastered, ranges, used

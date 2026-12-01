@@ -513,6 +513,15 @@ def upload_episode(
     tags = meta.get("tags") or meta.get("yt_tags") or ch["keywords"]
     if related_video_url and related_video_url not in desc:
         desc = f"WATCH FULL DOCUMENTARY: {related_video_url}\n\n" + desc
+    cfg_15_p = Path(__file__).resolve().parent.parent.parent / "channels" / "channel_15_settings_config.json"
+    if cfg_15_p.exists() and "nkur0012@gmail.com" not in desc:
+        try:
+            s15 = json.loads(cfg_15_p.read_text(encoding="utf-8")).get(ch["alias"]) or {}
+            footer = str(s15.get("default_description_footer") or "")
+            if footer:
+                desc = (desc[: (4900 - len(footer))].rstrip() + footer)[:4900]
+        except Exception:
+            pass
 
     yt = get_channel_service(ch["id"], interactive=interactive)
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}
