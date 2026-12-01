@@ -613,7 +613,7 @@ def _draw_scene_canvas(
                 cy1 = body_y1 + ci * (card_h + card_gap)
                 cy2 = cy1 + card_h
                 dr.rounded_rectangle([rx1, cy1, rx1 + rw_box, cy2], radius=18, fill=(surf[0], surf[1], surf[2], 232), outline=acc if ci == 0 else sec, width=3)
-                dr.text((rx1 + 24, cy1 + 20), clbl[:22], font=f_small, fill=muted_col := _hex(palette["muted"]))
+                dr.text((rx1 + 24, cy1 + 20), clbl[:22], font=f_small, fill=_hex(palette["muted"]))
                 f_cv, _, _ = _fit_font(dr, cval, rw_box - 48, start_size=44, min_size=22, bold=True)
                 dr.text((rx1 + 24, cy1 + 58), _clamp_text(dr, cval, f_cv, rw_box - 48), font=f_cv, fill=hi if ci == 0 else ink)
 
