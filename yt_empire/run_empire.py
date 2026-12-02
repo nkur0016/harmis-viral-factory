@@ -103,7 +103,21 @@ def run_single_channel(
     upload_res = None
     if upload and qa_report.get("verdict") == "PASS":
         print(f"[yt_empire] Stage 08: Uploading Hybrid Pair for {channel_id}...", flush=True)
-        upload_res = m08.upload_hybrid_pair(channel_id, run_dir, privacy=privacy, schedule_us_peak=not immediate)
+        try:
+            upload_res = m08.upload_hybrid_pair(channel_id, run_dir, privacy=privacy, schedule_us_peak=not immediate)
+        except Exception as up_err:
+            err_s = str(up_err)
+            if "uploadLimitExceeded" in err_s or "quotaExceeded" in err_s:
+                print(f"[yt_empire] 24h YouTube limit/quota reached for {channel_id} — 10/10 QA pair preserved in artifact for next window!", flush=True)
+                upload_res = {"deferred": True, "reason": "uploadLimitExceeded" if "uploadLimitExceeded" in err_s else "quotaExceeded"}
+                if notify_telegram:
+                    telegram_bridge.send_telegram(
+                        f"⏳ yt_empire 10/10 QA Pair Ready [{channel_id}] (Queued for 24h YT Cap Reset)\n"
+                        f"• Topic: {topic_res['selected_topic']}\n"
+                        f"• Short: {manifest['short_output']['duration_sec']}s | Long: {manifest['long_output']['duration_sec']}s"
+                    )
+            else:
+                raise
     elif notify_telegram:
         telegram_bridge.send_telegram(
             f"✅ yt_empire Production Ready [{channel_id}]\n"

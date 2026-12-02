@@ -284,7 +284,10 @@ def canonical_slot(slot_id: str) -> str:
 def log_msg(msg: str) -> None:
     ts = dt.datetime.now(IST).strftime("%H:%M:%S")
     line = f"[{ts}] {msg}"
-    print(line, flush=True)
+    try:
+        print(line, flush=True)
+    except UnicodeEncodeError:
+        print(line.encode("ascii", errors="replace").decode("ascii"), flush=True)
     with LOCK:
         LIVE_LOGS.append(line)
         if len(LIVE_LOGS) > 250:
@@ -1134,14 +1137,15 @@ def render_dashboard_html() -> str:
             pl_badge = (
                 f' <a href="https://www.youtube.com/playlist?list={html.escape(pl_id)}" target="_blank" style="background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;text-decoration:none">PLAYLIST SERIES LIVE &nearr;</a>'
                 if pl_id
-                else (
-                    f' <span style="background:#e0e7ff;color:#3730a3;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">MULTI-SERIES ON {html.escape(ch_label)}</span>'
-                    if dup_of
-                    else ""
-                )
+                else ""
+            )
+            dup_badge = (
+                f' <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">SHARED WITH {html.escape(dup_of.upper())} &mdash; SWITCH ACCOUNT FOR OWN GMAIL</span>'
+                if dup_of
+                else ""
             )
             status_badge = (
-                f'<span style="color:#16a34a;font-weight:700">CONNECTED ({html.escape(ch_label)})</span>{pl_badge}'
+                f'<span style="color:#16a34a;font-weight:700">CONNECTED ({html.escape(ch_label)})</span>{pl_badge}{dup_badge}'
                 if connected
                 else '<span style="color:#dc2626;font-weight:700">CREATE CHANNEL &rarr; 1-CLICK CONNECT</span>'
             )
@@ -1765,7 +1769,7 @@ def main() -> int:
     if args.run_queue:
         _mirror_discovered_tokens()
         for sid, cfg in SLOTS.items():
-            if cfg["token_targets"][0].exists():
+            if cfg.get("mode") == "active" and cfg["token_targets"][0].exists():
                 run_upload_wave(sid, limit=args.limit)
         _run_ig_trial_wave_if_ready()
         return 0

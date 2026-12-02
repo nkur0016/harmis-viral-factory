@@ -60,25 +60,25 @@ jobs:
         env:
           EVT_NAME: ${{ github.event_name }}
           TARGET: ${{ github.event.inputs.target }}
-          YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
-          YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
-          YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
-          YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
-          YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
-          IG_TOKEN_IN1: ${{ secrets.IG_TOKEN_IN1 }}
-          IG_TOKEN_IN3: ${{ secrets.IG_TOKEN_IN3 }}
-          IG_TOKEN_IN2: ${{ secrets.IG_TOKEN_IN2 }}
-          IG_TOKEN_US5: ${{ secrets.IG_TOKEN_US5 }}
-          IG_TOKEN_US1: ${{ secrets.IG_TOKEN_US1 }}
+          HAS_YT_IN1: ${{ secrets.YT_TOKEN_IN1 != '' }}
+          HAS_YT_IN3: ${{ secrets.YT_TOKEN_IN3 != '' }}
+          HAS_YT_IN2: ${{ secrets.YT_TOKEN_IN2 != '' }}
+          HAS_YT_US5: ${{ secrets.YT_TOKEN_US5 != '' }}
+          HAS_YT_US1: ${{ secrets.YT_TOKEN_US1 != '' }}
+          HAS_IG_IN1: ${{ secrets.IG_TOKEN_IN1 != '' }}
+          HAS_IG_IN3: ${{ secrets.IG_TOKEN_IN3 != '' }}
+          HAS_IG_IN2: ${{ secrets.IG_TOKEN_IN2 != '' }}
+          HAS_IG_US5: ${{ secrets.IG_TOKEN_US5 != '' }}
+          HAS_IG_US1: ${{ secrets.IG_TOKEN_US1 != '' }}
         run: |
           python3 - << 'PY'
           import json, os
           all_ch = [
-              {"alias": "in1", "id": "in1_neuralvortex_ai", "region": "IN", "yt_sec": "YT_TOKEN_IN1", "ig_sec": "IG_TOKEN_IN1"},
-              {"alias": "in3", "id": "in3_paisa_blueprint", "region": "IN", "yt_sec": "YT_TOKEN_IN3", "ig_sec": "IG_TOKEN_IN3"},
-              {"alias": "in2", "id": "in2_cyber_shield", "region": "IN", "yt_sec": "YT_TOKEN_IN2", "ig_sec": "IG_TOKEN_IN2"},
-              {"alias": "us5", "id": "ch5_ai_saas_lab", "region": "US", "yt_sec": "YT_TOKEN_US5", "ig_sec": "IG_TOKEN_US5"},
-              {"alias": "us1", "id": "ch1_ancient_body", "region": "US", "yt_sec": "YT_TOKEN_US1", "ig_sec": "IG_TOKEN_US1"},
+              {"alias": "in1", "id": "in1_neuralvortex_ai", "region": "IN", "yt_sec": "YT_TOKEN_IN1", "ig_sec": "IG_TOKEN_IN1", "has_yt": "HAS_YT_IN1", "has_ig": "HAS_IG_IN1"},
+              {"alias": "in3", "id": "in3_paisa_blueprint", "region": "IN", "yt_sec": "YT_TOKEN_IN3", "ig_sec": "IG_TOKEN_IN3", "has_yt": "HAS_YT_IN3", "has_ig": "HAS_IG_IN3"},
+              {"alias": "in2", "id": "in2_cyber_shield", "region": "IN", "yt_sec": "YT_TOKEN_IN2", "ig_sec": "IG_TOKEN_IN2", "has_yt": "HAS_YT_IN2", "has_ig": "HAS_IG_IN2"},
+              {"alias": "us5", "id": "ch5_ai_saas_lab", "region": "US", "yt_sec": "YT_TOKEN_US5", "ig_sec": "IG_TOKEN_US5", "has_yt": "HAS_YT_US5", "has_ig": "HAS_IG_US5"},
+              {"alias": "us1", "id": "ch1_ancient_body", "region": "US", "yt_sec": "YT_TOKEN_US1", "ig_sec": "IG_TOKEN_US1", "has_yt": "HAS_YT_US1", "has_ig": "HAS_IG_US1"},
           ]
           evt = os.environ.get("EVT_NAME", "")
           tgt = (os.environ.get("TARGET") or "all").strip().lower()
@@ -91,10 +91,11 @@ jobs:
 
           # On scheduled runs, only spin up runners for channels that actually have linked OAuth/IG tokens (0 wasted quota!)
           if evt == "schedule":
-              sel = [c for c in sel if os.environ.get(c["yt_sec"], "").strip() or os.environ.get(c["ig_sec"], "").strip()]
+              sel = [c for c in sel if os.environ.get(c["has_yt"], "") == "true" or os.environ.get(c["has_ig"], "") == "true"]
 
+          out_sel = [{k: v for k, v in c.items() if k not in ("has_yt", "has_ig")} for c in sel]
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
-              fh.write(f"channels={json.dumps(sel)}\n")
+              fh.write(f"channels={json.dumps(out_sel)}\n")
           PY
 
   produce-and-publish:
@@ -224,12 +225,13 @@ jobs:
           sudo fc-cache -f || true
           pip install -q --upgrade pip
           pip install -q skia-python numpy "pillow>=10.0,<12.0" scipy "edge-tts>=7.0.2" gtts soundfile requests pyyaml playwright instagrapi google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv google-genai
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch kokoro
           playwright install chromium --with-deps
 
       - name: Run Daily 2-Best-Videos Wave — 1 Long-Form + 1 Short (${{ matrix.alias }})
         if: ${{ steps.guard.outputs.skip != 'true' }}
         env:
-          ALLOW_ROBOTIC_FALLBACK: "1"
+          ALLOW_ROBOTIC_FALLBACK: "0"
         run: |
           python tools/fetch_studio_audio.py || true
           python -m harmis.winner_analytics --target "${{ matrix.alias }}" --sync || true
