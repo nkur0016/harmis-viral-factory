@@ -108,75 +108,36 @@
     "ig_token_file": "secrets/ig_ch4_abyss_cosmos.json"
   },
   {
-    "id": "ch5_ai_saas_lab",
-    "alias": "us5",
-    "slot": 5,
-    "region": "US",
-    "timezone": "America/New_York",
-    "mode": "standalone_hold",
-    "publish_slots_local": [
-      "10:00",
-      "13:00",
-      "14:30",
-      "18:00",
-      "21:30"
-    ],
-    "name": "AI Systems Lab",
-    "handles": [
-      "@AISystemsLabHQ",
-      "@SaaSWorkflowLab",
-      "@BuildWithAILab"
-    ],
-    "niche": "US AI Automation Workflows, Free Developer Stacks & Tech Economics ($15-$30 RPM)",
-    "skills": [
-      "motionmaxxing",
-      "video-shotcraft",
-      "cinematic-film"
-    ],
-    "look": "charcoal",
-    "short_style": "motionmaxxing_shotcraft",
-    "engine": "skia_cinematic",
-    "language": "en",
-    "voice": "en-US-AndrewMultilingualNeural",
-    "auto_dm": true,
-    "pdf_guide": true,
-    "dm_keyword": "STACK",
-    "token_file": "secrets/yt_ch5_ai_saas_lab.json",
-    "ig_token_file": "secrets/ig_ch5_ai_saas_lab.json"
-  },
-  {
     "id": "in4_bharat_itihas",
     "alias": "in4",
     "slot": 9,
     "region": "IN",
     "timezone": "Asia/Kolkata",
-    "mode": "standalone_hold",
+    "mode": "active",
     "publish_slots_local": [
-      "09:15",
-      "12:45",
-      "16:15",
-      "19:15",
-      "21:45"
+      "14:00",
+      "19:30"
     ],
-    "name": "Bharat Itihas Lab",
+    "name": "Desi Toonz 2D Comedy",
     "handles": [
-      "@BharatItihasLab",
-      "@AncientIndiaUnpacked",
-      "@ItihasChroniclesIN"
+      "@DesiToonz2D",
+      "@DesiToonzHindi",
+      "@BantuComedy2D"
     ],
-    "niche": "Ancient Indian Engineering, Lost Civilizations, Maritime Empires & Real History (Hinglish)",
+    "niche": "2D Multi-Character Indian Storytime, School & Middle-Class Family Comedy (HardToonz-Grade 4K 2D Animation, 100% Original IP)",
     "skills": [
-      "cinematic-film",
-      "viral-reel-factory"
+      "hardtoonz-2d-comedy",
+      "desi-2d-toonz-studio"
     ],
-    "look": "slate",
-    "short_style": "archival_slate",
-    "engine": "archival_slate",
+    "look": "comic_2d",
+    "short_style": "hardtoonz_2d",
+    "engine": "desi_toonz_2d",
+    "category_id": "23",
     "language": "hi",
-    "voice": "hi-IN-MadhurNeural",
+    "voice": "gemini-multi-cast",
     "auto_dm": true,
-    "pdf_guide": true,
-    "dm_keyword": "HISTORY",
+    "pdf_guide": false,
+    "dm_keyword": "VAN",
     "token_file": "secrets/yt_in4_bharat_itihas.json",
     "ig_token_file": "secrets/ig_in4_bharat_itihas.json"
   },

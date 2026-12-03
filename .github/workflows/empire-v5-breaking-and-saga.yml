@@ -1,0 +1,59 @@
+name: Empire v5 4K Multi-Niche & First-Mover Breaking News
+
+on:
+  schedule:
+    - cron: '*/45 * * * *'   # First-Mover Breaking News check every 45 mins 24/7
+    - cron: '30 6 * * *'     # 12:00 IST Daily Full 6-Niche 4K Wave (3D Saga + IPO/GTA/BB + Motivation + Comedy)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run mode (breaking_only or full)'
+        required: false
+        default: 'full'
+
+jobs:
+  empire-v5-4k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg & Python Dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
+          pip install -r requirements.txt skia-python pillow numpy requests google-api-python-client google-auth-oauthlib
+      - name: Restore YouTube OAuth Secrets
+        env:
+          YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
+          YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
+        run: |
+          mkdir -p secrets
+          if [ -n "$YT_TOKEN_IN1" ]; then
+            echo "$YT_TOKEN_IN1" > secrets/yt_in1_neuralvortex_ai.json
+            cp secrets/yt_in1_neuralvortex_ai.json secrets/yt_in2_cyber_shield.json
+            cp secrets/yt_in1_neuralvortex_ai.json secrets/yt_in5_3d_vigyan.json
+          fi
+          if [ -n "$YT_TOKEN_IN3" ]; then
+            echo "$YT_TOKEN_IN3" > secrets/yt_in3_paisa_blueprint.json
+            cp secrets/yt_in3_paisa_blueprint.json secrets/yt_darkpsych_hi.json
+          fi
+      - name: Run Empire v5 4K Engine
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HARMIS_4K_UHD: "1"
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            if [ "${{ github.event.schedule }}" = "*/45 * * * *" ]; then
+              MODE="breaking_only"
+            else
+              MODE="full"
+            fi
+          fi
+          python tools/run_empire_v5_wave.py --mode "$MODE"

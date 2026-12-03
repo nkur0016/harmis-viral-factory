@@ -198,9 +198,9 @@ def _snap_ranges_to_pauses(wav_path: Path, beats: list[dict]) -> list[list[float
 
 VIRAL_CHANNEL_VOICES: dict[str, tuple[str, str]] = {
     # alias/id -> (Gemini Native Viral Voice, Viral Persona Prompt Style)
-    "in1": ("Fenrir", "high-energy viral Indian AI & tech creator (10M-views Reels energy, punchy hook emphasis, crisp Hinglish)"),
-    "in2": ("Fenrir", "urgent, authoritative Indian cyber-safety investigative creator (dramatic scam-expose pacing, sharp Hinglish)"),
-    "in3": ("Charon", "charismatic Think-School / Dhruv-Rathee style Indian business storyteller (rich chest resonance, sharp numbers)"),
+    "in1": ("Charon", "warm, unscripted 26-year-old Indian storyteller talking casually face-to-face into a podcast mic (authentic Mumbai/Delhi Hinglish, zero AI announcer tone)"),
+    "in2": ("Charon", "grounded, real-person Indian investigative storyteller explaining a real case to a friend"),
+    "in3": ("Charon", "charismatic Think-School / Nitish-Rajput style Indian business & history storyteller (natural chest warmth, zero teleprompter stiffness)"),
     "in4": ("Charon", "cinematic Indian historical documentary narrator (deep awe-inspiring storytelling, zero newsreader tone)"),
     "in5": ("Puck", "curious, fast-paced 3D science explainer creator in Hinglish (Veritasium meets Indian tech shorts)"),
     "in6": ("Fenrir", "intense dark-psychology Hinglish storyteller (suspenseful micro-pauses, magnetic low-mid tone)"),
@@ -230,7 +230,7 @@ def _try_gemini_tts(beats: list[dict], work: Path, lang: str = "hi", channel_ali
     )
     voice_name = os.getenv(f"VIRAL_VOICE_{alias_key.upper()}") or os.getenv("GEMINI_TTS_VOICE") or mapped_voice
     pref_model = os.getenv("GEMINI_TTS_MODEL", "")
-    models = [m for m in [pref_model, "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"] if m]
+    models = [m for m in [pref_model, "gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"] if m]
     seen, ordered = set(), []
     for m in models:
         if m not in seen:
@@ -238,22 +238,23 @@ def _try_gemini_tts(beats: list[dict], work: Path, lang: str = "hi", channel_ali
             ordered.append(m)
 
     script_lines = "\n".join(b["voice"].strip() for b in beats)
-    exp_dur = max(4.0, len(script_lines) / 15.2)
+    exp_dur = max(4.0, len(script_lines) / 14.5)
     if str(lang).lower().startswith("hi"):
         prompt = (
-            "Read the following Hindi/Hinglish Viral Reel script verbatim in ONE electric, high-retention studio take.\n"
-            f"Voice persona: {persona_desc}. Authentic native Indian accent, punchy viral hook attack on the first 2 seconds, "
-            "dynamic pitch variation on numbers and twist words, crisp Hinglish pronunciation of English tech/business terms, "
-            "fast viral Shorts tempo (~1.10x natural energy), and a tight ~0.14s human breath pause between lines so every cut lands dead-on. "
-            "ZERO Western accent, ZERO slow robotic newsreader cadence. Do NOT add, translate, or skip any words:\n\n"
+            "Speak the following Hinglish story naturally into a close warm studio condenser mic in ONE unscripted, real-human take.\n"
+            f"Voice persona: {persona_desc}. Must NEVER sound like TTS or an AI announcer: "
+            "vary your tempo organically (lean in slightly quieter on intriguing details, warm natural energy on reveals, "
+            "and drop pitch naturally at the end of statements — NO repetitive upward AI sing-song inflection!). "
+            "Keep subtle natural human micro-breaths (~0.18s) between lines so every visual beat lands cleanly. "
+            "Authentic urban Indian Hinglish accent, zero Western accent, zero newsreader stiffness. Speak verbatim:\n\n"
             f"{script_lines}"
         )
     else:
         prompt = (
-            "Read the following Viral YouTube Short / Reel script verbatim in ONE electric, high-retention studio take.\n"
-            f"Voice persona: {persona_desc}. Immediate hook urgency in the first 2 seconds, dynamic vocal emphasis on numbers "
-            "and contrast words, fast viral Shorts tempo (~1.10x natural energy), warm chest presence, and a tight ~0.14s human breath pause "
-            "between lines so every visual cut lands dead-on. ZERO robotic TTS cadence. Do NOT add or skip any words:\n\n"
+            "Speak the following story naturally into a close warm studio condenser mic in ONE unscripted, real-human take.\n"
+            f"Voice persona: {persona_desc}. Must NEVER sound like TTS or an AI announcer: "
+            "vary pace and pitch organically (quiet intrigue on mysteries, natural enthusiasm on reveals, natural downward cadence on facts). "
+            "Keep subtle natural human micro-breaths (~0.18s) between lines. Speak verbatim:\n\n"
             f"{script_lines}"
         )
     last_err = None
@@ -376,6 +377,38 @@ def _try_local_f5_hindi(beats: list[dict], work: Path, preset: str = "friendly",
     return out_wav, meta["ranges"], meta["provider"]
 
 
+def _try_kokoro(beats: list[dict], work: Path, lang: str = "en", speed: float = 1.0):
+    """Kokoro-82M (Apache-2.0): free, unlimited, runs on CPU (laptop or GitHub Actions), studio-clean 24 kHz.
+    Used when Gemini's free TTS quota or Cartesia credits run out, so we never drop to robotic voices."""
+    try:
+        import numpy as np
+        import soundfile as sf
+        from kokoro import KPipeline
+    except Exception:
+        return None
+    is_hi = str(lang).lower().startswith("hi")
+    lang_code = "h" if is_hi else "a"
+    voice = os.getenv("KOKORO_VOICE_HI" if is_hi else "KOKORO_VOICE", "hm_omega" if is_hi else "am_michael")
+    pipe = KPipeline(lang_code=lang_code, repo_id="hexgrad/Kokoro-82M")
+    sr = 24000
+    gap = np.zeros(int(0.12 * sr), dtype=np.float32)
+    chunks, ranges, t = [], [], 0.0
+    for i, b in enumerate(beats):
+        parts = [a for _, _, a in pipe(b["voice"].strip(), voice=voice, speed=speed, split_pattern=None)]
+        if not parts:
+            raise RuntimeError(f"kokoro produced no audio for beat {i}")
+        audio = np.concatenate([np.asarray(p, dtype=np.float32) for p in parts])
+        ranges.append([round(t, 3), round(t + len(audio) / sr, 3)])
+        chunks.append(audio)
+        t += len(audio) / sr
+        if i < len(beats) - 1:
+            chunks.append(gap)
+            t += len(gap) / sr
+    raw = work / "voice_raw.wav"
+    sf.write(str(raw), np.concatenate(chunks), sr, subtype="PCM_16")
+    return raw, ranges, f"kokoro:{voice}"
+
+
 def synthesize_human_voice(
     beats: list[dict],
     work: Path,
@@ -398,6 +431,7 @@ def synthesize_human_voice(
         ("gemini", lambda: _try_gemini_tts(beats, work, lang=lang, channel_alias=channel_alias)),
         ("cartesia", lambda: _try_cartesia(beats, work, voice_id, speed, lang=lang)),
         ("openai", lambda: _try_openai_tts(beats, work)),
+        ("kokoro", lambda: _try_kokoro(beats, work, lang=lang, speed=1.0 if is_hi else 1.05)),
         *([("f5-hindi", lambda: _try_local_f5_hindi(beats, work, preset=f5_preset, speed=speed))] if is_hi else []),
     ]
     if preferred:
@@ -417,7 +451,14 @@ def synthesize_human_voice(
             print(f"[voice] {name} skipped -> {str(e)[:110]}", flush=True)
 
     if raw is None:
-        # High-energy Neural Studio fallback ONLY (punchy +13% viral Reel cadence — never slow flat robotic gTTS unless cloud emergency)
+        # Robotic voices (edge-tts / gTTS) made uploads sound cheap and killed retention.
+        # They are now OFF unless ALLOW_ROBOTIC_FALLBACK=1 is explicitly set; otherwise we fail
+        # loudly so the pipeline skips the upload and alerts on Telegram instead of publishing bad audio.
+        if os.getenv("ALLOW_ROBOTIC_FALLBACK", "0").strip() != "1":
+            raise RuntimeError(
+                "NO_HUMAN_VOICE: every human-grade TTS provider failed; refusing robotic fallback.\n  "
+                + "\n  ".join(errors)
+            )
         fb_voice = "hi-IN-MadhurNeural" if is_hi else "en-US-AndrewMultilingualNeural"
         wavs = []
         edge_ok = True
@@ -460,17 +501,19 @@ def synthesize_human_voice(
                 + "\n  ".join(errors)
             )
 
-    # Market-Cloned 52.5M-View Viral Creator Vocal Mastering (-13.4 LUFS, +3.8dB 132Hz proximity warmth, +3.8dB 3.45kHz phone-speaker cut, +2.6dB 6.8kHz condenser sheen)
+    # Clarity-first vocal chain: remove rumble + boxy 250-400 Hz mud, add 3 kHz presence and 10 kHz air,
+    # tame sibilance, gentle compression, then -14 LUFS / -1.5 dBTP (measured: the old +3.8 dB @132 Hz boost
+    # left 95% of energy under 1.7 kHz and made speech hard to understand on phones).
     mastered = work / "voice_opus.wav"
     run([
         "ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
-        "highpass=f=75,"
-        "equalizer=f=132:t=q:w=0.95:g=3.8,"
-        "equalizer=f=360:t=q:w=1.25:g=-2.8,"
-        "equalizer=f=3450:t=q:w=1.0:g=3.8,"
-        "equalizer=f=6800:t=q:w=1.4:g=2.6,"
-        "acompressor=threshold=-18.5dB:ratio=4.0:attack=5:release=90:makeup=3.4,"
-        "loudnorm=I=-13.4:TP=-1.1:LRA=3.8",
+        "highpass=f=90,"
+        "equalizer=f=300:t=q:w=1.1:g=-3.5,"
+        "equalizer=f=3000:t=q:w=1.0:g=3.0,"
+        "highshelf=f=9500:g=3.0,"
+        "deesser=i=0.35,"
+        "acompressor=threshold=-20dB:ratio=3.0:attack=6:release=110:makeup=2.5,"
+        "loudnorm=I=-14:TP=-1.5:LRA=6",
         "-ar", "48000", "-ac", "2", mastered,
     ])
     return mastered, ranges, used

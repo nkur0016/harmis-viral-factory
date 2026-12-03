@@ -866,19 +866,27 @@ def _render_segment_worker(args: tuple) -> str:
     beats = spec["beats"]
     chunks = spec.get("caption_chunks", [])
 
+    use_4k = os.getenv("HARMIS_4K_UHD", "1") != "0"
+    vf_args = (
+        ["-vf", "scale=2160:3840:flags=lanczos,unsharp=5:5:0.45:5:5:0.0", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
+        if use_4k
+        else []
+    )
     proc = subprocess.Popen(
         [
             "ffmpeg", "-y", "-v", "error",
             "-f", "rawvideo", "-vcodec", "rawvideo",
             "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(fps),
             "-i", "pipe:0",
-            "-c:v", "libx264", "-preset", "veryfast", "-threads", "2", "-crf", "18", "-pix_fmt", "yuv420p",
+            *vf_args,
+            "-c:v", "libx264", "-preset", "veryfast", "-threads", "2", "-crf", "16" if use_4k else "18", "-pix_fmt", "yuv420p",
             str(seg_mp4),
         ],
         stdin=subprocess.PIPE,
     )
     assert proc.stdin is not None
 
+    series_badge = str(spec.get("series_badge", "")).strip()
     total_dur_est = max(1.0, float(beats[-1]["end"])) if beats else 25.0
     try:
         for f in range(start_f, end_f):
@@ -902,10 +910,11 @@ def _render_segment_worker(args: tuple) -> str:
             span = max(0.45, beat["end"] - beat["start"])
             ent = _ease_out_quart(local_t / 0.22)
 
-            # Pro 50M-view camera rig: fast whip-zoom arrival + continuous 5.5% push-in + impact shake
-            whip_zoom = 1.13 - 0.13 * _ease_out_quart(local_t / 0.19)
-            push_zoom = 0.055 * _clamp(local_t / span, 0.0, 1.0)
-            cam_scale = whip_zoom + push_zoom
+            # v5.0 4K Multi-Layer Camera Rig: 0.0s whip-zoom + 0.42*span badge slam + 0.72*span micro-punch zoom (<0.8s frame shifts!)
+            whip_zoom = 1.14 - 0.14 * _ease_out_quart(local_t / 0.18)
+            push_zoom = 0.05 * _clamp(local_t / span, 0.0, 1.0)
+            micro_punch = 0.045 * _ease_out_cubic((local_t - span * 0.70) / 0.12) if local_t >= span * 0.70 else 0.0
+            cam_scale = whip_zoom + push_zoom + micro_punch
             shake_x, shake_y = 0.0, 0.0
             if (beat_idx == 0 or str(beat.get("sfx", "")).lower() == "impact") and local_t < 0.22:
                 damp = math.exp(-local_t * 17.0)
@@ -923,15 +932,25 @@ def _render_segment_worker(args: tuple) -> str:
             _draw_hero_widget(c, beat, t, local_t, span, th, fonts, images, dm_kw)
             c.restore()
 
-            # Mid-beat (46%) 2nd-layer kinetic callout slam -> guarantees <0.95s visual event density!
+            # Top-left Series / Breaking / Comedy Mode Pill (if set on spec or beat)
+            top_tag = str(beat.get("top_badge") or series_badge).strip().upper()
+            if top_tag:
+                f_top = skia.Font(fonts["display"], 25)
+                tw_t = f_top.measureText(top_tag) + 42.0
+                trect = skia.Rect.MakeXYWH(48.0, 44.0, tw_t, 46.0)
+                c.drawRoundRect(trect, 23, 23, skia.Paint(Color=_col(th["accent"], 238), AntiAlias=True))
+                c.drawString(top_tag, 69.0, 76.0, f_top, skia.Paint(Color=skia.Color(255, 255, 255, 255), AntiAlias=True))
+
+            # Mid-beat (42%) 2nd-layer kinetic callout slam -> guarantees <=0.85s visual event density!
             vtype_cur = (beat.get("visual") or {}).get("type", "")
-            mid_trig = span * 0.46
-            if span > 1.30 and local_t >= mid_trig and vtype_cur != "dm_cta":
-                mp = _clamp((local_t - mid_trig) / 0.15, 0.0, 1.0)
+            mid_trig = span * 0.42
+            if span > 1.15 and local_t >= mid_trig and vtype_cur != "dm_cta":
+                mp = _clamp((local_t - mid_trig) / 0.14, 0.0, 1.0)
                 m_scale = 1.24 - 0.24 * _ease_out_cubic(mp)
-                callouts = (
+                custom_ov = str(beat.get("overlay_tag", "")).strip().upper()
+                callouts = custom_ov or (
                     "PAUSE & SCREENSHOT" if vtype_cur in ("steps_card", "bar_chart")
-                    else ("LIVE PROOF" if beat_idx == 0 else ("HIDDEN TWIST" if beat_idx == len(beats) // 2 else "VERIFIED EDGE"))
+                    else ("LIVE PROOF" if beat_idx == 0 else ("WAIT FOR TWIST" if beat_idx == len(beats) // 2 else "VERIFIED FACT"))
                 )
                 f_mid = skia.Font(fonts["display"], 28)
                 mw = f_mid.measureText(callouts) + 52.0
