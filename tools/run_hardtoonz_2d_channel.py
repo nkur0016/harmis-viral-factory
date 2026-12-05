@@ -219,19 +219,20 @@ def publish_episode_dir(ep_dir: Path, privacy: str = "public", upload_short: boo
     ch_title = (ch_item.get("snippet") or {}).get("title", "")
     playlist_id = ensure_series_playlist(yt)
 
+    kw = "SAMOSA" if "samosa" in raw_title.lower() else "VAN"
     ep_desc = (
-        f"😂 Comment 'VAN' for Part 2 & Subscribe for Original 4K 2D Indian Comedy Episodes!\n\n"
+        f"😂 Comment '{kw}' for Part 2 & Subscribe for Original 4K 2D Indian Comedy Episodes!\n\n"
         f"{raw_title}\n"
-        "Every Indian student knows the 7:00 AM terror: Mummy switching off the ceiling fan in 42°C summer, "
-        "Papa roaring over the newspaper, Bhaiya Ji cramming 18 kids onto a CNG cylinder in a yellow school van "
-        "with a punctured tire, Lauki tiffin betrayal, and best-friend Chintu flipping in front of Shukla Sir!\n\n"
+        "Full 3-Act Desi Storytime Episode: Subah 7:00 AM Mummy ka pankha-band attack & polythene wali Lauki tiffin -> "
+        "Bhaiya Ji ki crowded yellow school van -> 2 km pehle tire puncture aur Sharma Halwai ke ₹20 garam samose ka lalach -> "
+        "Van chhootna, Shukla Sir ke saamne best-friend Chintu ki galti se pol khulna, aur shaam ko poore hafte Ubli Lauki ki saza!\n\n"
         "🎭 Cast (100% Original 2D Animation & Voices):\n"
         "• Bantu (Narrator / Student)\n"
         "• Mummy Ji & Papa Ji\n"
         "• Chintu (Backbencher Best Friend)\n"
         "• Van Bhaiya Ji & Shukla Sir\n\n"
         "━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-        "🔔 Subscribe Desi Toonz 2D Comedy for weekly 4K 2D Storytime & Family Comedy!\n"
+        "🔔 Subscribe Desi Toonz 2D Comedy for Original 4K 2D Storytime & Family Comedy!\n"
         "#DesiComedy #IndianAnimation #2DAnimation #SchoolLife #MiddleClassFamily #HindiComedy #4KAnimation"
     )
     tags_ep = [
@@ -256,7 +257,7 @@ def publish_episode_dir(ep_dir: Path, privacy: str = "public", upload_short: boo
     ep_comment_id = post_top_comment(
         yt,
         ep_vid_id,
-        "😂 Tumhari School Van mein bhi CNG cylinder wali VIP seat milti thi kya?! Comment 'VAN' likho Part 2 ke liye & Subscribe thoko! 🔥",
+        f"😂 Kya tumhare bhookhe dost ne bhi Teacher ke saamne aise hi pol kholi hai?! Comment '{kw}' likho Part 2 ke liye & Subscribe thoko! 🔥",
     )
     print(f"      LIVE Full 4K Episode: {ep_url}")
 
@@ -264,11 +265,11 @@ def publish_episode_dir(ep_dir: Path, privacy: str = "public", upload_short: boo
     short_url = None
     short_comment_id = None
     if upload_short and mp4_short.exists():
-        short_hook = str(ep.get("short_hook_header") or "7 AM INDIAN SCHOOL VAN!!").title()
+        short_hook = str(ep.get("short_hook_header") or "7 AM SCHOOL VAN KAAND!!").title()
         short_title = f"{short_hook} 😂🔥 | Desi 2D Comedy (4K) #Shorts"[:100]
         short_desc = (
-            f"▶️ Watch Full 4K Episode Here: {ep_url}\n"
-            "😂 Comment 'VAN' for Part 2! Subah 7 baje Mummy ka pankha-band attack + 18 kids in 1 yellow school van!\n\n"
+            f"▶️ Watch Full 4K Story Ending Here: {ep_url}\n"
+            f"😂 Comment '{kw}' for Part 2! ₹20 ke samose ke chakkar mein school van chhoot gayi — aage Shukla Sir ne kya kiya dekho!\n\n"
             "#Shorts #DesiComedy #IndianAnimation #2DAnimation #SchoolLife #MiddleClassFamily #HindiComedy"
         )
         print("[upload 2/2] Uploading Companion 4K 9:16 Hook Short...")
@@ -287,7 +288,7 @@ def publish_episode_dir(ep_dir: Path, privacy: str = "public", upload_short: boo
         short_comment_id = post_top_comment(
             yt,
             short_vid_id,
-            f"😂 Watch the FULL 4K Episode here -> {ep_url} | Comment 'VAN' if your best friend also betrayed you in front of Sir! 🔥",
+            f"😂 Dekho Class mein Shukla Sir ke saamne kya hua (Full 4K Story) -> {ep_url} | Comment '{kw}'! 🔥",
         )
         print(f"      LIVE 4K Hook Short: {short_url}")
 
