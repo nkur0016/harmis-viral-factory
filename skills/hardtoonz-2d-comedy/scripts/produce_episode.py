@@ -1036,8 +1036,10 @@ def assemble_audio_and_timeline(
             swell_1 = n_total
             if swell_1 > swell_0 + 200:
                 ln_sw = swell_1 - swell_0
-                s_vals = np.maximum(0.0, np.sin(np.linspace(0.0, math.pi * 0.96, ln_sw, dtype=np.float32)))
-                bgm_env[swell_0:swell_1] = 0.34 * (s_vals ** 0.7)
+                s_vals = np.ones(ln_sw, dtype=np.float32)
+                fade_n = min(int(0.28 * SAMPLE_RATE), ln_sw)
+                s_vals[-fade_n:] = np.linspace(1.0, 0.25, fade_n, dtype=np.float32)
+                bgm_env[swell_0:swell_1] = 0.58 * s_vals
 
         sfx_name = str(b.get("sfx") or "none").lower()
         if sfx_name != "none":
@@ -1063,7 +1065,7 @@ def assemble_audio_and_timeline(
     subprocess.run(
         [
             "ffmpeg", "-y", "-v", "error", "-i", str(raw_mix),
-            "-af", "loudnorm=I=-14.4:TP=-1.5:LRA=5.0",
+            "-af", "loudnorm=I=-14.4:TP=-2.1:LRA=5.0",
             "-ar", str(SAMPLE_RATE), "-ac", "2", "-c:a", "pcm_s16le", str(master_wav),
         ],
         check=True,

@@ -147,10 +147,12 @@ def upload_video_file(
     thumb_path: Path | None = None,
     category_id: str = "23",
 ) -> str:
+    clean_desc = description.replace("->", "→").replace("<", "").replace(">", "")[:4900]
+    clean_title = title.replace("<", "").replace(">", "")[:100]
     body = {
         "snippet": {
-            "title": title[:100],
-            "description": description[:4900],
+            "title": clean_title,
+            "description": clean_desc,
             "tags": tags[:25],
             "categoryId": category_id,
             "defaultLanguage": "hi",
