@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Harmis Anywhere Global Hub — Sign In</title>
+  <style>
+    :root { --bg:#070a1c; --card:#11163a; --bdr:#2b3270; --em:#10b981; --cy:#22d3ee; --txt:#eef2ff; --mut:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:radial-gradient(1000px 500px at 50% -10%,#1e1b4b,var(--bg)); color:var(--txt); display:grid; place-items:center; min-height:100vh; padding:20px; }
+    .card { width:100%; max-width:420px; background:var(--card); border:1px solid var(--bdr); border-radius:20px; padding:26px; box-shadow:0 24px 60px rgba(0,0,0,.5); }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    h1 { margin:0; font-size:21px; }
+    .pill { font-size:11px; font-weight:800; padding:5px 10px; border-radius:999px; background:#052e23; color:var(--em); border:1px solid #065f46; }
+    .pill.warn { background:#3a2705; color:#fcd34d; border-color:#92400e; }
+    p { margin:0 0 16px; color:var(--mut); font-size:13.5px; line-height:1.5; }
+    label { display:block; font-size:12px; font-weight:700; color:#cbd5e1; margin:0 0 5px; }
+    input { width:100%; padding:12px; border-radius:11px; border:1px solid #334155; background:#0b102c; color:#fff; font-size:15px; margin-bottom:13px; }
+    .btn { width:100%; padding:13px; border-radius:12px; border:0; font-weight:800; font-size:14.5px; cursor:pointer; margin-top:4px; transition:opacity .15s; }
+    .btn.primary { background:linear-gradient(90deg,var(--em),var(--cy)); color:#04120c; }
+    .btn.secondary { background:#1e293b; color:#eef2ff; border:1px solid #334155; margin-top:10px; }
+    .status-line { margin-top:14px; font-size:12px; color:var(--mut); text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <h1>🌐 Harmis Global Hub</h1>
+      <span id="tun-pill" class="pill warn">Checking Live Hub...</span>
+    </div>
+    <p>Access your 5-Channel YouTube &amp; Instagram Studio from anywhere in the world (Mobile 4G/5G, Tablet, or PC).</p>
+
+    <form id="login-form" method="POST">
+      <label for="username">Username / Email</label>
+      <input id="username" name="username" type="text" value="nkur0012@gmail.com" placeholder="nkur0012@gmail.com" required autocomplete="username">
+
+      <label for="password">Password / Access Key</label>
+      <input id="password" name="password" type="password" placeholder="Enter your Harmis Password" required autocomplete="current-password">
+
+      <button id="btn-live" class="btn primary" type="submit">💻 Sign In to Full Live Hub (:8765) &rarr;</button>
+      <button id="btn-cloud" class="btn secondary" type="button">☁️ Open 24/7 Cloud Hub (Laptop-Off Mode) &rarr;</button>
+    </form>
+
+    <div id="status-msg" class="status-line">Permanent Global Gateway · Auto-Synced</div>
+  </div>
+
+  <script>
+    let liveTunnelUrl = "";
+    const pill = document.getElementById("tun-pill");
+    const statusMsg = document.getElementById("status-msg");
+    const form = document.getElementById("login-form");
+    const pwInput = document.getElementById("password");
+
+    async function loadEndpoint() {
+      try {
+        const res = await fetch("./live_endpoint.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.tunnel_url && data.tunnel_url.startsWith("https://")) {
+            liveTunnelUrl = data.tunnel_url.replace(/\/+$/, "");
+            form.action = liveTunnelUrl + "/login";
+            pill.textContent = "LIVE :8765 READY";
+            pill.className = "pill";
+            statusMsg.textContent = "Synced: " + (data.updated_ist || data.updated_at || "Live");
+            return;
+          }
+        }
+      } catch (e) {}
+      pill.textContent = "CLOUD 24/7 MODE";
+    }
+
+    form.addEventListener("submit", (ev) => {
+      const pw = pwInput.value.trim();
+      if (!pw) return;
+      if (liveTunnelUrl) {
+        form.action = liveTunnelUrl + "/login";
+      } else {
+        ev.preventDefault();
+        window.location.href = "https://harmis-cloud-hub.nkur-harmis.workers.dev/?key=" + encodeURIComponent(pw);
+      }
+    });
+
+    document.getElementById("btn-cloud").addEventListener("click", () => {
+      const pw = pwInput.value.trim();
+      if (!pw) {
+        pwInput.focus();
+        return;
+      }
+      window.location.href = "https://harmis-cloud-hub.nkur-harmis.workers.dev/?key=" + encodeURIComponent(pw);
+    });
+
+    loadEndpoint();
+  </script>
+</body>
+</html>

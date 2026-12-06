@@ -5,12 +5,17 @@ import { parseMobileCommand } from "../src/index.ts";
 it("responds on /health", async () => {
 	const response = await SELF.fetch("https://example.com/health");
 	expect(response.status).toBe(200);
-	const data = (await response.json()) as { ok: boolean; service: string };
+	const data = (await response.json()) as {
+		ok: boolean;
+		service: string;
+		configured: { kv: boolean };
+	};
 	expect(data.ok).toBe(true);
 	expect(data.service).toContain("Harmis");
+	expect(typeof data.configured.kv).toBe("boolean");
 });
 
-it("blocks unauthorized /telegram and /api/runs", async () => {
+it("blocks unauthorized /telegram, /api/*, and /laptop", async () => {
 	const tg = await SELF.fetch("https://example.com/telegram", {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
@@ -21,8 +26,42 @@ it("blocks unauthorized /telegram and /api/runs", async () => {
 	const runs = await SELF.fetch("https://example.com/api/runs");
 	expect(runs.status).toBe(401);
 
+	const hubState = await SELF.fetch("https://example.com/api/hub-state");
+	expect(hubState.status).toBe(401);
+
+	const hubSync = await SELF.fetch("https://example.com/api/hub-sync", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({}),
+	});
+	expect(hubSync.status).toBe(401);
+
+	const igConnect = await SELF.fetch("https://example.com/api/connect-instagram", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ token: "dummy" }),
+	});
+	expect(igConnect.status).toBe(401);
+
+	const laptop = await SELF.fetch("https://example.com/laptop");
+	expect(laptop.status).toBe(401);
+
+	const laptopStatus = await SELF.fetch("https://example.com/laptop/status");
+	expect(laptopStatus.status).toBe(401);
+
 	const home = await SELF.fetch("https://example.com/");
 	expect(home.status).toBe(401);
+
+	const badLogin = await SELF.fetch("https://example.com/auth/login", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ username: "nkur0012@gmail.com", password: "wrong" }),
+	});
+	expect(badLogin.status).toBe(401);
+
+	const logout = await SELF.fetch("https://example.com/logout", { redirect: "manual" });
+	expect(logout.status).toBe(302);
+	expect(logout.headers.get("Set-Cookie") || "").toContain("Max-Age=0");
 });
 
 it("parses mobile remote commands accurately", () => {

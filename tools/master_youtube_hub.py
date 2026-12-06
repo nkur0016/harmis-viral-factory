@@ -166,6 +166,98 @@ def oauth_client_for_slot(slot_id: str, region: str) -> tuple[str, str]:
 
 ACTIVE_FIVE_ORDER = ("in1", "livecut", "in3", "us1", "in2")
 PKCE_PATH = HARMIS_ROOT / "secrets" / "oauth_pkce_state.json"
+LOCKED_IG_EMAIL = "nkur0012@gmail.com"
+IG_SLOT_DEFAULTS: dict[str, dict[str, Any]] = {
+    "in1": {
+        "handle": "neuralvortex_ai",
+        "backups": ["@NeuralVortexHindi", "@NeuralVortexLab"],
+        "keyword": "AI",
+        "email_alias": "nkur0012+in1@gmail.com",
+        "bio": "Free AI Tools • 60-Sec Workflows • Zero SaaS Bill ⚡ Comment keyword on any Reel for Free PDF Guide 👇",
+    },
+    "livecut": {
+        "handle": "livecutverdict",
+        "backups": [],
+        "keyword": "CLIP",
+        "email_alias": "nkur0012+livecut@gmail.com",
+        "bio": "Daily Viral Livestream Moments • Instant Verdict 🎮 Gaming & Creator Highlights Daily 🔥",
+    },
+    "in3": {
+        "handle": "paisablueprintin",
+        "backups": ["@BharatBusinessLab", "@DesiBizCase"],
+        "keyword": "CASE",
+        "email_alias": "nkur0012+in3@gmail.com",
+        "bio": "Indian Brand Secrets • Business Models • Smart Money 🇮🇳 Comment CASE for Breakdown Vault 👇",
+    },
+    "us1": {
+        "handle": "ancienthumanlab",
+        "backups": ["@PrehistoricBodyLab", "@HumanOriginLab"],
+        "keyword": "BODY",
+        "email_alias": "nkur0012+us1@gmail.com",
+        "bio": "Prehistoric Biology • Evolution • Ancient Human Secrets 🧬 300,000 Years of Human Engineering",
+    },
+    "in2": {
+        "handle": "cybershieldin",
+        "backups": ["@DigitalSurakshaLab", "@ScamAlertHinglish"],
+        "keyword": "SAFE",
+        "email_alias": "nkur0012+in2@gmail.com",
+        "bio": "UPI, AI Voice & Digital Scam Protection in 45 Sec 🛡️ Comment SAFE for Free Shield Kit 👇",
+    },
+}
+
+
+def _get_ig_slot_status(slot_id: str, fresh_env: dict[str, str] | None = None) -> dict[str, Any]:
+    """Return safe, token-free Instagram status and defaults for a channel slot."""
+    sid_low = str(slot_id or "").strip().lower()
+    sid = "in1" if sid_low == "neuralvortex" else sid_low
+    fresh = fresh_env if fresh_env is not None else load_env(HARMIS_ROOT / ".env")
+    defaults = IG_SLOT_DEFAULTS.get(sid) or {
+        "handle": sid,
+        "backups": [],
+        "keyword": "AI",
+        "email_alias": LOCKED_IG_EMAIL,
+        "bio": "",
+    }
+    sfx = sid.upper()
+    uid = (fresh.get(f"IG_USER_ID_{sfx}") or "").strip()
+    tok = (fresh.get(f"IG_ACCESS_TOKEN_{sfx}") or "").strip()
+    hdl = (fresh.get(f"IG_HANDLE_{sfx}") or "").strip().lstrip("@")
+    source = "env" if (uid and tok) else "none"
+
+    if sid == "in1" and not (uid and tok):
+        p_uid = (fresh.get("IG_USER_ID") or "").strip()
+        p_tok = (fresh.get("IG_ACCESS_TOKEN") or "").strip()
+        p_hdl = (fresh.get("IG_HANDLE") or "").strip().lstrip("@")
+        if p_uid and p_tok:
+            uid, tok = p_uid, p_tok
+            hdl = hdl or p_hdl
+            source = "env"
+
+    if not (uid and tok) and sid in SLOTS:
+        sec_path = HARMIS_ROOT / "secrets" / f"ig_{SLOTS[sid]['channel_id']}.json"
+        if sec_path.exists():
+            try:
+                sec = json.loads(sec_path.read_text(encoding="utf-8"))
+                s_uid = str(sec.get("ig_user_id") or sec.get("user_id") or "").strip()
+                s_tok = str(sec.get("access_token") or sec.get("token") or "").strip()
+                s_hdl = str(sec.get("username") or sec.get("handle") or "").strip().lstrip("@")
+                if s_uid and s_tok:
+                    uid, tok = s_uid, s_tok
+                    hdl = hdl or s_hdl
+                    source = "secret_json"
+            except Exception:
+                pass
+
+    return {
+        "connected": bool(uid and tok),
+        "handle": (hdl or str(defaults["handle"])).lstrip("@"),
+        "user_id": uid,
+        "keyword": str(defaults["keyword"]),
+        "bio": str(defaults["bio"]),
+        "email_alias": str(defaults["email_alias"]),
+        "backups": list(defaults.get("backups") or []),
+        "source": source,
+    }
 
 
 def load_slots() -> dict[str, dict[str, Any]]:
@@ -479,7 +571,8 @@ CYBER_SLUGS = {
 
 
 _QUEUE_CACHE: dict[str, tuple[float, list[dict[str, Any]]]] = {}
-_QUEUE_CACHE_TTL_SEC = 30.0
+_QUEUE_REFRESHING: set[str] = set()
+_QUEUE_CACHE_TTL_SEC = 600.0
 
 
 def build_queue_for_slot(slot_id: str, force_refresh: bool = False) -> list[dict[str, Any]]:
@@ -487,16 +580,23 @@ def build_queue_for_slot(slot_id: str, force_refresh: bool = False) -> list[dict
     if slot_id not in SLOTS:
         return []
     now_mono = time.monotonic()
-    if not force_refresh:
-        cached = _QUEUE_CACHE.get(slot_id)
-        if cached and (now_mono - cached[0]) < _QUEUE_CACHE_TTL_SEC:
-            return list(cached[1])
+    cached = _QUEUE_CACHE.get(slot_id)
+    if not force_refresh and cached is not None:
+        if (now_mono - cached[0]) >= _QUEUE_CACHE_TTL_SEC and slot_id not in _QUEUE_REFRESHING:
+            _QUEUE_REFRESHING.add(slot_id)
+            def _bg_refresh(s: str = slot_id) -> None:
+                try:
+                    build_queue_for_slot(s, force_refresh=True)
+                finally:
+                    _QUEUE_REFRESHING.discard(s)
+            threading.Thread(target=_bg_refresh, daemon=True).start()
+        return list(cached[1])
     cfg = SLOTS[slot_id]
     items: list[dict[str, Any]] = []
     seen_mp4s: set[str] = set()
 
     def add_unique(it: dict[str, Any]) -> None:
-        rp = str(Path(it["mp4"]).resolve()).lower()
+        rp = os.path.normcase(os.path.abspath(str(it["mp4"])))
         if rp not in seen_mp4s:
             seen_mp4s.add(rp)
             items.append(it)
@@ -696,10 +796,10 @@ def build_queue_for_slot(slot_id: str, force_refresh: bool = False) -> list[dict
                     "category_id": str(meta.get("category_id") or "24"),
                     "lang": "hi",
                 })
-        # Also pick up any extra UPLOAD_READY dirs not in active DB query
+        # Also pick up recent extra UPLOAD_READY dirs not in active DB query (capped to 45 newest for fast <10ms scan)
         ur_root = CLIP_ROOT / "UPLOAD_READY"
         if ur_root.exists():
-            for d in sorted(ur_root.iterdir(), reverse=True):
+            for d in sorted(ur_root.iterdir(), reverse=True)[:45]:
                 mp4 = d / "short.mp4"
                 if not d.is_dir() or not mp4.exists() or mp4.stat().st_size < 100_000:
                     continue
@@ -983,6 +1083,7 @@ def write_status_snapshot() -> None:
     qa = load_qa_summary()
     qa_channels = qa.get("channels") or {}
     rec = load_receipts().get("uploads", {})
+    fresh_env = load_env(HARMIS_ROOT / ".env")
     active_ids = [k for k, v in SLOTS.items() if v.get("mode") == "active"]
     standalone_ids = [k for k, v in SLOTS.items() if v.get("mode") != "active"]
     snap: dict[str, Any] = {
@@ -990,6 +1091,9 @@ def write_status_snapshot() -> None:
         "port": PORT,
         "active_total": len(active_ids),
         "active_connected": 0,
+        "ig_active_total": len(active_ids),
+        "ig_active_connected": 0,
+        "ig_email_locked": LOCKED_IG_EMAIL,
         "standalone_total": len(standalone_ids),
         "total_channels": len(SLOTS),
         "connected_channels": 0,
@@ -999,10 +1103,13 @@ def write_status_snapshot() -> None:
     for sid, cfg in SLOTS.items():
         tok = cfg["token_targets"][0]
         connected = tok.exists() and tok.stat().st_size > 40
+        ig_st = _get_ig_slot_status(sid, fresh_env)
         if connected:
             snap["connected_channels"] += 1
             if cfg.get("mode") == "active":
                 snap["active_connected"] += 1
+        if cfg.get("mode") == "active" and ig_st["connected"]:
+            snap["ig_active_connected"] += 1
         meta = {}
         if cfg["meta_target"].exists():
             try:
@@ -1020,6 +1127,11 @@ def write_status_snapshot() -> None:
             "channel_title": meta.get("youtube_title", ""),
             "custom_url": meta.get("custom_url", ""),
             "channel_id": meta.get("youtube_channel_id", ""),
+            "ig_connected": ig_st["connected"],
+            "ig_handle": ig_st["handle"],
+            "ig_user_id": ig_st["user_id"],
+            "ig_keyword": ig_st["keyword"],
+            "ig_email_alias": ig_st["email_alias"],
             "queue_total": len(q),
             "uploaded": done,
             "pending": len(q) - done,
@@ -1274,12 +1386,149 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
     return results
 
 
-def render_dashboard_html() -> str:
+_DASHBOARD_CSS = r"""
+body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;max-width:1180px;margin:20px auto;padding:0 16px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0}
+th,td{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:13px}
+th{background:#f1f5f9}
+.top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.filter-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filter-btn{background:#fff;color:#334155;border:1px solid #cbd5e1;padding:7px 13px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer}
+.filter-btn.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.stat-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px 0}
+.stat-pill{background:#fff;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#0f172a}
+.dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.dual-grid.single-col{grid-template-columns:1fr}
+.pane-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px}
+.ig-pane-box{background:#faf5ff;border:1px solid #d8b4fe;border-radius:10px;padding:12px}
+.btn-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.mini-btn{background:#f1f5f9;color:#0f172a;border:1px solid #94a3b8;padding:6px 10px;border-radius:7px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;display:inline-block}
+.ig-form{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.ig-form input[type="password"],.ig-form input[type="text"]{padding:7px 10px;border-radius:7px;border:1px solid #c084fc;font-size:12px;background:#fff}
+@media (max-width:820px){.dual-grid{grid-template-columns:1fr}}
+"""
+
+_DASHBOARD_JS = r"""
+<script>
+const BASE_PREFIX = location.pathname.startsWith('/laptop') ? '/laptop' : '';
+let autoRefreshEnabled = true;
+
+function copyText(btn, text, okLabel) {
+  const orig = btn.dataset.orig || btn.innerText;
+  btn.dataset.orig = orig;
+  const markCopied = () => {
+    btn.innerText = okLabel || 'Copied \u2713';
+    setTimeout(() => { btn.innerText = orig; }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+  } else {
+    fallbackCopy(text, markCopied);
+  }
+}
+
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  done();
+}
+
+function setView(mode) {
+  const ytPanes = document.querySelectorAll('.yt-pane');
+  const igPanes = document.querySelectorAll('.ig-pane');
+  const grids = document.querySelectorAll('.dual-grid');
+  ytPanes.forEach(el => { el.style.display = (mode === 'ig') ? 'none' : ''; });
+  igPanes.forEach(el => { el.style.display = (mode === 'yt') ? 'none' : ''; });
+  grids.forEach(el => { el.classList.toggle('single-col', mode !== 'all'); });
+  ['all', 'yt', 'ig'].forEach(m => {
+    const b = document.getElementById('view-btn-' + m);
+    if (b) b.classList.toggle('active', m === mode);
+  });
+  try { sessionStorage.setItem('harmis_hub_view', mode); } catch (e) {}
+}
+
+function toggleAutoRefresh() {
+  autoRefreshEnabled = !autoRefreshEnabled;
+  const b = document.getElementById('auto-refresh-btn');
+  if (b) b.innerText = autoRefreshEnabled ? 'Auto-Refresh: ON (45s)' : 'Auto-Refresh: Paused';
+}
+
+async function loadCloudBotStatus() {
+  const pill = document.getElementById('cloud-bot-pill');
+  if (!pill) return;
+  try {
+    const r = await fetch(BASE_PREFIX + '/cloud-bot-status');
+    const d = await r.json();
+    if (d && d.ok) {
+      const m = String(d.service || '').match(/v\d+\.\d+/);
+      const ver = m ? m[0] : 'v4.5';
+      pill.style.background = '#dcfce7';
+      pill.style.borderColor = '#4ade80';
+      pill.style.color = '#166534';
+      pill.innerText = `24/7 Cloud Bot (${ver}): LIVE \u00b7 ${d.yt_channels_synced || 0} YT / ${d.ig_accounts_synced || 0} IG`;
+    } else {
+      pill.style.background = '#fef3c7';
+      pill.style.color = '#92400e';
+      pill.innerText = '24/7 Cloud Bot: Offline/Check';
+    }
+  } catch (e) {
+    pill.style.background = '#fee2e2';
+    pill.style.color = '#991b1b';
+    pill.innerText = '24/7 Cloud Bot: Unreachable';
+  }
+}
+
+setInterval(() => {
+  if (!autoRefreshEnabled) return;
+  const ae = document.activeElement;
+  if (ae && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName)) return;
+  const hasDraftToken = Array.from(document.querySelectorAll('input[name="ig_token"]')).some(i => i.value.trim().length > 0);
+  if (hasDraftToken) return;
+  location.reload();
+}, 45000);
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadCloudBotStatus();
+  try {
+    const saved = sessionStorage.getItem('harmis_hub_view');
+    if (saved && ['all', 'yt', 'ig'].includes(saved)) setView(saved);
+  } catch (e) {}
+});
+</script>
+"""
+
+
+def render_dashboard_html(msg: str = "") -> str:
     receipts = load_receipts().get("uploads", {})
     qa = load_qa_summary()
     qa_channels = qa.get("channels") or {}
     brand_master_p = HARMIS_ROOT / "channels" / "viral_branding_master.json"
     brand_master = json.loads(brand_master_p.read_text(encoding="utf-8")) if brand_master_p.exists() else {}
+    fresh_env = load_env(HARMIS_ROOT / ".env")
+
+    ig_q_path = VAULT_ROOT / "Drive_Vault" / "Instagram_Reels_Guides" / "pending_ig_mirror_queue.json"
+    ig_q_items: list[dict[str, Any]] = []
+    if ig_q_path.exists():
+        try:
+            loaded_q = json.loads(ig_q_path.read_text(encoding="utf-8"))
+            if isinstance(loaded_q, list):
+                ig_q_items = loaded_q
+        except Exception:
+            ig_q_items = []
+    ig_q_cnt = len(ig_q_items)
+    ig_q_by_slot: dict[str, int] = {}
+    for q_it in ig_q_items:
+        q_sid = canonical_slot(str(q_it.get("slot") or q_it.get("slot_id") or ""))
+        if q_sid:
+            ig_q_by_slot[q_sid] = ig_q_by_slot.get(q_sid, 0) + 1
+
+    ig_statuses = {sid: _get_ig_slot_status(sid, fresh_env) for sid in SLOTS}
 
     def render_section(title: str, slot_ids: list[str]) -> str:
         cards = []
@@ -1311,19 +1560,27 @@ def render_dashboard_html() -> str:
             dup_of = _is_duplicate_channel_id(sid, yt_cid) if (connected and yt_cid) else None
             pl_id = meta.get("playlist_id") or ""
             pl_badge = (
-                f' <a href="https://www.youtube.com/playlist?list={html.escape(pl_id)}" target="_blank" style="background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;text-decoration:none">PLAYLIST SERIES LIVE &nearr;</a>'
+                f' <a href="https://www.youtube.com/playlist?list={html.escape(pl_id)}" target="_blank" style="background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;text-decoration:none">PLAYLIST LIVE &nearr;</a>'
                 if pl_id
                 else ""
             )
             dup_badge = (
-                f' <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">SHARED WITH {html.escape(dup_of.upper())} &mdash; SWITCH ACCOUNT FOR OWN GMAIL</span>'
+                f' <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">SHARED WITH {html.escape(dup_of.upper())}</span>'
                 if dup_of
                 else ""
             )
-            status_badge = (
-                f'<span style="color:#16a34a;font-weight:700">CONNECTED ({html.escape(ch_label)})</span>{pl_badge}{dup_badge}'
+            yt_status_badge = (
+                f'<span style="background:#dcfce7;color:#166534;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700">YT: CONNECTED ({html.escape(ch_label)})</span>{pl_badge}{dup_badge}'
                 if connected
-                else '<span style="color:#dc2626;font-weight:700">CREATE CHANNEL &rarr; 1-CLICK CONNECT</span>'
+                else '<span style="background:#fee2e2;color:#991b1b;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700">YT: CONNECT NEEDED</span>'
+            )
+            ig_st = ig_statuses.get(sid) or _get_ig_slot_status(sid, fresh_env)
+            ig_h = ig_st["handle"]
+            ig_connected_slot = bool(ig_st["connected"])
+            ig_status_badge = (
+                f'<span style="background:#f3e8ff;color:#6b21a8;border:1px solid #c084fc;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700">IG: CONNECTED (@{html.escape(ig_h)})</span>'
+                if ig_connected_slot
+                else f'<span style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700">IG: SETUP NEEDED (@{html.escape(ig_h)})</span>'
             )
             job_state = PAUSED_TODAY.get(sid) or ACTIVE_JOBS.get(sid, "idle")
             brand_note = BRAND_STATE.get(sid, "")
@@ -1333,35 +1590,95 @@ def render_dashboard_html() -> str:
                 else "https://studio.youtube.com/"
             )
             action_btn = (
-                f'<a href="/upload/{sid}?limit=2" style="background:#2563eb;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Upload Next 2</a>'
-                f'<a href="/upload/{sid}?limit=3" style="background:#0f766e;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Safe Daily Max (3)</a>'
-                f'<a href="/brand/{sid}" style="background:#7c3aed;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Apply All 15 YT Settings</a>'
-                f'<a href="{studio_profile_url}" target="_blank" style="background:#ea580c;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Open Studio Customization &nearr;</a>'
-                f'<a href="/open-kit/{sid}" style="background:#0f172a;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Open Avatar File</a>'
-                f'<a href="/auth/{sid}" style="background:#475569;color:#fff;padding:8px 11px;border-radius:8px;text-decoration:none;font-size:12px">Switch Account</a>'
+                f'<a href="/upload/{sid}?limit=2" style="background:#2563eb;color:#fff;padding:7px 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Upload Next 2</a>'
+                f'<a href="/upload/{sid}?limit=3" style="background:#0f766e;color:#fff;padding:7px 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Safe Daily Max (3)</a>'
+                f'<a href="/brand/{sid}" style="background:#7c3aed;color:#fff;padding:7px 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">15 YT Settings</a>'
+                f'<a href="{studio_profile_url}" target="_blank" style="background:#ea580c;color:#fff;padding:7px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Studio &nearr;</a>'
+                f'<a href="/open-kit/{sid}" style="background:#0f172a;color:#fff;padding:7px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Avatar</a>'
+                f'<a href="/auth/{sid}" style="background:#475569;color:#fff;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:12px">Switch YT</a>'
             ) if connected else (
-                f'<button type="button" onclick="navigator.clipboard.writeText({html.escape(json.dumps(b_name))});this.innerText=\'Copied Name ✓\'" style="background:#f1f5f9;color:#0f172a;border:1px solid #94a3b8;padding:8px 11px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12px">Copy Name: {html.escape(b_name)}</button>'
-                f'<button type="button" onclick="navigator.clipboard.writeText({html.escape(json.dumps(b_handle.lstrip("@")))});this.innerText=\'Copied Handle ✓\'" style="background:#f1f5f9;color:#0f172a;border:1px solid #94a3b8;padding:8px 11px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12px">Copy Handle: {html.escape(b_handle)}</button>'
-                f'<a href="https://www.youtube.com/channel_switcher" target="_blank" style="background:#1e293b;color:#fff;padding:9px 13px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">Step 1: + Create Channel on YouTube &nearr;</a>'
-                f'<a href="/auth/{sid}" style="background:#dc2626;color:#fff;padding:9px 15px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">Step 2: 1-Click Connect, Brand &amp; Auto-Upload &rarr;</a>'
-                f'<a href="/open-kit/{sid}" style="background:#0f766e;color:#fff;padding:9px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Open Avatar &amp; Kit</a>'
+                f'<button type="button" class="mini-btn" onclick="copyText(this, {html.escape(json.dumps(b_name))}, \'Copied Name \u2713\')">Copy Name</button>'
+                f'<button type="button" class="mini-btn" onclick="copyText(this, {html.escape(json.dumps(b_handle.lstrip("@")))}, \'Copied Handle \u2713\')">Copy Handle</button>'
+                f'<a href="https://www.youtube.com/channel_switcher" target="_blank" style="background:#1e293b;color:#fff;padding:8px 11px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">+ Create YT &nearr;</a>'
+                f'<a href="/auth/{sid}" style="background:#dc2626;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">1-Click Connect YT &rarr;</a>'
+                f'<a href="/open-kit/{sid}" style="background:#0f766e;color:#fff;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Avatar &amp; Kit</a>'
             )
             brand_line = f' | <b>Branding:</b> {html.escape(brand_note)}' if brand_note else ''
-            cards.append(f"""
-            <div style="border:1px solid #e2e8f0;border-left:5px solid {html.escape(b_accent)};border-radius:12px;padding:14px;margin-bottom:12px;background:#fff">
-              <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-                <img src="/asset/{sid}/avatar.png" alt="{html.escape(b_name)}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid {html.escape(b_accent)};flex-shrink:0;background:#0f172a">
-                <div style="flex:1;min-width:260px">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                    <h3 style="margin:0;font-size:16px">{html.escape(b_name)} <span style="color:#64748b;font-weight:500;font-size:13px">({sid.upper()} · {cfg['region']})</span> {qa_badge}</h3>
-                    <div style="font-size:12px">{status_badge}</div>
+
+            if cfg.get("mode") == "active":
+                backups_list = ", ".join(ig_st.get("backups") or [])
+                backups_line = f' · <b>Backups:</b> {html.escape(backups_list)}' if backups_list else ""
+                slot_q_cnt = ig_q_by_slot.get(sid, 0)
+                ig_uid_txt = f' · <b>UID:</b> <code>{html.escape(ig_st["user_id"])}</code>' if ig_st["user_id"] else ""
+                ig_ext_link = (
+                    f'<a href="https://www.instagram.com/{html.escape(ig_h)}/" target="_blank" style="background:#7e22ce;color:#fff;padding:6px 10px;border-radius:7px;text-decoration:none;font-weight:700;font-size:12px">Open IG Profile &nearr;</a>'
+                    if ig_connected_slot
+                    else '<a href="https://www.instagram.com/accounts/emailsignup/" target="_blank" style="background:#7e22ce;color:#fff;padding:6px 10px;border-radius:7px;text-decoration:none;font-weight:700;font-size:12px">Create on IG &nearr;</a>'
+                )
+                ig_submit_label = f"Update {sid.upper()} IG Token" if ig_connected_slot else f"Connect {sid.upper()} IG &amp; Sync &rarr;"
+                ig_disconnect_form = (
+                    f'<form method="POST" action="/disconnect-instagram" style="display:inline;margin-left:auto" onsubmit="return confirm(\'Disconnect Instagram for {html.escape(sid.upper())}?\');">'
+                    f'<input type="hidden" name="ig_slot" value="{html.escape(sid)}">'
+                    f'<button type="submit" style="background:#fff;color:#b91c1c;border:1px solid #fca5a5;padding:7px 10px;border-radius:7px;font-weight:700;font-size:11px;cursor:pointer">Disconnect</button>'
+                    f'</form>'
+                ) if ig_connected_slot else ""
+                body_html = f"""
+                <div class="dual-grid">
+                  <div class="pane-box yt-pane">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                      <b style="color:#1e293b;font-size:13px">YouTube ({html.escape(ch_label)})</b>
+                      <span style="font-size:11px;color:#475569"><b>State:</b> {html.escape(job_state)}</span>
+                    </div>
+                    <p style="color:#334155;margin:0 0 6px 0;font-size:12px"><b>Handle:</b> <code>{html.escape(b_handle)}</code> · {html.escape(b_tagline)}</p>
+                    <p style="margin:0;font-size:12px;color:#0f172a"><b>Ready:</b> {len(q)} | <b>Uploaded:</b> {done} | <b>Pending:</b> {len(q)-done}{brand_line}</p>
+                    <div class="btn-row">{action_btn}</div>
                   </div>
+                  <div class="ig-pane-box ig-pane">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap">
+                      <b style="color:#581c87;font-size:13px">Instagram (@{html.escape(ig_h)})</b>
+                      <span style="font-size:11px;color:#6b21a8;font-weight:700">Keyword: <code>{html.escape(ig_st['keyword'])}</code> · Queued Reels: {slot_q_cnt}</span>
+                    </div>
+                    <p style="margin:0 0 6px 0;font-size:12px;color:#3b0764"><b>Email (Locked):</b> <code>{html.escape(LOCKED_IG_EMAIL)}</code> / <code>{html.escape(ig_st['email_alias'])}</code>{ig_uid_txt}{backups_line}</p>
+                    <div class="btn-row">
+                      <button type="button" class="mini-btn" onclick="copyText(this, {html.escape(json.dumps('@' + ig_h))}, 'Copied Handle \u2713')">Copy Handle</button>
+                      <button type="button" class="mini-btn" onclick="copyText(this, {html.escape(json.dumps(ig_st['bio']))}, 'Copied Bio \u2713')">Copy Bio</button>
+                      <button type="button" class="mini-btn" onclick="copyText(this, {html.escape(json.dumps(ig_st['email_alias']))}, 'Copied Email \u2713')">Copy Email</button>
+                      <a href="/open-kit/{sid}" class="mini-btn">Open Avatar</a>
+                      {ig_ext_link}
+                    </div>
+                    <form method="POST" action="/connect-instagram" class="ig-form">
+                      <input type="hidden" name="ig_slot" value="{html.escape(sid)}">
+                      <input name="ig_token" type="password" placeholder="Paste IG... or EAA... Meta Graph Token" required style="flex:1;min-width:170px">
+                      <input name="ig_user_id" type="text" placeholder="Optional IG User ID" style="width:130px">
+                      <button type="submit" style="background:#6d28d9;color:#fff;padding:7px 12px;border:0;border-radius:7px;font-weight:700;cursor:pointer;font-size:12px">{ig_submit_label}</button>
+                    </form>
+                    {f'<div style="display:flex;margin-top:6px">{ig_disconnect_form}</div>' if ig_disconnect_form else ''}
+                  </div>
+                </div>
+                """
+            else:
+                body_html = f"""
+                <div style="margin-top:8px">
                   <p style="color:#334155;margin:4px 0;font-size:12px"><b>Handle:</b> <code>{html.escape(b_handle)}</code> · {html.escape(b_tagline)}</p>
                   <p style="margin:0;font-size:12px;color:#0f172a"><b>Ready Queue:</b> {len(q)} videos | <b>Uploaded:</b> {done} | <b>Pending:</b> {len(q)-done} | <b>State:</b> {html.escape(job_state)}{brand_line}</p>
+                  <div class="btn-row">{action_btn}</div>
                 </div>
-                <img src="/asset/{sid}/banner.png" alt="Banner" style="width:210px;height:68px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;flex-shrink:0;background:#0f172a">
+                """
+
+            header_badges = f"{yt_status_badge} {ig_status_badge}" if cfg.get("mode") == "active" else yt_status_badge
+            cards.append(f"""
+            <div style="border:1px solid #cbd5e1;border-left:5px solid {html.escape(b_accent)};border-radius:12px;padding:14px;margin-bottom:14px;background:#fff">
+              <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+                <img src="/asset/{sid}/avatar.png" alt="{html.escape(b_name)}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid {html.escape(b_accent)};flex-shrink:0;background:#0f172a">
+                <div style="flex:1;min-width:250px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                    <h3 style="margin:0;font-size:16px">{html.escape(b_name)} <span style="color:#64748b;font-weight:500;font-size:13px">({sid.upper()} · {cfg['region']})</span> {qa_badge}</h3>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">{header_badges}</div>
+                  </div>
+                </div>
+                <img src="/asset/{sid}/banner.png" alt="Banner" style="width:190px;height:62px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;flex-shrink:0;background:#0f172a">
               </div>
-              <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">{action_btn}</div>
+              {body_html}
             </div>
             """)
         return f"<h2 style='margin:22px 0 10px 0;font-size:18px;color:#0f172a'>{html.escape(title)}</h2>" + "".join(cards)
@@ -1372,6 +1689,7 @@ def render_dashboard_html() -> str:
         1 for sid in active_slots
         if SLOTS[sid]["token_targets"][0].exists() and SLOTS[sid]["token_targets"][0].stat().st_size > 40
     )
+    ig_active_connected = sum(1 for sid in active_slots if ig_statuses[sid]["connected"])
     pending_active = [
         sid for sid in active_slots
         if not (SLOTS[sid]["token_targets"][0].exists() and SLOTS[sid]["token_targets"][0].stat().st_size > 40)
@@ -1379,7 +1697,7 @@ def render_dashboard_html() -> str:
 
     rec_rows = []
     for k, r in reversed(list(receipts.items())):
-        kw_lbl = r.get("cta_keyword") or ("CLIP" if r.get("slot_id") == "livecut" else "CASE" if r.get("slot_id") == "in3" else "SAFE" if r.get("slot_id") == "in2" else "AI")
+        kw_lbl = r.get("cta_keyword") or ("CLIP" if r.get("slot_id") == "livecut" else "CASE" if r.get("slot_id") == "in3" else "BODY" if r.get("slot_id") == "us1" else "SAFE" if r.get("slot_id") == "in2" else "AI")
         ig_m = r.get("instagram_mirror") or {}
         ig_lbl = (
             f'<span style="color:#16a34a;font-weight:700">LIVE ({html.escape(str(ig_m.get("media_id","")))})</span>'
@@ -1396,8 +1714,6 @@ def render_dashboard_html() -> str:
             f"<td>{html.escape(str(r.get('publish_at') or 'PUBLIC NOW'))}</td></tr>"
         )
     logs_html = "<br>".join(html.escape(l) for l in LIVE_LOGS[-35:])
-    ig_q_path = VAULT_ROOT / "Drive_Vault" / "Instagram_Reels_Guides" / "pending_ig_mirror_queue.json"
-    ig_q_cnt = len(json.loads(ig_q_path.read_text(encoding="utf-8"))) if ig_q_path.exists() else 0
     dash_key = _load_dashboard_key()
     mobile_cloud_url = (
         f"https://harmis-cloud-hub.nkur-harmis.workers.dev/?key={urllib.parse.quote(dash_key)}"
@@ -1416,52 +1732,73 @@ def render_dashboard_html() -> str:
         if m_tun:
             tunnel_url = m_tun.group(0)
 
-    fresh_env = load_env(HARMIS_ROOT / ".env")
-    ig_connected = bool(fresh_env.get("IG_ACCESS_TOKEN") and fresh_env.get("IG_USER_ID"))
     verify_tok_file = HARMIS_ROOT / "secrets" / "ig_webhook_verify.txt"
-    ig_verify_tok = verify_tok_file.read_text(encoding="utf-8").strip() if verify_tok_file.exists() else "Auto-generated on sync"
-    ig_badge = (
-        '<span style="color:#16a34a;font-weight:700">24/7 OFFICIAL FOLLOW-GATED AUTO-DM LIVE (@neuralvortex_ai)</span>'
-        if ig_connected
-        else '<span style="color:#dc2626;font-weight:700">ACTION NEEDED: PASTE OFFICIAL IG GRAPH TOKEN TO ACTIVATE AUTO-DM</span>'
-    )
-    slot_opts_html = '<option value="all_mirror">All 5 Active Channels &rarr; Primary IG (@neuralvortex_ai)</option>' + "".join(
-        f'<option value="{html.escape(sid)}">{html.escape(sid.upper())} &mdash; {html.escape(SLOTS[sid]["label"])}</option>'
-        for sid in active_slots
-    )
-    ig_card_html = f"""
-    <div style="border:2px solid #6366f1;border-radius:14px;padding:16px;margin:14px 0 20px 0;background:#eef2ff">
+    ig_verify_tok = verify_tok_file.read_text(encoding="utf-8").strip() if verify_tok_file.exists() else "harmis_ig_webhook_8d11c456a517d9d1"
+
+    notice_map = {
+        "sync_started": "Cloud Sync started in background — syncing YouTube + Instagram tokens & video mappings to Cloudflare v4.5!",
+        "drain_started": "IG Reel Mirror drain started in background — queued vertical Reels will publish cleanly.",
+    }
+    if msg.startswith("ig_connected_"):
+        notice_txt = f"Instagram connected for {msg.split('ig_connected_', 1)[1].upper()}! Synced to .env & Cloudflare 24/7 Worker."
+    elif msg.startswith("ig_disconnected_"):
+        notice_txt = f"Instagram disconnected for {msg.split('ig_disconnected_', 1)[1].upper()} and removed from local .env + Cloud sync queued."
+    elif msg in notice_map:
+        notice_txt = notice_map[msg]
+    else:
+        notice_txt = msg
+
+    notice_html = (
+        f'<div id="flash-notice" style="background:#dcfce7;border:1px solid #4ade80;color:#166534;padding:10px 14px;border-radius:10px;margin:0 0 12px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700">'
+        f'<span>&#9989; {html.escape(notice_txt)}</span>'
+        f'<button type="button" onclick="this.parentElement.remove()" style="background:transparent;border:0;font-weight:800;cursor:pointer;color:#166534;font-size:15px">&times;</button>'
+        f'</div>'
+    ) if notice_txt else ""
+
+    ig_strip_html = f"""
+    <div style="border:2px solid #7e22ce;border-radius:14px;padding:15px 18px;margin:14px 0 18px 0;background:#faf5ff">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-        <h2 style="margin:0;font-size:17px;color:#1e1b4b">Instagram Auto-Mirror + &lt;5s Auto-Reply &amp; Follow-Gated Auto-DM (Multi-Account Ready)</h2>
-        <div>{ig_badge}</div>
+        <h2 style="margin:0;font-size:17px;color:#3b0764">Instagram Control &amp; Shared Webhook (<code>{html.escape(LOCKED_IG_EMAIL)}</code> ONLY)</h2>
+        <span style="background:#f3e8ff;color:#6b21a8;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800">Active IG: {ig_active_connected}/{len(active_slots)} Connected</span>
       </div>
-      <p style="margin:6px 0 10px 0;font-size:13px;color:#312e81">
-        Jab bhi YouTube upload hoga &rarr; automatic Instagram Trial Reel upload + &lt;5s Auto-Comment + Follow-Gated Auto-DM! Edge Worker: <code>https://neuralvortex-ig-bot.nkur-harmis.workers.dev/</code> (Verify Token: <code>{html.escape(ig_verify_tok)}</code>)
+      <p style="margin:6px 0 8px 0;font-size:12.5px;color:#4c1d95;line-height:1.5">
+        <b>Method 1 (Recommended — IG App Accounts Center):</b> 1st account (<code>@neuralvortex_ai</code>) <code>{html.escape(LOCKED_IG_EMAIL)}</code> se login/signup karein &rarr; Profile &rarr; <code>@username</code> &rarr; <b>Add Instagram account</b> se baaki 4 accounts add karein.<br>
+        <b>Method 2 (Web Signup +alias):</b> Agar web alag email text maange, toh <code>nkur0012+in1@gmail.com</code>, <code>nkur0012+livecut@gmail.com</code>, <code>nkur0012+in3@gmail.com</code>, <code>nkur0012+us1@gmail.com</code>, <code>nkur0012+in2@gmail.com</code> use karein — sabhi OTP isi <code>{html.escape(LOCKED_IG_EMAIL)}</code> inbox mein aayenge.
       </p>
-      <form method="POST" action="/connect-instagram" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <select name="ig_slot" style="padding:9px 10px;border-radius:8px;border:1px solid #818cf8;font-size:13px;background:#fff">{slot_opts_html}</select>
-        <input name="ig_token" type="password" placeholder="Paste Instagram Graph Access Token (IG... or EAA...) — User ID auto-detected!" required style="flex:1;min-width:260px;padding:9px 12px;border-radius:8px;border:1px solid #818cf8;font-size:13px">
-        <input name="ig_user_id" type="text" placeholder="Optional IG_USER_ID (auto-discovered if blank)" style="width:210px;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:13px">
-        <button type="submit" style="background:#4f46e5;color:#fff;padding:9px 18px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">Connect IG + Sync .env + Drain Reels &rarr;</button>
-        <a href="https://developers.facebook.com/tools/explorer/" target="_blank" style="background:#fff;color:#312e81;border:1px solid #818cf8;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:600">Open Meta Token Explorer &nearr;</a>
-      </form>
+      <div class="btn-row">
+        <button type="button" class="mini-btn" onclick="copyText(this, 'https://neuralvortex-ig-bot.nkur-harmis.workers.dev/', 'Copied Webhook \u2713')">Copy Webhook URL</button>
+        <button type="button" class="mini-btn" onclick="copyText(this, {html.escape(json.dumps(ig_verify_tok))}, 'Copied Token \u2713')">Copy Verify Token</button>
+        <button type="button" class="mini-btn" onclick="copyText(this, 'https://nkur0016.github.io/vault/', 'Copied Link \u2713')">Copy Bio Website</button>
+        <a href="https://developers.facebook.com/apps/" target="_blank" style="background:#4c1d95;color:#fff;padding:7px 11px;border-radius:7px;text-decoration:none;font-weight:700;font-size:12px">Meta Developer Apps &nearr;</a>
+        <a href="https://developers.facebook.com/tools/explorer/" target="_blank" style="background:#fff;color:#4c1d95;border:1px solid #c084fc;padding:6px 10px;border-radius:7px;text-decoration:none;font-weight:700;font-size:12px">Meta Token Explorer &nearr;</a>
+        <a href="https://neuralvortex-ig-bot.nkur-harmis.workers.dev/setup" target="_blank" style="background:#fff;color:#4c1d95;border:1px solid #c084fc;padding:6px 10px;border-radius:7px;text-decoration:none;font-weight:700;font-size:12px">Cloud Bot /setup &nearr;</a>
+      </div>
+      <details style="margin-top:10px;background:#fff;border:1px solid #e9d5ff;border-radius:9px;padding:8px 12px">
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#581c87">Optional: Mirror 1 Primary IG Account to All 5 Channels (<code>all_mirror</code> Fallback)</summary>
+        <form method="POST" action="/connect-instagram" class="ig-form">
+          <input type="hidden" name="ig_slot" value="all_mirror">
+          <input name="ig_token" type="password" placeholder="Paste Primary IG... or EAA... Token for all_mirror" required style="flex:1;min-width:220px">
+          <input name="ig_user_id" type="text" placeholder="Optional IG_USER_ID" style="width:170px">
+          <button type="submit" style="background:#4f46e5;color:#fff;padding:7px 14px;border:0;border-radius:7px;font-weight:700;cursor:pointer;font-size:12px">Connect all_mirror &rarr;</button>
+        </form>
+      </details>
     </div>
     """
 
     js_open_pending = ";".join(f"window.open('/auth/{s}', '_blank')" for s in pending_active)
     multi_redirect_btn = (
-        f'<button type="button" onclick="{js_open_pending}" style="background:#dc2626;color:#fff;padding:10px 18px;border:0;border-radius:9px;font-weight:800;cursor:pointer;font-size:13px;margin-top:8px">🚀 Redirect All {len(pending_active)} Pending Channels (Pick Separate Gmail IDs) &nearr;</button>'
+        f'<button type="button" onclick="{js_open_pending}" style="background:#dc2626;color:#fff;padding:9px 16px;border:0;border-radius:9px;font-weight:800;cursor:pointer;font-size:12.5px;margin-top:6px">Redirect All {len(pending_active)} Pending YT Channels &nearr;</button>'
         if pending_active
-        else '<span style="color:#15803d;font-weight:800">✅ ALL 5 ACTIVE CHANNELS CONNECTED ACROSS MULTIPLE GMAIL IDS!</span>'
+        else '<span style="color:#15803d;font-weight:800">ALL 5 ACTIVE YOUTUBE CHANNELS CONNECTED &amp; VERIFIED!</span>'
     )
 
     standalone_html = f"""
-    <details style="margin:26px 0;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:14px 16px">
+    <details style="margin:24px 0;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:14px 16px">
       <summary style="cursor:pointer;font-weight:700;font-size:15px;color:#334155">
-        📦 Standalone Channels Vault ({len(standalone_slots)} Pre-Built Channels — Parked Standalone / On Hold, Ready to Activate Anytime)
+        Standalone Channels Vault ({len(standalone_slots)} Pre-Built Channels &mdash; Parked Ready)
       </summary>
       <p style="font-size:13px;color:#475569;margin:8px 0 12px 0">
-        Ye sabhi {len(standalone_slots)} channels (Avatars, 2560×1440 Banners, SEO Bios, Topics &amp; Ready Videos) standalone vault mein safe hain aur active 5-channel quota ko touch nahi karte. Jab chahein kisi ko bhi 1-click connect kar sakte hain:
+        Ye sabhi {len(standalone_slots)} standalone channels vault mein safe hain aur active 5-channel quota ko touch nahi karte.
       </p>
       {render_section("Standalone Ready-to-Deploy Channels", standalone_slots)}
     </details>
@@ -1477,68 +1814,62 @@ def render_dashboard_html() -> str:
     )
     hf_live = bool(fresh_env.get("HF_TOKEN") or fresh_env.get("HUGGINGFACE_HUB_TOKEN"))
     hf_badge_html = (
-        '<b style="color:#16a34a">CONNECTED (nkur0012 &middot; 15/15 ZeroGPU Spaces LIVE: FLUX.1, Wan 2.2, LTX-2.3, HunyuanVideo)</b>'
+        '<b style="color:#16a34a">CONNECTED (nkur0012 &middot; ZeroGPU Spaces LIVE)</b>'
         if hf_live
         else '<span style="color:#d97706">Optional HF_TOKEN not set</span>'
     )
-    active_handles_summary = []
-    for sid in active_slots:
-        mp = SLOTS[sid]["meta_target"]
-        h_lbl = SLOTS[sid]["handles"]
-        if mp.exists():
-            try:
-                m_doc = json.loads(mp.read_text(encoding="utf-8"))
-                h_lbl = m_doc.get("custom_url") or m_doc.get("youtube_title") or h_lbl
-            except Exception:
-                pass
-        active_handles_summary.append(f"<code>{sid.upper()} ({html.escape(str(h_lbl))})</code>")
-    five_channel_box_body = (
-        f'• <b>All 5 Active Profiles Verified &amp; Isolated (Zero Cross-Account Overlap):</b> {" + ".join(active_handles_summary)}<br>'
-        '• <b>15/15 YouTube Settings + Playlists + Entire-Video Watermark + Channel Trailers + Video SEO Footers:</b> <b style="color:#15803d">APPLIED &amp; SYNCED ✅</b><br>'
-        f'{multi_redirect_btn}'
-        if not pending_active
-        else (
-            '• <b>Gmail #1:</b> <code>IN1 (NeuralVortex AI)</code> + <code>LIVECUT (LiveCut Verdict)</code> — <b style="color:#15803d">CONNECTED ✅</b><br>'
-            '• <b>Gmail #2:</b> <code>IN3 (Paisa Blueprint)</code> — <b style="color:#15803d">CONNECTED ✅</b><br>'
-            f'• <b>Pending Active Channels:</b> Alag-alag Gmail ID select karke Allow kar dein &rarr; Banner + Bio + Videos + 24/7 Cloud Bot automatic chalu ho jayega!<br>{multi_redirect_btn}'
-        )
-    )
 
     return f"""<!doctype html>
-<html><head><meta charset="utf-8"><title>Harmis 5-Channel Active Multi-Gmail Hub (+ {len(standalone_slots)} Standalone)</title>
-<meta http-equiv="refresh" content="25">
-<style>body{{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;max-width:1040px;margin:20px auto;padding:0 16px}}
-table{{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0}}
-th,td{{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:13px}}
-th{{background:#f1f5f9}}</style>
+<html><head><meta charset="utf-8"><title>Harmis Unified YouTube + Instagram 5-Channel Hub (+ {len(standalone_slots)} Standalone)</title>
+<style>{_DASHBOARD_CSS}</style>
+{_DASHBOARD_JS}
 </head><body>
-<h1 style="margin-bottom:6px">Harmis 5-Channel Active Multi-Gmail Hub <span style="font-size:15px;color:#64748b;font-weight:600">(+ {len(standalone_slots)} Standalone Vault)</span></h1>
-<p style="color:#334155;margin-top:0;font-size:14px">
-  <b>Active 5 Connected:</b> {active_connected}/{len(active_slots)} channels · <b>15 YT Settings:</b> <b style="color:#16a34a">5/5 Verified</b> · <b>Standalone Parked:</b> {len(standalone_slots)} channels · <b>Brand Kits:</b> <a href="/open-kit/all">Open Folder</a> · <b>Cloudflare &lt;5s Bot:</b> <a href="https://neuralvortex-ig-bot.nkur-harmis.workers.dev/health" target="_blank">LIVE</a> · <b>Cloud Mobile Hub:</b> <a href="https://harmis-cloud-hub.nkur-harmis.workers.dev/" target="_blank">LIVE</a> · <b>PDF Vault:</b> <a href="https://nkur0016.github.io/vault/" target="_blank">LIVE</a>
-</p>
-<div style="background:#eff6ff;border:2px solid #3b82f6;border-radius:14px;padding:15px 18px;margin:10px 0 16px 0;font-size:13px;line-height:1.6">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-    <div>
-      <b style="font-size:15px;color:#1e3a8a">📲 LIVE SYSTEM UPDATE ({dt.datetime.now(IST).strftime('%d %b %I:%M %p IST')}) — All Daemons Active!</b><br>
-      • <b>YouTube Uploaded/Scheduled/Preview:</b> <b style="color:#16a34a">{len(receipts)} Videos Tracked</b> ({slot_counts_html})<br>
-      • <b>Hugging Face Cloud GPU Router (<code>HF_TOKEN</code>):</b> {hf_badge_html}<br>
-      • <b>&lt; 5s Auto-Comment + Auto-DM:</b> <b style="color:#16a34a">ACTIVE (1.5s Zero-Quota Poll · All 5 Channels Watched)</b><br>
-      • <b>Instagram Auto-Mirror Queue:</b> <b>{ig_q_cnt} Reels Ready</b> (Auto-publishes the second IG Graph Token is pasted below!)<br>
-      • <b>Permanent 24/7 Cloud Hub (Any Mobile / Any Browser / Laptop OFF Ready):</b> <a href="{html.escape(mobile_cloud_url)}" target="_blank" style="font-weight:700;color:#1d4ed8">https://harmis-cloud-hub.nkur-harmis.workers.dev/</a><br>
-      • <b>Live Laptop :8765 Mobile Proxy (When Laptop ON):</b> <a href="{html.escape(mobile_laptop_url)}" target="_blank" style="font-weight:700;color:#0f766e">https://harmis-cloud-hub.nkur-harmis.workers.dev/laptop</a>
-      {f'<br>• <b>Active Direct Tunnel:</b> <code>{html.escape(tunnel_url.split("?")[0])}</code> (secured behind Proxy Key)' if tunnel_url else ''}
-    </div>
-    <a href="/push-telegram" style="background:#0284c7;color:#fff;padding:10px 16px;border-radius:9px;text-decoration:none;font-weight:800;font-size:13px">📲 Send Live Update to My Telegram (@hnehalbot) &rarr;</a>
+{notice_html}
+<div class="top-bar">
+  <div>
+    <h1 style="margin:0 0 4px 0;font-size:22px">Harmis Unified YouTube + Instagram 5-Channel Hub</h1>
+    <div style="font-size:13px;color:#475569">Manage <b>YouTube + Instagram</b> dono ek hi page par ({len(standalone_slots)} Standalone Vault channels included)</div>
+  </div>
+  <div class="filter-bar">
+    <button type="button" id="view-btn-all" class="filter-btn active" onclick="setView('all')">All (YT + IG)</button>
+    <button type="button" id="view-btn-yt" class="filter-btn" onclick="setView('yt')">YouTube Only</button>
+    <button type="button" id="view-btn-ig" class="filter-btn" onclick="setView('ig')">Instagram Only</button>
+    <button type="button" id="auto-refresh-btn" class="mini-btn" onclick="toggleAutoRefresh()">Auto-Refresh: ON (45s)</button>
+    <button type="button" class="mini-btn" onclick="location.reload()">Refresh</button>
   </div>
 </div>
-<div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:14px 16px;margin:12px 0 16px 0;font-size:13px;line-height:1.55">
-  <b>⚡ 5-Channel Multi-Gmail Setup &amp; 15-Setting Audit (Zero Verification Wait · ₹0 Forever):</b><br>
-  {five_channel_box_body}
+
+<div class="stat-row">
+  <span class="stat-pill" style="background:#dcfce7;border-color:#86efac;color:#166534">YouTube: {active_connected}/{len(active_slots)} Connected</span>
+  <span class="stat-pill" style="background:#f3e8ff;border-color:#d8b4fe;color:#6b21a8">Instagram: {ig_active_connected}/{len(active_slots)} Connected</span>
+  <span class="stat-pill">IG Email: <code>{html.escape(LOCKED_IG_EMAIL)}</code> ONLY</span>
+  <span class="stat-pill">Queued IG Reels: {ig_q_cnt}</span>
+  <span id="cloud-bot-pill" class="stat-pill" style="background:#eff6ff;border-color:#93c5fd;color:#1e3a8a">24/7 Cloud Bot: Checking...</span>
 </div>
-{ig_card_html}
-{render_section("Active 5 Flagship Channels (Multi-Gmail Portfolio — Auto-Upload + <5s Cloud Reply)", active_slots)}
+
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px">
+  <form method="POST" action="/sync-cloud-now" style="display:inline"><button type="submit" style="background:#0f172a;color:#fff;padding:8px 13px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:12px">Sync YT + IG to Cloud Now</button></form>
+  <form method="POST" action="/drain-ig-reels" style="display:inline"><button type="submit" style="background:#7e22ce;color:#fff;padding:8px 13px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:12px">Drain Queued IG Reels ({ig_q_cnt})</button></form>
+  <a href="/push-telegram" style="background:#0284c7;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">Send Live Update to Telegram</a>
+  <a href="/open-kit/all" style="background:#fff;color:#0f172a;border:1px solid #cbd5e1;padding:7px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">Brand Kits Folder</a>
+  <a href="https://harmis-cloud-hub.nkur-harmis.workers.dev/" target="_blank" style="background:#fff;color:#1d4ed8;border:1px solid #93c5fd;padding:7px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">Cloud Hub &nearr;</a>
+  <a href="https://nkur0016.github.io/vault/" target="_blank" style="background:#fff;color:#0f766e;border:1px solid #5eead4;padding:7px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">PDF Vault &nearr;</a>
+</div>
+
+<div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:12px 16px;margin:0 0 14px 0;font-size:12.5px;line-height:1.55">
+  <b>LIVE SYSTEM ({dt.datetime.now(IST).strftime('%d %b %I:%M %p IST')}):</b>
+  <b>YT Videos Tracked:</b> {len(receipts)} ({slot_counts_html}) &middot;
+  <b>HF Cloud GPU:</b> {hf_badge_html} &middot;
+  <b>Mobile Proxy:</b> <a href="{html.escape(mobile_laptop_url)}" target="_blank">Cloud /laptop &nearr;</a> &middot;
+  <b>Cloud Hub:</b> <a href="{html.escape(mobile_cloud_url)}" target="_blank">24/7 Cloud Hub &nearr;</a>
+  {f'&middot; <b>Tunnel:</b> <code>{html.escape(tunnel_url.split("?")[0])}</code>' if tunnel_url else ''}
+  <div style="margin-top:6px">{multi_redirect_btn}</div>
+</div>
+
+{ig_strip_html}
+{render_section("Active 5 Flagship Channels (YouTube + Instagram Managed Together)", active_slots)}
 {standalone_html}
-<h3>Uploaded & Scheduled YouTube Videos ({len(receipts)})</h3>
+<h3>Uploaded &amp; Scheduled YouTube Videos ({len(receipts)})</h3>
 <table><tr><th>Slot</th><th>Title</th><th>Live Link</th><th>&lt;5s Keyword</th><th>IG Mirror</th><th>Privacy</th><th>Schedule</th></tr>{''.join(rec_rows) or '<tr><td colspan=7>Click 1-Click Connect on any channel above to start auto-uploading!</td></tr>'}</table>
 <h3>Live Activity Log</h3>
 <div style="background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;font-family:monospace;font-size:12px;line-height:1.5">{logs_html or 'Auto-watcher active...'}</div>
@@ -1599,49 +1930,153 @@ def _discover_ig_identity(token: str, explicit_uid: str = "") -> tuple[str, str]
     raise RuntimeError("Could not auto-detect IG_USER_ID from token; please enter numeric IG_USER_ID alongside the token.")
 
 
+ALLOWED_REMOTE_USERS = {"nkur0012@gmail.com", "nkur0012", "nehaal", "admin"}
+
+
+def _session_token_for_key(expected_key: str) -> str:
+    return hmac.new(expected_key.encode("utf-8"), b"harmis-hub-v1", hashlib.sha256).hexdigest()
+
+
+def _parse_cookie_val(cookie_hdr: str, name: str) -> str:
+    for part in (cookie_hdr or "").split(";"):
+        if "=" not in part:
+            continue
+        k, v = part.split("=", 1)
+        if k.strip() == name:
+            return urllib.parse.unquote(v.strip())
+    return ""
+
+
+def render_remote_login_html(error_msg: str = "") -> str:
+    err_block = (
+        f'<div style="background:#3b0a0a;border:1px solid #ef4444;color:#fecaca;padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:14px">{html.escape(error_msg)}</div>'
+        if error_msg
+        else ""
+    )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harmis 5-Channel Hub — Remote Sign In</title>
+<style>
+  body{{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#070a1c;color:#eef2ff;display:grid;place-items:center;min-height:100vh;padding:20px}}
+  form{{width:100%;max-width:400px;background:#11163a;border:1px solid #2b3270;border-radius:18px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.45)}}
+  h1{{margin:0 0 6px;font-size:21px}}
+  p{{margin:0 0 16px;color:#94a3b8;font-size:13.5px;line-height:1.5}}
+  label{{display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin:0 0 5px}}
+  input{{width:100%;box-sizing:border-box;padding:12px;border-radius:11px;border:1px solid #334155;background:#0b102c;color:#fff;font-size:15px;margin-bottom:13px}}
+  button{{width:100%;padding:13px;border-radius:12px;border:0;background:linear-gradient(90deg,#10b981,#22d3ee);color:#04120c;font-weight:800;font-size:15px;cursor:pointer;margin-top:4px}}
+  .cloud-link{{display:block;text-align:center;margin-top:14px;color:#38bdf8;font-size:13px;text-decoration:none;font-weight:600}}
+</style>
+</head>
+<body>
+  <form method="POST" action="/login">
+    <h1>🔐 Harmis 5-Channel Live Hub</h1>
+    <p>Sign in from any mobile phone, 4G/5G network, or PC browser. Stays unlocked for 30 days.</p>
+    {err_block}
+    <label for="username">Username / Email</label>
+    <input id="username" name="username" type="text" value="nkur0012@gmail.com" placeholder="nkur0012@gmail.com" required autocomplete="username">
+    <label for="password">Password / Access Key</label>
+    <input id="password" name="password" type="password" placeholder="Enter your Harmis Password" required autocomplete="current-password">
+    <button type="submit">Sign In &amp; Open Live Hub &rarr;</button>
+    <a class="cloud-link" href="https://harmis-cloud-hub.nkur-harmis.workers.dev/">☁️ Switch to 24/7 Cloud Control Center &nearr;</a>
+  </form>
+</body>
+</html>"""
+
+
 class HubHandler(http.server.BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:
         pass
 
-    def _is_authorized(self) -> bool:
+    def _is_local_direct(self) -> bool:
         cf_ip = (self.headers.get("CF-Connecting-IP") or "").strip()
         cf_ray = (self.headers.get("CF-Ray") or "").strip()
         xf_host = (self.headers.get("X-Forwarded-Host") or "").strip()
         host = _extract_host_without_port(self.headers.get("Host") or "")
-        if not cf_ip and not cf_ray and not xf_host and _is_local_host(host) and not host.endswith(".trycloudflare.com"):
+        return bool(not cf_ip and not cf_ray and not xf_host and _is_local_host(host) and not host.endswith(".trycloudflare.com"))
+
+    def _is_authorized(self) -> bool:
+        if self._is_local_direct():
             return True
         expected = _load_dashboard_key()
         if not expected:
             return False
-        provided = (self.headers.get("X-Harmis-Proxy-Key") or "").strip()
-        return bool(provided) and hmac.compare_digest(provided, expected)
+        provided_hdr = (self.headers.get("X-Harmis-Proxy-Key") or "").strip()
+        if provided_hdr and hmac.compare_digest(provided_hdr, expected):
+            return True
+        parsed = urllib.parse.urlparse(self.path)
+        qs = urllib.parse.parse_qs(parsed.query)
+        q_key = (qs.get("key") or [""])[0].strip()
+        if q_key and hmac.compare_digest(q_key, expected):
+            return True
+        sess_cookie = _parse_cookie_val(self.headers.get("Cookie") or "", "harmis_hub_session")
+        if sess_cookie and hmac.compare_digest(sess_cookie, _session_token_for_key(expected)):
+            return True
+        return False
 
-    def _send(self, code: int, body: str, content_type: str = "text/html; charset=utf-8") -> None:
+    def _send(self, code: int, body: str, content_type: str = "text/html; charset=utf-8", extra_headers: dict[str, str] | None = None) -> None:
         raw = body.encode("utf-8")
         try:
             self.send_response(code)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(raw)))
+            if extra_headers:
+                for hk, hv in extra_headers.items():
+                    self.send_header(hk, hv)
             self.end_headers()
             self.wfile.write(raw)
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
             pass
 
     def do_GET(self) -> None:
-        if not self._is_authorized():
-            self._send(401, "Unauthorized", "text/plain; charset=utf-8")
-            return
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path.rstrip("/") or "/"
         qs = urllib.parse.parse_qs(parsed.query)
 
-        if path == "/" and ("code" not in qs and "error" not in qs):
-            self._send(200, render_dashboard_html())
+        if path == "/logout":
+            self.send_response(302)
+            self.send_header("Location", "/login")
+            self.send_header("Set-Cookie", "harmis_hub_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax")
+            self.end_headers()
+            return
+
+        if path == "/login" and not self._is_authorized():
+            self._send(200, render_remote_login_html())
+            return
+
+        if not self._is_authorized():
+            if path.startswith("/status") or path.startswith("/cloud-bot-status"):
+                self._send(401, json.dumps({"ok": False, "error": "unauthorized"}), "application/json; charset=utf-8")
+            else:
+                self._send(401, render_remote_login_html())
+            return
+
+        extra_hdrs: dict[str, str] = {}
+        q_key = (qs.get("key") or [""])[0].strip()
+        expected_k = _load_dashboard_key()
+        if q_key and expected_k and hmac.compare_digest(q_key, expected_k):
+            extra_hdrs["Set-Cookie"] = (
+                f"harmis_hub_session={_session_token_for_key(expected_k)}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax"
+            )
+
+        if path in ("/", "/login") and ("code" not in qs and "error" not in qs):
+            msg_val = (qs.get("msg") or [""])[0]
+            self._send(200, render_dashboard_html(msg=msg_val), extra_headers=extra_hdrs)
             return
 
         if path == "/status":
             write_status_snapshot()
             self._send(200, STATUS_PATH.read_text(encoding="utf-8"), "application/json")
+            return
+
+        if path == "/cloud-bot-status":
+            try:
+                resp = requests.get("https://neuralvortex-ig-bot.nkur-harmis.workers.dev/", timeout=6)
+                payload = resp.text if resp.ok else json.dumps({"ok": False, "status": resp.status_code})
+            except Exception as exc:
+                payload = json.dumps({"ok": False, "error": str(exc)[:180]})
+            self._send(200, payload, "application/json; charset=utf-8")
             return
 
         if path.startswith("/auth/"):
@@ -1813,14 +2248,90 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
         self._send(404, "Not found")
 
     def do_POST(self) -> None:
-        if not self._is_authorized():
-            self._send(401, "Unauthorized", "text/plain; charset=utf-8")
-            return
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path.rstrip("/") or "/"
         length = int(self.headers.get("Content-Length") or "0")
         raw_body = self.rfile.read(length).decode("utf-8", errors="replace") if length > 0 else ""
         form = urllib.parse.parse_qs(raw_body)
+
+        if path == "/login":
+            uname = (form.get("username") or ["nkur0012@gmail.com"])[0].strip().lower()
+            pw = (form.get("password") or form.get("key") or [""])[0].strip()
+            expected_k = _load_dashboard_key()
+            if (not uname or uname in ALLOWED_REMOTE_USERS) and expected_k and hmac.compare_digest(pw, expected_k):
+                tok_val = _session_token_for_key(expected_k)
+                self.send_response(303)
+                self.send_header("Location", "/")
+                self.send_header(
+                    "Set-Cookie",
+                    f"harmis_hub_session={tok_val}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax",
+                )
+                self.end_headers()
+                return
+            self._send(401, render_remote_login_html("Invalid Username or Password. Please try again."))
+            return
+
+        if not self._is_authorized():
+            self._send(401, render_remote_login_html("Session expired — please sign in."))
+            return
+
+        if path == "/sync-cloud-now":
+            threading.Thread(target=_sync_cloud_and_github_async, daemon=True).start()
+            self.send_response(302)
+            self.send_header("Location", "/?msg=sync_started")
+            self.end_headers()
+            return
+
+        if path == "/drain-ig-reels":
+            def _drain_bg() -> None:
+                try:
+                    sys.path.insert(0, str(HARMIS_ROOT))
+                    from harmis.yt_ig_autosync_bridge import drain_pending_ig_mirrors
+                    d_res = drain_pending_ig_mirrors(max_items=6)
+                    log_msg(f"[instagram] Manual drain YT->IG Reels: {d_res}")
+                except Exception as de:
+                    log_msg(f"[instagram] Manual drain warn: {de}")
+            threading.Thread(target=_drain_bg, daemon=True).start()
+            self.send_response(302)
+            self.send_header("Location", "/?msg=drain_started")
+            self.end_headers()
+            return
+
+        if path == "/disconnect-instagram":
+            raw_slot = (form.get("ig_slot") or [""])[0].strip().lower()
+            target_sid = canonical_slot(raw_slot)
+            if target_sid not in SLOTS:
+                self._send(400, f"<h2>Unknown Instagram slot: {html.escape(raw_slot)}</h2><p><a href='/'>Back</a></p>")
+                return
+            env_path = HARMIS_ROOT / ".env"
+            env_txt = env_path.read_text(encoding="utf-8") if env_path.exists() else ""
+            sfx = target_sid.upper()
+            drop_keys = [f"IG_USER_ID_{sfx}", f"IG_ACCESS_TOKEN_{sfx}", f"IG_HANDLE_{sfx}"]
+            if target_sid == "in1":
+                drop_keys.extend(["IG_USER_ID", "IG_ACCESS_TOKEN", "IG_HANDLE"])
+            for k in drop_keys:
+                env_txt = re.sub(rf"^{k}=.*\r?\n?", "", env_txt, flags=re.M)
+            if target_sid == "in1":
+                if re.search(r"^IG_MIRROR_ALL_TO_PRIMARY=", env_txt, flags=re.M):
+                    env_txt = re.sub(r"^IG_MIRROR_ALL_TO_PRIMARY=.*$", "IG_MIRROR_ALL_TO_PRIMARY=false", env_txt, flags=re.M)
+                else:
+                    env_txt = env_txt.rstrip() + "\nIG_MIRROR_ALL_TO_PRIMARY=false\n"
+            env_path.write_text(env_txt, encoding="utf-8")
+            sec_fp = HARMIS_ROOT / "secrets" / f"ig_{SLOTS[target_sid]['channel_id']}.json"
+            if sec_fp.exists():
+                sec_fp.unlink()
+            try:
+                sys.path.insert(0, str(HARMIS_ROOT))
+                from harmis.env_channel_sync import sync_channels_to_dotenv
+                sync_channels_to_dotenv()
+            except Exception as se:
+                log_msg(f"[instagram] .env sync warn: {se}")
+            log_msg(f"[instagram] Disconnected [{target_sid}] -> syncing removal to Cloudflare 24/7 Worker...")
+            threading.Thread(target=_sync_cloud_and_github_async, daemon=True).start()
+            self.send_response(302)
+            self.send_header("Location", f"/?msg=ig_disconnected_{urllib.parse.quote(target_sid)}")
+            self.end_headers()
+            return
 
         if path == "/connect-instagram":
             tok = (form.get("ig_token") or [""])[0].strip()
@@ -1856,6 +2367,8 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                     kv_updates.extend([("IG_USER_ID", uid), ("IG_ACCESS_TOKEN", tok)])
                 if ig_slot == "all_mirror":
                     kv_updates.append(("IG_MIRROR_ALL_TO_PRIMARY", "true"))
+                else:
+                    kv_updates.append(("IG_MIRROR_ALL_TO_PRIMARY", "false"))
 
                 for k, v in kv_updates:
                     if re.search(rf"^{k}=", env_txt, flags=re.M):
@@ -1893,7 +2406,7 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 threading.Thread(target=_after_ig, daemon=True).start()
                 self._send(
                     200,
-                    f"<html><head><meta http-equiv='refresh' content='3;url=/'></head><body style='font-family:system-ui;padding:32px'>"
+                    f"<html><head><meta http-equiv='refresh' content='2;url=/?msg=ig_connected_{urllib.parse.quote(target_sid)}'></head><body style='font-family:system-ui;padding:32px'>"
                     f"<h2 style='color:#16a34a'>Instagram Connected: @{html.escape(uname)} ({html.escape(uid)}) [{html.escape(ig_slot.upper())}]!</h2>"
                     f"<p>Updated <code>.env</code> + Synced to Cloudflare &lt;5s Auto-Comment + Follow-Gated Auto-DM Worker + Draining queued YT&rarr;IG Reels now...</p>"
                     f"<p><a href='/'>Back to Hub &rarr;</a></p></body></html>",
@@ -2045,12 +2558,18 @@ def main() -> int:
             if s in SLOTS:
                 mark_daily_run(s)
 
-    write_status_snapshot()
+    def _warm_caches_bg() -> None:
+        for sid in SLOTS:
+            try:
+                q = build_queue_for_slot(sid, force_refresh=True)
+                log_msg(f"  Slot '{sid:7s}' ({SLOTS[sid]['region']}): {len(q):2d} ready videos | http://localhost:{PORT}/auth/{sid}")
+            except Exception as we:
+                log_msg(f"  Slot '{sid}' warm warn: {we}")
+        write_status_snapshot()
+
+    threading.Thread(target=_warm_caches_bg, daemon=True).start()
     threading.Thread(target=credential_auto_watcher, daemon=True).start()
     log_msg(f"Harmis 11-Channel Master Hub (Dual-Stack + Auto-Watcher) starting on http://localhost:{PORT}/")
-    for sid in SLOTS:
-        q = build_queue_for_slot(sid)
-        log_msg(f"  Slot '{sid:7s}' ({SLOTS[sid]['region']}): {len(q):2d} ready videos | http://localhost:{PORT}/auth/{sid}")
     try:
         server: http.server.ThreadingHTTPServer = DualStackHTTPServer(("::", PORT), HubHandler)
         log_msg(f"LISTENING OK (Dual-Stack IPv4+IPv6) on http://localhost:{PORT}/")
