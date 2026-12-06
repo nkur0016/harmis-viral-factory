@@ -23,7 +23,7 @@ jobs:
       - name: Install FFmpeg & Python Dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
-          pip install -r requirements.txt skia-python pillow numpy requests google-api-python-client google-auth-oauthlib
+          pip install -q python-dotenv skia-python pillow numpy requests google-api-python-client google-auth-oauthlib google-genai edge-tts feedparser
       - name: Restore YouTube OAuth Secrets
         env:
           YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}

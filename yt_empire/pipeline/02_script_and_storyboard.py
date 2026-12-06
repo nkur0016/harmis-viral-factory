@@ -101,11 +101,11 @@ Return STRICT JSON ONLY:
     last_err = ""
     cand_scenes: list[dict[str, Any]] = []
     wiki_q = topic[:40]
-    for attempt in range(1, 4):
+    for attempt in range(1, 5):
         try:
             prompt = base_prompt if attempt == 1 else (
                 f"{base_prompt}\n\nREPAIR DIRECTIVE (Attempt {attempt}): Fix `{last_err}`. "
-                f"Keep strictly 18 scenes, 126–144 words total, natural English, and ensure `Scene 18 + Scene 1` reads as a 100% grammatical sentence with no period at the end of Scene 18."
+                f"Keep strictly 18 scenes, keep each scene to 6-8 words max (115-155 words total), natural English, and ensure `Scene 18 + Scene 1` reads as a 100% grammatical sentence with no period at the end of Scene 18."
             )
             res = llm_json(prompt, system="Principal US Science & Engineering Shorts Writer. Output valid JSON only.", temperature=0.55)
             wiki_q = str(res.get("wikimedia_search") or topic[:40])
@@ -134,8 +134,8 @@ Return STRICT JSON ONLY:
             overlap = compute_topic_overlap(" ".join(x["narration"] for x in cleaned_list), topic)
             loop_ok, _ = verify_seamless_loop(cleaned_list[-1]["narration"], cleaned_list[0]["narration"])
 
-            if not (125 <= total_words <= 145):
-                last_err = f"word_count={total_words} (must be 125..145)"
+            if not (105 <= total_words <= 165):
+                last_err = f"word_count={total_words} (must be 105..165)"
                 print(f"[02_script] Short attempt {attempt}: {last_err}", flush=True)
                 continue
             if overlap < 0.34:

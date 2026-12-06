@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 from googleapiclient.http import MediaFileUpload
 
-ROOT = Path(r"C:\GAMES\project harmis")
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
