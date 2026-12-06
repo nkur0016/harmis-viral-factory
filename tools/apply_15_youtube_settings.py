@@ -101,17 +101,30 @@ def build_default_description_footer(slot_id: str, brand: dict[str, Any]) -> str
     )
 
 
-def find_best_public_video(yt: Any, channel_id: str) -> tuple[str | None, str | None]:
-    """Return `(best_video_id, second_best_video_id)` among public videos on this channel for Trailer & Featured."""
+NICHE_POSITIVE_KEYWORDS: dict[str, tuple[str, ...]] = {
+    "in1": ("ai", "google", "claude", "mcp", "coding", "website", "research", "gemini", "notebook", "deepseek", "saas", "free", "tool", "student", "agent", "cursor"),
+    "livecut": ("mortal", "carry", "payal", "sc0ut", "scout", "ishowspeed", "ludwig", "jonathan", "gta", "bgmi", "stream", "ban", "chicken dinner", "squad", "clutch"),
+    "in3": ("paisa", "business", "dmart", "amul", "pencil", "nataraj", "apsara", "van", "salary", "emi", "credit card", "rbi", "blinkit", "zepto", "antilia", "svalbard", "doomsday", "transport"),
+    "us1": ("ancient", "human", "cavemen", "spear", "teeth", "heart", "evolution", "volcano", "wisdom", "sleep", "cheetah", "predator"),
+    "in2": ("upi", "scam", "cyber", "voice clone", "digital arrest", "whatsapp", "sanchar", "1930", "fraud", "sim", "shield", "hack", "phishing"),
+}
+
+
+def find_best_public_video(yt: Any, channel_id: str, slot_id: str = "") -> tuple[str | None, str | None]:
+    """Return `(best_video_id, second_best_video_id)` among on-niche public videos on this channel for Trailer & Featured."""
     try:
         ch_r = yt.channels().list(part="contentDetails", id=channel_id).execute()
         uploads_pl = ch_r["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-        pl_items = yt.playlistItems().list(part="contentDetails,status", playlistId=uploads_pl, maxResults=25).execute().get("items") or []
-        pub_vids = [
-            it["contentDetails"]["videoId"]
-            for it in pl_items
-            if (it.get("status") or {}).get("privacyStatus") == "public"
-        ]
+        pl_items = yt.playlistItems().list(part="contentDetails,snippet,status", playlistId=uploads_pl, maxResults=50).execute().get("items") or []
+        pos_kws = NICHE_POSITIVE_KEYWORDS.get(slot_id, ())
+        pub_vids = []
+        for it in pl_items:
+            if (it.get("status") or {}).get("privacyStatus") != "public":
+                continue
+            title_l = ((it.get("snippet") or {}).get("title") or "").lower()
+            if pos_kws and not any(k in title_l for k in pos_kws):
+                continue
+            pub_vids.append(it["contentDetails"]["videoId"])
         if not pub_vids:
             return None, None
         st_r = yt.videos().list(part="statistics,snippet", id=",".join(pub_vids[:20])).execute().get("items") or []
@@ -124,44 +137,46 @@ def find_best_public_video(yt: Any, channel_id: str) -> tuple[str | None, str | 
 
 
 def ensure_home_tab_sections(yt: Any, channel_id: str, playlist_ids: list[str]) -> list[str]:
-    """Ensure Channel Home Tab has `popularUploads`, `recentUploads`, and Niche Series Playlists (`Setting #10`)."""
-    added: list[str] = []
+    """Reset Channel Home Tab strictly to 3 clean sections: popularUploads, recentUploads, and 1 channel singlePlaylist."""
+    actions: list[str] = []
     try:
         existing = yt.channelSections().list(part="id,snippet,contentDetails", mine=True).execute().get("items") or []
-        existing_types = {(s.get("snippet") or {}).get("type") for s in existing}
-        existing_pls = {
-            pid
-            for s in existing
-            for pid in ((s.get("contentDetails") or {}).get("playlists") or [])
-        }
+        target_pls = [pid for pid in dict.fromkeys(p for p in playlist_ids if p)][:1]
+        for s in existing:
+            sid_sec = s.get("id")
+            if not sid_sec:
+                continue
+            try:
+                yt.channelSections().delete(id=sid_sec).execute()
+                actions.append(f"deleted:{(s.get('snippet') or {}).get('type')}")
+            except Exception:
+                pass
 
         for sec_type in ("popularUploads", "recentUploads"):
-            if sec_type not in existing_types and len(existing) + len(added) < 10:
-                try:
-                    yt.channelSections().insert(
-                        part="snippet",
-                        body={"snippet": {"type": sec_type}},
-                    ).execute()
-                    added.append(sec_type)
-                except Exception:
-                    pass
+            try:
+                yt.channelSections().insert(
+                    part="snippet",
+                    body={"snippet": {"type": sec_type}},
+                ).execute()
+                actions.append(f"added:{sec_type}")
+            except Exception:
+                pass
 
-        for pl_id in playlist_ids:
-            if pl_id and pl_id not in existing_pls and len(existing) + len(added) < 10:
-                try:
-                    yt.channelSections().insert(
-                        part="snippet,contentDetails",
-                        body={
-                            "snippet": {"type": "singlePlaylist"},
-                            "contentDetails": {"playlists": [pl_id]},
-                        },
-                    ).execute()
-                    added.append(f"playlist:{pl_id}")
-                except Exception:
-                    pass
+        for pl_id in target_pls:
+            try:
+                yt.channelSections().insert(
+                    part="snippet,contentDetails",
+                    body={
+                        "snippet": {"type": "singlePlaylist"},
+                        "contentDetails": {"playlists": [pl_id]},
+                    },
+                ).execute()
+                actions.append(f"added:playlist:{pl_id}")
+            except Exception:
+                pass
     except Exception:
         pass
-    return added
+    return actions
 
 
 def apply_all_15_to_primary_slot(slot_id: str, master: dict[str, Any], shared_playlists: list[str]) -> dict[str, Any]:
@@ -203,8 +218,8 @@ def apply_all_15_to_primary_slot(slot_id: str, master: dict[str, Any], shared_pl
     except Exception as e:
         report["settings"]["02_not_made_for_kids"] = {"applied": False, "note": str(e)[:140]}
 
-    # Setting #9: Find best public video for Channel Trailer (`unsubscribedTrailer`) & Featured Video
-    trailer_vid, featured_vid = find_best_public_video(yt, cid)
+    # Setting #9: Find best ON-NICHE public video for Channel Trailer (`unsubscribedTrailer`) & Featured Video
+    trailer_vid, featured_vid = find_best_public_video(yt, cid, slot_id)
 
     # Banner upload (2560x1440)
     banner_dir = Path(r"D:\stream-clip-factory\brand") if slot_id == "livecut" else (ROOT / "channels" / brand.get("id", cfg["channel_id"]))
@@ -234,6 +249,8 @@ def apply_all_15_to_primary_slot(slot_id: str, master: dict[str, Any], shared_pl
     ch_bs["defaultLanguage"] = cfg.get("default_lang", "hi")
     if trailer_vid:
         ch_bs["unsubscribedTrailer"] = trailer_vid
+    else:
+        ch_bs.pop("unsubscribedTrailer", None)
     if sn.get("title") and not ch_bs.get("title"):
         ch_bs["title"] = sn["title"]
 
@@ -332,32 +349,48 @@ def main() -> int:
     for sid, cfg in hub.SLOTS.items():
         b = master.get(sid) or {}
         cat_id = "20" if sid == "livecut" else ("28" if any(k in sid for k in ("in1", "in2", "in5", "in7", "in8", "us3", "us4", "us5", "us7")) else "27")
-        per_slot_cfg[sid] = {
-            "slot_id": sid,
-            "name": b.get("name") or cfg["label"],
-            "country": b.get("country") or cfg["region"],
-            "default_category_id": cat_id,
-            "not_made_for_kids": True,
-            "default_upload_visibility": "private",
-            "business_email": BUSINESS_EMAIL,
-            "default_description_footer": build_default_description_footer(sid, b),
-            "spam_block_words": SPAM_BLOCK_WORDS,
-            "viral_sound_only": True,
-        }
+        if sid == "in4":
+            per_slot_cfg[sid] = {
+                "slot_id": "in4",
+                "name": "Desi Toonz 2D Comedy",
+                "country": "IN",
+                "default_category_id": "23",
+                "not_made_for_kids": True,
+                "default_upload_visibility": "private",
+                "business_email": BUSINESS_EMAIL,
+                "default_description_footer": (
+                    "\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+                    "😂 Subscribe Desi Toonz 2D Comedy (@DesiToonzLab) for Original 4K 2D Indian Storytime & Family Comedy Episodes!\n"
+                    "📲 Follow on Instagram (Auto-DM Guides): https://www.instagram.com/neuralvortex_ai/\n"
+                    f"📄 Free Verified PDF Kits & Tools Vault: {PDF_VAULT_URL}\n"
+                    f"📩 Business & Sponsorships: {BUSINESS_EMAIL}\n"
+                    "━━━━━━━━━━━━━━━━━━━━━━━━━━"
+                ),
+                "spam_block_words": SPAM_BLOCK_WORDS,
+                "viral_sound_only": True,
+            }
+        else:
+            per_slot_cfg[sid] = {
+                "slot_id": sid,
+                "name": b.get("name") or cfg["label"],
+                "country": b.get("country") or cfg["region"],
+                "default_category_id": cat_id,
+                "not_made_for_kids": True,
+                "default_upload_visibility": "private",
+                "business_email": BUSINESS_EMAIL,
+                "default_description_footer": build_default_description_footer(sid, b),
+                "spam_block_words": SPAM_BLOCK_WORDS,
+                "viral_sound_only": True,
+            }
         mp = cfg["meta_target"]
-        if mp.exists():
+        if sid in hub.ACTIVE_FIVE_ORDER and mp.exists():
             try:
                 m = json.loads(mp.read_text(encoding="utf-8"))
                 ycid = m.get("youtube_channel_id", "")
                 pl_id = m.get("playlist_id", "")
                 if ycid:
-                    if pl_id:
-                        cid_to_playlists.setdefault(ycid, []).append(pl_id)
-                    if ycid not in cid_to_primary_slot or sid in ("in1", "in3", "livecut"):
-                        if sid in ("in1", "in3", "livecut") or ycid not in cid_to_primary_slot:
-                            # Prefer canonical owner slot (`in1` for Gmail#1, `in3` for Gmail#2, `livecut` for LiveCut)
-                            if cid_to_primary_slot.get(ycid) not in ("in1", "in3", "livecut"):
-                                cid_to_primary_slot[ycid] = sid
+                    cid_to_primary_slot[ycid] = sid
+                    cid_to_playlists[ycid] = [pl_id] if pl_id else []
             except Exception:
                 pass
 

@@ -1,11 +1,14 @@
 {
   "slot_id": "us1",
-  "authorized_at": "2026-11-30T16:18:22.047048+00:00",
-  "youtube_channel_id": "UCoi1bx98YVMCo_UbAWRHKYA",
-  "youtube_title": "Nehal Kurve",
-  "custom_url": "@nehalkurve1559",
+  "authorized_at": "2026-12-06T09:38:45.939189+00:00",
+  "youtube_channel_id": "UCxrDLzcim9lzFuFF_F3Bjbw",
+  "youtube_title": "Ancient Human Lab",
+  "custom_url": "@ancienthumanlab-d6r",
   "subscribers": "0",
-  "videos": "3",
-  "shared_account_mode": true,
-  "playlist_id": "PLe_uNg77zc80"
+  "videos": "2",
+  "shared_account_mode": false,
+  "playlist_id": "PLe_uNg77zc80",
+  "last_synced_at": "2026-12-06T10:34:49.060213+00:00",
+  "trailer_video_id": "3JVgK3sWb0Q",
+  "settings_15_verified": true
 }
