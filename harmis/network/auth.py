@@ -511,6 +511,28 @@ def upload_episode(
     title = _sanitize_yt_text(meta.get("title") or meta.get("yt_title") or work_dir.name)
     desc = _sanitize_yt_text(meta.get("description") or meta.get("yt_description") or "")
     tags = meta.get("tags") or meta.get("yt_tags") or ch["keywords"]
+
+    # Format guard: a 16:9 video titled "#shorts" never reaches the Shorts feed and confuses viewers
+    # (this is exactly what happened to OAyApLx4-GU: 1920x1080, 80s, "#shorts" in title -> 4 views).
+    try:
+        import subprocess as _sp
+        _pr = json.loads(_sp.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+             "-show_entries", "format=duration", "-of", "json", str(mp4)],
+            capture_output=True, text=True,
+        ).stdout or "{}")
+        _st = (_pr.get("streams") or [{}])[0]
+        _vertical = int(_st.get("height", 0)) > int(_st.get("width", 0))
+        _dur = float((_pr.get("format") or {}).get("duration") or 0.0)
+    except Exception:
+        _vertical, _dur = bool(meta.get("is_short")), 0.0
+    if bool(meta.get("is_short")) and not (_vertical and 0 < _dur <= 180):
+        raise RuntimeError(f"FORMAT_GUARD: is_short video must be vertical and <=180s (vertical={_vertical}, dur={_dur:.1f}s)")
+    if not _vertical:
+        import re as _re
+        title = _re.sub(r"\s*#shorts\b", "", title, flags=_re.I).strip()
+        desc = _re.sub(r"\s*#shorts\b", "", desc, flags=_re.I).strip()
+        tags = [t for t in tags if "short" not in str(t).lower()]
     if related_video_url and related_video_url not in desc:
         desc = f"WATCH FULL DOCUMENTARY: {related_video_url}\n\n" + desc
     cfg_15_p = Path(__file__).resolve().parent.parent.parent / "channels" / "channel_15_settings_config.json"
@@ -524,6 +546,21 @@ def upload_episode(
             pass
 
     yt = get_channel_service(ch["id"], interactive=interactive)
+    is_short = bool(meta.get("is_short"))
+    try:
+        from ..account_dedup_guard import find_duplicate_on_account
+        dup = find_duplicate_on_account(yt, title, is_short=is_short, allow_companion_pair=True)
+        if dup:
+            raise RuntimeError(
+                f"DUPLICATE_TOPIC_ON_ACCOUNT [{ch['alias']} -> {dup['channel_id']}]: "
+                f"'{title}' overlaps '{dup['existing_title']}' ({dup['existing_video_id']}, "
+                f"shared={dup['shared_tokens']}, jaccard={dup['jaccard']})"
+            )
+    except RuntimeError:
+        raise
+    except Exception as dedup_exc:
+        print(f"[upload:{ch['alias']}] dedup check warn: {dedup_exc}")
+
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}
     if publish_at is not None:
         status["privacyStatus"] = "private"
@@ -613,6 +650,12 @@ def upload_episode(
         "uploaded_at": dt.datetime.now(dt.timezone.utc).isoformat(),
     }
     (work_dir / "upload_receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+    try:
+        from ..account_dedup_guard import list_account_videos, record_in_ledger
+        ch_live_id, _, _ = list_account_videos(yt, max_results=5)
+        record_in_ledger(ch_live_id, vid, title, is_short, actual_privacy)
+    except Exception:
+        pass
     try:
         from ..yt_ig_autosync_bridge import on_youtube_uploaded
         sync_res = on_youtube_uploaded(

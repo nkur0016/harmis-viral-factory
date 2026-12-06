@@ -146,9 +146,18 @@ def upload_video_file(
     privacy: str = "public",
     thumb_path: Path | None = None,
     category_id: str = "23",
+    is_short: bool = False,
 ) -> str:
     clean_desc = description.replace("->", "→").replace("<", "").replace(">", "")[:4900]
     clean_title = title.replace("<", "").replace(">", "")[:100]
+    sys.path.insert(0, str(HARMIS_ROOT))
+    from harmis.account_dedup_guard import find_duplicate_on_account, list_account_videos, record_in_ledger
+    dup = find_duplicate_on_account(yt, clean_title, is_short=is_short, allow_companion_pair=True)
+    if dup:
+        raise RuntimeError(
+            f"DUPLICATE_TOPIC_ON_ACCOUNT: '{clean_title}' overlaps existing '{dup['existing_title']}' "
+            f"({dup['existing_video_id']}, shared={dup['shared_tokens']})"
+        )
     body = {
         "snippet": {
             "title": clean_title,
@@ -169,6 +178,11 @@ def upload_video_file(
     while resp is None:
         _, resp = req.next_chunk()
     vid_id = str(resp["id"])
+    try:
+        ch_live_id, _, _ = list_account_videos(yt, max_results=5)
+        record_in_ledger(ch_live_id, vid_id, clean_title, is_short, privacy)
+    except Exception:
+        pass
 
     if thumb_path and thumb_path.exists():
         try:
@@ -221,27 +235,31 @@ def publish_episode_dir(ep_dir: Path, privacy: str = "public", upload_short: boo
     ch_title = (ch_item.get("snippet") or {}).get("title", "")
     playlist_id = ensure_series_playlist(yt)
 
-    kw = "SAMOSA" if "samosa" in raw_title.lower() else "VAN"
-    ep_desc = (
-        f"😂 Comment '{kw}' for Part 2 & Subscribe for Original 4K 2D Indian Comedy Episodes!\n\n"
+    kw = str(ep.get("cta_keyword") or ("PTM" if "report card" in raw_title.lower() or "sign" in raw_title.lower() else "COMEDY")).upper()
+    beats_list = ep.get("beats") or []
+    summary_beats = " → ".join(
+        str(b.get("en_sub") or b.get("subtitle") or "")[:90]
+        for b in [beats_list[0], beats_list[len(beats_list) // 2], beats_list[-1]]
+        if b
+    ) if len(beats_list) >= 3 else raw_title
+    ep_desc = str(ep.get("yt_description") or (
+        f"😂 Comment '{kw}' — Part 2 + Behind-the-Scenes Rig Guide turant milega! Subscribe Desi Toonz 2D Comedy!\n\n"
         f"{raw_title}\n"
-        "Full 3-Act Desi Storytime Episode: Subah 7:00 AM Mummy ka pankha-band attack & polythene wali Lauki tiffin -> "
-        "Bhaiya Ji ki crowded yellow school van -> 2 km pehle tire puncture aur Sharma Halwai ke ₹20 garam samose ka lalach -> "
-        "Van chhootna, Shukla Sir ke saamne best-friend Chintu ki galti se pol khulna, aur shaam ko poore hafte Ubli Lauki ki saza!\n\n"
-        "🎭 Cast (100% Original 2D Animation & Voices):\n"
-        "• Bantu (Narrator / Student)\n"
-        "• Mummy Ji & Papa Ji\n"
-        "• Chintu (Backbencher Best Friend)\n"
-        "• Van Bhaiya Ji & Shukla Sir\n\n"
+        f"Full 3-Act Original 2D Indian Comedy Storytime: {summary_beats}\n\n"
+        "🎭 Cast (100% Original Nano-Banana Locked 2D Rig + Human Studio Voices):\n"
+        "• Aarav (Class 10 Protagonist)\n"
+        "• Papa Ji & Mummy Ji\n"
+        "• Rohan (Mastermind Best Friend)\n"
+        "• Verma Sir (Maths Teacher)\n\n"
         "━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-        "🔔 Subscribe Desi Toonz 2D Comedy for Original 4K 2D Storytime & Family Comedy!\n"
+        "🔔 Subscribe Desi Toonz 2D Comedy for Original 4K 2D Indian Storytime & Family Comedy!\n"
         "#DesiComedy #IndianAnimation #2DAnimation #SchoolLife #MiddleClassFamily #HindiComedy #4KAnimation"
-    )
-    tags_ep = [
+    ))
+    tags_ep = list(ep.get("yt_tags") or [
         "indian animation", "2d comedy hindi", "desi cartoon comedy", "indian school life animation",
-        "middle class family comedy", "school van funny video", "hindi storytime animation",
-        "desi toonz 2d", "funny indian parents", "bantu comedy", "4k animation hindi",
-    ]
+        "middle class family comedy", "ptm funny video", "report card comedy hindi", "hindi storytime animation",
+        "desi toonz 2d", "funny indian parents", "4k animation hindi",
+    ])
 
     print(f"[upload 1/2] Uploading Full 4K 16:9 2D Episode -> {ch_title} ({ch_id}) [slot: in4]...")
     ep_vid_id = upload_video_file(
@@ -253,13 +271,14 @@ def publish_episode_dir(ep_dir: Path, privacy: str = "public", upload_short: boo
         privacy=privacy,
         thumb_path=thumb_jpg,
         category_id="23",
+        is_short=False,
     )
     ep_url = f"https://youtu.be/{ep_vid_id}"
     add_to_playlist(yt, playlist_id, ep_vid_id)
     ep_comment_id = post_top_comment(
         yt,
         ep_vid_id,
-        f"😂 Kya tumhare bhookhe dost ne bhi Teacher ke saamne aise hi pol kholi hai?! Comment '{kw}' likho Part 2 ke liye & Subscribe thoko! 🔥",
+        f"😂 Kya tumने bhi kabhi Report Card ya Test Paper chhupaya hai?! Comment '{kw}' likho Part 2 ke liye & Subscribe thoko! 🔥",
     )
     print(f"      LIVE Full 4K Episode: {ep_url}")
 
@@ -267,11 +286,11 @@ def publish_episode_dir(ep_dir: Path, privacy: str = "public", upload_short: boo
     short_url = None
     short_comment_id = None
     if upload_short and mp4_short.exists():
-        short_hook = str(ep.get("short_hook_header") or "7 AM SCHOOL VAN KAAND!!").title()
+        short_hook = str(ep.get("short_hook_header") or "FAKE PAPA SIGN KAAND!!").title()
         short_title = f"{short_hook} 😂🔥 | Desi 2D Comedy (4K) #Shorts"[:100]
         short_desc = (
-            f"▶️ Watch Full 4K Story Ending Here: {ep_url}\n"
-            f"😂 Comment '{kw}' for Part 2! ₹20 ke samose ke chakkar mein school van chhoot gayi — aage Shukla Sir ne kya kiya dekho!\n\n"
+            f"▶️ Watch Full 4K 3-Act Story Ending Here: {ep_url}\n"
+            f"😂 Comment '{kw}' for Part 2! {raw_title}\n\n"
             "#Shorts #DesiComedy #IndianAnimation #2DAnimation #SchoolLife #MiddleClassFamily #HindiComedy"
         )
         print("[upload 2/2] Uploading Companion 4K 9:16 Hook Short...")
@@ -284,13 +303,14 @@ def publish_episode_dir(ep_dir: Path, privacy: str = "public", upload_short: boo
             privacy=privacy,
             thumb_path=None,
             category_id="23",
+            is_short=True,
         )
         short_url = f"https://youtube.com/shorts/{short_vid_id}"
         add_to_playlist(yt, playlist_id, short_vid_id)
         short_comment_id = post_top_comment(
             yt,
             short_vid_id,
-            f"😂 Dekho Class mein Shukla Sir ke saamne kya hua (Full 4K Story) -> {ep_url} | Comment '{kw}'! 🔥",
+            f"😂 Dekho PTM mein Verma Sir & Papa Ji ke saamne kya hua (Full 4K Story) → {ep_url} | Comment '{kw}'! 🔥",
         )
         print(f"      LIVE 4K Hook Short: {short_url}")
 

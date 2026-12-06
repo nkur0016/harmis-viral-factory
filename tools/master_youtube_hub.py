@@ -31,6 +31,7 @@ import argparse
 import base64
 import datetime as dt
 import hashlib
+import hmac
 import html
 import http.server
 import json
@@ -74,6 +75,47 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.force-ssl",
     "https://www.googleapis.com/auth/youtube.readonly",
 ]
+
+_CACHED_DASHBOARD_KEY = ""
+
+
+def _load_dashboard_key() -> str:
+    global _CACHED_DASHBOARD_KEY
+    env_key = (os.getenv("HARMIS_DASHBOARD_KEY") or "").strip()
+    if env_key:
+        _CACHED_DASHBOARD_KEY = env_key
+        return env_key
+    link_file = VAULT_ROOT / "Drive_Vault" / "LIVE_MOBILE_LINK.txt"
+    if link_file.exists():
+        try:
+            txt = link_file.read_text(encoding="utf-8", errors="ignore")
+            m = re.search(r"harmis-cloud-hub\.nkur-harmis\.workers\.dev/\?key=([A-Za-z0-9_-]+)", txt)
+            if not m:
+                m = re.search(r"[?&]key=([A-Za-z0-9_-]+)", txt)
+            if m:
+                _CACHED_DASHBOARD_KEY = m.group(1).strip()
+                return _CACHED_DASHBOARD_KEY
+        except Exception:
+            pass
+    return _CACHED_DASHBOARD_KEY
+
+
+def _extract_host_without_port(raw_host: str) -> str:
+    val = (raw_host or "").lower().strip()
+    if val.startswith("["):
+        return val.split("]", 1)[0].lstrip("[")
+    return val.split(":", 1)[0]
+
+
+def _is_local_host(host: str) -> bool:
+    if host in ("localhost", "127.0.0.1", "::1", "::ffff:127.0.0.1", ""):
+        return True
+    if host.startswith("192.168.") or host.startswith("10."):
+        return True
+    parts = host.split(".")
+    if host.startswith("172.") and len(parts) >= 2 and parts[1].isdigit():
+        return 16 <= int(parts[1]) <= 31
+    return False
 
 
 def get_tz(name: str) -> dt.tzinfo:
@@ -945,6 +987,30 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
             if not mp4.exists():
                 log_msg(f"[{slot_id}] SKIP missing file: {mp4}")
                 continue
+            try:
+                sys.path.insert(0, str(HARMIS_ROOT))
+                from harmis.account_dedup_guard import find_duplicate_on_account, record_in_ledger
+                dup = find_duplicate_on_account(
+                    yt,
+                    item["title"],
+                    is_short=bool(item.get("is_short", True)),
+                    allow_companion_pair=True,
+                )
+                if dup:
+                    log_msg(
+                        f"[{slot_id}] BLOCKED DUPLICATE STORY ON {dup['channel_id']}: "
+                        f"'{item['title']}' overlaps '{dup['existing_title']}' ({dup['existing_video_id']}, shared={dup['shared_tokens']})"
+                    )
+                    save_receipt(item["key"], {
+                        "slot_id": slot_id,
+                        "key": item["key"],
+                        "title": item["title"],
+                        "skipped_duplicate_of": dup["existing_video_id"],
+                        "uploaded_at": dt.datetime.now(IST).isoformat(),
+                    })
+                    continue
+            except Exception as dedup_e:
+                log_msg(f"[{slot_id}] dedup check note: {str(dedup_e)[:100]}")
             publish_now = (idx == 0 and not already_has_live)
             status_obj: dict[str, Any] = {
                 "privacyStatus": "public" if publish_now else "private",
@@ -1038,6 +1104,12 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
                 "uploaded_at": dt.datetime.now(IST).isoformat(),
             }
             save_receipt(item["key"], rec_entry)
+            try:
+                from harmis.account_dedup_guard import list_account_videos, record_in_ledger
+                ch_live_id, _, _ = list_account_videos(yt, max_results=5)
+                record_in_ledger(ch_live_id, vid, item["title"], bool(item.get("is_short", True)), actual_privacy)
+            except Exception:
+                pass
             results.append(rec_entry)
 
             if slot_id == "livecut" and item.get("clip_uid"):
@@ -1222,7 +1294,17 @@ def render_dashboard_html() -> str:
     logs_html = "<br>".join(html.escape(l) for l in LIVE_LOGS[-35:])
     ig_q_path = VAULT_ROOT / "Drive_Vault" / "Instagram_Reels_Guides" / "pending_ig_mirror_queue.json"
     ig_q_cnt = len(json.loads(ig_q_path.read_text(encoding="utf-8"))) if ig_q_path.exists() else 0
-    mobile_cloud_url = "https://harmis-cloud-hub.nkur-harmis.workers.dev/?key=zQQihCahdjf6CGYoUJzpld4A"
+    dash_key = _load_dashboard_key()
+    mobile_cloud_url = (
+        f"https://harmis-cloud-hub.nkur-harmis.workers.dev/?key={urllib.parse.quote(dash_key)}"
+        if dash_key
+        else "https://harmis-cloud-hub.nkur-harmis.workers.dev/"
+    )
+    mobile_laptop_url = (
+        f"https://harmis-cloud-hub.nkur-harmis.workers.dev/laptop?key={urllib.parse.quote(dash_key)}"
+        if dash_key
+        else "https://harmis-cloud-hub.nkur-harmis.workers.dev/laptop"
+    )
     live_link_file = VAULT_ROOT / "Drive_Vault" / "LIVE_MOBILE_LINK.txt"
     tunnel_url = ""
     if live_link_file.exists():
@@ -1300,8 +1382,9 @@ th{{background:#f1f5f9}}</style>
       • <b>YouTube Uploaded/Scheduled:</b> <b style="color:#16a34a">{len(receipts)} Videos Live/Scheduled</b> (<code>IN1</code>: 8 · <code>LIVECUT</code>: 8 · <code>IN3</code>: 3 · <code>IN2</code>: 2)<br>
       • <b>&lt; 5s Auto-Comment + Auto-DM:</b> <b style="color:#16a34a">ACTIVE (2.7s Avg · 28 Video Mappings Synced · Zero-Quota 0.8s Poll)</b><br>
       • <b>Instagram Auto-Mirror Queue:</b> <b>{ig_q_cnt} Reels Ready</b> (Auto-publishes the second IG Graph Token is pasted below!)<br>
-      • <b>24/7 Mobile App (Laptop OFF Ready):</b> <a href="{html.escape(mobile_cloud_url)}" target="_blank" style="font-weight:700;color:#1d4ed8">{html.escape(mobile_cloud_url)}</a>
-      {f'<br>• <b>Live Laptop Bridge Tunnel:</b> <a href="{html.escape(tunnel_url)}" target="_blank" style="font-weight:700;color:#0f766e">{html.escape(tunnel_url)}</a>' if tunnel_url else ''}
+      • <b>Permanent 24/7 Cloud Hub (Any Mobile / Any Browser / Laptop OFF Ready):</b> <a href="{html.escape(mobile_cloud_url)}" target="_blank" style="font-weight:700;color:#1d4ed8">https://harmis-cloud-hub.nkur-harmis.workers.dev/</a><br>
+      • <b>Live Laptop :8765 Mobile Proxy (When Laptop ON):</b> <a href="{html.escape(mobile_laptop_url)}" target="_blank" style="font-weight:700;color:#0f766e">https://harmis-cloud-hub.nkur-harmis.workers.dev/laptop</a>
+      {f'<br>• <b>Active Direct Tunnel:</b> <code>{html.escape(tunnel_url.split("?")[0])}</code> (secured behind Proxy Key)' if tunnel_url else ''}
     </div>
     <a href="/push-telegram" style="background:#0284c7;color:#fff;padding:10px 16px;border-radius:9px;text-decoration:none;font-weight:800;font-size:13px">📲 Send Live Update to My Telegram (@hnehalbot) &rarr;</a>
   </div>
@@ -1381,6 +1464,19 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:
         pass
 
+    def _is_authorized(self) -> bool:
+        cf_ip = (self.headers.get("CF-Connecting-IP") or "").strip()
+        cf_ray = (self.headers.get("CF-Ray") or "").strip()
+        xf_host = (self.headers.get("X-Forwarded-Host") or "").strip()
+        host = _extract_host_without_port(self.headers.get("Host") or "")
+        if not cf_ip and not cf_ray and not xf_host and _is_local_host(host) and not host.endswith(".trycloudflare.com"):
+            return True
+        expected = _load_dashboard_key()
+        if not expected:
+            return False
+        provided = (self.headers.get("X-Harmis-Proxy-Key") or "").strip()
+        return bool(provided) and hmac.compare_digest(provided, expected)
+
     def _send(self, code: int, body: str, content_type: str = "text/html; charset=utf-8") -> None:
         raw = body.encode("utf-8")
         try:
@@ -1393,6 +1489,9 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             pass
 
     def do_GET(self) -> None:
+        if not self._is_authorized():
+            self._send(401, "Unauthorized", "text/plain; charset=utf-8")
+            return
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path.rstrip("/") or "/"
         qs = urllib.parse.parse_qs(parsed.query)
@@ -1520,11 +1619,23 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                     rec = load_receipts().get("uploads", {})
                     latest = list(rec.values())[-6:]
                     links = "\n".join(f"• [{r.get('slot_id','').upper()}] {r.get('url','')}" for r in reversed(latest))
+                    dash_key = _load_dashboard_key()
+                    cloud_link = (
+                        f"https://harmis-cloud-hub.nkur-harmis.workers.dev/?key={urllib.parse.quote(dash_key)}"
+                        if dash_key
+                        else "https://harmis-cloud-hub.nkur-harmis.workers.dev/"
+                    )
+                    laptop_link = (
+                        f"https://harmis-cloud-hub.nkur-harmis.workers.dev/laptop?key={urllib.parse.quote(dash_key)}"
+                        if dash_key
+                        else "https://harmis-cloud-hub.nkur-harmis.workers.dev/laptop"
+                    )
                     store.telegram(
                         f"📲 Harmis Live Status Update ({dt.datetime.now(IST).strftime('%d %b %I:%M %p IST')})\n"
                         f"✅ Total YouTube Uploaded/Scheduled: {len(rec)} videos\n"
                         f"⚡ <5s Auto-Reply + Auto-DM: ACTIVE (28 mappings)\n"
-                        f"📱 24/7 Mobile App: https://harmis-cloud-hub.nkur-harmis.workers.dev/?key=zQQihCahdjf6CGYoUJzpld4A\n\n"
+                        f"📱 24/7 Cloud Hub (Laptop OFF Ready): {cloud_link}\n"
+                        f"💻 Live Laptop :8765 Proxy: {laptop_link}\n\n"
                         f"🎬 Latest Uploads:\n{links}"
                     )
                     log_msg("[telegram] Sent live status update to @hnehalbot!")
@@ -1563,6 +1674,9 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
         self._send(404, "Not found")
 
     def do_POST(self) -> None:
+        if not self._is_authorized():
+            self._send(401, "Unauthorized", "text/plain; charset=utf-8")
+            return
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path.rstrip("/") or "/"
         length = int(self.headers.get("Content-Length") or "0")
