@@ -182,9 +182,31 @@ def sync_tokens_to_cloudflare_worker(bootstrap_nonce: str | None = None) -> dict
         except Exception:
             continue
 
-    # Collect all Instagram Graph tokens
+    # Collect all Instagram Graph tokens across all 5 active slots + any extra slots
     ig_tokens: dict[str, Any] = {}
-    if os.getenv("IG_USER_ID") and os.getenv("IG_ACCESS_TOKEN"):
+    default_handles = {
+        "in1": "neuralvortex_ai",
+        "livecut": "livecutverdict",
+        "in3": "paisablueprintin",
+        "us1": "ancienthumanlab",
+        "in2": "cybershieldin",
+    }
+    cid_to_slot = {
+        "in1_neuralvortex_ai": "in1",
+        "livecut_verdict": "livecut",
+        "in3_paisa_blueprint": "in3",
+        "ch1_ancient_body": "us1",
+        "in2_cyber_shield": "in2",
+    }
+    for slot_id in ("in1", "livecut", "in3", "us1", "in2"):
+        sfx = slot_id.upper()
+        uid = os.getenv(f"IG_USER_ID_{sfx}", "").strip()
+        tok = os.getenv(f"IG_ACCESS_TOKEN_{sfx}", "").strip()
+        hdl = (os.getenv(f"IG_HANDLE_{sfx}") or default_handles[slot_id]).strip().lstrip("@")
+        if uid and tok:
+            ig_tokens[slot_id] = {"label": slot_id, "user_id": uid, "token": tok, "handle": hdl}
+
+    if "in1" not in ig_tokens and os.getenv("IG_USER_ID") and os.getenv("IG_ACCESS_TOKEN"):
         ig_tokens["in1"] = {
             "label": "in1",
             "user_id": os.getenv("IG_USER_ID", "").strip(),
@@ -197,12 +219,15 @@ def sync_tokens_to_cloudflare_worker(bootstrap_nonce: str | None = None) -> dict
             uid = str(d.get("ig_user_id") or d.get("user_id") or "").strip()
             tok = str(d.get("access_token") or d.get("token") or "").strip()
             if uid and tok:
-                ig_tokens[fp.stem] = {
-                    "label": fp.stem,
-                    "user_id": uid,
-                    "token": tok,
-                    "handle": str(d.get("username") or "neuralvortex_ai").lstrip("@"),
-                }
+                raw_cid = fp.stem[3:] if fp.stem.startswith("ig_") else fp.stem
+                lbl = str(d.get("slot") or cid_to_slot.get(raw_cid) or fp.stem).strip().lower()
+                if lbl not in ig_tokens:
+                    ig_tokens[lbl] = {
+                        "label": lbl,
+                        "user_id": uid,
+                        "token": tok,
+                        "handle": str(d.get("username") or default_handles.get(lbl, "neuralvortex_ai")).lstrip("@"),
+                    }
         except Exception:
             continue
 

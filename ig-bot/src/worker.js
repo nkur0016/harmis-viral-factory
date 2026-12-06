@@ -1,5 +1,5 @@
 /**
- * Harmis / NeuralVortex v4.2 — Unified 24/7 Cloud Multi-Channel YouTube + Instagram
+ * Harmis / NeuralVortex v4.5 — Unified 24/7 Cloud Multi-Channel YouTube + 5-Account Instagram Launchpad
  * Sub-5-Second (< 1.8s) All-Comment Auto-Reply + Follow-Gated Auto-DM + Always-On AI DM Assistant
  * Runs 100% Free on Cloudflare Workers (`https://neuralvortex-ig-bot.nkur-harmis.workers.dev`) with Zero Laptop Dependency.
  */
@@ -21,13 +21,62 @@ const BUILTIN_PACKS = {
   CODE: { title: "Claude + Free MCP Servers 2026 Setup Kit", link: `${DEFAULT_VAULT}guides/claude-mcp-free-stack-2026.pdf`, details: "1) modelcontextprotocol.io  2) Paste claude_desktop_config.json  3) Connect Filesystem, GitHub & Fetch at ₹0." },
   DESIGN: { title: "₹25K Agency 3D Motion Websites for ₹0", link: `${DEFAULT_VAULT}guides/free-3d-web-motion-stack-2026.pdf`, details: "1) GSAP + ScrollTrigger  2) Motion Prompt in Google AI Studio  3) Free deploy on Cloudflare Pages." },
   RESEARCH: { title: "10-Hour Deep Research in 2 Min (₹0 Stack)", link: `${DEFAULT_VAULT}guides/perplexity-deepseek-research-kit-2026.pdf`, details: "Combine Perplexity citations + DeepSeek R1 reasoning + NotebookLM synthesis at ₹0." },
+  CASE: { title: "Indian Business & Money Case-Study Vault", link: `${DEFAULT_VAULT}`, details: "Verified Indian brand & business model case-study breakdowns + financial checklists." },
+  CLIP: { title: "Viral Gaming & Stream Highlights Vault", link: `${DEFAULT_VAULT}`, details: "Top creator highlights, tournament breakdowns & pro setup links." },
+  BODY: { title: "Ancient Human Biology & Evolution Vault", link: `${DEFAULT_VAULT}`, details: "Science-backed human body & prehistoric evolution deep-dive notes." },
 };
 
-const PUBLIC_DETAIL_REPLIES = [
-  "DM check karo 📩! Pehle @neuralvortex_ai ko FOLLOW kar lo aur DM mein 'Follow kar liya ✅' button daba do — turant Free PDF + Direct Link khul jayega 🚀",
-  "Inbox check karo 📩! Step 1: @neuralvortex_ai ko FOLLOW karo 👉 Step 2: DM mein button tap karo, turant is video ka PDF guide unlock ho jayega 🔥",
-  "Follow-gated link aapke DM mein bhej diya hai 📩! Pehle @neuralvortex_ai ko FOLLOW kar lena, turant poori detail khul jayegi ✅",
+const FIVE_SLOTS = [
+  {
+    id: "in1",
+    name: "NeuralVortex AI",
+    yt: "@neuralvortex_ai",
+    handle: "neuralvortex_ai",
+    keyword: "AI",
+    bio: "Free AI Tools • 60-Sec Workflows • Zero SaaS Bill ⚡ Comment keyword on any Reel for Free PDF Guide 👇",
+  },
+  {
+    id: "livecut",
+    name: "LiveCut Verdict",
+    yt: "@livecutverdict",
+    handle: "livecutverdict",
+    keyword: "CLIP",
+    bio: "Daily Viral Livestream Moments • Instant Verdict 🎮 Gaming & Creator Highlights Daily 🔥",
+  },
+  {
+    id: "in3",
+    name: "Paisa Blueprint",
+    yt: "@nehalkurve1559",
+    handle: "paisablueprintin",
+    keyword: "CASE",
+    bio: "Indian Brand Secrets • Business Models • Smart Money 🇮🇳 Comment CASE for Breakdown Vault 👇",
+  },
+  {
+    id: "us1",
+    name: "Ancient Human Lab",
+    yt: "@ancienthumanlab-d6r",
+    handle: "ancienthumanlab",
+    keyword: "BODY",
+    bio: "Prehistoric Biology • Evolution • Ancient Human Secrets 🧬 300,000 Years of Human Engineering",
+  },
+  {
+    id: "in2",
+    name: "Cyber Shield India",
+    yt: "@cybershield-1",
+    handle: "cybershieldin",
+    keyword: "SAFE",
+    bio: "UPI, AI Voice & Digital Scam Protection in 45 Sec 🛡️ Comment SAFE for Free Shield Kit 👇",
+  },
 ];
+
+export function publicDetailReplies(handle = "neuralvortex_ai") {
+  const h = (handle || "neuralvortex_ai").replace(/^@/, "");
+  return [
+    `DM check karo 📩! Pehle @${h} ko FOLLOW kar lo aur DM mein 'Follow kar liya ✅' button daba do — turant Free PDF + Direct Link khul jayega 🚀`,
+    `Inbox check karo 📩! Step 1: @${h} ko FOLLOW karo 👉 Step 2: DM mein button tap karo, turant is video ka PDF guide unlock ho jayega 🔥`,
+    `Follow-gated link aapke DM mein bhej diya hai 📩! Pehle @${h} ko FOLLOW kar lena, turant poori detail khul jayegi ✅`,
+  ];
+}
 
 const SPAM_RE = /(http:\/\/|https:\/\/|www\.|t\.me\/|whatsapp\.com|crypto\s*pump|earn\s*\$|dm\s+me\s+for)/i;
 const DETAIL_INTENT_RE = /\b(link|links|detail|details|pdf|guide|kit|prompt|prompts|tool|tools|website|site|app|code|github|repo|source|blueprint|template|step|steps|kaise|konsa|kaunsa|kaha|kahan|bhejo|bhej|send|dm|inbox|share|price|order|buy)\b|(लिंक|डिटेल|डिटेल्स|पीडीएफ|कैसे|कौनसा|भेजो|डीएम)/i;
@@ -46,7 +95,7 @@ export function normalizeVaultUrl(url) {
     .replace(/^https?:\/\/nkur0016\.github\.io\/harmis-viral-factory\/?/i, DEFAULT_VAULT);
 }
 
-function isFuzzyKeywordMatch(tok, kw) {
+export function isFuzzyKeywordMatch(tok, kw) {
   const a = String(tok || "").toUpperCase(), b = String(kw || "").toUpperCase();
   if (!a || !b || Math.abs(a.length - b.length) > 2 || b.length < 4) return false;
   if (a === b) return true;
@@ -317,25 +366,42 @@ async function resolveIgTokenForId(env, igAccountId) {
   return { token: env.IG_TOKEN || "", handle: (env.IG_HANDLE || "neuralvortex_ai").replace(/^@/, ""), userId: "" };
 }
 
-async function igGraphPost(token, version, path, payload, asJson = false) {
+export function igGraphHost(token) {
+  return String(token || "").trim().startsWith("EAA")
+    ? "https://graph.facebook.com"
+    : "https://graph.instagram.com";
+}
+
+export function normalizeIgPath(token, userId, path) {
+  if (String(token || "").trim().startsWith("EAA") && userId && path.startsWith("me/")) {
+    return `${userId}/${path.slice(3)}`;
+  }
+  return path;
+}
+
+async function igGraphPost(token, version, path, payload, asJson = false, userId = "") {
   if (!token) return null;
-  const r = await fetch(`https://graph.instagram.com/${version || "v21.0"}/${path}`, {
+  const host = igGraphHost(token);
+  const fullPath = normalizeIgPath(token, userId, path);
+  const r = await fetch(`${host}/${version || "v21.0"}/${fullPath}`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": asJson ? "application/json" : "application/x-www-form-urlencoded",
     },
     body: asJson ? JSON.stringify(payload) : new URLSearchParams(payload),
-    signal: AbortSignal.timeout(3500),
+    signal: AbortSignal.timeout(4500),
   });
   return r.ok ? r.json() : null;
 }
 
-async function igGraphGet(token, version, path, fields) {
+async function igGraphGet(token, version, path, fields, userId = "") {
   if (!token) return null;
-  const r = await fetch(`https://graph.instagram.com/${version || "v21.0"}/${path}?fields=${encodeURIComponent(fields)}`, {
+  const host = igGraphHost(token);
+  const fullPath = normalizeIgPath(token, userId, path);
+  const r = await fetch(`${host}/${version || "v21.0"}/${fullPath}?fields=${encodeURIComponent(fields)}`, {
     headers: { Authorization: `Bearer ${token}` },
-    signal: AbortSignal.timeout(3000),
+    signal: AbortSignal.timeout(4000),
   });
   return r.ok ? r.json() : null;
 }
@@ -345,7 +411,6 @@ async function handleIgComment(v, myId, env, ccfg) {
   const rawText = String(v.text || "").trim();
   if (!rawText || SPAM_RE.test(rawText)) return false;
   if (await stateGet(env, `ig_c:${v.id}`)) return false;
-  await statePut(env, `ig_c:${v.id}`, "1", 86400 * 21);
 
   const igAuth = await resolveIgTokenForId(env, myId);
   if (!igAuth.token) return false;
@@ -356,35 +421,39 @@ async function handleIgComment(v, myId, env, ccfg) {
     const cachedCap = await stateGet(env, `ig_cap:${mediaId}`);
     if (cachedCap !== null) caption = cachedCap;
     else {
-      const m = await igGraphGet(igAuth.token, env.GRAPH_VERSION, mediaId, "id,caption");
+      const m = await igGraphGet(igAuth.token, env.GRAPH_VERSION, mediaId, "id,caption", igAuth.userId);
       caption = m?.caption || "";
       await statePut(env, `ig_cap:${mediaId}`, caption, 86400 * 7);
     }
   }
   const titleLine = (caption.split("\n").find((l) => l.trim().length > 4) || "").trim().slice(0, 90);
   const pack = await resolveVideoPack(env, { platform: "instagram", videoId: mediaId, title: titleLine, description: caption });
-  const wants = viewerWantsGuide(rawText, pack.keyword);
   const atName = v.from?.username ? `@${v.from.username} ` : "";
 
+  let okAny = false;
   if (pack.hasGuide && pack.link) {
-    const ops = [
-      igGraphPost(igAuth.token, env.GRAPH_VERSION, `${v.id}/replies`, { message: atName + pick(PUBLIC_DETAIL_REPLIES) }),
-      igGraphPost(igAuth.token, env.GRAPH_VERSION, "me/messages", { recipient: { comment_id: v.id }, message: followAsk(igAuth.handle, pack.title) }, true),
-    ];
-    if (v.from?.id) ops.push(statePut(env, `pack:${v.from.id}`, JSON.stringify(pack), 86400 * 7));
-    await Promise.allSettled(ops);
+    const [pubRes, dmRes] = await Promise.all([
+      igGraphPost(igAuth.token, env.GRAPH_VERSION, `${v.id}/replies`, { message: atName + pick(publicDetailReplies(igAuth.handle)) }, false, igAuth.userId),
+      igGraphPost(igAuth.token, env.GRAPH_VERSION, "me/messages", { recipient: { comment_id: v.id }, message: followAsk(igAuth.handle, pack.title) }, true, igAuth.userId),
+    ]);
+    okAny = Boolean(pubRes || dmRes);
+    if (v.from?.id) await statePut(env, `pack:${v.from.id}`, JSON.stringify(pack), 86400 * 7);
   } else {
     const smart = await fastSmartReply(rawText, pack, ccfg, 1600);
-    await igGraphPost(igAuth.token, env.GRAPH_VERSION, `${v.id}/replies`, { message: (atName + smart).trim() });
+    const pubRes = await igGraphPost(igAuth.token, env.GRAPH_VERSION, `${v.id}/replies`, { message: (atName + smart).trim() }, false, igAuth.userId);
+    okAny = Boolean(pubRes);
   }
-  return true;
+  if (okAny) {
+    await statePut(env, `ig_c:${v.id}`, "1", 86400 * 21);
+  }
+  return okAny;
 }
 
 async function handleIgPostback(igsid, payload, myId, env) {
   if (payload !== "CHECK_FOLLOW") return;
   const igAuth = await resolveIgTokenForId(env, myId);
   if (!igAuth.token) return;
-  const prof = await igGraphGet(igAuth.token, env.GRAPH_VERSION, igsid, "username,is_user_follow_business");
+  const prof = await igGraphGet(igAuth.token, env.GRAPH_VERSION, igsid, "username,is_user_follow_business", igAuth.userId);
   let pack = { title: "Verified Free AI & Tech Vault", link: DEFAULT_VAULT, details: "" };
   const saved = await stateGet(env, `pack:${igsid}`);
   if (saved) { try { pack = { ...pack, ...JSON.parse(saved) }; } catch {} }
@@ -399,13 +468,13 @@ async function handleIgPostback(igsid, payload, myId, env) {
       message: {
         text: `Thanks for following ${prof?.username ? "@" + prof.username : ""} 🙌\n\n🎁 ${pack.title}${detailLine}\n\n🔗 Direct PDF / Link:\n${pack.link}\n\nKoi bhi step puchna ho toh yahin DM mein likh do 🚀`,
       },
-    }, true);
+    }, true, igAuth.userId);
   } else {
     await statePut(env, retryKey, "1", 3600);
     await igGraphPost(igAuth.token, env.GRAPH_VERSION, "me/messages", {
       recipient: { id: igsid },
       message: followAsk(igAuth.handle, pack.title),
-    }, true);
+    }, true, igAuth.userId);
   }
 }
 
@@ -419,14 +488,17 @@ async function handleIgText(igsid, text, myId, env, ccfg) {
   const igAuth = await resolveIgTokenForId(env, myId);
   if (!igAuth.token) return;
 
-  const matchedKey = Object.keys(BUILTIN_PACKS).find((k) => new RegExp(`\\b${k}\\b`).test(up));
+  const tokens = up.match(/[A-Z0-9_]{3,20}/g) || [];
+  const matchedKey = Object.keys(BUILTIN_PACKS).find(
+    (k) => new RegExp(`\\b${k}\\b`).test(up) || tokens.some((t) => isFuzzyKeywordMatch(t, k)),
+  );
   if (matchedKey) {
     const bp = BUILTIN_PACKS[matchedKey];
     await statePut(env, `pack:${igsid}`, JSON.stringify(bp), 86400 * 7);
     return igGraphPost(igAuth.token, env.GRAPH_VERSION, "me/messages", {
       recipient: { id: igsid },
       message: followAsk(igAuth.handle, bp.title),
-    }, true);
+    }, true, igAuth.userId);
   }
 
   // Always-On AI DM Assistant for any technical/general follow-up question
@@ -437,7 +509,7 @@ async function handleIgText(igsid, text, myId, env, ccfg) {
   await igGraphPost(igAuth.token, env.GRAPH_VERSION, "me/messages", {
     recipient: { id: igsid },
     message: { text: replyText },
-  }, true);
+  }, true, igAuth.userId);
 }
 
 async function getYoutubeAccessToken(tokObj, ccfg) {
@@ -598,6 +670,14 @@ async function sweepInstagramPolling(env, ccfg) {
     const raw = await stateGet(env, "cloud:ig_tokens");
     if (raw) igMap = JSON.parse(raw);
   } catch {}
+  if (!Object.keys(igMap).length && env.IG_TOKEN) {
+    igMap.default = {
+      label: "default",
+      token: env.IG_TOKEN,
+      user_id: env.IG_USER_ID || "",
+      handle: (env.IG_HANDLE || "neuralvortex_ai").replace(/^@/, ""),
+    };
+  }
   for (const [label, acc] of Object.entries(igMap)) {
     if (!acc?.token) continue;
     out.accounts++;
@@ -618,11 +698,11 @@ async function sweepInstagramPolling(env, ccfg) {
       } catch {}
     }
 
-    const mediaList = await igGraphGet(acc.token, env.GRAPH_VERSION, "me/media", "id,caption,timestamp");
+    const mediaList = await igGraphGet(acc.token, env.GRAPH_VERSION, "me/media", "id,caption,timestamp", acc.user_id);
     for (const m of (mediaList?.data || []).slice(0, 6)) {
       out.checked_media++;
       await statePut(env, `ig_cap:${m.id}`, m.caption || "", 86400 * 7);
-      const comms = await igGraphGet(acc.token, env.GRAPH_VERSION, `${m.id}/comments`, "id,text,username,from");
+      const comms = await igGraphGet(acc.token, env.GRAPH_VERSION, `${m.id}/comments`, "id,text,username,from", acc.user_id);
       for (const c of comms?.data || []) {
         const did = await handleIgComment({ id: c.id, text: c.text, from: c.from || { username: c.username }, media: { id: m.id } }, acc.user_id, env, ccfg);
         if (did) out.replies++;
@@ -630,6 +710,163 @@ async function sweepInstagramPolling(env, ccfg) {
     }
   }
   return out;
+}
+
+async function discoverIgAccountFromToken(rawToken, explicitUserId = "", fallbackHandle = "neuralvortex_ai") {
+  const token = String(rawToken || "").trim();
+  let userId = String(explicitUserId || "").trim();
+  let handle = String(fallbackHandle || "neuralvortex_ai").replace(/^@/, "");
+  let effectiveToken = token;
+
+  if (token.startsWith("EAA")) {
+    // 1. Try Facebook Pages -> linked instagram_business_account
+    try {
+      const pr = await fetch(`https://graph.facebook.com/v21.0/me/accounts?fields=id,name,access_token,instagram_business_account{id,username}`, {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(6000),
+      });
+      if (pr.ok) {
+        const pd = await pr.json();
+        for (const pg of pd.data || []) {
+          if (pg.instagram_business_account?.id) {
+            userId = userId || pg.instagram_business_account.id;
+            handle = pg.instagram_business_account.username || handle;
+            if (pg.access_token) effectiveToken = pg.access_token;
+            break;
+          }
+        }
+      }
+    } catch {}
+    if (userId) {
+      try {
+        const ir = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(userId)}?fields=id,username`, {
+          headers: { Authorization: `Bearer ${effectiveToken}` },
+          signal: AbortSignal.timeout(5000),
+        });
+        if (ir.ok) {
+          const idata = await ir.json();
+          handle = idata.username || handle;
+        }
+      } catch {}
+    }
+  } else {
+    try {
+      const ir = await fetch(`https://graph.instagram.com/v21.0/me?fields=user_id,id,username`, {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(6000),
+      });
+      if (ir.ok) {
+        const idata = await ir.json();
+        userId = userId || String(idata.user_id || idata.id || "");
+        handle = idata.username || handle;
+      }
+    } catch {}
+  }
+  return { token: effectiveToken, user_id: userId, handle };
+}
+
+function escHtml(v) {
+  return String(v || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function renderSetupHtml(ytCnt, igMap, verifyTok, webhookUrl) {
+  const safeMap = igMap && typeof igMap === "object" ? igMap : {};
+  const igCnt = Object.keys(safeMap).length;
+  const slotCards = FIVE_SLOTS.map((slot) => {
+    const existing = safeMap[slot.id];
+    const isConn = Boolean(existing?.token);
+    const liveHandle = existing?.handle ? `@${String(existing.handle).replace(/^@/, "")}` : `@${slot.handle}`;
+    const badgeHtml = isConn
+      ? `<span class="badge ok">CONNECTED (${escHtml(liveHandle)})</span>`
+      : `<span class="badge warn">NOT CONNECTED</span>`;
+    return `
+<div class="card">
+  <div class="row-top">
+    <div>
+      <strong style="font-size:15px">${escHtml(slot.name)}</strong> <span class="tag">${escHtml(slot.id.toUpperCase())}</span><br>
+      <span style="font-size:12px;color:#94a3b8">YT: ${escHtml(slot.yt)} · Target IG: @${escHtml(slot.handle)} · Keyword: <code>${escHtml(slot.keyword)}</code></span>
+    </div>
+    ${badgeHtml}
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn-sec" onclick="copyText('${escHtml(slot.handle)}', this)">Copy Handle</button>
+    <button type="button" class="btn-sec" onclick="copyText(${escHtml(JSON.stringify(slot.bio))}, this)">Copy Bio</button>
+    <a class="btn-link" href="https://www.instagram.com/accounts/emailsignup/" target="_blank" rel="noopener">1. Create IG Account &nearr;</a>
+    <a class="btn-link" href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">2. Get Meta Token &nearr;</a>
+  </div>
+  <form class="slot-form" data-slot="${escHtml(slot.id)}" data-handle="${escHtml(slot.handle)}">
+    <input name="token" type="password" placeholder="Paste ${escHtml(slot.id.toUpperCase())} Meta/IG Token (IG... or EAA...)" required>
+    <input name="user_id" placeholder="Optional IG User ID (auto-detected if blank)">
+    <button type="submit">Connect ${escHtml(slot.id.toUpperCase())} 24/7 &rarr;</button>
+  </form>
+  <pre class="slot-out"></pre>
+</div>`;
+  }).join("");
+
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harmis 24/7 YT + 5-Account IG Auto-DM Launchpad (v4.5)</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:#0b1020;color:#f8fafc;max-width:740px;margin:24px auto;padding:0 16px;line-height:1.5}
+.card{background:#131b33;border:1px solid #2dd4bf44;border-radius:14px;padding:18px;margin-bottom:14px}
+h1{font-size:19px;margin:0 0 8px;color:#5eead4}
+.badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;margin-right:6px}
+.tag{background:#1e293b;color:#93c5fd;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700}
+.ok{background:#065f46;color:#6ee7b7}.warn{background:#7c2d12;color:#fdba74}
+.row-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.btn-sec,.btn-link{background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;width:auto;margin:0}
+.btn-link{color:#5eead4;border-color:#0f766e}
+input,button{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:9px;border:1px solid #334155;margin-top:8px;font-size:13px}
+input{background:#0f172a;color:#fff}
+button{background:#14b8a6;color:#042f2e;font-weight:800;border:0;cursor:pointer;margin-top:10px}
+code{background:#0f172a;padding:2px 6px;border-radius:5px;color:#93c5fd;word-break:break-all}
+.slot-out{margin-top:8px;font-size:12px;color:#a7f3d0;white-space:pre-wrap}
+</style></head><body>
+<div class="card">
+  <h1>⚡ 24/7 YouTube + 5-Account Instagram Auto-Reply &amp; Follow-Gated DM (v4.5)</h1>
+  <div>
+    <span class="badge ok">YouTube Live: ${ytCnt}/5 Synced</span>
+    <span class="badge ${igCnt >= 5 ? "ok" : "warn"}">Instagram Live: ${igCnt}/5 Connected</span>
+  </div>
+  <p style="font-size:12px;color:#cbd5e1;margin-top:10px">
+    <b>Meta Webhook URL:</b> <code>${escHtml(webhookUrl)}</code><br>
+    <b>Verify Token:</b> <code>${escHtml(verifyTok || "Set via sync")}</code><br>
+    <b>Local Alternative:</b> <a href="http://localhost:8765/" style="color:#5eead4">http://localhost:8765/</a> connects slots without entering an Admin Key.
+  </p>
+  <label style="font-size:12px;font-weight:700;color:#5eead4">Shared Admin / Setup Key (from local <code>secrets/ig_bot_sync.key</code>):</label>
+  <input id="admin-key" type="password" placeholder="Paste Admin / Setup Key once for all 5 slots">
+</div>
+${slotCards}
+<script>
+function copyText(txt, btn) {
+  navigator.clipboard?.writeText(txt).then(() => {
+    const old = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = old, 1400);
+  }).catch(() => {});
+}
+document.querySelectorAll('.slot-form').forEach((form) => {
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const key = document.getElementById('admin-key').value.trim();
+    const out = form.parentElement.querySelector('.slot-out');
+    if (!key) { out.textContent = 'Enter shared Admin / Setup Key above first.'; return; }
+    const fd = new FormData(form);
+    out.textContent = 'Connecting ' + form.dataset.slot.toUpperCase() + ' & running live sweep...';
+    const r = await fetch('/api/connect-ig', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-key': key },
+      body: JSON.stringify({
+        label: form.dataset.slot,
+        token: fd.get('token'),
+        user_id: fd.get('user_id'),
+        handle: form.dataset.handle,
+      }),
+    });
+    out.textContent = JSON.stringify(await r.json(), null, 2);
+  };
+});
+</script></body></html>`;
 }
 
 async function runCronSweep(env) {
@@ -687,20 +924,47 @@ export default {
         }
         return new Response("invalid verify_token", { status: 403 });
       }
-      let ytCnt = 0, igCnt = 0, lastSweep = null;
+      let ytCnt = 0, igMap = {}, lastSweep = null;
       try { ytCnt = Object.keys(JSON.parse((await stateGet(env, "cloud:yt_tokens")) || "{}")).length; } catch {}
-      try { igCnt = Object.keys(JSON.parse((await stateGet(env, "cloud:ig_tokens")) || "{}")).length; } catch {}
+      try { igMap = JSON.parse((await stateGet(env, "cloud:ig_tokens")) || "{}"); } catch {}
+      if (!Object.keys(igMap).length && env.IG_TOKEN) {
+        igMap = { default: { label: "default", user_id: env.IG_USER_ID || "", handle: (env.IG_HANDLE || "neuralvortex_ai").replace(/^@/, ""), token: env.IG_TOKEN } };
+      }
+      const igAccounts = Object.values(igMap).map((a) => ({ label: a.label || "", handle: a.handle || "", user_id: a.user_id || "" }));
+      if (url.pathname === "/setup") {
+        return new Response(renderSetupHtml(ytCnt, igMap, ccfg.VERIFY_TOKEN, `${url.origin}/`), {
+          headers: { "Content-Type": "text/html; charset=utf-8" },
+        });
+      }
       try { lastSweep = JSON.parse((await stateGet(env, "cloud:last_sweep")) || "null"); } catch {}
       return Response.json({
         ok: true,
-        service: "Harmis 24/7 Cloud YT+IG <5s Auto-Reply + Follow-Gated DM v4.2",
+        service: "Harmis 24/7 Cloud YT+IG <5s Auto-Reply + Follow-Gated DM v4.5",
         kv: Boolean(env.STATE),
         sla: "<5000ms",
         vault: DEFAULT_VAULT,
+        setup_url: `${url.origin}/setup`,
         yt_channels_synced: ytCnt,
-        ig_accounts_synced: igCnt,
+        ig_accounts_synced: igAccounts.length,
+        ig_accounts: igAccounts,
         last_sweep: lastSweep,
       });
+    }
+
+    if (req.method === "POST" && url.pathname === "/api/connect-ig") {
+      if (!(await checkAdminAuth(req, env))) {
+        return Response.json({ ok: false, error: "unauthorized" }, { status: 401 });
+      }
+      const body = await req.json().catch(() => ({}));
+      if (!body.token) return Response.json({ ok: false, error: "missing_token" }, { status: 400 });
+      const info = await discoverIgAccountFromToken(body.token, body.user_id, body.handle);
+      let igMap = {};
+      try { igMap = JSON.parse((await stateGet(env, "cloud:ig_tokens")) || "{}"); } catch {}
+      const label = String(body.label || "in1").trim().toLowerCase() || "in1";
+      igMap[label] = { label, token: info.token, user_id: info.user_id, handle: info.handle };
+      await statePut(env, "cloud:ig_tokens", JSON.stringify(igMap), 86400 * 90);
+      const sweep = await runCronSweep(env);
+      return Response.json({ ok: true, ig_accounts_synced: Object.keys(igMap).length, connected: { label, user_id: info.user_id, handle: info.handle }, sweep });
     }
 
     if (req.method === "POST" && url.pathname === "/api/bootstrap-key") {
@@ -726,7 +990,12 @@ export default {
       const body = await req.json().catch(() => ({}));
       if (body.config) await statePut(env, "cloud:config", JSON.stringify(body.config), 86400 * 90);
       if (body.youtube_tokens) await statePut(env, "cloud:yt_tokens", JSON.stringify(body.youtube_tokens), 86400 * 90);
-      if (body.instagram_tokens) await statePut(env, "cloud:ig_tokens", JSON.stringify(body.instagram_tokens), 86400 * 90);
+      let existingIg = {};
+      try { existingIg = JSON.parse((await stateGet(env, "cloud:ig_tokens")) || "{}"); } catch {}
+      if (body.instagram_tokens && Object.keys(body.instagram_tokens).length > 0) {
+        existingIg = { ...existingIg, ...body.instagram_tokens };
+        await statePut(env, "cloud:ig_tokens", JSON.stringify(existingIg), 86400 * 90);
+      }
       let mapped = 0;
       for (const m of body.video_mappings || []) {
         if (m?.video_id) {
@@ -739,7 +1008,7 @@ export default {
       return Response.json({
         ok: true,
         yt_channels: Object.keys(body.youtube_tokens || {}).length,
-        ig_accounts: Object.keys(body.instagram_tokens || {}).length,
+        ig_accounts: Object.keys(existingIg).length,
         video_mappings_saved: mapped,
       });
     }
