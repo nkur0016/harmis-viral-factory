@@ -13,7 +13,7 @@ import requests
 EMPIRE_ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = EMPIRE_ROOT / "config"
 CHANNELS_ROOT = EMPIRE_ROOT / "channels"
-HARMIS_ROOT = Path(r"C:\GAMES\project harmis")
+HARMIS_ROOT = EMPIRE_ROOT.parent if (EMPIRE_ROOT.parent / "harmis").is_dir() else Path(r"C:\GAMES\project harmis")
 
 
 def load_env() -> dict[str, str]:
@@ -83,23 +83,43 @@ def extract_json_obj(raw: str) -> Any:
 
 def llm_json(prompt: str, system: str = "", temperature: float = 0.65) -> Any:
     env = load_env()
+    errors: list[str] = []
     gem_key = env.get("GEMINI_API_KEY", "").strip()
     if gem_key:
-        for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+        for model in (
+            "gemini-2.5-flash",
+            "gemini-3-flash-preview",
+            "gemini-3.5-flash",
+            "gemini-3.5-flash-lite",
+            "gemini-flash-latest",
+        ):
             try:
-                full_p = f"{system}\n\n{prompt}" if system else prompt
+                gen_cfg: dict[str, Any] = {
+                    "responseMimeType": "application/json",
+                    "temperature": temperature,
+                    "maxOutputTokens": 8192,
+                }
+                if "2.5" in model:
+                    gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
+                body: dict[str, Any] = {
+                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                    "generationConfig": gen_cfg,
+                }
+                if system:
+                    body["systemInstruction"] = {"parts": [{"text": system}]}
                 r = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={gem_key}",
-                    json={
-                        "contents": [{"parts": [{"text": full_p}]}],
-                        "generationConfig": {"responseMimeType": "application/json", "temperature": temperature},
-                    },
-                    timeout=(8, 60),
+                    json=body,
+                    timeout=(10, 90),
                 )
-                if r.ok:
-                    txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-                    return extract_json_obj(txt)
-            except Exception:
+                if not r.ok:
+                    errors.append(f"{model}: HTTP {r.status_code} {r.text[:120]}")
+                    continue
+                parts = r.json()["candidates"][0]["content"]["parts"]
+                txt = "".join(p.get("text", "") for p in parts if "text" in p).strip()
+                return extract_json_obj(txt)
+            except Exception as exc:
+                errors.append(f"{model}: {str(exc)[:120]}")
                 continue
 
     groq_key = env.get("GROQ_API_KEY", "").strip()
@@ -114,14 +134,33 @@ def llm_json(prompt: str, system: str = "", temperature: float = 0.65) -> Any:
                     "response_format": {"type": "json_object"},
                     "temperature": temperature,
                 },
-                timeout=(8, 45),
+                timeout=(10, 60),
             )
             if r.ok:
                 return extract_json_obj(r.json()["choices"][0]["message"]["content"])
-        except Exception:
-            pass
+            errors.append(f"groq: HTTP {r.status_code} {r.text[:120]}")
+        except Exception as exc:
+            errors.append(f"groq: {str(exc)[:120]}")
 
-    raise RuntimeError("No live JSON LLM responded; caller should use deterministic research blueprint.")
+    try:
+        msgs = []
+        if system:
+            msgs.append({"role": "system", "content": system})
+        msgs.append({"role": "user", "content": prompt})
+        r = requests.post(
+            "https://text.pollinations.ai/openai",
+            headers={"Content-Type": "application/json", "User-Agent": "HarmisYTEmpire/1.0"},
+            json={"model": "openai", "messages": msgs, "temperature": temperature},
+            timeout=(10, 75),
+        )
+        if r.ok:
+            return extract_json_obj(r.json()["choices"][0]["message"]["content"])
+        errors.append(f"pollinations: HTTP {r.status_code}")
+    except Exception as exc:
+        errors.append(f"pollinations: {str(exc)[:120]}")
+
+    err_summary = " | ".join(errors[-4:])
+    raise RuntimeError(f"No live JSON LLM responded ({err_summary}); caller should use deterministic research blueprint.")
 
 
 def run_cmd(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:

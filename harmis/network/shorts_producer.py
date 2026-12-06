@@ -32,7 +32,6 @@ import sys
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageStat
-from playwright.sync_api import sync_playwright
 
 from .. import llm_router
 from ..config import ROOT
@@ -414,6 +413,8 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
         "paper": [("pro_paper_turn.mp3", 0.40, 0.0), ("pro_marker_line.mp3", 0.40, 0.24)],
         "tick": [("viral_cloned/cloned_whip_zoom.wav", 0.38, 0.0), ("pro_shutter.mp3", 0.34, 0.26)],
         "ping": [("pro_ui_success.mp3", 0.40, 0.02), ("pro_chime.mp3", 0.32, 0.28)],
+        "comedy": [("paint_sfx/record_scratch.mp3", 0.44, 0.0), ("pro_ui_pop.mp3", 0.42, 0.22)],
+        "alarm": [("viral_cloned/cloned_0s_hook_slam.wav", 0.46, 0.0), ("pro_zoom_swipe.mp3", 0.38, 0.18)],
     }
 
     for idx, (b, (st, en)) in enumerate(zip(norm_beats, ranges)):
@@ -500,9 +501,9 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
         d0, d1 = max(0.4, rev_t - 0.32), max(0.5, rev_t - 0.02)
         dip = f",volume='if(between(t,{d0:.2f},{d1:.2f}),0.06,1.0)':eval=frame"
         f_parts.append(
-            f"[{idx_in}:a]atrim=0:{total_dur:.2f},highpass=f=36,equalizer=f=62:t=q:w=1.1:g=2.8,equalizer=f=2600:t=q:w=1.4:g=-5.5,"
-            f"volume={bgm_vol}{dip},afade=t=in:d=0.06,afade=t=out:st={max(0, total_dur - 0.18):.2f}:d=0.18[bgm_raw];"
-            f"[bgm_raw][vsc]sidechaincompress=threshold=0.020:ratio=4.2:attack=6:release=140[bgm_duck]"
+            f"[{idx_in}:a]atrim=0:{total_dur:.2f},highpass=f=36,equalizer=f=90:t=q:w=1.1:g=2.4,equalizer=f=2400:t=q:w=1.3:g=-4.5,"
+            f"volume=0.38{dip},afade=t=in:d=0.08,afade=t=out:st={max(0, total_dur - 0.5):.2f}:d=0.5[bgm_raw];"
+            f"[bgm_raw][vsc]sidechaincompress=threshold=0.060:ratio=1.8:attack=22:release=240[bgm_duck]"
         )
         mix_labels.append("[bgm_duck]")
         idx_in += 1
@@ -534,6 +535,8 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
 
 
 def _render_frame_chunk(args: tuple) -> int:
+    from playwright.sync_api import sync_playwright
+
     stage_uri, spec, frames_dir, start_f, end_f, fps = args
     frames_dir = Path(frames_dir)
     with sync_playwright() as p:
@@ -599,12 +602,18 @@ def _render_pdf_guide(ch: dict, plan: dict, slug: str, work_dir: Path) -> Path |
     </style></head><body>{''.join(pages_html)}</body></html>"""
 
     pdf_path = work_dir / "guide.pdf"
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"])
-        page = browser.new_page()
-        page.set_content(doc_html)
-        page.pdf(path=str(pdf_path), format="A4", print_background=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
-        browser.close()
+    try:
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
+            page = browser.new_page()
+            page.set_content(doc_html, wait_until="domcontentloaded", timeout=90000)
+            page.pdf(path=str(pdf_path), format="A4", print_background=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
+            browser.close()
+    except Exception as exc:
+        print(f"[pdf:{ch['alias']}] Playwright PDF skipped cleanly ({exc})", flush=True)
+        return None
 
     # Mirror to site/guides/ and register in site/drops.json
     try:
@@ -718,22 +727,31 @@ def produce_short(
     fps: int = 30,
     preview_max_sec: float | None = None,
     use_playwright: bool = False,
+    custom_plan: dict | None = None,
+    slug_prefix: str = "",
 ) -> Path:
-    """End-to-end production of one 9:16 viral Short/Reel + cover + PDF guide + automated QA audit."""
+    """End-to-end production of one 4K UHD 9:16 viral Short/Reel + cover + PDF guide + automated QA audit."""
     ch = get_channel(ch_id)
-    curated = get_curated_short(ch["id"], slot_index=slot_index, topic=topic)
-    if curated is not None:
-        chosen_topic = curated["topic"]
-        from_queue = True
-        plan = curated
-        print(f"\n=== [SHORT:{ch['alias']} #{slot_index + 1}] {ch['name']} (CURATED · {ch['short_style']}) :: {chosen_topic} ===", flush=True)
+    if custom_plan is not None:
+        chosen_topic = str(custom_plan.get("topic") or topic or ch["name"])
+        from_queue = False
+        plan = custom_plan
+        print(f"\n=== [SHORT:{ch['alias']} CUSTOM] {ch['name']} :: {chosen_topic} ===", flush=True)
     else:
-        chosen_topic, from_queue = next_topic(ch["id"], topic)
-        print(f"\n=== [SHORT:{ch['alias']} #{slot_index + 1}] {ch['name']} ({ch['short_style']}) :: {chosen_topic} ===", flush=True)
-        plan = plan_short_script(ch, chosen_topic, slot_index=slot_index)
+        curated = get_curated_short(ch["id"], slot_index=slot_index, topic=topic)
+        if curated is not None:
+            chosen_topic = curated["topic"]
+            from_queue = True
+            plan = curated
+            print(f"\n=== [SHORT:{ch['alias']} #{slot_index + 1}] {ch['name']} (CURATED · {ch['short_style']}) :: {chosen_topic} ===", flush=True)
+        else:
+            chosen_topic, from_queue = next_topic(ch["id"], topic)
+            print(f"\n=== [SHORT:{ch['alias']} #{slot_index + 1}] {ch['name']} ({ch['short_style']}) :: {chosen_topic} ===", flush=True)
+            plan = plan_short_script(ch, chosen_topic, slot_index=slot_index)
 
     date_tag = dt.date.today().isoformat()
-    slug = f"s{slot_index + 1}_{slugify(chosen_topic, 34)}"
+    pref = f"{slug_prefix}_" if slug_prefix else f"s{slot_index + 1}_"
+    slug = f"{pref}{slugify(chosen_topic, 34)}"
     work_dir = shorts_output_root_for(ch["id"]) / f"{date_tag}_{slug}"
     work_dir.mkdir(parents=True, exist_ok=True)
 
@@ -768,19 +786,29 @@ def produce_short(
                     v["mesh"] = v.get("mesh") or _pick_default_3d_mesh(ch)
                 b["visual"] = v
 
-    # Synthesize mastered voice + Mixkit BGM + action-matched SFX
-    mix_audio, timed_beats, caption_chunks = _synthesize_beats_audio(ch, beats, work_dir)
-    total_dur = _ffprobe_duration(mix_audio)
-
-    spec = {
-        "channel_id": ch["id"],
-        "short_style": ch["short_style"],
-        "palette": ch["palette"],
-        "dm_keyword": plan.get("keyword", ch["dm_keyword"]),
-        "beats": timed_beats,
-        "caption_chunks": caption_chunks,
-    }
-    (work_dir / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Synthesize mastered voice + Mixkit BGM + action-matched SFX (or reuse cached audio+spec on resume)
+    cached_spec_f = work_dir / "spec.json"
+    cached_mix_cands = sorted((work_dir / "audio").glob("mix*.m4a")) if (work_dir / "audio").exists() else []
+    if cached_spec_f.exists() and cached_mix_cands and cached_mix_cands[0].stat().st_size > 20_000:
+        spec = json.loads(cached_spec_f.read_text(encoding="utf-8"))
+        mix_audio = cached_mix_cands[0]
+        timed_beats = spec["beats"]
+        caption_chunks = spec["caption_chunks"]
+        total_dur = _ffprobe_duration(mix_audio)
+        print(f"[shorts_audio:{ch['alias']}] Reusing cached mastered audio & spec ({total_dur:.2f}s)", flush=True)
+    else:
+        mix_audio, timed_beats, caption_chunks = _synthesize_beats_audio(ch, beats, work_dir)
+        total_dur = _ffprobe_duration(mix_audio)
+        spec = {
+            "channel_id": ch["id"],
+            "short_style": plan.get("short_style_override") or ch["short_style"],
+            "palette": plan.get("palette_override") or ch["palette"],
+            "dm_keyword": plan.get("keyword", ch["dm_keyword"]),
+            "series_badge": str(plan.get("series_badge", "")),
+            "beats": timed_beats,
+            "caption_chunks": caption_chunks,
+        }
+        cached_spec_f.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
 
     final_mp4 = work_dir / "video.mp4"
     cover_jpg = work_dir / "cover_9x16.jpg"

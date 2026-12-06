@@ -20,8 +20,9 @@ from pathlib import Path
 import numpy as np
 
 SR = 48000
-HARMIS_CLONE_DIR = Path(r"C:\GAMES\project harmis\studio\public\audio\viral_cloned")
-CLIP_CLONE_DIR = Path(r"D:\stream-clip-factory\assets\sfx\viral_cloned")
+HARMIS_CLONE_DIR = Path(__file__).resolve().parent.parent / "studio" / "public" / "audio" / "viral_cloned"
+_CLIP_ROOT = Path(r"D:\stream-clip-factory")
+CLIP_CLONE_DIR = (_CLIP_ROOT / "assets" / "sfx" / "viral_cloned") if _CLIP_ROOT.exists() else None
 
 
 def _write_stereo_wav(path: Path, left: np.ndarray, right: np.ndarray, target_peak: float = 0.92) -> Path:
@@ -264,9 +265,10 @@ def build_viral_sfx_stems() -> dict[str, tuple[np.ndarray, np.ndarray]]:
 
 
 def ensure_cloned_viral_audio_pack() -> dict[str, str]:
-    """Generate and mirror all cloned viral soundbeds & SFX stems to Harmis + Stream-Clip-Factory."""
+    """Generate and mirror all cloned viral soundbeds & SFX stems to Harmis + Stream-Clip-Factory (when present)."""
     HARMIS_CLONE_DIR.mkdir(parents=True, exist_ok=True)
-    CLIP_CLONE_DIR.mkdir(parents=True, exist_ok=True)
+    if CLIP_CLONE_DIR is not None:
+        CLIP_CLONE_DIR.mkdir(parents=True, exist_ok=True)
 
     beds = {
         "cloned_zackd_curiosity_engine.wav": build_zackd_curiosity_engine(36.0),
@@ -279,8 +281,8 @@ def ensure_cloned_viral_audio_pack() -> dict[str, str]:
     manifest: dict[str, str] = {}
     for fname, (l_arr, r_arr) in beds.items():
         p1 = _write_stereo_wav(HARMIS_CLONE_DIR / fname, l_arr, r_arr)
-        p2 = CLIP_CLONE_DIR / fname
-        shutil.copy2(p1, p2)
+        if CLIP_CLONE_DIR is not None:
+            shutil.copy2(p1, CLIP_CLONE_DIR / fname)
         manifest[fname] = str(p1)
     return manifest
 

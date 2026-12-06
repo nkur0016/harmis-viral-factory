@@ -95,7 +95,13 @@ def render_4k_ctr_thumbnail(
         im = Image.new("RGB", (W4, H4), (10, 14, 26))
 
     draw = ImageDraw.Draw(im)
-    font_paths = [r"C:\Windows\Fonts\ariblk.ttf", r"C:\Windows\Fonts\impact.ttf", r"C:\Windows\Fonts\arialbd.ttf"]
+    font_paths = [
+        r"C:\Windows\Fonts\ariblk.ttf",
+        r"C:\Windows\Fonts\impact.ttf",
+        r"C:\Windows\Fonts\arialbd.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    ]
     f_big = ImageFont.load_default()
     f_tag = ImageFont.load_default()
     for fp in font_paths:
