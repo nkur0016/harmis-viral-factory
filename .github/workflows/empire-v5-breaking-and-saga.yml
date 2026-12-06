@@ -22,9 +22,10 @@ jobs:
           python-version: '3.12'
       - name: Install FFmpeg & Python Dependencies
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 libfreetype6 fontconfig fonts-dejavu-core fonts-liberation
           pip install -q python-dotenv skia-python pillow numpy requests google-api-python-client google-auth-oauthlib google-genai edge-tts feedparser playwright pyyaml soundfile gtts
-          playwright install --with-deps chromium || true
+          python -c "import skia, playwright; print('DEPS_OK')"
+          playwright install chromium || true
       - name: Restore YouTube OAuth Secrets
         env:
           YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
