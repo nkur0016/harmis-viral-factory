@@ -425,10 +425,17 @@ def _scan_network_channel_dir(slot_id: str, ch_dir_name: str, default_cat: str, 
         if mp4.stat().st_size < 100_000:
             continue
         mp4s.append(mp4)
-    # Sort: Shorts first or newest first cleanly; keep Long-Form high priority for US channels
-    mp4s.sort(key=lambda p: (0 if ("shorts" not in p.parts and slot_id.startswith("us")) else 1, p.parent.name))
+    # Sort newest first cleanly; keep Long-Form high priority for US channels
+    mp4s.sort(key=lambda p: (0 if ("shorts" not in p.parts and slot_id.startswith("us")) else 1, p.parent.name), reverse=False)
+    if not slot_id.startswith("us"):
+        mp4s.sort(key=lambda p: p.parent.name, reverse=True)
     for mp4 in mp4s:
         ed = mp4.parent
+        # Drop wrong-type generic RSS breaking4k dumps (Wordle, gaming news, stale politics) from Cyber Shield (`in2`)
+        if slot_id == "in2" and "breaking4k_" in ed.name.lower():
+            cyber_terms = ("scam", "cyber", "fraud", "upi", "hack", "phish", "whatsapp", "otp", "deepfake", "arrest", "password")
+            if not any(ct in ed.name.lower() for ct in cyber_terms):
+                continue
         is_short = "shorts" in mp4.parts
         meta_p = ed / "meta.json"
         meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.exists() else {}
@@ -746,8 +753,36 @@ def build_queue_for_slot(slot_id: str, force_refresh: bool = False) -> list[dict
         for it in _scan_network_channel_dir(slot_id, cfg["channel_id"], cfg["default_cat"], cfg["default_lang"]):
             add_unique(it)
 
-    _QUEUE_CACHE[slot_id] = (time.monotonic(), list(items))
-    return items
+    # Deduplicate same livestream moment (`creator_videoid_timestamp`) on `livecut` & skip titles already live on slot
+    rec_uploads = load_receipts().get("uploads", {})
+    live_titles_tokens: list[set[str]] = []
+    stop_w = {"the", "and", "for", "with", "this", "that", "from", "why", "how", "what", "when", "shorts", "short", "live", "india", "indian", "free", "mein", "kaise"}
+    for rk, rv in rec_uploads.items():
+        if canonical_slot(str(rv.get("slot_id") or "")) == slot_id and (rk.startswith("live:") or rv.get("video_id")):
+            toks = {w for w in re.findall(r"[a-z0-9]{3,}", str(rv.get("title") or "").lower()) if w not in stop_w}
+            if len(toks) >= 3:
+                live_titles_tokens.append(toks)
+
+    seen_moments: set[str] = set()
+    filtered_items: list[dict[str, Any]] = []
+    for it in items:
+        if it["key"] in rec_uploads:
+            filtered_items.append(it)
+            continue
+        if slot_id == "livecut":
+            m_mom = re.match(r"^lc:\d{8}_([a-z0-9]+_[A-Za-z0-9_-]{11}_\d+)_", it["key"])
+            if m_mom:
+                mom_id = m_mom.group(1)
+                if mom_id in seen_moments:
+                    continue
+                seen_moments.add(mom_id)
+        cand_toks = {w for w in re.findall(r"[a-z0-9]{3,}", str(it.get("title") or "").lower()) if w not in stop_w}
+        if len(cand_toks) >= 3 and any(len(cand_toks & lt) >= 3 for lt in live_titles_tokens):
+            continue
+        filtered_items.append(it)
+
+    _QUEUE_CACHE[slot_id] = (time.monotonic(), list(filtered_items))
+    return filtered_items
 
 
 def next_publish_slots_utc(tz_name: str, slots_local: list[str], count: int, taken_utc: set[str] | None = None) -> list[str]:
@@ -996,8 +1031,12 @@ def write_status_snapshot() -> None:
     STATUS_PATH.write_text(json.dumps(snap, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+MAX_YOUTUBE_SAFE_DAILY_UPLOADS = 3
+
+
 def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
     slot_id = canonical_slot(slot_id)
+    limit = max(1, min(int(limit), MAX_YOUTUBE_SAFE_DAILY_UPLOADS))
     with LOCK:
         if ACTIVE_JOBS.get(slot_id) == "running":
             log_msg(f"[{slot_id}] Upload job already running, skipping duplicate trigger.")
@@ -1009,9 +1048,25 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     try:
         cfg = SLOTS[slot_id]
+        receipts = load_receipts().get("uploads", {})
+        today_ist = dt.datetime.now(IST).strftime("%Y-%m-%d")
+        uploaded_today_count = sum(
+            1
+            for rk, r in receipts.items()
+            if not rk.startswith("live:")
+            and canonical_slot(str(r.get("slot_id") or "")) == slot_id
+            and str(r.get("uploaded_at") or "").startswith(today_ist)
+            and not r.get("skipped_duplicate_of")
+        )
+        remaining_safe = MAX_YOUTUBE_SAFE_DAILY_UPLOADS - uploaded_today_count
+        if remaining_safe <= 0:
+            msg = f"YouTube Safe Daily Limit ({MAX_YOUTUBE_SAFE_DAILY_UPLOADS}/day) reached for {slot_id} — protects impressions & notifications!"
+            PAUSED_TODAY[slot_id] = msg
+            log_msg(f"[{slot_id}] {msg}")
+            return []
+        limit = min(limit, remaining_safe)
         yt = get_yt_service_for_slot(slot_id)
         queue = build_queue_for_slot(slot_id)
-        receipts = load_receipts().get("uploads", {})
         pending = [it for it in queue if it["key"] not in receipts]
         if not pending:
             log_msg(f"[{slot_id}] All {len(queue)} queued videos are already uploaded!")
@@ -1279,7 +1334,7 @@ def render_dashboard_html() -> str:
             )
             action_btn = (
                 f'<a href="/upload/{sid}?limit=2" style="background:#2563eb;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Upload Next 2</a>'
-                f'<a href="/upload/{sid}?limit=5" style="background:#0f766e;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Upload Wave (5)</a>'
+                f'<a href="/upload/{sid}?limit=3" style="background:#0f766e;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Safe Daily Max (3)</a>'
                 f'<a href="/brand/{sid}" style="background:#7c3aed;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Apply All 15 YT Settings</a>'
                 f'<a href="{studio_profile_url}" target="_blank" style="background:#ea580c;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Open Studio Customization &nearr;</a>'
                 f'<a href="/open-kit/{sid}" style="background:#0f172a;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Open Avatar File</a>'
