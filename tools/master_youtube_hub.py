@@ -81,17 +81,16 @@ _CACHED_DASHBOARD_KEY = ""
 
 def _load_dashboard_key() -> str:
     global _CACHED_DASHBOARD_KEY
-    env_key = (os.getenv("HARMIS_DASHBOARD_KEY") or "").strip()
+    env_key = (os.getenv("HARMIS_DASHBOARD_KEY") or load_env(HARMIS_ROOT / ".env").get("HARMIS_DASHBOARD_KEY") or "").strip()
     if env_key:
         _CACHED_DASHBOARD_KEY = env_key
         return env_key
     link_file = VAULT_ROOT / "Drive_Vault" / "LIVE_MOBILE_LINK.txt"
     if link_file.exists():
         try:
-            txt = link_file.read_text(encoding="utf-8", errors="ignore")
-            m = re.search(r"harmis-cloud-hub\.nkur-harmis\.workers\.dev/\?key=([A-Za-z0-9_-]+)", txt)
-            if not m:
-                m = re.search(r"[?&]key=([A-Za-z0-9_-]+)", txt)
+            raw_b = link_file.read_bytes()
+            txt = raw_b.decode("utf-16", errors="ignore") if b"\x00" in raw_b[:40] else raw_b.decode("utf-8", errors="ignore")
+            m = re.search(r"PASSWORD\s*/\s*KEY:\s*([A-Za-z0-9_-]+)", txt) or re.search(r"[?&]key=([A-Za-z0-9_-]+)", txt)
             if m:
                 _CACHED_DASHBOARD_KEY = m.group(1).strip()
                 return _CACHED_DASHBOARD_KEY

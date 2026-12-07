@@ -39,18 +39,19 @@ MIN_INTERVAL_SEC = 1200
 
 def load_dashboard_key() -> str:
     env_k = (os.getenv("HARMIS_DASHBOARD_KEY") or "").strip()
+    if not env_k and (HARMIS_ROOT / ".env").exists():
+        for ln in (HARMIS_ROOT / ".env").read_text(encoding="utf-8", errors="ignore").splitlines():
+            if ln.strip().startswith("HARMIS_DASHBOARD_KEY="):
+                env_k = ln.split("=", 1)[1].strip().strip('"').strip("'")
+                break
     if env_k:
         return env_k
     if LIVE_LINK_PATH.exists():
-        txt = LIVE_LINK_PATH.read_text(encoding="utf-8", errors="ignore")
-        m = re.search(r"harmis-cloud-hub\.nkur-harmis\.workers\.dev/\?key=([A-Za-z0-9_-]+)", txt)
-        if not m:
-            m = re.search(r"[?&]key=([A-Za-z0-9_-]+)", txt)
+        raw_b = LIVE_LINK_PATH.read_bytes()
+        txt = raw_b.decode("utf-16", errors="ignore") if b"\x00" in raw_b[:40] else raw_b.decode("utf-8", errors="ignore")
+        m = re.search(r"PASSWORD\s*/\s*KEY:\s*([A-Za-z0-9_-]+)", txt) or re.search(r"[?&]key=([A-Za-z0-9_-]+)", txt)
         if m:
             return m.group(1).strip()
-        m_pw = re.search(r"PASSWORD\s*/\s*KEY:\s*([A-Za-z0-9_-]+)", txt)
-        if m_pw:
-            return m_pw.group(1).strip()
     return ""
 
 
