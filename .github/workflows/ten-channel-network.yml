@@ -51,62 +51,38 @@ on:
         type: string
 
 jobs:
-  select-channels:
-    runs-on: ubuntu-latest
-    outputs:
-      channels: ${{ steps.filter.outputs.channels }}
-    steps:
-      - id: filter
-        env:
-          EVT_NAME: ${{ github.event_name }}
-          TARGET: ${{ github.event.inputs.target }}
-          HAS_YT_IN1: ${{ secrets.YT_TOKEN_IN1 != '' }}
-          HAS_YT_IN3: ${{ secrets.YT_TOKEN_IN3 != '' }}
-          HAS_YT_IN2: ${{ secrets.YT_TOKEN_IN2 != '' }}
-          HAS_YT_US5: ${{ secrets.YT_TOKEN_US5 != '' }}
-          HAS_YT_US1: ${{ secrets.YT_TOKEN_US1 != '' }}
-          HAS_IG_IN1: ${{ secrets.IG_TOKEN_IN1 != '' }}
-          HAS_IG_IN3: ${{ secrets.IG_TOKEN_IN3 != '' }}
-          HAS_IG_IN2: ${{ secrets.IG_TOKEN_IN2 != '' }}
-          HAS_IG_US5: ${{ secrets.IG_TOKEN_US5 != '' }}
-          HAS_IG_US1: ${{ secrets.IG_TOKEN_US1 != '' }}
-        run: |
-          python3 - << 'PY'
-          import json, os
-          all_ch = [
-              {"alias": "in1", "id": "in1_neuralvortex_ai", "region": "IN", "yt_sec": "YT_TOKEN_IN1", "ig_sec": "IG_TOKEN_IN1", "has_yt": "HAS_YT_IN1", "has_ig": "HAS_IG_IN1"},
-              {"alias": "in3", "id": "in3_paisa_blueprint", "region": "IN", "yt_sec": "YT_TOKEN_IN3", "ig_sec": "IG_TOKEN_IN3", "has_yt": "HAS_YT_IN3", "has_ig": "HAS_IG_IN3"},
-              {"alias": "in2", "id": "in2_cyber_shield", "region": "IN", "yt_sec": "YT_TOKEN_IN2", "ig_sec": "IG_TOKEN_IN2", "has_yt": "HAS_YT_IN2", "has_ig": "HAS_IG_IN2"},
-              {"alias": "us5", "id": "ch5_ai_saas_lab", "region": "US", "yt_sec": "YT_TOKEN_US5", "ig_sec": "IG_TOKEN_US5", "has_yt": "HAS_YT_US5", "has_ig": "HAS_IG_US5"},
-              {"alias": "us1", "id": "ch1_ancient_body", "region": "US", "yt_sec": "YT_TOKEN_US1", "ig_sec": "IG_TOKEN_US1", "has_yt": "HAS_YT_US1", "has_ig": "HAS_IG_US1"},
-          ]
-          evt = os.environ.get("EVT_NAME", "")
-          tgt = (os.environ.get("TARGET") or "all").strip().lower()
-          if evt == "schedule" or tgt == "all":
-              sel = all_ch
-          elif tgt in ("us", "in"):
-              sel = [c for c in all_ch if c["region"].lower() == tgt]
-          else:
-              sel = [c for c in all_ch if c["alias"] == tgt or c["id"] == tgt]
-
-          # On scheduled runs, only spin up runners for channels that actually have linked OAuth/IG tokens (0 wasted quota!)
-          if evt == "schedule":
-              sel = [c for c in sel if os.environ.get(c["has_yt"], "") == "true" or os.environ.get(c["has_ig"], "") == "true"]
-
-          out_sel = [{k: v for k, v in c.items() if k not in ("has_yt", "has_ig")} for c in sel]
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
-              fh.write(f"channels={json.dumps(out_sel)}\n")
-          PY
-
   produce-and-publish:
-    needs: select-channels
-    if: ${{ needs.select-channels.outputs.channels != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJson(needs.select-channels.outputs.channels) }}
+        include:
+          - alias: in1
+            id: in1_neuralvortex_ai
+            region: IN
+            yt_sec: YT_TOKEN_IN1
+            ig_sec: IG_TOKEN_IN1
+          - alias: in3
+            id: in3_paisa_blueprint
+            region: IN
+            yt_sec: YT_TOKEN_IN3
+            ig_sec: IG_TOKEN_IN3
+          - alias: in2
+            id: in2_cyber_shield
+            region: IN
+            yt_sec: YT_TOKEN_IN2
+            ig_sec: IG_TOKEN_IN2
+          - alias: us5
+            id: ch5_ai_saas_lab
+            region: US
+            yt_sec: YT_TOKEN_US5
+            ig_sec: IG_TOKEN_US5
+          - alias: us1
+            id: ch1_ancient_body
+            region: US
+            yt_sec: YT_TOKEN_US1
+            ig_sec: IG_TOKEN_US1
 
     steps:
       - name: Checkout repository
@@ -121,6 +97,10 @@ jobs:
         id: guard
         env:
           EVT_NAME: ${{ github.event_name }}
+          TARGET: ${{ github.event.inputs.target }}
+          MAT_ALIAS: ${{ matrix.alias }}
+          MAT_ID: ${{ matrix.id }}
+          MAT_REGION: ${{ matrix.region }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_CLIENT_ID_US: ${{ secrets.YOUTUBE_CLIENT_ID_US }}
@@ -176,40 +156,84 @@ jobs:
               Path("secrets/ig_session_primary.json").write_text(ig_sess_v, encoding="utf-8")
 
           yt_fp = Path("secrets/yt_${{ matrix.id }}.json")
+          ig_fp = Path("secrets/ig_${{ matrix.id }}.json")
           yt_v = os.environ.get(os.environ.get("MAT_YT_SEC", ""), "").strip()
           if yt_v:
               yt_fp.write_text(yt_v, encoding="utf-8")
           ig_v = os.environ.get(os.environ.get("MAT_IG_SEC", ""), "").strip()
           if ig_v:
-              Path("secrets/ig_${{ matrix.id }}.json").write_text(ig_v, encoding="utf-8")
+              ig_fp.write_text(ig_v, encoding="utf-8")
 
-          # Zero-Miss Idempotency Guard: on scheduled runs, check if >=2 videos were already uploaded in the last 18h (costs 2 units)
+          evt = os.environ.get("EVT_NAME", "")
+          tgt = (os.environ.get("TARGET") or "all").strip().lower()
+          alias = (os.environ.get("MAT_ALIAS") or "").strip().lower()
+          ch_id = (os.environ.get("MAT_ID") or "").strip().lower()
+          region = (os.environ.get("MAT_REGION") or "").strip().lower()
+
           skip = False
-          if os.environ.get("EVT_NAME") == "schedule" and yt_fp.exists():
-              try:
-                  creds = Credentials.from_authorized_user_file(str(yt_fp))
-                  if creds.expired and creds.refresh_token:
-                      creds.refresh(Request())
-                      yt_fp.write_text(creds.to_json(), encoding="utf-8")
-                  hdr = {"Authorization": f"Bearer {creds.token}"}
-                  ch_r = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "contentDetails", "mine": "true"}, headers=hdr, timeout=10)
-                  if ch_r.ok and ch_r.json().get("items"):
-                      up_pl = ch_r.json()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-                      pl_r = requests.get("https://www.googleapis.com/youtube/v3/playlistItems", params={"part": "snippet", "playlistId": up_pl, "maxResults": 5}, headers=hdr, timeout=10)
-                      if pl_r.ok:
-                          cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=18)
-                          recent = 0
-                          for it in pl_r.json().get("items", []):
-                              pub_s = (it.get("snippet") or {}).get("publishedAt", "")
-                              if pub_s:
-                                  pub_dt = dt.datetime.fromisoformat(pub_s.replace("Z", "+00:00"))
-                                  if pub_dt >= cutoff:
-                                      recent += 1
-                          print(f"[zero-miss-guard:${{ matrix.alias }}] Recent uploads in last 18h: {recent}")
-                          if recent >= 2:
-                              skip = True
-              except Exception as exc:
-                  print(f"[zero-miss-guard] Check note (proceeding safely): {exc}")
+          if evt != "schedule" and tgt not in ("", "all"):
+              if tgt in ("us", "in"):
+                  if region != tgt:
+                      skip = True
+              elif tgt not in (alias, ch_id):
+                  skip = True
+
+          # Verify OAuth token health + Zero-Miss Idempotency Guard (18h window, costs 2 units)
+          if not skip:
+              yt_valid = False
+              if yt_fp.exists():
+                  try:
+                      creds = Credentials.from_authorized_user_file(str(yt_fp))
+                      if creds.expired or not creds.valid:
+                          if creds.refresh_token:
+                              creds.refresh(Request())
+                              yt_fp.write_text(creds.to_json(), encoding="utf-8")
+                      elif creds.refresh_token:
+                          creds.refresh(Request())
+                          yt_fp.write_text(creds.to_json(), encoding="utf-8")
+                      yt_valid = bool(creds.token)
+                  except Exception as exc:
+                      print(f"[oauth-check:${{ matrix.alias }}] YouTube token invalid/expired: {exc}")
+                      yt_valid = False
+
+              if not yt_valid and not ig_fp.exists():
+                  skip = True
+                  tg_tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+                  tg_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+                  if tg_tok and tg_chat:
+                      try:
+                          requests.post(
+                              f"https://api.telegram.org/bot{tg_tok}/sendMessage",
+                              json={
+                                  "chat_id": tg_chat,
+                                  "text": f"⚠️ OAuth Reconnect Needed [{alias}]: YouTube token expired/revoked. Run Master Hub (localhost:8765) + Publish App in GCP.",
+                              },
+                              timeout=10,
+                          )
+                      except Exception:
+                          pass
+              elif evt == "schedule" and yt_valid:
+                  try:
+                      creds = Credentials.from_authorized_user_file(str(yt_fp))
+                      hdr = {"Authorization": f"Bearer {creds.token}"}
+                      ch_r = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "contentDetails", "mine": "true"}, headers=hdr, timeout=10)
+                      if ch_r.ok and ch_r.json().get("items"):
+                          up_pl = ch_r.json()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+                          pl_r = requests.get("https://www.googleapis.com/youtube/v3/playlistItems", params={"part": "snippet", "playlistId": up_pl, "maxResults": 5}, headers=hdr, timeout=10)
+                          if pl_r.ok:
+                              cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=18)
+                              recent = 0
+                              for it in pl_r.json().get("items", []):
+                                  pub_s = (it.get("snippet") or {}).get("publishedAt", "")
+                                  if pub_s:
+                                      pub_dt = dt.datetime.fromisoformat(pub_s.replace("Z", "+00:00"))
+                                      if pub_dt >= cutoff:
+                                          recent += 1
+                              print(f"[zero-miss-guard:${{ matrix.alias }}] Recent uploads in last 18h: {recent}")
+                              if recent >= 2:
+                                  skip = True
+                  except Exception as exc:
+                      print(f"[zero-miss-guard] Check note (proceeding safely): {exc}")
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"skip={'true' if skip else 'false'}\n")

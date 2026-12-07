@@ -65,7 +65,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GH_PAT: ${{ secrets.GH_PAT }}
           YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
+          YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
           YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
+          YT_TOKEN_IN4: ${{ secrets.YT_TOKEN_IN4 }}
           YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
           YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
         run: |
@@ -80,7 +82,9 @@ jobs:
               "YT_TOKEN_US1": "yt_empire/secrets/yt_ch1_ancient_body.json",
               "YT_TOKEN_US5": "yt_empire/secrets/yt_ch5_ai_saas_lab.json",
               "YT_TOKEN_IN1": "yt_empire/secrets/yt_in1_neuralvortex_ai.json",
+              "YT_TOKEN_IN2": "yt_empire/secrets/yt_in2_cyber_shield.json",
               "YT_TOKEN_IN3": "yt_empire/secrets/yt_in3_paisa_blueprint.json",
+              "YT_TOKEN_IN4": "yt_empire/secrets/yt_in4_bharat_itihas.json",
           }
           for k, dst in tok_map.items():
               v = os.environ.get(k, "").strip()
@@ -101,7 +105,7 @@ jobs:
         run: |
           CH="${{ inputs.channel || 'ch01_visual_curiosity' }}"
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            PRIV="unlisted"
+            PRIV="public"
           else
             PRIV="${{ inputs.privacy || 'public' }}"
           fi

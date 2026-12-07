@@ -1,9 +1,6 @@
 name: Empire v5 4K Multi-Niche & First-Mover Breaking News
 
 on:
-  schedule:
-    - cron: '*/45 * * * *'   # First-Mover Breaking News check every 45 mins 24/7
-    - cron: '30 6 * * *'     # 12:00 IST Daily Full 6-Niche 4K Wave (3D Saga + IPO/GTA/BB + Motivation + Comedy)
   workflow_dispatch:
     inputs:
       mode:
@@ -29,17 +26,26 @@ jobs:
       - name: Restore YouTube OAuth Secrets
         env:
           YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
+          YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
           YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
+          YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
+          YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
         run: |
           mkdir -p secrets
           if [ -n "$YT_TOKEN_IN1" ]; then
             echo "$YT_TOKEN_IN1" > secrets/yt_in1_neuralvortex_ai.json
-            cp secrets/yt_in1_neuralvortex_ai.json secrets/yt_in2_cyber_shield.json
-            cp secrets/yt_in1_neuralvortex_ai.json secrets/yt_in5_3d_vigyan.json
+          fi
+          if [ -n "$YT_TOKEN_IN2" ]; then
+            echo "$YT_TOKEN_IN2" > secrets/yt_in2_cyber_shield.json
           fi
           if [ -n "$YT_TOKEN_IN3" ]; then
             echo "$YT_TOKEN_IN3" > secrets/yt_in3_paisa_blueprint.json
-            cp secrets/yt_in3_paisa_blueprint.json secrets/yt_darkpsych_hi.json
+          fi
+          if [ -n "$YT_TOKEN_US1" ]; then
+            echo "$YT_TOKEN_US1" > secrets/yt_ch1_ancient_body.json
+          fi
+          if [ -n "$YT_TOKEN_US5" ]; then
+            echo "$YT_TOKEN_US5" > secrets/yt_ch5_ai_saas_lab.json
           fi
       - name: Run Empire v5 4K Engine
         env:
