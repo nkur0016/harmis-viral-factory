@@ -1,6 +1,9 @@
 name: Empire v5 4K Multi-Niche & First-Mover Breaking News
 
 on:
+  schedule:
+    - cron: '0 9 * * *'      # 14:30 IST Daily On-Niche Cyber Scam Breaking Short (post-quota reset)
+    - cron: '30 6 * * *'     # 12:00 IST Daily Full 6-Niche 4K Wave (3D Saga + IPO/GTA/BB + Motivation + Comedy)
   workflow_dispatch:
     inputs:
       mode:
@@ -23,11 +26,12 @@ jobs:
           pip install -q python-dotenv skia-python pillow numpy requests google-api-python-client google-auth-oauthlib google-genai edge-tts feedparser playwright pyyaml soundfile gtts
           python -c "import skia, playwright; print('DEPS_OK')"
           playwright install chromium || true
-      - name: Restore YouTube OAuth Secrets
+      - name: Restore Exact Per-Channel YouTube OAuth Secrets
         env:
           YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
           YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
           YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
+          YT_TOKEN_IN4: ${{ secrets.YT_TOKEN_IN4 }}
           YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
           YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
         run: |
@@ -40,6 +44,9 @@ jobs:
           fi
           if [ -n "$YT_TOKEN_IN3" ]; then
             echo "$YT_TOKEN_IN3" > secrets/yt_in3_paisa_blueprint.json
+          fi
+          if [ -n "$YT_TOKEN_IN4" ]; then
+            echo "$YT_TOKEN_IN4" > secrets/yt_in4_bharat_itihas.json
           fi
           if [ -n "$YT_TOKEN_US1" ]; then
             echo "$YT_TOKEN_US1" > secrets/yt_ch1_ancient_body.json
@@ -58,13 +65,32 @@ jobs:
           HARMIS_VAULT_DIR: /tmp/harmis_vault
           ALLOW_ROBOTIC_FALLBACK: "1"
           HARMIS_4K_UHD: "1"
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          SCHED_CRON: ${{ github.event.schedule }}
         run: |
-          MODE="${{ github.event.inputs.mode }}"
-          if [ -z "$MODE" ]; then
-            if [ "${{ github.event.schedule }}" = "*/45 * * * *" ]; then
-              MODE="breaking_only"
-            else
-              MODE="full"
-            fi
-          fi
-          python tools/run_empire_v5_wave.py --mode "$MODE"
+          python - << 'PY'
+          import os, subprocess, sys, requests
+
+          input_mode = os.environ.get("INPUT_MODE", "").strip()
+          sched = os.environ.get("SCHED_CRON", "").strip()
+          mode = input_mode or ("breaking_only" if sched == "0 9 * * *" else "full")
+          r = subprocess.run([sys.executable, "tools/run_empire_v5_wave.py", "--mode", mode], capture_output=True, text=True)
+          print(r.stdout)
+          if r.stderr:
+              print(r.stderr, file=sys.stderr)
+          # Surface upload errors visibly instead of silently exiting 0
+          if "invalid_grant" in (r.stdout + r.stderr).lower():
+              bt = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+              cid = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+              if bt and cid:
+                  try:
+                      requests.post(
+                          f"https://api.telegram.org/bot{bt}/sendMessage",
+                          json={"chat_id": cid, "text": f"⚠️ Empire v5 ({mode}) hit expired YouTube OAuth token (invalid_grant). Check workflow logs & re-auth."},
+                          timeout=10,
+                      )
+                  except Exception:
+                      pass
+              sys.exit(1)
+          sys.exit(r.returncode)
+          PY
