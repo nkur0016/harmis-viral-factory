@@ -31,6 +31,7 @@ from googleapiclient.http import MediaFileUpload
 
 from ..config import IG_GRAPH, SECRETS_DIR, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET
 from .channels import (
+    _ALL_CHANNEL_SPECS,
     CHANNEL_SPECS,
     channel_dir,
     get_channel,
@@ -701,6 +702,15 @@ def upload_episode(
 # =========================================================================
 # GITHUB ACTIONS ENCRYPTED SECRETS SYNC (NEVER PRINTS SECRET VALUES!)
 # =========================================================================
+def _compact_json_secret(raw: str) -> str:
+    """Serialize JSON secrets on a single line so GitHub Actions never masks `{` / `}` lines."""
+    s = raw.strip()
+    try:
+        return json.dumps(json.loads(s), separators=(",", ":"))
+    except Exception:
+        return s
+
+
 def sync_github_secrets(repo: str | None = None) -> list[str]:
     """Push linked YT & IG token files into GitHub Actions Encrypted Secrets via `gh secret set` stdin."""
     pushed = []
@@ -708,28 +718,49 @@ def sync_github_secrets(repo: str | None = None) -> list[str]:
     if repo:
         base_cmd += ["--repo", repo]
 
-    for ch in CHANNEL_SPECS:
+    seen_secret_names: set[str] = set()
+    for ch in _ALL_CHANNEL_SPECS:
         alias_upper = ch["alias"].upper()
         yt_f = token_path_for(ch["id"])
-        if yt_f.exists():
-            sec_name = f"YT_TOKEN_{alias_upper}"
+        sec_yt = f"YT_TOKEN_{alias_upper}"
+        if yt_f.exists() and sec_yt not in seen_secret_names:
+            seen_secret_names.add(sec_yt)
             r = subprocess.run(
-                base_cmd + [sec_name],
-                input=yt_f.read_text(encoding="utf-8"),
+                base_cmd + [sec_yt],
+                input=_compact_json_secret(yt_f.read_text(encoding="utf-8")),
                 text=True,
                 capture_output=True,
             )
             if r.returncode == 0:
-                pushed.append(sec_name)
+                pushed.append(sec_yt)
             else:
-                print(f"[gh-sync] Failed {sec_name}: {r.stderr.strip()[:120]}")
+                print(f"[gh-sync] Failed {sec_yt}: {r.stderr.strip()[:120]}")
 
         ig_f = ig_token_path_for(ch["id"])
-        if ig_f.exists():
-            sec_name = f"IG_TOKEN_{alias_upper}"
+        sec_ig = f"IG_TOKEN_{alias_upper}"
+        if ig_f.exists() and sec_ig not in seen_secret_names:
+            seen_secret_names.add(sec_ig)
+            r = subprocess.run(
+                base_cmd + [sec_ig],
+                input=_compact_json_secret(ig_f.read_text(encoding="utf-8")),
+                text=True,
+                capture_output=True,
+            )
+            if r.returncode == 0:
+                pushed.append(sec_ig)
+            else:
+                print(f"[gh-sync] Failed {sec_ig}: {r.stderr.strip()[:120]}")
+
+    extra_json_files = {
+        "YOUTUBE_TOKEN_JSON": SECRETS_DIR / "youtube_token.json",
+        "YT_TOKEN_LIVECUT": Path(r"D:\stream-clip-factory\secrets\youtube_token.json"),
+        "IG_SESSION_JSON": SECRETS_DIR / "ig_session_primary.json",
+    }
+    for sec_name, fp in extra_json_files.items():
+        if fp.exists() and fp.stat().st_size > 100:
             r = subprocess.run(
                 base_cmd + [sec_name],
-                input=ig_f.read_text(encoding="utf-8"),
+                input=_compact_json_secret(fp.read_text(encoding="utf-8")),
                 text=True,
                 capture_output=True,
             )
@@ -737,12 +768,6 @@ def sync_github_secrets(repo: str | None = None) -> list[str]:
                 pushed.append(sec_name)
             else:
                 print(f"[gh-sync] Failed {sec_name}: {r.stderr.strip()[:120]}")
-
-    prim_ig_sess = SECRETS_DIR / "ig_session_primary.json"
-    if prim_ig_sess.exists() and prim_ig_sess.stat().st_size > 100:
-        r = subprocess.run(base_cmd + ["IG_SESSION_JSON"], input=prim_ig_sess.read_text(encoding="utf-8"), text=True, capture_output=True)
-        if r.returncode == 0:
-            pushed.append("IG_SESSION_JSON")
 
     for env_key in (
         "YOUTUBE_CLIENT_ID",

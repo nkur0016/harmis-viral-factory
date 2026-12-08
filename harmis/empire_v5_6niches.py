@@ -292,12 +292,20 @@ def produce_3d_story_saga(
 # PILLAR 2: FIRST-MOVER LIVE BREAKING NEWS ENGINE (<10 MIN RSS -> 4K UPLOAD!)
 # =========================================================================
 def fetch_live_breaking_headlines(limit: int = 8) -> list[dict[str, str]]:
-    """Fetch real-time breaking headlines from Google News RSS (India + Tech + Business)."""
+    """Fetch real-time cyber safety, UPI scam & AI deepfake headlines (strictly on-niche for in2)."""
     feeds = [
-        ("BREAKING INDIA", "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en"),
-        ("TECH & AI BREAKING", "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-IN&gl=IN&ceid=IN:en"),
-        ("MARKET & IPO BREAKING", "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-IN&gl=IN&ceid=IN:en"),
+        ("CYBER SCAM ALERT", "https://news.google.com/rss/search?q=UPI+scam+OR+digital+arrest+OR+cyber+fraud+India&hl=en-IN&gl=IN&ceid=IN:en"),
+        ("AI DEEPFAKE ALERT", "https://news.google.com/rss/search?q=AI+voice+cloning+OR+deepfake+scam+India&hl=en-IN&gl=IN&ceid=IN:en"),
+        ("FINTECH SECURITY", "https://news.google.com/rss/search?q=RBI+NPCI+cyber+security+banking+fraud+alert+India&hl=en-IN&gl=IN&ceid=IN:en"),
     ]
+    blocked_terms = (
+        "bjp", "congress", "pakistan", "bomb", "election", "polls", "mamata", "lalu",
+        "parliament", "rajya sabha", "lok sabha", "murder", "trump", "israel", "gaza", "wordle",
+    )
+    required_terms = (
+        "scam", "fraud", "cyber", "upi", "deepfake", "ai", "hack", "phishing",
+        "rbi", "npci", "otp", "bank", "digital arrest", "malware", "privacy", "clone",
+    )
     seen_data: set[str] = set()
     if NEWS_LEDGER.exists():
         try:
@@ -312,11 +320,16 @@ def fetch_live_breaking_headlines(limit: int = 8) -> list[dict[str, str]]:
             if not r.ok:
                 continue
             root = ET.fromstring(r.text)
-            for it in root.findall(".//item")[:5]:
+            for it in root.findall(".//item")[:8]:
                 title = html.unescape(it.findtext("title") or "").strip()
                 link = (it.findtext("link") or "").strip()
                 pub = (it.findtext("pubDate") or "").strip()
-                key = re.sub(r"[^a-z0-9]+", "", title.lower())[:48]
+                tl = title.lower()
+                if any(b in tl for b in blocked_terms):
+                    continue
+                if not any(req in tl for req in required_terms):
+                    continue
+                key = re.sub(r"[^a-z0-9]+", "", tl)[:48]
                 if title and key not in seen_data:
                     items.append({"category": cat, "title": title, "link": link, "pubDate": pub, "key": key})
         except Exception:
