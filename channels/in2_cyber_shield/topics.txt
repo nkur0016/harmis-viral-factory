@@ -1,8 +1,17 @@
 [DONE] 3 Second Ki Voice Clip Se AI Clone Call Scam Kaise Hota Hai — 3 Instant Checks
+[DONE] Bullet Train ki tarah AI Voice Cloning kyun nahi rukti? Real-time deepfake detection kaise kaam karta hai
+[DONE] Digital Arrest scams mein hackers 'steering' kaise badalte hain? Fraud call ke peeche ka technical logic
+Cyber Highway par 300kmph ki speed se aata malware: Aapka Phone-PC hack hone se kaise bachayein
+Claude MCP Se Apne Laptop Ke Saare Malicious Files Aur Hidden Virus Kaise Scan Karein (Free Guide)
+Bina Data Leak Kiye Claude AI Use Karein: MCP Local Setup For 100% Privacy (₹0 Trick)
+Free Claude + MCP Se Khud Ka Personal Phishing Link Checker Tool Kaise Banayein (No Coding)
+AI Se Professional Portfolio Website 2 Minute Mein (Bina Coding Ke ₹0)
+Free AI Tool Se E-commerce Website Banayein: ₹0 Domain Aur Hosting Trick
+AI Generated Website Ko Google Par Live Kaise Karein (Free SSL & Security Setup)
 Digital Arrest Fake Police Video Call Ko 10 Second Mein Kaise Pehchanein
-UPI Collect Request Aur QR Code Trap: Paise Receive Karte Waqt PIN Kyun Nahi Lagta
-WhatsApp Par APK Wedding Card Ya Challan File Download Karne Se Kya Hota Hai
-SIM Swap Fraud Se Apna Bank Account 2 Minute Mein Lock Kaise Karein
+[DONE] UPI Collect Request Aur QR Code Trap: Paise Receive Karte Waqt PIN Kyun Nahi Lagta
+[DONE] WhatsApp Par APK Wedding Card Ya Challan File Download Karne Se Kya Hota Hai
+[DONE] SIM Swap Fraud Se Apna Bank Account 2 Minute Mein Lock Kaise Karein
 Public Airport Aur Cafe Wi-Fi Par OTP Aur Banking Kyun Khatarnak Hai
 Check Karein Aapke Aadhaar Par Kitne Fake SIM Active Hain (Official Sanchar Saathi Portal)
 Google Chrome Ki Ye 3 Hidden Privacy Settings Aaj Hi ON Karein
@@ -13,7 +22,6 @@ Fake Loan App Permissions Trap: Contacts Aur Gallery Access Kaise Revoke Karein
 Deepfake Video Call Ko Real-Time Mein Pakadne Ke 3 Simple Tests
 Aadhaar Biometric Lock 60 Second Mein mAadhaar App Se Kaise Lagayein
 Screen-Sharing Apps (AnyDesk/TeamViewer) Se Bank Account Kaise Khali Hota Hai
-
 Credit Card 'Interest-Free' Trap: 3 Hidden Charges aur Insurance Scam ka Math Explained
 AI Voice Banking Hack: Emergency Calls ke liye 'Secret Family Code' Aaj hi Setup Karein
 Smartphone Stealth Mode: 3 Hidden Settings jo App 'Shadow Tracking' ko Permanent Block karengi

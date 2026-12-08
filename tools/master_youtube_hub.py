@@ -163,7 +163,7 @@ def oauth_client_for_slot(slot_id: str, region: str) -> tuple[str, str]:
     )
 
 
-ACTIVE_FIVE_ORDER = ("in1", "livecut", "in3", "us1", "in2")
+ACTIVE_FIVE_ORDER = ("us1", "us5", "in2", "in4", "in1", "in3", "livecut")
 PKCE_PATH = HARMIS_ROOT / "secrets" / "oauth_pkce_state.json"
 LOCKED_IG_EMAIL = "nkur0012@gmail.com"
 IG_SLOT_DEFAULTS: dict[str, dict[str, Any]] = {
@@ -201,6 +201,20 @@ IG_SLOT_DEFAULTS: dict[str, dict[str, Any]] = {
         "keyword": "SAFE",
         "email_alias": "nkur0012+in2@gmail.com",
         "bio": "UPI, AI Voice & Digital Scam Protection in 45 Sec 🛡️ Comment SAFE for Free Shield Kit 👇",
+    },
+    "us5": {
+        "handle": "aisystemslabhq",
+        "backups": ["@AISystemsLab"],
+        "keyword": "SYSTEM",
+        "email_alias": "nkur0012+us5@gmail.com",
+        "bio": "Local AI Agents • Zero-Cost Developer Stacks • Automated Workflows 🤖 New deep breakdown daily",
+    },
+    "in4": {
+        "handle": "bharatitihaslab",
+        "backups": ["@UntoldEvidenceLab"],
+        "keyword": "ITIHAS",
+        "email_alias": "nkur0012+in4@gmail.com",
+        "bio": "Declassified Indian History • Intelligence & Economic Turning Points 🇮🇳 New Documentary Daily",
     },
 }
 
@@ -273,7 +287,7 @@ def load_slots() -> dict[str, dict[str, Any]]:
     seen_aliases = {c.get("alias") for c in registry}
     for sc in standalone_reg:
         if sc.get("alias") not in seen_aliases:
-            all_entries.append((sc, "standalone"))
+            all_entries.append((sc, "active" if sc.get("alias") in ACTIVE_FIVE_ORDER else "standalone"))
             seen_aliases.add(sc.get("alias"))
 
     raw_slots: dict[str, dict[str, Any]] = {}
@@ -325,9 +339,10 @@ def load_slots() -> dict[str, dict[str, Any]]:
         "initial_wave": 2,
     }
 
-    # Order: 5 Active Channels first in exact priority order, followed by Standalone Vault channels
+    # Order: Active Flagship Channels first in exact priority order, followed by Standalone Vault channels
     for a in ACTIVE_FIVE_ORDER:
         if a in raw_slots:
+            raw_slots[a]["mode"] = "active"
             slots[a] = raw_slots[a]
     for a, v in raw_slots.items():
         if a not in slots:
@@ -917,6 +932,17 @@ def build_queue_for_slot(slot_id: str, force_refresh: bool = False) -> list[dict
         for it in _scan_network_channel_dir("us1", "ch1_ancient_body", "27", "en"):
             add_unique(it)
 
+    elif slot_id == "in4":
+        for it in _scan_network_channel_dir("in4", "in4_bharat_itihas", cfg["default_cat"], cfg["default_lang"]):
+            add_unique(it)
+        untold_items = _scan_network_channel_dir("in4", "untold_evidence_lab", cfg["default_cat"], cfg["default_lang"])
+        untold_items.sort(key=lambda it: (0 if str(it.get("key") or "").endswith("_part1") else (1 if str(it.get("key") or "").endswith("_part2") else 2)))
+        untold_items.sort(key=lambda it: re.sub(r"_part[12]$", "", str(it.get("key") or "")), reverse=True)
+        for it in untold_items:
+            if str(it.get("key", "")).startswith("in4:net_"):
+                it["key"] = it["key"].replace("in4:net_", "in4:untold_", 1)
+            add_unique(it)
+
     else:
         for it in _scan_network_channel_dir(slot_id, cfg["channel_id"], cfg["default_cat"], cfg["default_lang"]):
             add_unique(it)
@@ -1107,31 +1133,47 @@ def ensure_slot_playlist(yt: Any, slot_id: str) -> str:
     slot_id = canonical_slot(slot_id)
     cfg = SLOTS[slot_id]
     mp = cfg["meta_target"]
+    meta: dict[str, Any] = {}
+    cached_pid = ""
     if mp.exists():
         try:
-            m = json.loads(mp.read_text(encoding="utf-8"))
-            if m.get("playlist_id"):
-                return str(m["playlist_id"])
+            meta = json.loads(mp.read_text(encoding="utf-8"))
+            cached_pid = str(meta.get("playlist_id") or "").strip()
         except Exception:
-            pass
+            meta = {}
     bm_path = HARMIS_ROOT / "channels" / "viral_branding_master.json"
     bm = json.loads(bm_path.read_text(encoding="utf-8")).get(slot_id, {}) if bm_path.exists() else {}
     pl_title = f"{bm.get('name') or cfg['label'].split('(')[0].strip()} — Official Series"
     pl_desc = (bm.get("tagline") or cfg["niche"] or pl_title)[:450]
 
     existing = yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items") or []
-    for pl in existing:
-        if (pl.get("snippet") or {}).get("title", "").strip().lower() == pl_title.lower():
-            return str(pl["id"])
+    existing_ids = {str(pl["id"]) for pl in existing if pl.get("id")}
+    chosen_pid = ""
+    if cached_pid and cached_pid in existing_ids:
+        chosen_pid = cached_pid
+    else:
+        for pl in existing:
+            if (pl.get("snippet") or {}).get("title", "").strip().lower() == pl_title.lower():
+                chosen_pid = str(pl["id"])
+                break
+        if not chosen_pid:
+            created = yt.playlists().insert(
+                part="snippet,status",
+                body={
+                    "snippet": {"title": pl_title[:140], "description": pl_desc},
+                    "status": {"privacyStatus": "public"},
+                },
+            ).execute()
+            chosen_pid = str(created["id"])
 
-    created = yt.playlists().insert(
-        part="snippet,status",
-        body={
-            "snippet": {"title": pl_title[:140], "description": pl_desc},
-            "status": {"privacyStatus": "public"},
-        },
-    ).execute()
-    return str(created["id"])
+    if chosen_pid and mp.exists() and chosen_pid != cached_pid:
+        try:
+            meta["playlist_id"] = chosen_pid
+            mp.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+            log_msg(f"[{slot_id}] Synced verified playlist_id -> {chosen_pid}")
+        except Exception:
+            pass
+    return chosen_pid
 
 
 def get_yt_service_for_slot(slot_id: str):
@@ -1221,6 +1263,40 @@ def write_status_snapshot() -> None:
     STATUS_PATH.write_text(json.dumps(snap, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def _ensure_youtube_safe_mp4(mp4: Path, slot_id: str) -> Path:
+    """Return a < 480 MB faststart MP4 copy if `mp4` is oversized so YouTube never stalls at dur=P0D."""
+    try:
+        size_bytes = mp4.stat().st_size
+    except OSError:
+        return mp4
+    if size_bytes <= 480 * 1024 * 1024:
+        return mp4
+    for cand_name in ("video_clean_yt.mp4", f"{mp4.stem}_faststart.mp4"):
+        cand = mp4.with_name(cand_name)
+        if cand.exists() and 1_000_000 < cand.stat().st_size <= 480 * 1024 * 1024:
+            log_msg(f"[{slot_id}] Using clean faststart MP4 ({cand.stat().st_size // (1024 * 1024)} MB): {cand.name}")
+            return cand
+    out_clean = mp4.with_name(f"{mp4.stem}_faststart.mp4")
+    log_msg(f"[{slot_id}] Source MP4 is {size_bytes // (1024 * 1024)} MB (>480 MB) -> creating +faststart copy to prevent dur=P0D stall...")
+    try:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error", "-i", str(mp4),
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
+                "-maxrate", "4500k", "-bufsize", "9M",
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
+                str(out_clean),
+            ],
+            check=True,
+        )
+        if out_clean.exists() and out_clean.stat().st_size > 1_000_000:
+            log_msg(f"[{slot_id}] Faststart MP4 ready ({out_clean.stat().st_size // (1024 * 1024)} MB): {out_clean.name}")
+            return out_clean
+    except Exception as fe:
+        log_msg(f"[{slot_id}] Faststart transcode warn (using original MP4): {str(fe)[:140]}")
+    return mp4
+
+
 MAX_YOUTUBE_SAFE_DAILY_UPLOADS = 3
 
 
@@ -1260,7 +1336,6 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
         pending = [it for it in queue if it["key"] not in receipts]
         if not pending:
             log_msg(f"[{slot_id}] All {len(queue)} queued videos are already uploaded!")
-            mark_daily_run(slot_id)
             return []
 
         # Prioritize 9:16 vertical Reels/Shorts first as requested!
@@ -1337,11 +1412,12 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
                 },
                 "status": status_obj,
             }
+            upload_mp4 = _ensure_youtube_safe_mp4(mp4, slot_id)
             log_msg(f"[{slot_id}] Uploading ({idx+1}/{len(batch)}) [{'PUBLIC NOW' if publish_now else f'SCHEDULED {publish_at}'}]: {item['title']}")
             req = yt.videos().insert(
                 part="snippet,status",
                 body=body,
-                media_body=MediaFileUpload(str(mp4), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True),
+                media_body=MediaFileUpload(str(upload_mp4), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True),
             )
             resp = None
             while resp is None:
@@ -1461,6 +1537,8 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
         log_msg(f"[{slot_id}] Upload error: {e}")
         traceback.print_exc(limit=3)
     finally:
+        if results:
+            mark_daily_run(slot_id)
         with LOCK:
             ACTIVE_JOBS[slot_id] = "idle"
         write_status_snapshot()
@@ -1999,7 +2077,7 @@ def render_dashboard_html(msg: str = "") -> str:
 
 {reauth_banner_html}
 {ig_strip_html}
-{render_section("Active 5 Flagship Channels (YouTube + Instagram Managed Together)", active_slots)}
+{render_section(f"Active {len(active_slots)} Flagship Channels (YouTube + Instagram Managed Together)", active_slots)}
 {standalone_html}
 <h3>Uploaded &amp; Scheduled YouTube Videos ({len(receipts)})</h3>
 <table><tr><th>Slot</th><th>Title</th><th>Live Link</th><th>&lt;5s Keyword</th><th>IG Mirror</th><th>Privacy</th><th>Schedule</th></tr>{''.join(rec_rows) or '<tr><td colspan=7>Click 1-Click Connect on any channel above to start auto-uploading!</td></tr>'}</table>
@@ -2631,18 +2709,30 @@ def _run_ig_trial_wave_if_ready() -> None:
 
 
 def credential_auto_watcher() -> None:
+    _last_pt_day: str | None = None
     while True:
         try:
+            cur_pt_day = dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).strftime("%Y-%m-%d")
+            if _last_pt_day is not None and cur_pt_day != _last_pt_day:
+                if PAUSED_TODAY:
+                    PAUSED_TODAY.clear()
+                    log_msg(f"[auto-watcher] Pacific quota day rolled over ({_last_pt_day} -> {cur_pt_day}) -> cleared PAUSED_TODAY!")
+            _last_pt_day = cur_pt_day
+
             if time.time() - _TOKEN_HEALTH_LAST_REFRESH > _TOKEN_HEALTH_TTL_SEC:
                 refresh_all_token_health(force=True)
             ready_slots = _mirror_discovered_tokens()
+            rec_uploads = load_receipts().get("uploads", {})
             for sid in ready_slots:
-                if SLOTS[sid].get("mode") != "active":
+                if SLOTS[sid].get("mode") != "active" and sid != "untold":
                     continue
                 if (TOKEN_HEALTH.get(sid) or {}).get("expired"):
                     continue
                 if not has_daily_run_today(sid) and sid not in PAUSED_TODAY:
-                    log_msg(f"[auto-watcher] New daily auto-wave for '{sid}'...")
+                    q_pending = [it for it in build_queue_for_slot(sid) if it["key"] not in rec_uploads]
+                    if not q_pending:
+                        continue
+                    log_msg(f"[auto-watcher] New daily auto-wave for '{sid}' ({len(q_pending)} pending)...")
                     threading.Thread(target=run_upload_wave, args=(sid, SLOTS[sid]["initial_wave"]), daemon=True).start()
 
             fresh_env = load_env(HARMIS_ROOT / ".env")
@@ -2657,7 +2747,7 @@ def credential_auto_watcher() -> None:
                 mark_daily_run("ig_trial")
                 threading.Thread(target=_run_ig_trial_wave_if_ready, daemon=True).start()
             # Once per Pacific YouTube API quota day (resets 1:30 PM IST), auto-sync any deferred 5-channel video/playlist/section items
-            pt_day = dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).strftime("%Y-%m-%d")
+            pt_day = cur_pt_day
             sync_key = f"profile_15_sync_{pt_day}"
             if not has_daily_run_today(sync_key) and dt.datetime.now(IST).hour >= 14:
                 mark_daily_run(sync_key)
@@ -2688,9 +2778,23 @@ def main() -> int:
 
     if args.run_queue:
         _mirror_discovered_tokens()
-        for sid, cfg in SLOTS.items():
-            if cfg.get("mode") == "active" and cfg["token_targets"][0].exists():
-                run_upload_wave(sid, limit=args.limit)
+        refresh_all_token_health(force=True)
+        healthy_active = [
+            sid for sid, cfg in SLOTS.items()
+            if (cfg.get("mode") == "active" or sid == "untold")
+            and cfg["token_targets"][0].exists()
+            and not (TOKEN_HEALTH.get(sid) or {}).get("expired")
+        ]
+        if not healthy_active:
+            log_msg("[run-queue] No healthy active OAuth channels ready; skipping queue drain.")
+            return 0
+        for _ in range(max(1, int(args.limit))):
+            for sid in healthy_active:
+                if PAUSED_TODAY.get(sid):
+                    continue
+                if any("GCP daily quota" in str(v) for v in PAUSED_TODAY.values()):
+                    break
+                run_upload_wave(sid, limit=1)
         _run_ig_trial_wave_if_ready()
         return 0
 

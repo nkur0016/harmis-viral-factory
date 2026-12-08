@@ -95,46 +95,43 @@ def _pick_default_3d_mesh(ch: dict) -> str:
 def _allowed_visual_types(ch: dict) -> list[str]:
     st = ch.get("short_style", "")
     if st in ("paper_3d", "blueprint_3d", "cosmos_3d", "vigyan_3d"):
-        return ["hero_stat", "mesh_3d", "vs_split", "steps_card", "bar_chart", "dm_cta"]
+        return ["archival_photo", "hero_stat", "mesh_3d", "vs_split", "steps_card", "bar_chart"]
     if st in ("evidence_board", "archival_slate"):
-        return ["archival_photo", "hero_stat", "vs_split", "steps_card", "bar_chart", "dm_cta"]
+        return ["archival_photo", "hero_stat", "vs_split", "steps_card", "bar_chart"]
     if st in ("motionmaxxing_shotcraft", "blueprint_keynote"):
-        return ["hero_stat", "vs_split", "browser_cam", "steps_card", "bar_chart", "dm_cta"]
-    return ["hero_stat", "vs_split", "steps_card", "bar_chart", "browser_cam", "dm_cta"]
+        return ["archival_photo", "hero_stat", "vs_split", "browser_cam", "steps_card", "bar_chart"]
+    return ["archival_photo", "hero_stat", "vs_split", "steps_card", "bar_chart", "browser_cam"]
 
 
 def plan_short_script(ch: dict, topic: str, slot_index: int = 0) -> dict:
-    """Generate a high-retention 7-beat Kallaway short script + 4-page PDF guide via multi-model LLM router."""
+    """Generate a high-retention 9-beat Viral Story Arc Short + 4-page PDF guide via multi-model LLM router."""
     hook_style = HOOK_MODES[slot_index % len(HOOK_MODES)]
     is_in = ch["region"] == "IN"
     lang_rule = (
-        "Write voiceover in crisp, high-energy Indian Hinglish (STRICTLY 5-8 words per beat ONLY so every beat is 1.5s-2.1s and total video is 22s-27s!). Keep headlines punchy 3-4 words."
+        "Write voiceover in crisp, high-energy conversational Indian Hinglish (6-9 words per beat so every beat lasts 1.8s-2.5s and total video is 24s-34s). Keep headlines punchy 3-4 words."
         if is_in
-        else "Write voiceover in sharp, high-energy American English (STRICTLY 5-8 words per beat ONLY so every beat is 1.5s-2.1s and total video is 22s-27s, zero fluff). "
+        else "Write voiceover in sharp, natural storytelling American English (6-9 words per beat so every beat lasts 1.8s-2.5s and total video is 24s-34s, zero fluff). "
              "Keep headlines 3-4 bold words."
     )
     visual_types = _allowed_visual_types(ch)
     mesh_default = _pick_default_3d_mesh(ch)
     cta_instruction = (
-        f"Final beat MUST use visual.type='dm_cta' with keyword='{ch['dm_keyword']}', offering our FREE 4-page PDF checklist/setup kit."
+        f"In Beat 7 ONLY (NOT Beat 8!), briefly offer our FREE 4-page checklist ('Comment {ch['dm_keyword']}...') over a story photo/steps visual — NEVER output a dead-end dm_cta closing card."
         if ch.get("auto_dm")
-        else "Final beat MUST use visual.type='hero_stat' or 'dm_cta' with a sharp retention loop / question to drive comments & full-doc clicks."
+        else "Keep Beat 7 as concrete real-world payoff/result — NEVER output a giant Subscribe/Thanks/DM slide."
     )
 
     system = (
-        f"You are a senior High-RPM & Repeatable-Watch viral short-form director for '{ch['name']}' "
-        f"(handle: {ch['handles'][0]}, {ch['region']} region, niche: {ch['niche']}). "
-        f"Current year is 2026: use up-to-date 2026 tool, finance, software, and benchmark names. "
-        f"PILLAR 1 — HIGH-RPM + REPEATABLE WATCH ('REPETITIVE WATCH CONTENT') LAW: "
-        f"(1) Pack high-CPM advertiser intent keywords ({', '.join(ch.get('keywords', [])[:5])}) naturally into title, voiceover & caption. "
-        f"(2) Build DENSE REWATCH TRIGGERS: Beat 6 (`bar_chart`) and Beat 7 (`steps_card`) MUST contain dense, concrete numbers/steps/prices that viewers pause & rewatch 2-3x to absorb! "
-        f"(3) SEAMLESS INFINITE LOOP: Beat 10's final spoken words MUST include the CTA ('Comment {ch['dm_keyword']}') AND end with an open bridge phrase that connects grammatically right back into Beat 0's first word so viewers watch 140%+ APV! "
-        f"CRITICAL 3-SECOND VISUAL SYNC: Every beat MUST be 2.4s-3.0s (8-12 spoken words) and its `visual` object MUST literally depict "
-        f"the exact real-world number, company, mechanism, or step spoken in THAT exact 3-second line — NEVER output generic labels. "
-        f"Strictly use THIS account's details ONLY (brand '{ch['name']}', handle '{ch['handles'][0]}', keyword '{ch['dm_keyword']}'). "
-        f"Return ONLY valid JSON with real, verifiable facts."
+        f"You are an elite Zack D. Films / Johnny Harris / MagnatesMedia vertical storytelling director for '{ch['name']}' "
+        f"(handle: {ch['handles'][0]}, {ch['region']} region, niche: {ch['niche']}). Current year is 2026.\n"
+        f"STORYTELLING & RETENTION MANDATE (24s-34s STRICTLY UNDER 42s):\n"
+        f"(1) ZERO BANNED OPENERS: Never open with 'Did you know', 'Have you ever', 'Kya aap jaante hain', 'Hey guys', 'Welcome back', 'In this video', 'Today we', or 'I/We'. Frame 1 MUST drop straight into tension, conflict, or a concrete stake!\n"
+        f"(2) TRUE CONNECTED STORY ARC (NOT a random listicle): Every beat advances ONE cohesive story (Conflict -> Clue -> Escalation -> Micro-Twist -> Proof -> Climax Reveal -> Payoff -> Loop).\n"
+        f"(3) REAL MULTI-SCENE PHOTOGRAPHY: At least 4 beats MUST use visual.type='archival_photo' and each of those beats MUST specify its OWN unique 2-4 word English 'visual_query' for Wikimedia Commons photography matching THAT exact beat's action/noun!\n"
+        f"(4) SEAMLESS INFINITE LOOP: Beat 8's final words MUST be an open clause that grammatically connects straight into Beat 0's first word (no 'subscribe', no 'thanks for watching').\n"
+        f"Strictly use THIS account's details ONLY (brand '{ch['name']}', handle '{ch['handles'][0]}', keyword '{ch['dm_keyword']}'). Return ONLY valid JSON."
     )
-    prompt = f"""Reverse-engineer 50M-view viral YouTube Shorts (24s-28s infinite loop, <=1.9s per beat!) and create an 11-beat Repetitive-Watch Short script.
+    prompt = f"""Create a 9-beat High-Retention Viral Story Arc Short (target 24s-34s total, 6-9 spoken words per beat).
 TOPIC: {topic}
 HOOK STYLE FOR THIS SLOT: {hook_style}
 LANGUAGE RULE: {lang_rule}
@@ -142,49 +139,48 @@ ALLOWED VISUAL TYPES: {visual_types}
 DEFAULT 3D MESH (when using mesh_3d): "{mesh_default}"
 CTA RULE: {cta_instruction}
 
-BEAT ARCHITECTURE (11 hyper-tight 1.7s-2.2s beats = ~24s total, 5-8 spoken words MAX per beat!):
-- Beat 0 (0-1.9s): Proof-First Visual Hook — shocking real number or finished outcome FIRST (5-7 words!)
-- Beat 1 (1.9-3.8s): Contrast / Trap Flip (visual.type = "vs_split" showing exact old trap vs real mechanism)
-- Beat 2 (3.8-5.7s): Curiosity Lock-In — why 99% miss this exact detail
-- Beat 3 (5.7-7.6s): Core Mechanism Part 1 (visual.type = "{visual_types[1]}")
-- Beat 4 (7.6-9.5s): Concrete Real-World Number / Proof (visual.type = "hero_stat" or "archival_photo")
-- Beat 5 (9.5-11.4s): Mid-Video Rehook Twist ('Par asli twist yahan hai!' / 'Here is the hidden twist!')
-- Beat 6 (11.4-13.6s): Dense Pause-to-Read Data Chart (visual.type = "bar_chart" with exact real names & numbers viewers pause to read!)
-- Beat 7 (13.6-15.8s): Dense Screenshot Cheat-Sheet (visual.type = "steps_card" with 3 literal topic-specific items)
-- Beat 8 (15.8-17.8s): Counter-Intuitive Edge / Safeguard (visual.type = "vs_split" or "{visual_types[0]}")
-- Beat 9 (17.8-19.8s): Concrete Payoff / Result
-- Beat 10 (19.8-22.5s): 1-Word CTA ("Comment {ch['dm_keyword']}") + SEAMLESS INFINITE LOOP BRIDGE ending mid-clause ("...aur yahi exact wajah hai ki—" / "...and that exact secret is why—") so 0.0s Beat 0 completes the sentence!
+9-BEAT STORY ARC:
+- Beat 0 (0-2.2s): Stakes-First Cold Open (visual.type='archival_photo' with concrete visual_query, tension/contrast word in first 8 words, NO banned intro!).
+- Beat 1 (2.2-5.0s): First Clue / Trap Contrast (visual.type='vs_split' or 'archival_photo' with distinct visual_query).
+- Beat 2 (5.0-8.2s): Rising Stakes — why 99% fall into this exact trap (visual.type='archival_photo', fresh visual_query).
+- Beat 3 (8.2-11.8s): Hidden Mechanism Unpacked (visual.type='{visual_types[1]}' or 'archival_photo').
+- Beat 4 (11.8-15.4s): Mid-Story Escalation / Micro-Twist (visual.type='archival_photo', fresh visual_query).
+- Beat 5 (15.4-19.0s): Pause-Worthy Proof Chart (visual.type='bar_chart' with exact numbers & comparisons viewers pause to inspect).
+- Beat 6 (19.0-23.2s): CLIMAX REVEAL (sfx='riser_drop', visual.type='archival_photo' or 'hero_stat' showing the decisive turning point).
+- Beat 7 (23.2-27.0s): Concrete Actionable Payoff / Defense Checklist (visual.type='steps_card' with 3 literal specific steps).
+- Beat 8 (27.0-30.5s): SEAMLESS LOOP BRIDGE ending mid-clause ("...aur isi ek chhoti galti ki wajah se—" / "...which is the exact reason why—") directly into Beat 0's opening line!
 
 JSON SCHEMA:
 {{
-  "title": "Punchy YouTube Shorts title <= 75 chars with #shorts",
-  "wikimedia_query": "2-4 English keywords for a real archival/science photo on Wikimedia Commons",
+  "title": "Punchy curiosity title <= 70 chars ending with #shorts",
+  "wikimedia_query": "2-4 English keywords for primary real photo on Wikimedia Commons",
   "keyword": "{ch['dm_keyword']}",
   "beats": [
     {{
       "canvas": "dark" | "light" | "grid",
-      "headline": "3-5 PUNCHY WORDS",
+      "transition": "zoom_through" | "whip_left" | "whip_right" | "flash_impact",
+      "headline": "3-4 PUNCHY WORDS",
       "accent_word": "ONE_KEY_WORD_FROM_HEADLINE",
-      "subline": "Short 4-6 word concrete context line",
-      "voice": "5-8 punchy spoken words ONLY (1.6s-2.0s max!)",
-      "sfx": "impact" | "whoosh" | "pop" | "type" | "paper" | "tick" | "ping",
+      "subline": "Short 4-6 word story context",
+      "voice": "6-9 punchy spoken storytelling words",
+      "sfx": "impact" | "whoosh" | "pop" | "type" | "paper" | "tick" | "ping" | "riser_drop",
+      "visual_query": "2-4 vivid photography keywords on Wikimedia Commons (e.g. 'smartphone contactless payment', 'padlock circuit board', 'server rack lights' — NEVER books, newspapers, or scanned text)",
       "visual": {{
-        "type": "hero_stat | vs_split | steps_card | archival_photo | browser_cam | mesh_3d | bar_chart | dm_cta",
-        "value": "e.g. $0 or 4,500 YRS (for hero_stat)",
+        "type": "archival_photo | hero_stat | vs_split | steps_card | browser_cam | mesh_3d | bar_chart",
+        "value": "e.g. $0 or 4,500 YRS",
         "label": "Short caption under stat or 3D model",
         "mesh": "{mesh_default}",
-        "left_tag": "OLD", "left_val": "X", "left_desc": "short",
-        "right_tag": "NEW", "right_val": "Y", "right_desc": "short",
+        "left_tag": "TRAP", "left_val": "X", "left_desc": "short",
+        "right_tag": "REALITY", "right_val": "Y", "right_desc": "short",
         "items": [{{"title": "Step 1", "sub": "concise detail"}}, {{"title": "Step 2", "sub": "detail"}}, {{"title": "Step 3", "sub": "detail"}}],
         "bars": [{{"label": "Old", "val": "20%", "pct": 25}}, {{"label": "New", "val": "95%", "pct": 95}}],
-        "url": "https://official-tool-or-source", "badge": "LIVE DEMO", "code": "step command or highlight",
-        "stamp": "VERIFIED", "caption": "archival caption",
-        "keyword": "{ch['dm_keyword']}", "title": "COMMENT {ch['dm_keyword']}", "sub": "Instant Free PDF Kit in DM"
+        "url": "https://official-tool-or-source", "badge": "LIVE PROOF", "code": "command or highlight",
+        "stamp": "EVIDENCE", "caption": "2-5 word visual caption"
       }}
     }}
   ],
   "yt_description": "3-4 line engaging SEO description with hashtags",
-  "tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "shorts"],
+  "tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8", "shorts"],
   "pinned_comment": "High-engagement pinned question or CTA comment",
   "ig_caption": "Punchy Instagram Reel caption with clear CTA + 6 niche hashtags",
   "ig_first_comment": "Conversation-starting first comment",
@@ -216,106 +212,115 @@ def _deterministic_fallback_plan(ch: dict, topic: str) -> dict:
     kw = ch.get("dm_keyword", "GUIDE")
     mesh = _pick_default_3d_mesh(ch)
     is_in = ch["region"] == "IN"
-    short_head = " ".join(topic.split()[:5]).upper()
+    base_q = " ".join(re.findall(r"[A-Za-z]{4,}", topic)[:3]) or "technology security"
+    short_head = " ".join(topic.split()[:4]).upper()
     beats = [
         {
             "canvas": "dark",
+            "transition": "flash_impact",
             "headline": short_head,
-            "accent_word": short_head.split()[0],
-            "subline": f"{ch['name']} Deep Breakdown",
-            "voice": f"Kya aap jaante hain {topic}? Ninety nine percent log iska asli mechanism miss kar dete hain." if is_in
-                     else f"Almost nobody understands {topic} — and the real mechanism behind it changes everything.",
+            "accent_word": short_head.split()[-1],
+            "subline": "Ek galti aur sab kuch risk par",
+            "voice": "Ninety nine percent log ek chhoti galti se phans jaate hain." if is_in
+                     else "One overlooked mistake breaks almost every system people trust today.",
             "sfx": "impact",
-            "visual": {"type": "hero_stat", "value": "99%", "label": "MISS THIS MECHANISM"},
+            "visual_query": base_q,
+            "visual": {"type": "archival_photo", "stamp": "CASE FILE", "caption": topic[:34]},
         },
         {
             "canvas": "grid",
-            "headline": "OLD WAY VS REALITY",
+            "transition": "whip_left",
+            "headline": "MYTH VS REALITY",
             "accent_word": "REALITY",
             "subline": "Why standard assumptions break down",
-            "voice": "Pehle log guess aur slow methods use karte the, par verified system bilkul alag kaam karta hai." if is_in
-                     else "Conventional wisdom blames luck or scale, when the actual physics comes down to one design shift.",
+            "voice": "Upar se sab normal lagta hai, par asli trap andar chhupa hota hai." if is_in
+                     else "On the surface everything looks safe, yet the real trap triggers underneath.",
             "sfx": "whoosh",
             "visual": {
                 "type": "vs_split",
-                "left_tag": "MYTH", "left_val": "SLOW", "left_desc": "Guesswork & wasted effort",
-                "right_tag": "SYSTEM", "right_val": "10X", "right_desc": "Verified structural edge",
+                "left_tag": "TRAP", "left_val": "RISK", "left_desc": "Blind trust costs dearly",
+                "right_tag": "SHIELD", "right_val": "SAFE", "right_desc": "Verified step-by-step check",
             },
         },
         {
             "canvas": "dark",
-            "headline": "INSIDE THE MECHANISM",
+            "transition": "zoom_through",
+            "headline": "ASLI MECHANISM DEKHO",
             "accent_word": "MECHANISM",
-            "subline": "Live 3D visual breakdown",
-            "voice": "Jab hum ise 3D cutaway mein dekhte hain, to har ek layer ka exact role samajh aa jata hai." if is_in
-                     else "Zoom into the core geometry and you immediately see why this architecture refuses to fail.",
+            "subline": "Hidden sequence step by step",
+            "voice": "Real data dikhata hai ki attacker ya system exactly is step par strike karta hai." if is_in
+                     else "Real evidence reveals the exact second where the hidden mechanism flips.",
             "sfx": "ping",
-            "visual": {"type": "mesh_3d", "mesh": mesh, "label": "3D CORE STRUCTURE"},
+            "visual_query": f"{base_q} closeup",
+            "visual": {"type": "archival_photo", "stamp": "EVIDENCE", "caption": "Real-World Mechanism"},
+        },
+        {
+            "canvas": "dark",
+            "transition": "whip_right",
+            "headline": "THE MEASURED GAP",
+            "accent_word": "GAP",
+            "subline": "Before vs verified defense",
+            "voice": "Numbers dekhiye — sirf ek check lagane se risk seedha zero ke paas aa jata hai." if is_in
+                     else "Look at the numbers side by side — one verification step cuts exposure fast.",
+            "sfx": "riser_drop",
+            "visual": {
+                "type": "bar_chart",
+                "bars": [
+                    {"label": "Unverified", "val": "92% Risk", "pct": 92},
+                    {"label": "Protected", "val": "4% Risk", "pct": 18},
+                ],
+            },
         },
         {
             "canvas": "light",
-            "headline": "3 VERIFIED STEPS",
-            "accent_word": "VERIFIED",
-            "subline": "Zero fluff practical blueprint",
-            "voice": "Step one exact bottleneck identify karo. Step two smart workflow apply karo. Step three result verify karo." if is_in
-                     else "Step one isolates the stress point. Step two redirects the load. Step three locks in stability.",
+            "transition": "whip_left",
+            "headline": "3 GOLDEN CHECKS",
+            "accent_word": "GOLDEN",
+            "subline": f"Save checklist ({kw})",
+            "voice": "Pehle pause karo, doosra official source verify karo, aur comment mein likho." if is_in
+                     else "Step one pauses the rush. Step two verifies the source. Step three locks defense.",
             "sfx": "pop",
             "visual": {
                 "type": "steps_card",
                 "items": [
-                    {"title": "Isolate Core Bottleneck", "sub": "Cut wasted friction first"},
-                    {"title": "Apply Exact Mechanism", "sub": "Use verified blueprint"},
-                    {"title": "Compound Daily Output", "sub": "Repeatable measurable result"},
+                    {"title": "Pause Before Acting", "sub": "Break artificial urgency first"},
+                    {"title": "Verify Official Channel", "sub": "Never trust unknown prompts"},
+                    {"title": f"Comment {kw}", "sub": "Get full checklist & links"},
                 ],
             },
         },
         {
             "canvas": "dark",
-            "headline": "THE MEASURED IMPACT",
-            "accent_word": "IMPACT",
-            "subline": "Before vs after comparison",
-            "voice": "Data clearly dikhata hai ki sahi framework apply karne par efficiency kai guna badh jati hai." if is_in
-                     else "Measure the output side by side and the performance gap becomes impossible to ignore.",
+            "transition": "zoom_through",
+            "headline": "SAME EK GALTI",
+            "accent_word": "GALTI",
+            "subline": "Isi wajah se log dubara phans jaate hain",
+            "voice": "Aur yahi exact wajah hai jiske kaaran har roz bina soche—" if is_in
+                     else "And that exact blind spot is why without realizing it—",
             "sfx": "whoosh",
-            "visual": {
-                "type": "bar_chart",
-                "bars": [
-                    {"label": "Standard", "val": "1x", "pct": 24},
-                    {"label": "Optimized", "val": "4x", "pct": 60},
-                    {"label": "System", "val": "10x", "pct": 95},
-                ],
-            },
-        },
-        {
-            "canvas": "light",
-            "headline": f"COMMENT {kw}",
-            "accent_word": kw,
-            "subline": "Free 4-page verified PDF blueprint",
-            "voice": f"Poora step by step free PDF kit chahiye to neeche {kw} comment karo aur video save kar lo." if is_in
-                     else f"Drop {kw} in the comments for the breakdown and subscribe to {ch['name']} for daily deep dives.",
-            "sfx": "type",
-            "visual": {"type": "dm_cta", "badge": "FREE 4-PAGE PDF KIT", "title": f"COMMENT {kw}", "keyword": kw, "sub": "Link in DM & Pinned Comment"},
+            "visual_query": f"{base_q} alert",
+            "visual": {"type": "archival_photo", "mesh": mesh, "stamp": "WATCH AGAIN", "caption": "Seamless Loop"},
         },
     ]
     return {
-        "title": f"{topic[:82]} #shorts",
-        "wikimedia_query": " ".join(re.findall(r"[A-Za-z]{4,}", topic)[:3]) or "science engineering architecture",
+        "title": f"{topic[:72]} #shorts",
+        "wikimedia_query": base_q,
         "keyword": kw,
         "beats": beats,
-        "yt_description": f"{topic}\n\nDaily breakdowns by {ch['name']}. #shorts",
+        "yt_description": f"{topic}\n\nDaily verified story breakdowns by {ch['name']}. #shorts",
         "tags": list(ch["keywords"][:8]) + ["shorts"],
-        "pinned_comment": f"Comment '{kw}' below for the complete checklist & tell us what topic to break down next!",
+        "pinned_comment": f"Comment '{kw}' below for the complete checklist & tell us what story to decode next!",
         "ig_caption": f"{topic}\n\nComment '{kw}' to get the FREE 4-page PDF guide in your DM!\n\n#shorts #reels #{slugify(ch['name']).replace('-', '')}",
-        "ig_first_comment": f"Comment '{kw}' below — complete step-by-step PDF kit turant DM mein aayega!" if is_in else f"Which part surprised you most? Drop '{kw}' below!",
+        "ig_first_comment": f"Comment '{kw}' below — complete step-by-step PDF kit turant DM mein aayega!" if is_in else f"Which detail surprised you most? Drop '{kw}' below!",
         "guide": {
             "title": topic,
             "subtitle": f"Verified 4-Page Quick-Action Blueprint — {ch['name']}",
-            "steps": ["Audit your current setup", "Apply the 3-step mechanism", "Verify & automate daily"],
+            "steps": ["Pause urgency trap", "Verify official source", "Lock permanent defense"],
             "sections": [
                 {"heading": "Page 1: Core Mechanism", "bullets": [topic, "Why conventional methods stall", "Key insight to remember"]},
-                {"heading": "Page 2: 3-Step Execution", "bullets": ["Step 1: Isolate bottleneck", "Step 2: Apply exact system", "Step 3: Measure result"]},
-                {"heading": "Page 3: Pitfalls to Avoid", "bullets": ["Skipping verification", "Over-complicating tools", "Inconsistent cadence"]},
-                {"heading": "Page 4: Action Checklist", "bullets": ["Bookmark official resources", "Test once end-to-end", f"Follow {ch['handles'][0]} for daily drops"]},
+                {"heading": "Page 2: 3-Step Execution", "bullets": ["Step 1: Pause urgency", "Step 2: Verify independently", "Step 3: Lock safeguards"]},
+                {"heading": "Page 3: Pitfalls to Avoid", "bullets": ["Skipping verification", "Acting under panic", "Inconsistent checks"]},
+                {"heading": "Page 4: Action Checklist", "bullets": ["Bookmark official portals", "Test once end-to-end", f"Follow {ch['handles'][0]} for daily stories"]},
             ],
         },
     }
@@ -366,6 +371,9 @@ def _enforce_3s_beats(beats: list[dict]) -> list[dict]:
         if vis2.get("type") == "browser_cam":
             vis2["zoom"] = 1.18
             vis2["badge"] = "LIVE PROOF"
+        elif vis2.get("type") in ("bar_chart", "vs_split", "steps_card", "hero_stat"):
+            # Never repeat the identical chart/split widget on consecutive split beats; flip to fresh full-bleed scene!
+            vis2 = {"type": "archival_photo", "caption": b2.get("headline", "")[:32]}
         b2["visual"] = vis2
         out.append(b2)
     # Keep max 13 micro-beats (always keeping the final CTA/loop beat) -> ~23s-27s ultra-tight loop!
@@ -406,16 +414,20 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
     sfx_events: list[tuple[float, str, float]] = []
 
     sfx_map = {
-        "impact": [("viral_cloned/cloned_whip_zoom.wav", 0.42, 0.0), ("pro_hit_exciting.mp3", 0.42, 0.16)],
-        "whoosh": [("viral_cloned/cloned_whip_zoom.wav", 0.44, 0.0), ("pro_shimmer.mp3", 0.28, 0.16)],
-        "pop": [("pro_ui_pop.mp3", 0.38, 0.0), ("viral_cloned/cloned_whip_zoom.wav", 0.32, 0.24)],
-        "type": [("pro_paper_slide.mp3", 0.34, 0.0), ("pro_type_soft.mp3", 0.28, 0.20), ("pro_switch_tap.mp3", 0.40, 0.48)],
-        "paper": [("pro_paper_turn.mp3", 0.40, 0.0), ("pro_marker_line.mp3", 0.40, 0.24)],
-        "tick": [("viral_cloned/cloned_whip_zoom.wav", 0.38, 0.0), ("pro_shutter.mp3", 0.34, 0.26)],
+        "impact": [("viral_cloned/cloned_whip_zoom.wav", 0.42, 0.0), ("impact_deep.mp3", 0.42, 0.04)],
+        "whoosh": [("whoosh_fast.mp3", 0.40, 0.0), ("pro_shimmer.mp3", 0.26, 0.16)],
+        "whip_deep": [("whoosh_deep.mp3", 0.40, 0.0), ("snap.mp3", 0.30, 0.18)],
+        "pop": [("pro_ui_pop.mp3", 0.38, 0.0), ("snap.mp3", 0.32, 0.20)],
+        "type": [("pro_paper_slide.mp3", 0.34, 0.0), ("pro_type_soft.mp3", 0.28, 0.20), ("pro_switch_tap.mp3", 0.38, 0.48)],
+        "paper": [("pro_paper_turn.mp3", 0.40, 0.0), ("pro_marker_line.mp3", 0.38, 0.24)],
+        "tick": [("pro_zoom_swipe.mp3", 0.38, 0.0), ("pro_shutter.mp3", 0.34, 0.24)],
         "ping": [("pro_ui_success.mp3", 0.40, 0.02), ("pro_chime.mp3", 0.32, 0.28)],
-        "comedy": [("paint_sfx/record_scratch.mp3", 0.44, 0.0), ("pro_ui_pop.mp3", 0.42, 0.22)],
+        "comedy": [("paint_sfx/record_scratch.mp3", 0.44, 0.0), ("pro_ui_pop.mp3", 0.40, 0.22)],
         "alarm": [("viral_cloned/cloned_0s_hook_slam.wav", 0.46, 0.0), ("pro_zoom_swipe.mp3", 0.38, 0.18)],
+        "riser_drop": [("cinema_riser.wav", 0.44, -0.70), ("cinema_subdrop.wav", 0.50, 0.0), ("impact_deep.mp3", 0.40, 0.03)],
     }
+    trans_cycle_sfx = ("whoosh_fast.mp3", "whoosh_deep.mp3", "pro_zoom_swipe.mp3", "snap.mp3", "pro_ui_pop.mp3")
+    climax_idx = max(1, len(norm_beats) - 3)
 
     for idx, (b, (st, en)) in enumerate(zip(norm_beats, ranges)):
         start = 0.0 if idx == 0 else round(max(0.0, st - 0.02), 3)
@@ -432,22 +444,26 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
         sf_key = str(b.get("sfx", "whoosh")).lower()
         vtype = (b.get("visual") or {}).get("type", "")
         if idx == 0:
-            layers = [("viral_cloned/cloned_0s_hook_slam.wav", 0.52, 0.0), ("pro_air_whoosh.mp3", 0.42, 0.04)]
+            layers = [("viral_cloned/cloned_0s_hook_slam.wav", 0.52, 0.0), ("bass_hit.mp3", 0.44, 0.02), ("whoosh_fast.mp3", 0.36, 0.06)]
+        elif sf_key == "riser_drop" or idx == climax_idx:
+            layers = sfx_map["riser_drop"]
         elif idx == len(norm_beats) // 2:
-            layers = [("viral_cloned/cloned_riser_drop.wav", 0.46, 0.0)]
+            layers = [("viral_cloned/cloned_riser_drop.wav", 0.44, 0.0), (trans_cycle_sfx[idx % len(trans_cycle_sfx)], 0.34, 0.05)]
         elif vtype == "vs_split":
-            layers = [("viral_cloned/cloned_whip_zoom.wav", 0.42, 0.0), ("pro_marker_line.mp3", 0.44, 0.26), ("pro_hit_exciting.mp3", 0.38, 0.52)]
+            layers = [(trans_cycle_sfx[idx % len(trans_cycle_sfx)], 0.38, 0.0), ("pro_marker_line.mp3", 0.40, 0.24), ("pro_hit_exciting.mp3", 0.36, 0.50)]
         elif vtype == "dm_cta":
             layers = [("pro_paper_slide.mp3", 0.34, 0.0), ("pro_type_soft.mp3", 0.28, 0.22), ("pro_chime.mp3", 0.38, 0.65)]
         else:
-            layers = sfx_map.get(sf_key, sfx_map["whoosh"])
+            layers = list(sfx_map.get(sf_key, sfx_map["whoosh"]))
+            layers[0] = (trans_cycle_sfx[idx % len(trans_cycle_sfx)], 0.36, 0.0)
 
         for s_file, s_vol, offset in layers:
             cand_sfx = ROOT / "studio" / "public" / "audio" / s_file
             if (AUDIO_ROOT / s_file).exists() or cand_sfx.exists():
-                if start + offset < total_dur - 0.06:
-                    sfx_events.append((round(start + offset, 3), s_file, s_vol))
-        # Mid-beat 46% 2nd-layer pop hit (syncs with Skia's mid-beat badge slam -> ~14 transients/10s!)
+                t_cue = max(0.05, start + offset) if offset < 0 else (start + offset)
+                if 0.0 <= t_cue < total_dur - 0.06:
+                    sfx_events.append((round(t_cue, 3), s_file, s_vol))
+        # Mid-beat 46% crisp pop hit on long beats
         if d > 1.35 and vtype != "dm_cta":
             sfx_events.append((round(start + d * 0.46, 3), "pro_ui_pop.mp3", 0.28))
 
@@ -522,15 +538,34 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
         mix_labels.append(lbl)
         idx_in += 1
 
-    f_parts.append(
-        f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0,"
-        f"loudnorm=I=-13.6:TP=-1.5:LRA=4.5[out]"
-    )
+    raw_mix_wav = audio_dir / "_premix.wav"
+    f_parts.append(f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0[out]")
     _run([
         "ffmpeg", "-y", "-v", "error", *inputs,
         "-filter_complex", ";".join(f_parts),
-        "-map", "[out]", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", str(final_mix),
+        "-map", "[out]", "-ar", "48000", "-ac", "2", "-c:a", "pcm_f32le", str(raw_mix_wav),
     ])
+    m_res = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", str(raw_mix_wav), "-af", "loudnorm=I=-14.2:TP=-2.2:LRA=5:print_format=json", "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    m_json = re.search(r"\{\s*\"input_i\"[\s\S]*?\}", m_res.stderr)
+    if m_json:
+        st_ln = json.loads(m_json.group(0))
+        master_af = (
+            f"loudnorm=I=-14.2:TP=-2.2:LRA=5:"
+            f"measured_I={st_ln['input_i']}:measured_TP={st_ln['input_tp']}:"
+            f"measured_LRA={st_ln['input_lra']}:measured_thresh={st_ln['input_thresh']}:"
+            f"offset={st_ln['target_offset']}:linear=true,"
+            f"aresample=192000,alimiter=limit=0.68:attack=5:release=120:level=disabled:latency=1,aresample=48000"
+        )
+    else:
+        master_af = "loudnorm=I=-14.2:TP=-2.2:LRA=5,aresample=192000,alimiter=limit=0.68:attack=5:release=120:level=disabled:latency=1,aresample=48000"
+    _run([
+        "ffmpeg", "-y", "-v", "error", "-i", str(raw_mix_wav),
+        "-af", master_af, "-c:a", "aac", "-b:a", "256k", "-ar", "48000", str(final_mix),
+    ])
+    raw_mix_wav.unlink(missing_ok=True)
     return final_mix, timed_beats, caption_chunks
 
 
@@ -759,19 +794,43 @@ def produce_short(
     if preview_max_sec and preview_max_sec > 0:
         beats = beats[:6]
 
-    # Attach real Wikimedia Commons archival photo if any beat uses archival_photo (or evidence/slate world)
+    # Attach multiple distinct Wikimedia Commons photos across beats so each photo beat gets a fresh visual scene
     needs_photo = any((b.get("visual") or {}).get("type") == "archival_photo" for b in beats)
-    photos = []
+    photos: list[dict] = []
     if needs_photo or ch["short_style"] in ("evidence_board", "archival_slate"):
-        photos = fetch_commons_photos(plan.get("wikimedia_query", chosen_topic), work_dir / "photos", limit=2)
+        queries: list[str] = []
+        for b in beats:
+            vq = str(b.get("visual_query") or "").strip()
+            if vq and vq not in queries:
+                queries.append(vq)
+        base_q = str(plan.get("wikimedia_query") or chosen_topic).strip()
+        if base_q and base_q not in queries:
+            queries.append(base_q)
+        seen_files: set[str] = set()
+        for qi, q_str in enumerate(queries[:4]):
+            if len(photos) >= 6:
+                break
+            sub_dir = work_dir / "photos" / f"q{qi}"
+            for ph in fetch_commons_photos(q_str, sub_dir, limit=3):
+                ph_path = str(sub_dir / ph["file"])
+                if ph_path not in seen_files and Path(ph_path).exists():
+                    seen_files.add(ph_path)
+                    ph_copy = dict(ph)
+                    ph_copy["abs_path"] = ph_path
+                    photos.append(ph_copy)
+                    if len(photos) >= 6:
+                        break
         if photos:
-            photo_fp = work_dir / "photos" / photos[0]["file"]
-            uri = _img_to_data_uri(photo_fp)
+            photo_cursor = 0
             for b in beats:
                 v = dict(b.get("visual") or {})
                 if v.get("type") == "archival_photo":
-                    v["photo_data_uri"] = uri
+                    ph = photos[photo_cursor % len(photos)]
+                    photo_cursor += 1
+                    photo_fp = Path(ph["abs_path"])
+                    v["photo_data_uri"] = _img_to_data_uri(photo_fp)
                     v["image_path"] = str(photo_fp)
+                    v["credit"] = ph.get("credit", "Wikimedia Commons")
                 b["visual"] = v
             credits_lines = [
                 f"- {p.get('title', p['id'])}: {p.get('credit', 'Wikimedia Commons')} ({p.get('license', 'PD')}) {p.get('source', '')}"

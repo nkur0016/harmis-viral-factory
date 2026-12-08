@@ -16,6 +16,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -647,58 +648,36 @@ def _draw_hero_widget(canvas, beat: dict, t: float, local_t: float, span: float,
         canvas.restore()
 
     elif vt == "archival_photo":
-        # cinematic-film Polaroid print + pushpin + slamming ink stamp
-        rect = skia.Rect.MakeXYWH(155, 555, 770, 680)
-        prog = _ease_in_out(local_t / max(0.5, span))
-        rot = -3.4 + 2.8 * prog
-        canvas.save()
-        canvas.translate(rect.centerX(), rect.centerY())
-        canvas.rotate(rot)
-        canvas.translate(-rect.centerX(), -rect.centerY())
-
-        sh = skia.Rect.MakeXYWH(rect.fLeft + 10, rect.fTop + 24, rect.width(), rect.height())
-        canvas.drawRoundRect(sh, 8, 8, skia.Paint(Color=skia.Color(0, 0, 0, 140), AntiAlias=True))
-        canvas.drawRoundRect(rect, 8, 8, skia.Paint(Color=skia.Color(242, 233, 216, 255), AntiAlias=True))
-
-        img_rect = skia.Rect.MakeXYWH(rect.fLeft + 24, rect.fTop + 24, rect.width() - 48, 536)
+        # Full-bleed photography is rendered in background layer; add crisp optional animated accent stamp above captions
         sk_img = images.get(v.get("image_path", ""))
         if sk_img is not None:
-            iw, ih = sk_img.width(), sk_img.height()
-            scale = max(img_rect.width() / iw, img_rect.height() / ih) * (1.04 + 0.08 * prog)
-            dw, dh = iw * scale, ih * scale
-            canvas.save()
-            canvas.clipRect(img_rect)
-            canvas.drawImageRect(sk_img, skia.Rect.MakeXYWH(img_rect.centerX() - dw / 2, img_rect.centerY() - dh / 2, dw, dh))
-            canvas.restore()
+            stamp_txt = str(v.get("stamp", "")).strip().upper()
+            if stamp_txt and local_t >= 0.22:
+                s_p = _ease_out_quart((local_t - 0.22) / 0.16)
+                s_scale = 1.9 - 0.9 * s_p
+                f_st = skia.Font(fonts["display"], 30)
+                sw = f_st.measureText(stamp_txt) + 38
+                sx, sy = W - sw - 64.0, 1270.0
+                canvas.save()
+                canvas.translate(sx + sw / 2, sy + 28)
+                canvas.rotate(-6.0)
+                canvas.scale(s_scale, s_scale)
+                canvas.translate(-(sx + sw / 2), -(sy + 28))
+                srect = skia.Rect.MakeXYWH(sx, sy, sw, 54)
+                canvas.drawRoundRect(srect, 10, 10, skia.Paint(Color=skia.Color(15, 23, 42, 220), AntiAlias=True))
+                canvas.drawRoundRect(srect, 10, 10, skia.Paint(Color=_col(th["highlight"], 255), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=4.0))
+                _draw_centered_text(canvas, stamp_txt, srect.centerX(), sy + 38, f_st, _col(th["highlight"], 255))
+                canvas.restore()
+            cap_txt = str(v.get("caption", "")).strip()
+            if cap_txt:
+                f_cap = skia.Font(fonts["bold"], 28)
+                cw = min(W - 140.0, f_cap.measureText(cap_txt[:34]) + 44.0)
+                crect = skia.Rect.MakeXYWH(64.0, 1272.0, cw, 50.0)
+                canvas.drawRoundRect(crect, 25, 25, skia.Paint(Color=skia.Color(15, 23, 42, 200), AntiAlias=True))
+                canvas.drawString(cap_txt[:34], 86.0, 1306.0, f_cap, skia.Paint(Color=skia.Color(248, 250, 252, 240), AntiAlias=True))
         else:
-            _draw_3d_viewport(canvas, img_rect, t, v.get("mesh", "helix"), "", th, fonts)
-
-        # Red pushpin
-        canvas.drawCircle(rect.centerX(), rect.fTop + 6, 22, skia.Paint(Color=skia.Color(255, 255, 255, 255), AntiAlias=True))
-        canvas.drawCircle(rect.centerX(), rect.fTop + 6, 17, skia.Paint(Color=_col(th["accent"], 255), AntiAlias=True))
-
-        # Handwritten archival caption
-        f_cap = skia.Font(fonts["serif"], 30)
-        canvas.drawString(str(v.get("caption", "Archival Record"))[:32], rect.fLeft + 30, rect.fBottom - 36, f_cap, skia.Paint(Color=skia.Color(28, 25, 23, 255), AntiAlias=True))
-
-        # Slamming ink stamp (hits at 0.25s!)
-        if local_t >= 0.22:
-            s_p = _ease_out_quart((local_t - 0.22) / 0.16)
-            s_scale = 2.1 - 1.1 * s_p
-            stamp_txt = str(v.get("stamp", "VERIFIED")).upper()
-            f_st = skia.Font(fonts["display"], 36)
-            sw = f_st.measureText(stamp_txt) + 38
-            sx, sy = rect.fRight - sw - 26, rect.fBottom - 98
-            canvas.save()
-            canvas.translate(sx + sw / 2, sy + 32)
-            canvas.rotate(-8.0)
-            canvas.scale(s_scale, s_scale)
-            canvas.translate(-(sx + sw / 2), -(sy + 32))
-            srect = skia.Rect.MakeXYWH(sx, sy, sw, 64)
-            canvas.drawRoundRect(srect, 8, 8, skia.Paint(Color=skia.Color(255, 255, 255, 230), AntiAlias=True))
-            canvas.drawRoundRect(srect, 8, 8, skia.Paint(Color=_col(th["accent"], 255), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=6.0))
-            _draw_centered_text(canvas, stamp_txt, srect.centerX(), sy + 45, f_st, _col(th["accent"], 255))
-            canvas.restore()
+            rect = skia.Rect.MakeXYWH(105, 560, 870, 660)
+            _draw_3d_viewport(canvas, rect, t, v.get("mesh", "helix"), str(v.get("caption", "EVIDENCE")), th, fonts)
         canvas.restore()
 
     elif vt == "mesh_3d":
@@ -790,7 +769,47 @@ def _draw_hero_widget(canvas, beat: dict, t: float, local_t: float, span: float,
     canvas.restore()
 
 
-# ------------------------------------------------------------------ Captions (Safe Zone)
+# ------------------------------------------------------------------ Captions (Safe Zone Bold Kinetic Pop)
+def _draw_fullbleed_photo_bg(canvas, sk_img, v: dict, local_t: float, span: float, beat_idx: int, th: dict, fonts: dict):
+    """Edge-to-edge 1080x1920 Ken Burns cinematic frame with top & bottom contrast scrims."""
+    prog = _clamp(local_t / max(0.4, span), 0.0, 1.0)
+    zoom = 1.04 + 0.12 * _ease_in_out(prog)
+    pan_dir = 1.0 if beat_idx % 2 == 0 else -1.0
+    iw, ih = max(1, sk_img.width()), max(1, sk_img.height())
+    scale = max(W / float(iw), H / float(ih)) * zoom
+    dw, dh = iw * scale, ih * scale
+    ox = (W - dw) * 0.5 + pan_dir * (prog - 0.5) * 70.0
+    oy = (H - dh) * 0.44 - prog * 28.0
+    canvas.drawImageRect(sk_img, skia.Rect.MakeXYWH(ox, oy, dw, dh))
+
+    # Top gradient scrim (protects headline legibility)
+    top_sh = skia.GradientShader.MakeLinear(
+        points=[(0.0, 0.0), (0.0, 660.0)],
+        colors=[skia.Color(8, 12, 22, 245), skia.Color(8, 12, 22, 185), skia.Color(8, 12, 22, 0)],
+        positions=[0.0, 0.58, 1.0],
+    )
+    canvas.drawRect(skia.Rect.MakeXYWH(0, 0, W, 660), skia.Paint(Shader=top_sh))
+
+    # Bottom gradient scrim (protects pop captions & safe zone)
+    bot_sh = skia.GradientShader.MakeLinear(
+        points=[(0.0, 1140.0), (0.0, float(H))],
+        colors=[skia.Color(8, 12, 22, 0), skia.Color(8, 12, 22, 185), skia.Color(8, 12, 22, 245)],
+        positions=[0.0, 0.45, 1.0],
+    )
+    canvas.drawRect(skia.Rect.MakeXYWH(0, 1140, W, H - 1140), skia.Paint(Shader=bot_sh))
+
+    credit_clean = re.sub(r"[^\x20-\x7E]+", " ", str(v.get("credit") or "Wikimedia Commons").split(".mw-")[0])
+    credit = re.sub(r"\s+", " ", credit_clean).strip()[:28] or "Wikimedia Commons"
+    if credit:
+        f_cr = skia.Font(fonts["regular"], 19)
+        cw = f_cr.measureText(credit) + 24.0
+        canvas.drawRoundRect(
+            skia.Rect.MakeXYWH(W - cw - 36.0, 44.0, cw, 34.0), 17, 17,
+            skia.Paint(Color=skia.Color(0, 0, 0, 140), AntiAlias=True),
+        )
+        canvas.drawString(credit, W - cw - 24.0, 67.0, f_cr, skia.Paint(Color=skia.Color(226, 232, 240, 210), AntiAlias=True))
+
+
 def _draw_caption(canvas, t: float, chunks: list[dict], th: dict, fonts: dict):
     active = None
     for c in chunks:
@@ -803,42 +822,52 @@ def _draw_caption(canvas, t: float, chunks: list[dict], th: dict, fonts: dict):
     if not words:
         return
     local = _clamp((t - active["start"]) / max(0.12, active["end"] - active["start"]), 0.0, 1.0)
-    pop = 0.92 + 0.08 * _ease_out_cubic((t - active["start"]) / 0.14)
+    pop = 0.88 + 0.14 * _ease_out_cubic((t - active["start"]) / 0.11)
     active_idx = min(len(words) - 1, int(local * len(words)))
 
-    f_cap = skia.Font(fonts["display"], 50)
+    f_cap = skia.Font(fonts["display"], 64)
     sp_w = f_cap.measureText(" ")
     tot_w = sum(f_cap.measureText(w) for w in words) + sp_w * max(0, len(words) - 1)
     if tot_w > W - 180:
-        f_cap = skia.Font(fonts["display"], 41)
+        f_cap = skia.Font(fonts["display"], 52)
         sp_w = f_cap.measureText(" ")
         tot_w = sum(f_cap.measureText(w) for w in words) + sp_w * max(0, len(words) - 1)
 
-    pw, ph = tot_w + 68, 92
-    cy = 1585.0  # Safe zone cleanly above YouTube Shorts & Instagram Reels UI buttons
-
+    cy = 1475.0  # Clean center-lower safe zone (>= 260px above Shorts/Reels UI buttons)
     canvas.save()
     canvas.translate(W * 0.5, cy)
     canvas.scale(pop, pop)
     canvas.translate(-W * 0.5, -cy)
 
-    pill = skia.Rect.MakeXYWH((W - pw) / 2, cy - ph / 2, pw, ph)
-    canvas.drawRoundRect(
-        skia.Rect.MakeXYWH(pill.fLeft, pill.fTop + 10, pw, ph), 20, 20,
-        skia.Paint(Color=skia.Color(0, 0, 0, 105), AntiAlias=True),
+    stroke_p = skia.Paint(
+        Color=skia.Color(0, 0, 0, 245),
+        AntiAlias=True,
+        Style=skia.Paint.kStroke_Style,
+        StrokeWidth=10.5,
+        StrokeJoin=skia.Paint.kRound_Join,
     )
-    canvas.drawRoundRect(pill, 20, 20, skia.Paint(Color=skia.Color(11, 15, 25, 240), AntiAlias=True))
-    canvas.drawRoundRect(
-        pill, 20, 20,
-        skia.Paint(Color=_col(th["accent"], 255), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3.5),
-    )
+    shadow_p = skia.Paint(Color=skia.Color(0, 0, 0, 165), AntiAlias=True)
 
     x = (W - tot_w) / 2.0
-    baseline = cy + 17.0
+    baseline = cy + 20.0
     for idx, w in enumerate(words):
-        col = _col(th["highlight"], 255) if idx == active_idx else skia.Color(255, 255, 255, 255)
-        canvas.drawString(w, x, baseline, f_cap, skia.Paint(Color=col, AntiAlias=True))
-        x += f_cap.measureText(w) + sp_w
+        ww = f_cap.measureText(w)
+        is_act = idx == active_idx
+        col = skia.Color(250, 204, 21, 255) if is_act else skia.Color(255, 255, 255, 255)
+        if is_act:
+            canvas.save()
+            canvas.translate(x + ww * 0.5, cy)
+            canvas.scale(1.10, 1.10)
+            canvas.translate(-(x + ww * 0.5), -cy)
+            canvas.drawString(w, x, baseline + 6.0, f_cap, shadow_p)
+            canvas.drawString(w, x, baseline, f_cap, stroke_p)
+            canvas.drawString(w, x, baseline, f_cap, skia.Paint(Color=col, AntiAlias=True))
+            canvas.restore()
+        else:
+            canvas.drawString(w, x, baseline + 5.0, f_cap, shadow_p)
+            canvas.drawString(w, x, baseline, f_cap, stroke_p)
+            canvas.drawString(w, x, baseline, f_cap, skia.Paint(Color=col, AntiAlias=True))
+        x += ww + sp_w
 
     canvas.restore()
 
@@ -867,6 +896,24 @@ def _render_segment_worker(args: tuple) -> str:
     chunks = spec.get("caption_chunks", [])
 
     use_4k = os.getenv("HARMIS_4K_UHD", "1") != "0"
+    if use_4k and sys.platform == "win32":
+        try:
+            import ctypes
+
+            class _MS(ctypes.Structure):
+                _fields_ = [
+                    ("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+                ]
+
+            _m = _MS(); _m.dwLength = ctypes.sizeof(_MS)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(_m)) and (_m.ullAvailPageFile / (1024 ** 3)) < 2.8:
+                use_4k = False
+        except Exception:
+            pass
     vf_args = (
         ["-vf", "scale=2160:3840:flags=lanczos,unsharp=5:5:0.45:5:5:0.0", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
         if use_4k
@@ -879,7 +926,11 @@ def _render_segment_worker(args: tuple) -> str:
             "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(fps),
             "-i", "pipe:0",
             *vf_args,
-            "-c:v", "libx264", "-preset", "veryfast", "-threads", "2", "-crf", "16" if use_4k else "18", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-rc-lookahead", "8", "-threads", "2",
+            "-crf", "20" if use_4k else "19",
+            "-maxrate", "18M" if use_4k else "8M",
+            "-bufsize", "36M" if use_4k else "16M",
+            "-pix_fmt", "yuv420p",
             str(seg_mp4),
         ],
         stdin=subprocess.PIPE,
@@ -888,6 +939,7 @@ def _render_segment_worker(args: tuple) -> str:
 
     series_badge = str(spec.get("series_badge", "")).strip()
     total_dur_est = max(1.0, float(beats[-1]["end"])) if beats else 25.0
+    raw_buf = bytearray(W * H * 4)
     try:
         for f in range(start_f, end_f):
             t = f / float(fps)
@@ -898,34 +950,60 @@ def _render_segment_worker(args: tuple) -> str:
                     beat_idx = idx_b
                     beat = b
                     break
+            b_vis = beat.get("visual") or {}
+            photo_img = images.get(b_vis.get("image_path", "")) if b_vis.get("type") == "archival_photo" else None
             b_canvas = beat.get("canvas", "dark")
             is_light = (
-                b_canvas == "light"
-                or (style == "blueprint_keynote" and b_canvas != "dark")
-                or (style == "paper_3d" and b_canvas != "dark")
-                or (style == "motionmaxxing_biz" and b_canvas != "dark")
+                False if photo_img is not None
+                else (
+                    b_canvas == "light"
+                    or (style == "blueprint_keynote" and b_canvas != "dark")
+                    or (style == "paper_3d" and b_canvas != "dark")
+                    or (style == "motionmaxxing_biz" and b_canvas != "dark")
+                )
             )
             th = _resolve_theme(palette, style, is_light)
             local_t = max(0.0, t - beat["start"])
             span = max(0.45, beat["end"] - beat["start"])
             ent = _ease_out_quart(local_t / 0.22)
 
-            # v5.0 4K Multi-Layer Camera Rig: 0.0s whip-zoom + 0.42*span badge slam + 0.72*span micro-punch zoom (<0.8s frame shifts!)
-            whip_zoom = 1.14 - 0.14 * _ease_out_quart(local_t / 0.18)
+            # Alternating directional power4 camera transitions + Ken Burns push
+            trans_mode = str(beat.get("transition") or ("zoom_through", "whip_left", "whip_right", "flash_impact")[beat_idx % 4]).lower()
+            tp = _ease_out_quart(local_t / 0.22)
+            trans_x = 0.0
+            if trans_mode == "whip_left":
+                trans_x = (1.0 - tp) * 145.0
+                whip_zoom = 1.05 - 0.05 * tp
+            elif trans_mode == "whip_right":
+                trans_x = -(1.0 - tp) * 145.0
+                whip_zoom = 1.05 - 0.05 * tp
+            elif trans_mode == "zoom_through":
+                whip_zoom = 1.24 - 0.24 * tp
+            else:
+                whip_zoom = 1.15 - 0.15 * tp
             push_zoom = 0.05 * _clamp(local_t / span, 0.0, 1.0)
             micro_punch = 0.045 * _ease_out_cubic((local_t - span * 0.70) / 0.12) if local_t >= span * 0.70 else 0.0
             cam_scale = whip_zoom + push_zoom + micro_punch
             shake_x, shake_y = 0.0, 0.0
-            if (beat_idx == 0 or str(beat.get("sfx", "")).lower() == "impact") and local_t < 0.22:
+            if (beat_idx == 0 or trans_mode == "flash_impact" or str(beat.get("sfx", "")).lower() in ("impact", "riser_drop")) and local_t < 0.22:
                 damp = math.exp(-local_t * 17.0)
                 shake_x = math.sin(local_t * 58.0) * 14.0 * damp
                 shake_y = math.cos(local_t * 49.0) * 10.0 * damp
 
             c = surf.getCanvas()
-            _draw_world_bg(c, t, style, b_canvas, th)
+            if photo_img is not None:
+                c.drawPaint(skia.Paint(Color=skia.Color(8, 12, 22, 255)))
+                c.save()
+                c.translate(W * 0.5 + shake_x + trans_x, H * 0.5 + shake_y)
+                c.scale(cam_scale, cam_scale)
+                c.translate(-W * 0.5, -H * 0.5)
+                _draw_fullbleed_photo_bg(c, photo_img, b_vis, local_t, span, beat_idx, th, fonts)
+                c.restore()
+            else:
+                _draw_world_bg(c, t, style, b_canvas, th)
 
             c.save()
-            c.translate(W * 0.5 + shake_x, H * 0.5 + shake_y)
+            c.translate(W * 0.5 + shake_x + trans_x, H * 0.5 + shake_y)
             c.scale(cam_scale, cam_scale)
             c.translate(-W * 0.5, -H * 0.5)
             _draw_headline(c, beat, th, fonts, ent, style)
@@ -941,20 +1019,16 @@ def _render_segment_worker(args: tuple) -> str:
                 c.drawRoundRect(trect, 23, 23, skia.Paint(Color=_col(th["accent"], 238), AntiAlias=True))
                 c.drawString(top_tag, 69.0, 76.0, f_top, skia.Paint(Color=skia.Color(255, 255, 255, 255), AntiAlias=True))
 
-            # Mid-beat (42%) 2nd-layer kinetic callout slam -> guarantees <=0.85s visual event density!
+            # Render mid-beat overlay pill ONLY when beat explicitly specifies overlay_tag (zero generic slop)
             vtype_cur = (beat.get("visual") or {}).get("type", "")
+            custom_ov = str(beat.get("overlay_tag", "")).strip().upper()
             mid_trig = span * 0.42
-            if span > 1.15 and local_t >= mid_trig and vtype_cur != "dm_cta":
+            if custom_ov and span > 1.15 and local_t >= mid_trig and vtype_cur != "dm_cta":
                 mp = _clamp((local_t - mid_trig) / 0.14, 0.0, 1.0)
                 m_scale = 1.24 - 0.24 * _ease_out_cubic(mp)
-                custom_ov = str(beat.get("overlay_tag", "")).strip().upper()
-                callouts = custom_ov or (
-                    "PAUSE & SCREENSHOT" if vtype_cur in ("steps_card", "bar_chart")
-                    else ("LIVE PROOF" if beat_idx == 0 else ("WAIT FOR TWIST" if beat_idx == len(beats) // 2 else "VERIFIED FACT"))
-                )
                 f_mid = skia.Font(fonts["display"], 28)
-                mw = f_mid.measureText(callouts) + 52.0
-                my = 1455.0
+                mw = f_mid.measureText(custom_ov) + 52.0
+                my = 1345.0
                 c.save()
                 c.translate(W * 0.5, my)
                 c.scale(m_scale, m_scale)
@@ -962,7 +1036,7 @@ def _render_segment_worker(args: tuple) -> str:
                 mrect = skia.Rect.MakeXYWH((W - mw) / 2.0, my - 25.0, mw, 50.0)
                 c.drawRoundRect(mrect, 25, 25, skia.Paint(Color=_col(th["highlight"], int(245 * mp)), AntiAlias=True))
                 c.drawString(
-                    callouts, (W - mw) / 2.0 + 26.0, my + 10.0, f_mid,
+                    custom_ov, (W - mw) / 2.0 + 26.0, my + 10.0, f_mid,
                     skia.Paint(Color=skia.Color(15, 23, 42, int(255 * mp)), AntiAlias=True),
                 )
                 c.restore()
@@ -978,11 +1052,11 @@ def _render_segment_worker(args: tuple) -> str:
             c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 9), skia.Paint(Color=skia.Color(0, 0, 0, 110)))
             c.drawRect(skia.Rect.MakeXYWH(0, 0, prog_w, 9), skia.Paint(Color=_col(th["highlight"], 245)))
 
-            snap = surf.makeImageSnapshot()
             if cover_out and f == cover_frame_idx:
-                snap.save(str(cover_out), skia.kJPEG, 92)
+                surf.makeImageSnapshot().save(str(cover_out), skia.kJPEG, 92)
 
-            proc.stdin.write(snap.tobytes())
+            surf.readPixels(info, raw_buf, W * 4, 0, 0)
+            proc.stdin.write(raw_buf)
     finally:
         proc.stdin.close()
         rc = proc.wait()
@@ -1009,6 +1083,35 @@ def render_short_skia(
 
     total_frames = max(30, int(math.ceil(total_dur * fps)))
     n_workers = max(1, min(workers, os.cpu_count() or 4, 6))
+    if sys.platform == "win32":
+        try:
+            import ctypes
+
+            class _MemStatus(ctypes.Structure):
+                _fields_ = [
+                    ("dwLength", ctypes.c_ulong),
+                    ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong),
+                    ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong),
+                    ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong),
+                    ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+                ]
+
+            ms = _MemStatus()
+            ms.dwLength = ctypes.sizeof(_MemStatus)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(ms)):
+                avail_pf_gb = ms.ullAvailPageFile / (1024 ** 3)
+                avail_ram_gb = ms.ullAvailPhys / (1024 ** 3)
+                # Keep 4K multi-worker RAM bounded on Windows so FFmpeg never hits Errno 22 pipe drop
+                if avail_pf_gb < 3.5 or avail_ram_gb < 3.5 or os.getenv("HARMIS_4K_UHD", "1") != "0":
+                    n_workers = 1
+                else:
+                    n_workers = max(1, min(n_workers, 2, int(max(1.0, (avail_pf_gb - 1.5) / 1.1))))
+        except Exception:
+            pass
     chunk = math.ceil(total_frames / n_workers)
     cover_frame = min(total_frames - 1, max(12, int(fps * 0.65)))
 
@@ -1023,8 +1126,11 @@ def render_short_skia(
             c_out = str(cover_out) if (sf <= cover_frame < ef) else ""
             tasks.append((spec, str(sp), sf, ef, fps, cover_frame, c_out))
 
-    with concurrent.futures.ProcessPoolExecutor(max_workers=len(tasks)) as pool:
-        list(pool.map(_render_segment_worker, tasks))
+    if len(tasks) == 1:
+        _render_segment_worker(tasks[0])
+    else:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=len(tasks)) as pool:
+            list(pool.map(_render_segment_worker, tasks))
 
     # Lossless concat + mux audio
     clist = seg_dir / "concat.txt"
