@@ -1,8 +1,8 @@
-# Runs every 10 days in the cloud so ALL 10 YouTube OAuth + ALL 10 Instagram (60-day) tokens NEVER expire.
+# Runs daily in the cloud so ALL 10 YouTube OAuth + ALL 10 Instagram (60-day) tokens stay monitored & fresh.
 name: token-keepalive
 on:
   schedule:
-    - cron: "0 3 */10 * *"
+    - cron: "0 3 * * *"
   workflow_dispatch: {}
 jobs:
   refresh:
@@ -30,6 +30,7 @@ jobs:
           YT_IN8: ${{ secrets.YT_TOKEN_IN8 }}
           YT_US6: ${{ secrets.YT_TOKEN_US6 }}
           YT_US7: ${{ secrets.YT_TOKEN_US7 }}
+          YT_LIVECUT: ${{ secrets.YT_TOKEN_LIVECUT }}
           IG_US5: ${{ secrets.IG_TOKEN_US5 }}
           IG_US6: ${{ secrets.IG_TOKEN_US6 }}
           IG_US7: ${{ secrets.IG_TOKEN_US7 }}
@@ -59,6 +60,7 @@ jobs:
           [ -n "$YT_IN6" ] && printf '%s' "$YT_IN6" > secrets/yt_darkpsych_hi.json || true
           [ -n "$YT_IN7" ] && printf '%s' "$YT_IN7" > secrets/yt_in7_smart_gadget_deals.json || true
           [ -n "$YT_IN8" ] && printf '%s' "$YT_IN8" > secrets/yt_in8_ai_builder_playbook.json || true
+          [ -n "$YT_LIVECUT" ] && printf '%s' "$YT_LIVECUT" > secrets/yt_livecut.json || true
           [ -n "$IG_US5" ] && printf '%s' "$IG_US5" > secrets/ig_ch5_ai_saas_lab.json || true
           [ -n "$IG_US6" ] && printf '%s' "$IG_US6" > secrets/ig_darkpsych_en.json || true
           [ -n "$IG_US7" ] && printf '%s' "$IG_US7" > secrets/ig_ch7_autonomous_wealth.json || true
@@ -84,5 +86,7 @@ jobs:
           if [ -n "$NEW_IG_ACCESS_TOKEN" ]; then gh secret set IG_ACCESS_TOKEN --body "$NEW_IG_ACCESS_TOKEN"; fi
           for pair in "IG_TOKEN_US5:secrets/ig_ch5_ai_saas_lab.json" "IG_TOKEN_IN1:secrets/ig_in1_neuralvortex_ai.json" "IG_TOKEN_IN2:secrets/ig_in2_cyber_shield.json" "IG_TOKEN_IN3:secrets/ig_in3_paisa_blueprint.json" "IG_TOKEN_IN4:secrets/ig_in4_bharat_itihas.json" "IG_TOKEN_IN5:secrets/ig_in5_3d_vigyan.json"; do
             sec="${pair%%:*}"; fp="${pair#*:}"
-            if [ -f "$fp" ]; then gh secret set "$sec" < "$fp"; fi
+            if [ -f "$fp" ]; then
+              python -c "import json,sys; s=open(sys.argv[1]).read().strip(); print(json.dumps(json.loads(s),separators=(',',':')))" "$fp" | gh secret set "$sec"
+            fi
           done

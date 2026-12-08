@@ -1,0 +1,88 @@
+name: 24/7 Cloud YouTube Auto-Curator (Public / Unlisted / Re-Hook)
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"   # Runs every 6 hours 24/7 with zero laptop required
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview planned Public/Unlisted/Re-Hook actions without mutating YouTube"
+        required: true
+        default: false
+        type: boolean
+
+jobs:
+  curate-and-optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lightweight YouTube API dependencies
+        run: pip install -q requests google-auth google-auth-oauthlib google-api-python-client python-dotenv
+
+      - name: Restore Curator Persistent State
+        uses: actions/cache@v4
+        with:
+          path: output/cloud_curator_state.json
+          key: curator-state-${{ github.run_id }}
+          restore-keys: curator-state-
+
+      - name: Restore YouTube OAuth & Telemetry Secrets
+        env:
+          YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
+          YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
+          YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
+          YT_TOKEN_IN4: ${{ secrets.YT_TOKEN_IN4 }}
+          YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
+          YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
+          YT_TOKEN_LIVECUT: ${{ secrets.YT_TOKEN_LIVECUT }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          mkdir -p secrets output
+          python - << 'PY'
+          import os
+          from pathlib import Path
+          tok_map = {
+              "YT_TOKEN_IN1": "secrets/yt_in1_neuralvortex_ai.json",
+              "YT_TOKEN_IN2": "secrets/yt_in2_cyber_shield.json",
+              "YT_TOKEN_IN3": "secrets/yt_in3_paisa_blueprint.json",
+              "YT_TOKEN_IN4": "secrets/yt_in4_bharat_itihas.json",
+              "YT_TOKEN_US1": "secrets/yt_ch1_ancient_body.json",
+              "YT_TOKEN_US5": "secrets/yt_ch5_ai_saas_lab.json",
+              "YT_TOKEN_LIVECUT": "secrets/yt_livecut.json",
+          }
+          for sec_name, dst in tok_map.items():
+              val = os.environ.get(sec_name, "").strip()
+              if val:
+                  Path(dst).write_text(val, encoding="utf-8")
+          PY
+
+      - name: Run 24/7 Cloud YouTube Auto-Curator
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          FLAGS="--notify"
+          if [ "$DRY_RUN" = "true" ]; then
+            FLAGS="--dry-run"
+          fi
+          python tools/cloud_youtube_curator.py $FLAGS
+
+      - name: Upload Cloud Curator Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-curator-report-${{ github.run_number }}
+          path: |
+            output/cloud_curator_report.json
+            output/cloud_curator_state.json
+          retention-days: 7

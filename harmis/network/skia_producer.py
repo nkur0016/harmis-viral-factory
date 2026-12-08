@@ -82,6 +82,9 @@ def fetch_commons_photos(query: str, dst_dir: Path, limit: int = 3) -> list[dict
         for page in pages:
             if len(saved) >= limit:
                 break
+            title_l = str(page.get("title") or "").lower()
+            if any(b in title_l for b in (".djvu", ".pdf", "newspaper", "gazette", "manuscript", "_page", "page_", "transcript", "statute", "ordinance")):
+                continue
             ii = (page.get("imageinfo") or [{}])[0]
             mime = (ii.get("mime") or "").lower()
             if not any(m in mime for m in ("jpeg", "jpg", "png")):
@@ -93,7 +96,8 @@ def fetch_commons_photos(query: str, dst_dir: Path, limit: int = 3) -> list[dict
             lic = html.unescape(re.sub(r"<[^>]+>", "", (md.get("LicenseShortName") or md.get("UsageTerms") or {}).get("value", ""))).strip()
             if not FREE_LIC.search(lic):
                 continue
-            credit = html.unescape(re.sub(r"<[^>]+>", "", (md.get("Artist") or md.get("Credit") or {}).get("value", "Wikimedia Commons"))).strip()[:80]
+            credit_raw = html.unescape(re.sub(r"<[^>]+>", "", (md.get("Artist") or md.get("Credit") or {}).get("value", "Wikimedia Commons")))
+            credit = re.sub(r"\s+", " ", credit_raw.split(".mw-")[0]).strip()[:80] or "Wikimedia Commons"
             url = ii.get("thumburl") or ii.get("url")
             if not url:
                 continue
