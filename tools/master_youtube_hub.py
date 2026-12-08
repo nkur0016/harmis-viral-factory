@@ -381,6 +381,75 @@ LIVE_LOGS: list[str] = []
 ACTIVE_JOBS: dict[str, str] = {}
 PAUSED_TODAY: dict[str, str] = {}
 BRAND_STATE: dict[str, str] = _load_persisted_brand_state()
+GCP_OAUTH_AUDIENCE_URL = "https://console.cloud.google.com/auth/audience?project=255554522680"
+TOKEN_HEALTH: dict[str, dict[str, Any]] = {}
+_TOKEN_HEALTH_LAST_REFRESH: float = 0.0
+_TOKEN_HEALTH_TTL_SEC = 900.0
+
+
+def check_slot_token_health(slot_id: str, force: bool = False) -> dict[str, Any]:
+    slot_id = canonical_slot(slot_id)
+    cfg = SLOTS.get(slot_id)
+    if not cfg:
+        return {"exists": False, "ok": False, "expired": False, "reason": "Unknown slot", "checked_at": time.time()}
+    tok_path = cfg["token_targets"][0]
+    if not tok_path.exists() or tok_path.stat().st_size <= 40:
+        res = {"exists": False, "ok": False, "expired": False, "reason": "Not connected", "checked_at": time.time()}
+        TOKEN_HEALTH[slot_id] = res
+        return res
+    cached = TOKEN_HEALTH.get(slot_id)
+    if not force and cached and (time.time() - float(cached.get("checked_at") or 0)) < _TOKEN_HEALTH_TTL_SEC:
+        return cached
+    try:
+        creds = Credentials.from_authorized_user_file(str(tok_path), SCOPES)
+        exp = getattr(creds, "expiry", None)
+        exp_naive = exp.replace(tzinfo=None) if exp is not None and exp.tzinfo is not None else exp
+        now_naive = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+        needs_refresh = bool(
+            (not creds.valid)
+            or creds.expired
+            or (exp_naive is not None and exp_naive <= now_naive + dt.timedelta(seconds=120))
+        )
+        if needs_refresh and creds.refresh_token:
+            creds.refresh(Request())
+            refreshed = creds.to_json()
+            for t in cfg["token_targets"]:
+                t.parent.mkdir(parents=True, exist_ok=True)
+                t.write_text(refreshed, encoding="utf-8")
+        elif not creds.valid and not creds.refresh_token:
+            raise RuntimeError("invalid_grant: Missing refresh_token")
+        res = {"exists": True, "ok": True, "expired": False, "reason": "", "checked_at": time.time()}
+        TOKEN_HEALTH[slot_id] = res
+        if PAUSED_TODAY.get(slot_id, "").startswith("7-Day OAuth Expired"):
+            PAUSED_TODAY.pop(slot_id, None)
+        return res
+    except Exception as exc:
+        err_l = str(exc).lower()
+        if "invalid_grant" in err_l or "expired" in err_l or "revoked" in err_l:
+            reason = "7-Day OAuth Expired (invalid_grant)"
+            res = {"exists": True, "ok": False, "expired": True, "reason": reason, "checked_at": time.time()}
+            TOKEN_HEALTH[slot_id] = res
+            PAUSED_TODAY[slot_id] = "7-Day OAuth Expired — Click 1-Click Re-Auth YT"
+            return res
+        res = {"exists": True, "ok": True, "expired": False, "reason": f"network_check_skipped: {str(exc)[:80]}", "checked_at": time.time()}
+        TOKEN_HEALTH[slot_id] = res
+        return res
+
+
+def refresh_all_token_health(force: bool = False) -> None:
+    global _TOKEN_HEALTH_LAST_REFRESH
+    ordered = [s for s in ACTIVE_FIVE_ORDER if s in SLOTS] + [s for s in SLOTS if s not in ACTIVE_FIVE_ORDER]
+    expired_list: list[str] = []
+    for sid in ordered:
+        st = check_slot_token_health(sid, force=force)
+        if st.get("expired"):
+            expired_list.append(sid)
+    _TOKEN_HEALTH_LAST_REFRESH = time.time()
+    if expired_list:
+        log_msg(f"[oauth-health] Expired 7-day tokens: {', '.join(s.upper() for s in expired_list)} (click 1-Click Re-Auth YT)")
+    else:
+        log_msg("[oauth-health] All existing YouTube OAuth tokens healthy!")
+    write_status_snapshot()
 
 
 def _is_duplicate_channel_id(slot_id: str, yt_channel_id: str) -> str | None:
@@ -1027,6 +1096,8 @@ def exchange_code_and_save(slot_id: str, code: str, verifier: str) -> dict[str, 
     except Exception as env_e:
         log_msg(f"[{slot_id}] .env auto-sync warn: {env_e}")
     log_msg(f"[{slot_id}] Connected YouTube channel: {ch_info.get('youtube_title')} ({ch_info.get('youtube_channel_id')})")
+    TOKEN_HEALTH[slot_id] = {"exists": True, "ok": True, "expired": False, "reason": "", "checked_at": time.time()}
+    PAUSED_TODAY.pop(slot_id, None)
     write_status_snapshot()
     return ch_info
 
@@ -1090,6 +1161,7 @@ def write_status_snapshot() -> None:
         "port": PORT,
         "active_total": len(active_ids),
         "active_connected": 0,
+        "active_expired": 0,
         "ig_active_total": len(active_ids),
         "ig_active_connected": 0,
         "ig_email_locked": LOCKED_IG_EMAIL,
@@ -1101,12 +1173,17 @@ def write_status_snapshot() -> None:
     }
     for sid, cfg in SLOTS.items():
         tok = cfg["token_targets"][0]
-        connected = tok.exists() and tok.stat().st_size > 40
+        token_exists = tok.exists() and tok.stat().st_size > 40
+        th = TOKEN_HEALTH.get(sid) or {}
+        token_expired = bool(token_exists and th.get("expired"))
+        connected = bool(token_exists and not token_expired)
         ig_st = _get_ig_slot_status(sid, fresh_env)
         if connected:
             snap["connected_channels"] += 1
             if cfg.get("mode") == "active":
                 snap["active_connected"] += 1
+        elif token_expired and cfg.get("mode") == "active":
+            snap["active_expired"] += 1
         if cfg.get("mode") == "active" and ig_st["connected"]:
             snap["ig_active_connected"] += 1
         meta = {}
@@ -1123,6 +1200,8 @@ def write_status_snapshot() -> None:
             "mode": cfg.get("mode", "active"),
             "region": cfg["region"],
             "connected": connected,
+            "token_expired": token_expired,
+            "token_reason": str(th.get("reason") or ""),
             "channel_title": meta.get("youtube_title", ""),
             "custom_url": meta.get("custom_url", ""),
             "channel_id": meta.get("youtube_channel_id", ""),
@@ -1153,7 +1232,6 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
             log_msg(f"[{slot_id}] Upload job already running, skipping duplicate trigger.")
             return []
         ACTIVE_JOBS[slot_id] = "running"
-    mark_daily_run(slot_id)
     write_status_snapshot()
 
     results: list[dict[str, Any]] = []
@@ -1174,13 +1252,15 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
             msg = f"YouTube Safe Daily Limit ({MAX_YOUTUBE_SAFE_DAILY_UPLOADS}/day) reached for {slot_id} — protects impressions & notifications!"
             PAUSED_TODAY[slot_id] = msg
             log_msg(f"[{slot_id}] {msg}")
+            mark_daily_run(slot_id)
             return []
         limit = min(limit, remaining_safe)
         yt = get_yt_service_for_slot(slot_id)
-        queue = build_queue_for_slot(slot_id)
+        queue = build_queue_for_slot(slot_id, force_refresh=True)
         pending = [it for it in queue if it["key"] not in receipts]
         if not pending:
             log_msg(f"[{slot_id}] All {len(queue)} queued videos are already uploaded!")
+            mark_daily_run(slot_id)
             return []
 
         # Prioritize 9:16 vertical Reels/Shorts first as requested!
@@ -1374,6 +1454,10 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
         else:
             log_msg(f"[{slot_id}] YouTube API HttpError: {err_str[:280]}")
     except Exception as e:
+        err_l = str(e).lower()
+        if "invalid_grant" in err_l or "token has been expired" in err_l or "revoked" in err_l:
+            TOKEN_HEALTH[slot_id] = {"exists": True, "ok": False, "expired": True, "reason": "7-Day OAuth Expired (invalid_grant)", "checked_at": time.time()}
+            PAUSED_TODAY[slot_id] = "7-Day OAuth Expired — Click 1-Click Re-Auth YT"
         log_msg(f"[{slot_id}] Upload error: {e}")
         traceback.print_exc(limit=3)
     finally:
@@ -1381,6 +1465,7 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
             ACTIVE_JOBS[slot_id] = "idle"
         write_status_snapshot()
     if results:
+        mark_daily_run(slot_id)
         threading.Thread(target=_sync_cloud_and_github_async, daemon=True).start()
     return results
 
@@ -1539,7 +1624,10 @@ def render_dashboard_html(msg: str = "") -> str:
             b_tagline = bcfg.get("tagline") or cfg["niche"]
             b_accent = bcfg.get("accent") or "#2563eb"
             tok = cfg["token_targets"][0]
-            connected = tok.exists() and tok.stat().st_size > 40
+            token_exists = tok.exists() and tok.stat().st_size > 40
+            th = TOKEN_HEALTH.get(sid) or {}
+            token_expired = bool(token_exists and th.get("expired"))
+            connected = bool(token_exists and not token_expired)
             meta = {}
             if cfg["meta_target"].exists():
                 try:
@@ -1568,11 +1656,12 @@ def render_dashboard_html(msg: str = "") -> str:
                 if dup_of
                 else ""
             )
-            yt_status_badge = (
-                f'<span style="background:#dcfce7;color:#166534;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700">YT: CONNECTED ({html.escape(ch_label)})</span>{pl_badge}{dup_badge}'
-                if connected
-                else '<span style="background:#fee2e2;color:#991b1b;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700">YT: CONNECT NEEDED</span>'
-            )
+            if token_expired:
+                yt_status_badge = f'<span style="background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800">YT: 7-DAY OAUTH EXPIRED — RE-AUTH NEEDED ({html.escape(ch_label)})</span>'
+            elif connected:
+                yt_status_badge = f'<span style="background:#dcfce7;color:#166534;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700">YT: CONNECTED ({html.escape(ch_label)})</span>{pl_badge}{dup_badge}'
+            else:
+                yt_status_badge = '<span style="background:#fee2e2;color:#991b1b;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700">YT: CONNECT NEEDED</span>'
             ig_st = ig_statuses.get(sid) or _get_ig_slot_status(sid, fresh_env)
             ig_h = ig_st["handle"]
             ig_connected_slot = bool(ig_st["connected"])
@@ -1588,20 +1677,29 @@ def render_dashboard_html(msg: str = "") -> str:
                 if yt_cid
                 else "https://studio.youtube.com/"
             )
-            action_btn = (
-                f'<a href="/upload/{sid}?limit=2" style="background:#2563eb;color:#fff;padding:7px 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Upload Next 2</a>'
-                f'<a href="/upload/{sid}?limit=3" style="background:#0f766e;color:#fff;padding:7px 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Safe Daily Max (3)</a>'
-                f'<a href="/brand/{sid}" style="background:#7c3aed;color:#fff;padding:7px 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">15 YT Settings</a>'
-                f'<a href="{studio_profile_url}" target="_blank" style="background:#ea580c;color:#fff;padding:7px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Studio &nearr;</a>'
-                f'<a href="/open-kit/{sid}" style="background:#0f172a;color:#fff;padding:7px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Avatar</a>'
-                f'<a href="/auth/{sid}" style="background:#475569;color:#fff;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:12px">Switch YT</a>'
-            ) if connected else (
-                f'<button type="button" class="mini-btn" onclick="copyText(this, {html.escape(json.dumps(b_name))}, \'Copied Name \u2713\')">Copy Name</button>'
-                f'<button type="button" class="mini-btn" onclick="copyText(this, {html.escape(json.dumps(b_handle.lstrip("@")))}, \'Copied Handle \u2713\')">Copy Handle</button>'
-                f'<a href="https://www.youtube.com/channel_switcher" target="_blank" style="background:#1e293b;color:#fff;padding:8px 11px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">+ Create YT &nearr;</a>'
-                f'<a href="/auth/{sid}" style="background:#dc2626;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">1-Click Connect YT &rarr;</a>'
-                f'<a href="/open-kit/{sid}" style="background:#0f766e;color:#fff;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Avatar &amp; Kit</a>'
-            )
+            if token_expired:
+                action_btn = (
+                    f'<a href="/auth/{sid}" style="background:#dc2626;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">1-Click Re-Auth YT &rarr;</a>'
+                    f'<a href="{studio_profile_url}" target="_blank" style="background:#ea580c;color:#fff;padding:7px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Studio &nearr;</a>'
+                    f'<a href="/open-kit/{sid}" style="background:#0f172a;color:#fff;padding:7px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Avatar</a>'
+                )
+            elif connected:
+                action_btn = (
+                    f'<a href="/upload/{sid}?limit=2" style="background:#2563eb;color:#fff;padding:7px 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Upload Next 2</a>'
+                    f'<a href="/upload/{sid}?limit=3" style="background:#0f766e;color:#fff;padding:7px 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Safe Daily Max (3)</a>'
+                    f'<a href="/brand/{sid}" style="background:#7c3aed;color:#fff;padding:7px 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">15 YT Settings</a>'
+                    f'<a href="{studio_profile_url}" target="_blank" style="background:#ea580c;color:#fff;padding:7px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Studio &nearr;</a>'
+                    f'<a href="/open-kit/{sid}" style="background:#0f172a;color:#fff;padding:7px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Avatar</a>'
+                    f'<a href="/auth/{sid}" style="background:#475569;color:#fff;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:12px">Switch YT</a>'
+                )
+            else:
+                action_btn = (
+                    f'<button type="button" class="mini-btn" onclick="copyText(this, {html.escape(json.dumps(b_name))}, \'Copied Name \u2713\')">Copy Name</button>'
+                    f'<button type="button" class="mini-btn" onclick="copyText(this, {html.escape(json.dumps(b_handle.lstrip("@")))}, \'Copied Handle \u2713\')">Copy Handle</button>'
+                    f'<a href="https://www.youtube.com/channel_switcher" target="_blank" style="background:#1e293b;color:#fff;padding:8px 11px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">+ Create YT &nearr;</a>'
+                    f'<a href="/auth/{sid}" style="background:#dc2626;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px">1-Click Connect YT &rarr;</a>'
+                    f'<a href="/open-kit/{sid}" style="background:#0f766e;color:#fff;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px">Avatar &amp; Kit</a>'
+                )
             brand_line = f' | <b>Branding:</b> {html.escape(brand_note)}' if brand_note else ''
 
             if cfg.get("mode") == "active":
@@ -1684,15 +1782,22 @@ def render_dashboard_html(msg: str = "") -> str:
 
     active_slots = [k for k, v in SLOTS.items() if v.get("mode") == "active"]
     standalone_slots = [k for k, v in SLOTS.items() if v.get("mode") != "active"]
-    active_connected = sum(
-        1 for sid in active_slots
-        if SLOTS[sid]["token_targets"][0].exists() and SLOTS[sid]["token_targets"][0].stat().st_size > 40
-    )
-    ig_active_connected = sum(1 for sid in active_slots if ig_statuses[sid]["connected"])
+    expired_active = [
+        sid for sid in active_slots
+        if SLOTS[sid]["token_targets"][0].exists()
+        and SLOTS[sid]["token_targets"][0].stat().st_size > 40
+        and bool((TOKEN_HEALTH.get(sid) or {}).get("expired"))
+    ]
     pending_active = [
         sid for sid in active_slots
         if not (SLOTS[sid]["token_targets"][0].exists() and SLOTS[sid]["token_targets"][0].stat().st_size > 40)
     ]
+    active_connected = sum(
+        1 for sid in active_slots
+        if sid not in expired_active and sid not in pending_active
+    )
+    need_auth_active = expired_active + pending_active
+    ig_active_connected = sum(1 for sid in active_slots if ig_statuses[sid]["connected"])
 
     rec_rows = []
     for k, r in reversed(list(receipts.items())):
@@ -1784,11 +1889,37 @@ def render_dashboard_html(msg: str = "") -> str:
     </div>
     """
 
-    js_open_pending = ";".join(f"window.open('/auth/{s}', '_blank')" for s in pending_active)
+    js_open_pending = ";".join(f"window.open('/auth/{s}', '_blank')" for s in need_auth_active)
     multi_redirect_btn = (
-        f'<button type="button" onclick="{js_open_pending}" style="background:#dc2626;color:#fff;padding:9px 16px;border:0;border-radius:9px;font-weight:800;cursor:pointer;font-size:12.5px;margin-top:6px">Redirect All {len(pending_active)} Pending YT Channels &nearr;</button>'
-        if pending_active
+        f'<button type="button" onclick="{js_open_pending}" style="background:#dc2626;color:#fff;padding:9px 16px;border:0;border-radius:9px;font-weight:800;cursor:pointer;font-size:12.5px;margin-top:6px">Re-Auth / Connect All {len(need_auth_active)} Pending YT Channels &nearr;</button>'
+        if need_auth_active
         else '<span style="color:#15803d;font-weight:800">ALL 5 ACTIVE YOUTUBE CHANNELS CONNECTED &amp; VERIFIED!</span>'
+    )
+    reauth_btns = "".join(
+        f'<a href="/auth/{html.escape(sid)}" style="background:#dc2626;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:12px">1-Click Re-Auth {html.escape(sid.upper())} &rarr;</a>'
+        for sid in need_auth_active
+    )
+    reauth_banner_html = (
+        f"""<div id="oauth-reauth-banner" style="background:#fef2f2;border:2px solid #ef4444;border-radius:14px;padding:15px 18px;margin:12px 0 16px 0">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <h2 style="margin:0;font-size:16.5px;color:#991b1b">&#9888;&#65039; Action Required: {len(need_auth_active)} YouTube Channel(s) Need 1-Click OAuth Re-Auth ({', '.join(s.upper() for s in need_auth_active)})</h2>
+            <span style="background:#fee2e2;color:#991b1b;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800">Google Testing-Mode 7-Day Token Limit</span>
+          </div>
+          <p style="margin:6px 0 10px 0;font-size:12.5px;color:#7f1d1d;line-height:1.5">
+            Google OAuth App Testing mode har 7 din mein tokens expire kar deta hai. Neeche 1-click button se turant re-connect karein, aur <b>7-day expiry permanently band karne ke liye</b> Google Cloud Audience mein <b>PUBLISH APP</b> par click karein:
+          </p>
+          <div class="btn-row">
+            {reauth_btns}
+            <a href="{html.escape(GCP_OAUTH_AUDIENCE_URL)}" target="_blank" style="background:#0f172a;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:800;font-size:12px">Fix Forever: Google Cloud Audience &rarr; Click PUBLISH APP &nearr;</a>
+          </div>
+        </div>"""
+        if need_auth_active
+        else ""
+    )
+    expired_stat_pill = (
+        f'<span class="stat-pill" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b">{len(expired_active)} OAuth Expired</span>'
+        if expired_active
+        else ""
     )
 
     standalone_html = f"""
@@ -1839,7 +1970,8 @@ def render_dashboard_html(msg: str = "") -> str:
 </div>
 
 <div class="stat-row">
-  <span class="stat-pill" style="background:#dcfce7;border-color:#86efac;color:#166534">YouTube: {active_connected}/{len(active_slots)} Connected</span>
+  <span class="stat-pill" style="background:#dcfce7;border-color:#86efac;color:#166534">YouTube: {active_connected}/{len(active_slots)} Active</span>
+  {expired_stat_pill}
   <span class="stat-pill" style="background:#f3e8ff;border-color:#d8b4fe;color:#6b21a8">Instagram: {ig_active_connected}/{len(active_slots)} Connected</span>
   <span class="stat-pill">IG Email: <code>{html.escape(LOCKED_IG_EMAIL)}</code> ONLY</span>
   <span class="stat-pill">Queued IG Reels: {ig_q_cnt}</span>
@@ -1865,6 +1997,7 @@ def render_dashboard_html(msg: str = "") -> str:
   <div style="margin-top:6px">{multi_redirect_btn}</div>
 </div>
 
+{reauth_banner_html}
 {ig_strip_html}
 {render_section("Active 5 Flagship Channels (YouTube + Instagram Managed Together)", active_slots)}
 {standalone_html}
@@ -2111,6 +2244,15 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 ch_info = exchange_code_and_save(slot_id, code, info["verifier"])
                 wave_n = SLOTS[slot_id]["initial_wave"]
                 def _post_connect() -> None:
+                    try:
+                        subprocess.run(
+                            [sys.executable, str(HARMIS_ROOT / "tools" / "audit_and_manage_yt_videos.py"), "--slot", slot_id, "--apply"],
+                            cwd=str(HARMIS_ROOT),
+                            check=False,
+                            timeout=90,
+                        )
+                    except Exception as audit_err:
+                        log_msg(f"[{slot_id}] Post-connect video audit note: {audit_err}")
                     _sync_cloud_and_github_async()
                     run_branding_apply(slot_id, force=False)
                     run_upload_wave(slot_id, wave_n)
@@ -2491,9 +2633,13 @@ def _run_ig_trial_wave_if_ready() -> None:
 def credential_auto_watcher() -> None:
     while True:
         try:
+            if time.time() - _TOKEN_HEALTH_LAST_REFRESH > _TOKEN_HEALTH_TTL_SEC:
+                refresh_all_token_health(force=True)
             ready_slots = _mirror_discovered_tokens()
             for sid in ready_slots:
                 if SLOTS[sid].get("mode") != "active":
+                    continue
+                if (TOKEN_HEALTH.get(sid) or {}).get("expired"):
                     continue
                 if not has_daily_run_today(sid) and sid not in PAUSED_TODAY:
                     log_msg(f"[auto-watcher] New daily auto-wave for '{sid}'...")
@@ -2564,7 +2710,7 @@ def main() -> int:
                 log_msg(f"  Slot '{sid:7s}' ({SLOTS[sid]['region']}): {len(q):2d} ready videos | http://localhost:{PORT}/auth/{sid}")
             except Exception as we:
                 log_msg(f"  Slot '{sid}' warm warn: {we}")
-        write_status_snapshot()
+        refresh_all_token_health(force=True)
 
     threading.Thread(target=_warm_caches_bg, daemon=True).start()
     threading.Thread(target=credential_auto_watcher, daemon=True).start()
