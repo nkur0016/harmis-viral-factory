@@ -126,34 +126,110 @@ async def _tts_edge(text: str, out_mp3: Path, voice: str) -> None:
 
 
 _GEMINI_LONG_TTS_DISABLED = False
+_CARTESIA_TTS_DISABLED = False
+_KOKORO_PIPELINES: dict[str, object] = {}
+
+
+def _try_beat_cartesia(text: str, out_wav: Path, is_hi: bool) -> float | None:
+    global _CARTESIA_TTS_DISABLED
+    import os
+    if _CARTESIA_TTS_DISABLED or not os.getenv("CARTESIA_API_KEY"):
+        return None
+    try:
+        from ..cartesia_tts import tts as ctts
+        raw_wav = out_wav.with_suffix(".cart.wav")
+        vid = os.getenv("CARTESIA_VOICE_ID") or "910fb75e-1d20-4840-ac63-ac6b26a71bdc"
+        ctts(text.strip(), raw_wav, voice_id=vid, language=("hi" if is_hi else "en"), speed=1.02)
+        _run([
+            "ffmpeg", "-y", "-v", "error", "-i", str(raw_wav),
+            "-af", "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_duration=0.04:start_threshold=-42dB,areverse",
+            "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(out_wav),
+        ])
+        raw_wav.unlink(missing_ok=True)
+        return _ffprobe_duration(out_wav)
+    except Exception as exc:
+        print(f"[voice] Cartesia beat failover: {str(exc)[:110]}", flush=True)
+        _CARTESIA_TTS_DISABLED = True
+        return None
+
+
+def _try_beat_kokoro(text: str, out_wav: Path, is_hi: bool) -> float | None:
+    import os
+    try:
+        import numpy as np
+        import soundfile as sf
+        from kokoro import KPipeline
+    except Exception:
+        return None
+    try:
+        lang_code = "h" if is_hi else "a"
+        voice_id = os.getenv("KOKORO_VOICE_HI" if is_hi else "KOKORO_VOICE", "hm_omega" if is_hi else "am_michael")
+        pipe = _KOKORO_PIPELINES.get(lang_code)
+        if pipe is None:
+            pipe = KPipeline(lang_code=lang_code, repo_id="hexgrad/Kokoro-82M")
+            _KOKORO_PIPELINES[lang_code] = pipe
+        parts = [a for _, _, a in pipe(text.strip(), voice=voice_id, speed=1.02, split_pattern=None)]
+        if not parts:
+            return None
+        audio = np.concatenate([np.asarray(p, dtype=np.float32) for p in parts])
+        raw_wav = out_wav.with_suffix(".kokoro.wav")
+        sf.write(str(raw_wav), audio, 24000, subtype="PCM_16")
+        _run([
+            "ffmpeg", "-y", "-v", "error", "-i", str(raw_wav),
+            "-af", "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_duration=0.04:start_threshold=-42dB,areverse",
+            "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(out_wav),
+        ])
+        raw_wav.unlink(missing_ok=True)
+        return _ffprobe_duration(out_wav)
+    except Exception as exc:
+        print(f"[voice] Kokoro beat warn: {str(exc)[:110]}", flush=True)
+        return None
 
 
 def synthesize_beat_wav(text: str, out_wav: Path, voice: str) -> float:
-    """Synthesize one beat to 48kHz mono WAV with Viral Human Studio Voice enabled by default (`LONG_GEMINI_TTS=1`):
-    1) Gemini 2.5 Flash Native Viral Studio TTS (`Fenrir` / `Charon` / `Puck`)
-    2) Punchy Neural Broadcast TTS (`+10%` viral cadence)
-    3) Cloud Datacenter Failover
+    """Synthesize one beat to 48kHz mono WAV with fast human-only failover:
+    1) Gemini Native Studio TTS (`Fenrir` / `Charon`) — trips immediately on 429/quota
+    2) Cartesia Sonic-3 (`CARTESIA_API_KEY`)
+    3) Kokoro-82M CPU Studio TTS (`hm_omega` / `am_michael`, zero rate limit)
+    4) Edge-TTS / gTTS ONLY when `ALLOW_ROBOTIC_FALLBACK=1`
     """
     global _GEMINI_LONG_TTS_DISABLED
     import os
+    import time
     tmp_wav = out_wav.with_suffix(".raw.wav")
     is_hi = str(voice).lower().startswith("hi")
+    allow_robotic = os.getenv("ALLOW_ROBOTIC_FALLBACK", "0").strip() == "1"
     if os.getenv("LONG_GEMINI_TTS", "1") != "0" and not _GEMINI_LONG_TTS_DISABLED:
-        try:
-            from ..paint_history.dark_psych_2d import _gemini_act_take
-            lang = "hi" if is_hi else "en"
-            v_name = "Fenrir" if is_hi else "Charon"
-            if _gemini_act_take([text], tmp_wav, lang=lang, voice_name=v_name):
-                _run([
-                    "ffmpeg", "-y", "-v", "error", "-i", str(tmp_wav),
-                    "-af", "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_duration=0.04:start_threshold=-42dB,areverse",
-                    "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(out_wav),
-                ])
-                tmp_wav.unlink(missing_ok=True)
-                return _ffprobe_duration(out_wav)
-            _GEMINI_LONG_TTS_DISABLED = True
-        except Exception:
-            _GEMINI_LONG_TTS_DISABLED = True
+        from ..paint_history.dark_psych_2d import _gemini_act_take
+        lang = "hi" if is_hi else "en"
+        v_name = "Fenrir" if is_hi else "Charon"
+        for attempt in range(2):
+            try:
+                if _gemini_act_take([text], tmp_wav, lang=lang, voice_name=v_name):
+                    _run([
+                        "ffmpeg", "-y", "-v", "error", "-i", str(tmp_wav),
+                        "-af", "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_duration=0.04:start_threshold=-42dB,areverse",
+                        "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(out_wav),
+                    ])
+                    tmp_wav.unlink(missing_ok=True)
+                    return _ffprobe_duration(out_wav)
+            except Exception as g_exc:
+                err_txt = str(g_exc)
+                print(f"[voice] gemini beat attempt {attempt + 1} failed: {err_txt[:90]}", flush=True)
+                if any(k in err_txt.lower() for k in ("429", "resource_exhausted", "quota", "rate")):
+                    break
+            time.sleep(2)
+        _GEMINI_LONG_TTS_DISABLED = True
+
+    cart_dur = _try_beat_cartesia(text, out_wav, is_hi)
+    if cart_dur:
+        return cart_dur
+    kok_dur = _try_beat_kokoro(text, out_wav, is_hi)
+    if kok_dur:
+        return kok_dur
+
+    if not allow_robotic:
+        raise RuntimeError(f"NO_HUMAN_VOICE: Gemini, Cartesia & Kokoro failed for beat '{text[:40]}'; refusing robotic fallback")
 
     tmp_mp3 = out_wav.with_suffix(".mp3")
     fb_voice = "hi-IN-MadhurNeural" if is_hi else "en-US-ChristopherNeural"
@@ -751,6 +827,8 @@ def _generate_chapter_scene_py(ch: dict, chapter: dict, photos_meta: dict, proje
 
                 elif vis == "paper_doc":
                     hdr_raw = b.get("header") or ["ARCHIVE RECORD", "VERIFIED FILE"]
+                    if isinstance(hdr_raw, str):
+                        hdr_raw = [hdr_raw, "PRIMARY SOURCE"]
                     header = [
                         (str(hdr_raw[0])[:38], 54, "mono"),
                         (str(hdr_raw[1] if len(hdr_raw) > 1 else "PRIMARY SOURCE")[:44], 42, "serif"),
@@ -782,7 +860,9 @@ def _generate_chapter_scene_py(ch: dict, chapter: dict, photos_meta: dict, proje
                     film.shot(t1 - 0.25, x, y + 40, 1.22, 0.4, strength=0.58)
 
                 elif vis == "counter":
-                    val = int(b.get("value", 100))
+                    import re as _re
+                    _vm = _re.search(r"[-+]?\\d+(?:\\.\\d+)?", str(b.get("value", 100)).replace(",", ""))
+                    val = int(round(float(_vm.group(0)))) if _vm else 100
                     film.add(E.Counter(
                         x, y + 40, 340, val, t_in=t0 + 0.05, dur=min(1.8, dur * 0.52),
                         prefix=str(b.get("prefix", "")), suffix=str(b.get("suffix", "")),
@@ -793,8 +873,30 @@ def _generate_chapter_scene_py(ch: dict, chapter: dict, photos_meta: dict, proje
                     film.shot(t1 - 0.25, x, y, 1.18, -0.5, strength=0.52)
 
                 elif vis == "comparison":
+                    import re as _re
                     raw_bars = b.get("bars") or [["GROUP A", 100, "%"], ["GROUP B", 25, "%"]]
-                    bars = [(str(r[0])[:28], float(r[1]), str(r[2] if len(r) > 2 else "")) for r in raw_bars[:4]]
+                    if isinstance(raw_bars, dict):
+                        raw_bars = [[k, v, ""] for k, v in raw_bars.items()]
+                    bars = []
+                    for _idx_r, r in enumerate(list(raw_bars)[:4]):
+                        if isinstance(r, dict):
+                            lbl = str(r.get("label") or r.get("name") or r.get("title") or ("ITEM " + str(_idx_r + 1)))[:28]
+                            vraw = str(r.get("value") if r.get("value") is not None else r.get("val", r.get("pct", 50)))
+                            unit = str(r.get("unit") or r.get("suffix") or ("%" if "%" in vraw else ""))
+                        elif isinstance(r, (list, tuple)) and len(r) >= 2:
+                            lbl = str(r[0])[:28]
+                            vraw = str(r[1])
+                            unit = str(r[2] if len(r) > 2 else ("%" if "%" in vraw else ""))
+                        else:
+                            parts_r = str(r).split(":")
+                            lbl = parts_r[0].strip()[:28] or ("ITEM " + str(_idx_r + 1))
+                            vraw = parts_r[1] if len(parts_r) > 1 else str(80 - _idx_r * 25)
+                            unit = "%" if "%" in vraw else ""
+                        _nm = _re.search(r"[-+]?\\d+(?:\\.\\d+)?", vraw.replace(",", ""))
+                        num_v = float(_nm.group(0)) if _nm else float(max(15, 90 - _idx_r * 30))
+                        bars.append((lbl, num_v, unit[:8]))
+                    if not bars:
+                        bars = [("MEASURED", 90.0, "%"), ("BASELINE", 25.0, "%")]
                     film.add(ComparisonMeter(
                         x, y, 2750, title=str(b.get("title", "EVIDENCE COMPARISON")),
                         bars=bars, t_in=max(0.0, t0 - 0.1), accent=accent, highlight=hi, dark_mode=dark_mode,
@@ -803,6 +905,7 @@ def _generate_chapter_scene_py(ch: dict, chapter: dict, photos_meta: dict, proje
                     film.shot(t1 - 0.2, x, y, 1.14, 0.0, strength=0.52)
 
                 elif vis == "quiz":
+                    import re as _re
                     rev_word = str(b.get("reveal_word", "")).strip()
                     t_rev = t0 + dur * 0.56
                     if rev_word:
@@ -811,11 +914,17 @@ def _generate_chapter_scene_py(ch: dict, chapter: dict, photos_meta: dict, proje
                         except Exception:
                             t_rev = t0 + dur * 0.56
                     t_rev = max(t0 + 1.8, min(t1 - 0.8, t_rev))
+                    opts_raw = b.get("options") or ["First", "Second", "Third"]
+                    opts = [str(o) for o in (opts_raw if isinstance(opts_raw, (list, tuple)) else [opts_raw])][:4]
+                    while len(opts) < 2:
+                        opts.append("Alternative")
+                    _cm = _re.search(r"\\d+", str(b.get("correct_idx", 1)))
+                    c_idx = min(len(opts) - 1, max(0, int(_cm.group(0)) if _cm else 1))
                     film.add(InteractiveQuizBoard(
                         x, y, 2820,
                         question=str(b.get("question", "WHAT HAPPENED NEXT?")),
-                        options=[str(o) for o in (b.get("options") or ["First", "Second", "Third"])],
-                        correct_idx=int(b.get("correct_idx", 1)),
+                        options=opts,
+                        correct_idx=c_idx,
                         t_in=max(0.0, t0 - 0.1), t_reveal=t_rev,
                         accent=accent, highlight=hi, dark_mode=dark_mode,
                     ))
@@ -824,7 +933,18 @@ def _generate_chapter_scene_py(ch: dict, chapter: dict, photos_meta: dict, proje
                     film.shot(t1 - 0.2, x, y, 0.96, 0.0, strength=0.55)
 
                 elif vis == "timeline":
-                    ms = [(str(m[0])[:12], str(m[1])[:24]) for m in (b.get("milestones") or [["1850", "Start"], ["1854", "Turning Point"]])[:5]]
+                    raw_ms = b.get("milestones") or [["1850", "Start"], ["1854", "Turning Point"]]
+                    ms = []
+                    for m in list(raw_ms)[:5]:
+                        if isinstance(m, dict):
+                            ms.append((str(m.get("year") or m.get("date") or m.get("time") or "STEP")[:12], str(m.get("event") or m.get("label") or m.get("title") or "")[:24]))
+                        elif isinstance(m, (list, tuple)) and len(m) >= 2:
+                            ms.append((str(m[0])[:12], str(m[1])[:24]))
+                        else:
+                            pm = str(m).split(":", 1)
+                            ms.append((pm[0].strip()[:12], (pm[1].strip() if len(pm) > 1 else str(m))[:24]))
+                    if len(ms) < 2:
+                        ms = [("PHASE 1", "Origin"), ("PHASE 2", "Breakthrough")]
                     film.add(TimelineRibbon(
                         x, y, 3050, milestones=ms, t_in=t0, dur=min(2.6, dur * 0.6),
                         accent=hi if dark_mode else accent, text_rgb=ink,
@@ -877,54 +997,84 @@ def _generate_chapter_scene_py(ch: dict, chapter: dict, photos_meta: dict, proje
 
 
 def _build_chapter_audio_and_timing(ch: dict, chapter: dict, project_dir: Path) -> tuple[Path, float]:
-    """Synthesize broadcast voiceover per beat, emit exact `audio/timing.json`, and normalize narration."""
+    """Synthesize broadcast human voiceover via `harmis.voice_router`, emit exact `audio/timing.json`, and normalize narration."""
+    from ..voice_router import synthesize_human_voice
+
     adir = project_dir / "audio"
     wdir = adir / "work"
     wdir.mkdir(parents=True, exist_ok=True)
 
     lead_in = 0.35
     tail_out = 0.85
-    cursor = lead_in
-    timeline = []
-    parts: list[Path] = []
-
-    def _silence(sec: float, tag: str) -> Path:
-        p = wdir / f"sil_{tag}.wav"
-        _run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", f"{sec:.3f}", str(p)])
-        return p
-
-    parts.append(_silence(lead_in, "lead"))
     beats = chapter["beats"]
-    for i, b in enumerate(beats):
+    narration = adir / "narration.m4a"
+    timing_path = adir / "timing.json"
+    if narration.exists() and timing_path.exists():
+        try:
+            cached_t = json.loads(timing_path.read_text(encoding="utf-8"))
+            if len(cached_t.get("segments", [])) == len(beats) and _ffprobe_duration(narration) > 5.0:
+                print(
+                    f"[chapter_audio:{ch.get('alias', ch['id'])}] Reusing verified chapter narration ({cached_t['total_duration']:.1f}s)",
+                    flush=True,
+                )
+                return narration, float(cached_t["total_duration"])
+        except Exception:
+            pass
+
+    vr_beats = [
+        {"voice": str(b.get("vo", "")).strip() or "Observe the primary evidence closely."}
+        for b in beats
+    ]
+    is_hi = (
+        str(ch.get("voice", "")).lower().startswith("hi")
+        or str(ch.get("language", "")).lower().startswith("hi")
+        or ch.get("region") == "IN"
+    )
+    lang = "hi" if is_hi else "en"
+
+    voice_master, ranges, used_provider = synthesize_human_voice(
+        vr_beats,
+        wdir,
+        speed=1.04,
+        lang=lang,
+        channel_alias=str(ch.get("alias", "")),
+    )
+    voice_dur = _ffprobe_duration(voice_master)
+    print(
+        f"[chapter_audio:{ch.get('alias', ch['id'])}] HUMAN VOICE via {used_provider} "
+        f"({voice_dur:.2f}s across {len(beats)} beats)",
+        flush=True,
+    )
+
+    timeline = []
+    for i, (b, (st, en)) in enumerate(zip(beats, ranges)):
         seg_id = i + 1
-        vo = str(b.get("vo", "")).strip() or "Observe the primary evidence closely."
-        wav = wdir / f"seg{seg_id:03d}.wav"
-        d = synthesize_beat_wav(vo, wav, ch["voice"])
+        vo = vr_beats[i]["voice"]
+        seg_start = round(lead_in + float(st), 3)
+        seg_end = round(min(lead_in + voice_dur, max(seg_start + 0.25, lead_in + float(en))), 3)
         timeline.append({
             "id": seg_id,
             "scene": b.get("visual", "beat"),
             "caption": vo,
             "vo": vo,
-            "start": round(cursor, 3),
-            "end": round(cursor + d, 3),
-            "duration": round(d, 3),
+            "start": seg_start,
+            "end": seg_end,
+            "duration": round(seg_end - seg_start, 3),
         })
-        parts.append(wav)
-        cursor += d
-        if i < len(beats) - 1:
-            gap = 0.42 if b.get("visual") in ("quiz", "hook_title") else 0.24
-            parts.append(_silence(gap, f"g{seg_id:03d}"))
-            cursor += gap
-    parts.append(_silence(tail_out, "tail"))
-    total_dur = round(cursor + tail_out, 3)
 
-    concat_txt = wdir / "concat.txt"
-    concat_txt.write_text("".join(f"file '{p.resolve().as_posix()}'\n" for p in parts), encoding="utf-8")
+    total_dur = round(lead_in + voice_dur + tail_out, 3)
+    lead_ms = int(round(lead_in * 1000))
     narration = adir / "narration.m4a"
     _run([
-        "ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
-        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000",
-        "-ar", "48000", "-c:a", "aac", "-b:a", "192k", str(narration),
+        "ffmpeg", "-y", "-v", "error", "-i", str(voice_master),
+        "-af", (
+            f"aformat=sample_rates=48000:channel_layouts=stereo,"
+            f"adelay={lead_ms}|{lead_ms},"
+            f"apad=pad_dur={tail_out:.3f},"
+            f"atrim=0:{total_dur:.3f},"
+            f"loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000"
+        ),
+        "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(narration),
     ])
     timing = {
         "total_duration": total_dur,
@@ -958,6 +1108,18 @@ def _render_single_chapter(
     """Build, mix audio, and parallel-render one memory-safe Skia documentary chapter."""
     proj = work_root / f"chapter_{ch_idx + 1:02d}"
     proj.mkdir(parents=True, exist_ok=True)
+    existing_mp4 = proj / "out" / ("chapter_captioned.mp4" if burn_captions else "chapter_raw.mp4")
+    existing_srt = proj / "out" / "chapter.srt"
+    if existing_mp4.exists() and existing_srt.exists() and existing_mp4.stat().st_size > 200_000:
+        try:
+            cached_dur = _ffprobe_duration(existing_mp4)
+            if cached_dur > 5.0:
+                pjson = json.loads((proj / "photos.json").read_text(encoding="utf-8")).get("photos", []) if (proj / "photos.json").exists() else []
+                hero_p = (proj / "assets" / "prep" / "photos" / f"{pjson[0]['id']}.jpg") if pjson else None
+                print(f"[resume:{ch['id']}] Reusing rendered chapter {ch_idx + 1} ({cached_dur:.1f}s)", flush=True)
+                return existing_mp4, cached_dur, hero_p, pjson
+        except Exception:
+            pass
 
     # 1. Fetch real public-domain Wikimedia Commons photos (resilient fallback if none)
     photos = fetch_commons_photos(chapter.get("commons_query", ""), proj / "assets" / "photos", limit=2)
@@ -1118,8 +1280,17 @@ def produce_episode(
     work_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"\n=== [{ch['name']}] Producing '{chosen_topic}' (target ~{minutes}m, look={ch['look']}) ===")
-    plan = plan_documentary(ch, chosen_topic, minutes)
-    (work_dir / "plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
+    plan_path = work_dir / "plan.json"
+    if plan_path.exists():
+        try:
+            plan = json.loads(plan_path.read_text(encoding="utf-8"))
+            print(f"[resume:{ch['id']}] Reusing existing plan.json ({len(plan.get('chapters', []))} chapters)", flush=True)
+        except Exception:
+            plan = plan_documentary(ch, chosen_topic, minutes)
+            plan_path.write_text(json.dumps(plan, indent=2), encoding="utf-8")
+    else:
+        plan = plan_documentary(ch, chosen_topic, minutes)
+        plan_path.write_text(json.dumps(plan, indent=2), encoding="utf-8")
 
     chapter_mp4s: list[Path] = []
     chapter_srts: list[tuple[Path, float]] = []
