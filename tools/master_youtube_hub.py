@@ -402,6 +402,31 @@ _TOKEN_HEALTH_LAST_REFRESH: float = 0.0
 _TOKEN_HEALTH_TTL_SEC = 900.0
 
 
+def _open_urls_in_desktop_chrome(urls: list[str]) -> bool:
+    """Open OAuth consent URLs in real Windows Chrome (embedded IDE webviews block accounts.google.com)."""
+    clean_urls = [u for u in urls if u]
+    if not clean_urls:
+        return False
+    chrome_cands = [
+        Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
+        Path(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
+        Path(os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe")),
+        Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
+    ]
+    exe = next((p for p in chrome_cands if p.exists()), None)
+    try:
+        if exe:
+            subprocess.Popen([str(exe), *clean_urls])
+            return True
+        import webbrowser
+        for u in clean_urls:
+            webbrowser.open_new_tab(u)
+        return True
+    except Exception as exc:
+        log_msg(f"[chrome-launch] warn: {exc}")
+        return False
+
+
 def check_slot_token_health(slot_id: str, force: bool = False) -> dict[str, Any]:
     slot_id = canonical_slot(slot_id)
     cfg = SLOTS.get(slot_id)
@@ -1058,6 +1083,12 @@ def exchange_code_and_save(slot_id: str, code: str, verifier: str) -> dict[str, 
     payload = json.dumps(authorized_json, indent=2)
     creds = Credentials.from_authorized_user_info(authorized_json, SCOPES)
     yt = build("youtube", "v3", credentials=creds)
+    prev_meta: dict[str, Any] = {}
+    if cfg["meta_target"].exists():
+        try:
+            prev_meta = json.loads(cfg["meta_target"].read_text(encoding="utf-8"))
+        except Exception:
+            prev_meta = {}
     picked_cid = ""
     picked_title = cfg["label"].split("(")[0].strip()
     custom_url = ""
@@ -1081,7 +1112,12 @@ def exchange_code_and_save(slot_id: str, code: str, verifier: str) -> dict[str, 
     except HttpError as he:
         if "quotaExceeded" in str(he):
             quota_deferred = True
-            log_msg(f"[{slot_id}] OAuth token exchanged OK (YouTube Data API quotaExceeded during metadata check; saving token!)")
+            picked_cid = str(prev_meta.get("youtube_channel_id") or "").strip()
+            picked_title = str(prev_meta.get("youtube_title") or picked_title).strip()
+            custom_url = str(prev_meta.get("custom_url") or "").strip()
+            subs_cnt = str(prev_meta.get("subscribers") or "0")
+            vids_cnt = str(prev_meta.get("videos") or "0")
+            log_msg(f"[{slot_id}] OAuth token exchanged OK (quotaExceeded during metadata check; preserving cid={picked_cid} and saving token!)")
         else:
             raise
 
@@ -1094,7 +1130,7 @@ def exchange_code_and_save(slot_id: str, code: str, verifier: str) -> dict[str, 
         target.write_text(payload, encoding="utf-8")
         log_msg(f"[{slot_id}] Saved token -> {target}")
 
-    playlist_id = ""
+    playlist_id = str(prev_meta.get("playlist_id") or "").strip()
     if not quota_deferred:
         try:
             playlist_id = ensure_slot_playlist(yt, slot_id)
@@ -1124,6 +1160,36 @@ def exchange_code_and_save(slot_id: str, code: str, verifier: str) -> dict[str, 
     log_msg(f"[{slot_id}] Connected YouTube channel: {ch_info.get('youtube_title')} ({ch_info.get('youtube_channel_id')})")
     TOKEN_HEALTH[slot_id] = {"exists": True, "ok": True, "expired": False, "reason": "", "checked_at": time.time()}
     PAUSED_TODAY.pop(slot_id, None)
+
+    # Mirror valid token into D:\yt_empire\secrets and any sibling slot mapped to the same channel_id
+    yt_emp_sec = Path(r"D:\yt_empire\secrets")
+    if yt_emp_sec.exists():
+        for target in cfg["token_targets"]:
+            try:
+                (yt_emp_sec / target.name).write_text(payload, encoding="utf-8")
+            except Exception:
+                pass
+    if picked_cid:
+        for sib_sid, sib_cfg in SLOTS.items():
+            if sib_sid == slot_id or not sib_cfg["meta_target"].exists():
+                continue
+            try:
+                sib_meta = json.loads(sib_cfg["meta_target"].read_text(encoding="utf-8"))
+                if str(sib_meta.get("youtube_channel_id") or "").strip() == picked_cid:
+                    for st_path in sib_cfg["token_targets"]:
+                        st_path.parent.mkdir(parents=True, exist_ok=True)
+                        st_path.write_text(payload, encoding="utf-8")
+                        if yt_emp_sec.exists():
+                            try:
+                                (yt_emp_sec / st_path.name).write_text(payload, encoding="utf-8")
+                            except Exception:
+                                pass
+                    TOKEN_HEALTH[sib_sid] = {"exists": True, "ok": True, "expired": False, "reason": "", "checked_at": time.time()}
+                    PAUSED_TODAY.pop(sib_sid, None)
+                    log_msg(f"[{slot_id}] Auto-mirrored fresh token -> sibling slot '{sib_sid}' ({picked_cid})")
+            except Exception:
+                pass
+
     write_status_snapshot()
     return ch_info
 
@@ -1297,6 +1363,67 @@ def _ensure_youtube_safe_mp4(mp4: Path, slot_id: str) -> Path:
     return mp4
 
 
+def _validate_mp4_before_upload(mp4: Path, slot_id: str) -> tuple[bool, str]:
+    """Verify via ffprobe that `mp4` has playable duration >= 10s, HD/SD video stream, and audio."""
+    try:
+        pr = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height", "-of", "json", str(mp4)],
+            capture_output=True, text=True, timeout=15, check=True,
+        )
+        info = json.loads(pr.stdout or "{}")
+        dur = float((info.get("format") or {}).get("duration") or 0.0)
+        streams = info.get("streams") or []
+        v_streams = [s for s in streams if s.get("codec_type") == "video"]
+        a_streams = [s for s in streams if s.get("codec_type") == "audio"]
+        if dur < 10.0:
+            return False, f"duration {dur:.1f}s < 10s"
+        if not v_streams:
+            return False, "missing video stream"
+        vw = int(v_streams[0].get("width") or 0)
+        vh = int(v_streams[0].get("height") or 0)
+        if vw < 360 or vh < 360:
+            return False, f"resolution {vw}x{vh} < 360px"
+        if not a_streams:
+            return False, "missing audio stream"
+        return True, f"{vw}x{vh} {dur:.1f}s"
+    except Exception as exc:
+        return False, f"ffprobe failed: {str(exc)[:100]}"
+
+
+def _auto_heal_audio_if_needed(mp4: Path, slot_id: str) -> Path:
+    """Remaster audio to -14.2 LUFS / -2.2 dBTP if qa_audio/audio_report.json flagged FAIL."""
+    aud_rep = mp4.parent / "qa_audio" / "audio_report.json"
+    if not aud_rep.exists():
+        return mp4
+    try:
+        rep = json.loads(aud_rep.read_text(encoding="utf-8"))
+        if str(rep.get("verdict") or "").upper() != "FAIL":
+            return mp4
+        fails_txt = " ".join(str(x).lower() for x in (rep.get("fails") or []))
+        if "lufs" not in fails_txt and "peak" not in fails_txt:
+            return mp4
+        healed = mp4.with_name(f"{mp4.stem}_lufs14.mp4")
+        if healed.exists() and healed.stat().st_size > 500_000:
+            return healed
+        log_msg(f"[{slot_id}] Auto-healing failed audio LUFS/TruePeak on {mp4.name} -> -14.2 LUFS / -2.2 dBTP...")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error", "-i", str(mp4),
+                "-c:v", "copy",
+                "-af", "loudnorm=I=-14.2:TP=-2.2:LRA=7,alimiter=limit=0.7499:attack=5:release=50",
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
+                str(healed),
+            ],
+            check=True,
+            timeout=120,
+        )
+        if healed.exists() and healed.stat().st_size > 500_000:
+            return healed
+    except Exception as exc:
+        log_msg(f"[{slot_id}] Audio self-heal note: {str(exc)[:120]}")
+    return mp4
+
+
 MAX_YOUTUBE_SAFE_DAILY_UPLOADS = 3
 
 
@@ -1357,6 +1484,20 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
             if not mp4.exists():
                 log_msg(f"[{slot_id}] SKIP missing file: {mp4}")
                 continue
+            mp4_ok, mp4_info = _validate_mp4_before_upload(mp4, slot_id)
+            if not mp4_ok:
+                log_msg(f"[{slot_id}] SKIP corrupt/invalid MP4 ({mp4_info}): {mp4.name}")
+                continue
+            try:
+                from autonomous_yt_guardian import is_off_niche, enrich_video_seo
+            except Exception:
+                is_off_niche = None
+                enrich_video_seo = None
+            if is_off_niche is not None:
+                off_flag, off_why = is_off_niche(slot_id, item["title"], str(item.get("description") or ""))
+                if off_flag:
+                    log_msg(f"[{slot_id}] [BLOCKED OFF-NICHE] '{item['title']}' ({off_why})")
+                    continue
             try:
                 sys.path.insert(0, str(HARMIS_ROOT))
                 from harmis.account_dedup_guard import find_duplicate_on_account, record_in_ledger
@@ -1396,6 +1537,15 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
             s15 = (json.loads(cfg_15_path.read_text(encoding="utf-8")).get(slot_id) or {}) if cfg_15_path.exists() else {}
             footer = str(s15.get("default_description_footer") or "")
             raw_desc = str(item.get("description") or "")
+            raw_tags = [str(t)[:40] for t in (item.get("tags") or [])]
+            if enrich_video_seo is not None:
+                raw_desc, raw_tags, _ = enrich_video_seo(
+                    slot_id,
+                    item["title"],
+                    raw_desc,
+                    raw_tags,
+                    bool(item.get("is_short", True)),
+                )
             if footer and "nkur0012@gmail.com" not in raw_desc:
                 full_desc = (raw_desc[: (4900 - len(footer))].rstrip() + footer)[:4900]
             else:
@@ -1405,14 +1555,14 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
                 "snippet": {
                     "title": item["title"][:100],
                     "description": full_desc,
-                    "tags": [str(t)[:40] for t in (item.get("tags") or [])[:20]],
+                    "tags": raw_tags[:20],
                     "categoryId": str(item.get("category_id") or s15.get("default_category_id") or cfg["default_cat"]),
                     "defaultLanguage": item.get("lang") or cfg["default_lang"],
                     "defaultAudioLanguage": item.get("lang") or cfg["default_lang"],
                 },
                 "status": status_obj,
             }
-            upload_mp4 = _ensure_youtube_safe_mp4(mp4, slot_id)
+            upload_mp4 = _auto_heal_audio_if_needed(_ensure_youtube_safe_mp4(mp4, slot_id), slot_id)
             log_msg(f"[{slot_id}] Uploading ({idx+1}/{len(batch)}) [{'PUBLIC NOW' if publish_now else f'SCHEDULED {publish_at}'}]: {item['title']}")
             req = yt.videos().insert(
                 part="snippet,status",
@@ -1925,6 +2075,8 @@ def render_dashboard_html(msg: str = "") -> str:
         notice_txt = f"Instagram connected for {msg.split('ig_connected_', 1)[1].upper()}! Synced to .env & Cloudflare 24/7 Worker."
     elif msg.startswith("ig_disconnected_"):
         notice_txt = f"Instagram disconnected for {msg.split('ig_disconnected_', 1)[1].upper()} and removed from local .env + Cloud sync queued."
+    elif msg.startswith("opened_chrome_"):
+        notice_txt = "Real Desktop Chrome mein Google OAuth / Publish App tabs khul gaye hain — Chrome window mein Allow dabayein!"
     elif msg in notice_map:
         notice_txt = notice_map[msg]
     else:
@@ -1984,9 +2136,10 @@ def render_dashboard_html(msg: str = "") -> str:
             <span style="background:#fee2e2;color:#991b1b;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800">Google Testing-Mode 7-Day Token Limit</span>
           </div>
           <p style="margin:6px 0 10px 0;font-size:12.5px;color:#7f1d1d;line-height:1.5">
-            Google OAuth App Testing mode har 7 din mein tokens expire kar deta hai. Neeche 1-click button se turant re-connect karein, aur <b>7-day expiry permanently band karne ke liye</b> Google Cloud Audience mein <b>PUBLISH APP</b> par click karein:
+            Google OAuth App Testing mode har 7 din mein tokens expire kar deta hai. <b>Note:</b> Embedded IDE browser Google login block karta hai — neeche green button se <b>Real Chrome</b> kholein, pehle <b>PUBLISH APP</b> dabayein aur phir har channel par <b>Allow</b> karein:
           </p>
           <div class="btn-row">
+            <a href="/open-chrome-auth/all" style="background:#16a34a;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:800;font-size:12px">Open All Re-Auth + Publish App in Real Chrome &nearr;</a>
             {reauth_btns}
             <a href="{html.escape(GCP_OAUTH_AUDIENCE_URL)}" target="_blank" style="background:#0f172a;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:800;font-size:12px">Fix Forever: Google Cloud Audience &rarr; Click PUBLISH APP &nearr;</a>
           </div>
@@ -2276,6 +2429,12 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             return
 
         if path == "/status":
+            if STATUS_PATH.exists():
+                age_sec = time.time() - STATUS_PATH.stat().st_mtime
+                if age_sec > 45.0:
+                    threading.Thread(target=write_status_snapshot, daemon=True).start()
+                self._send(200, STATUS_PATH.read_text(encoding="utf-8"), "application/json")
+                return
             write_status_snapshot()
             self._send(200, STATUS_PATH.read_text(encoding="utf-8"), "application/json")
             return
@@ -2322,16 +2481,19 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 ch_info = exchange_code_and_save(slot_id, code, info["verifier"])
                 wave_n = SLOTS[slot_id]["initial_wave"]
                 def _post_connect() -> None:
+                    _sync_cloud_and_github_async()
+                    if ch_info.get("quota_metadata_pending"):
+                        log_msg(f"[{slot_id}] Token saved & synced! YouTube API quota resets at 13:30 IST — Guardian + Queue Drainer will auto-run after reset.")
+                        return
                     try:
                         subprocess.run(
-                            [sys.executable, str(HARMIS_ROOT / "tools" / "audit_and_manage_yt_videos.py"), "--slot", slot_id, "--apply"],
+                            [sys.executable, str(HARMIS_ROOT / "tools" / "autonomous_yt_guardian.py"), "--slots", slot_id, "--apply", "--max-writes", "15"],
                             cwd=str(HARMIS_ROOT),
                             check=False,
-                            timeout=90,
+                            timeout=120,
                         )
                     except Exception as audit_err:
-                        log_msg(f"[{slot_id}] Post-connect video audit note: {audit_err}")
-                    _sync_cloud_and_github_async()
+                        log_msg(f"[{slot_id}] Post-connect guardian note: {audit_err}")
                     run_branding_apply(slot_id, force=False)
                     run_upload_wave(slot_id, wave_n)
                 threading.Thread(target=_post_connect, daemon=True).start()
@@ -2401,6 +2563,40 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 log_msg(f"[open-kit] warn: {oe}")
             self.send_response(302)
             self.send_header("Location", "/")
+            self.end_headers()
+            return
+
+        if path.startswith("/open-chrome-auth/"):
+            if not self._is_local_direct():
+                self._send(403, "Desktop Chrome launcher is only available from local host.")
+                return
+            target = path.split("/open-chrome-auth/", 1)[1].strip().lower()
+            urls_to_open: list[str] = []
+            if target == "all":
+                urls_to_open.append(GCP_OAUTH_AUDIENCE_URL)
+                for sid in ACTIVE_FIVE_ORDER:
+                    if sid not in SLOTS:
+                        continue
+                    tok = SLOTS[sid]["token_targets"][0]
+                    t_exists = tok.exists() and tok.stat().st_size > 40
+                    t_exp = bool((TOKEN_HEALTH.get(sid) or {}).get("expired"))
+                    if (not t_exists) or t_exp:
+                        urls_to_open.append(f"http://localhost:{PORT}/auth/{sid}")
+                # Ensure livecut / any active_slot outside ACTIVE_FIVE_ORDER is checked cleanly
+                for sid, cfg in SLOTS.items():
+                    if cfg.get("mode") == "active" and f"http://localhost:{PORT}/auth/{sid}" not in urls_to_open:
+                        tok = cfg["token_targets"][0]
+                        if (not tok.exists() or tok.stat().st_size <= 40) or bool((TOKEN_HEALTH.get(sid) or {}).get("expired")):
+                            urls_to_open.append(f"http://localhost:{PORT}/auth/{sid}")
+            elif target == "gcp":
+                urls_to_open.append(GCP_OAUTH_AUDIENCE_URL)
+            else:
+                sid = canonical_slot(target)
+                if sid in SLOTS:
+                    urls_to_open.append(f"http://localhost:{PORT}/auth/{sid}")
+            _open_urls_in_desktop_chrome(urls_to_open)
+            self.send_response(302)
+            self.send_header("Location", f"/?msg=opened_chrome_{urllib.parse.quote(target or 'all')}")
             self.end_headers()
             return
 
@@ -2753,6 +2949,14 @@ def credential_auto_watcher() -> None:
                 mark_daily_run(sync_key)
                 subprocess.Popen(
                     [sys.executable, str(HARMIS_ROOT / "tools" / "sync_5ch_profiles_and_videos.py"), "--live-api"],
+                    cwd=str(HARMIS_ROOT),
+                )
+            ist_day = dt.datetime.now(IST).strftime("%Y-%m-%d")
+            guard_key = f"guardian_{ist_day}"
+            if not has_daily_run_today(guard_key) and dt.datetime.now(IST).hour >= 15:
+                mark_daily_run(guard_key)
+                subprocess.Popen(
+                    [sys.executable, str(HARMIS_ROOT / "tools" / "autonomous_yt_guardian.py"), "--apply", "--max-writes", "16"],
                     cwd=str(HARMIS_ROOT),
                 )
             try:
