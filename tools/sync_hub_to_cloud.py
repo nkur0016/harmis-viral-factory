@@ -167,9 +167,10 @@ def sync_github_pages_portal(tunnel_url: str) -> bool:
         diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=vdir)
         if diff.returncode != 0:
             subprocess.run(["git", "commit", "-m", f"Sync live Anywhere Hub tunnel ({now_ist})"], cwd=vdir, check=True)
-            subprocess.run(["git", "push", "origin", "HEAD"], cwd=vdir, check=True, timeout=35)
+            subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=vdir, check=True, timeout=45)
         return True
-    except Exception:
+    except Exception as exc:
+        print(f"sync_github_pages_portal warn: {exc}", file=sys.stderr)
         return False
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
