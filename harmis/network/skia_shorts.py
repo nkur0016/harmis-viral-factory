@@ -875,6 +875,7 @@ def _draw_caption(canvas, t: float, chunks: list[dict], th: dict, fonts: dict):
 # ------------------------------------------------------------------ Parallel Segment Worker
 def _render_segment_worker(args: tuple) -> str:
     spec, seg_mp4, start_f, end_f, fps, cover_frame_idx, cover_out = args
+    seg_mp4 = Path(seg_mp4)
     fonts = _load_fonts()
     # Preload referenced local images (real web captures & Wikimedia archival photos)
     images: dict[str, skia.Image] = {}
@@ -914,154 +915,199 @@ def _render_segment_worker(args: tuple) -> str:
                 use_4k = False
         except Exception:
             pass
-    vf_args = (
-        ["-vf", "scale=2160:3840:flags=lanczos,unsharp=5:5:0.45:5:5:0.0", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
-        if use_4k
-        else []
-    )
-    proc = subprocess.Popen(
-        [
-            "ffmpeg", "-y", "-v", "error",
-            "-f", "rawvideo", "-vcodec", "rawvideo",
-            "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(fps),
-            "-i", "pipe:0",
-            *vf_args,
-            "-c:v", "libx264", "-preset", "veryfast", "-rc-lookahead", "8", "-threads", "2",
-            "-crf", "20" if use_4k else "19",
-            "-maxrate", "18M" if use_4k else "8M",
-            "-bufsize", "36M" if use_4k else "16M",
-            "-pix_fmt", "yuv420p",
-            str(seg_mp4),
-        ],
-        stdin=subprocess.PIPE,
-    )
-    assert proc.stdin is not None
-
     series_badge = str(spec.get("series_badge", "")).strip()
     total_dur_est = max(1.0, float(beats[-1]["end"])) if beats else 25.0
     raw_buf = bytearray(W * H * 4)
-    try:
-        for f in range(start_f, end_f):
-            t = f / float(fps)
-            beat_idx = len(beats) - 1
-            beat = beats[-1]
-            for idx_b, b in enumerate(beats):
-                if b["start"] <= t < b["end"]:
-                    beat_idx = idx_b
-                    beat = b
-                    break
-            b_vis = beat.get("visual") or {}
-            photo_img = images.get(b_vis.get("image_path", "")) if b_vis.get("type") == "archival_photo" else None
-            b_canvas = beat.get("canvas", "dark")
-            is_light = (
-                False if photo_img is not None
-                else (
-                    b_canvas == "light"
-                    or (style == "blueprint_keynote" and b_canvas != "dark")
-                    or (style == "paper_3d" and b_canvas != "dark")
-                    or (style == "motionmaxxing_biz" and b_canvas != "dark")
+
+    def _pipe_frames(target_mp4: Path, upscale_inline: bool) -> None:
+        vf_args = (
+            ["-vf", "scale=2160:3840:flags=lanczos,unsharp=5:5:0.45:5:5:0.0", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
+            if upscale_inline
+            else []
+        )
+        err_log = target_mp4.with_suffix(".ffmpeg.log")
+        target_mp4.unlink(missing_ok=True)
+        log_fp = open(err_log, "w", encoding="utf-8", errors="replace")
+        proc = subprocess.Popen(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-f", "rawvideo", "-vcodec", "rawvideo",
+                "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(fps),
+                "-i", "pipe:0",
+                *vf_args,
+                "-c:v", "libx264", "-preset", "veryfast", "-rc-lookahead", "4", "-refs", "2", "-bf", "2", "-threads", "1",
+                "-crf", "20" if upscale_inline else ("16" if use_4k else "19"),
+                "-maxrate", "16M" if upscale_inline else ("12M" if use_4k else "8M"),
+                "-bufsize", "18M" if upscale_inline else "16M",
+                "-pix_fmt", "yuv420p",
+                str(target_mp4),
+            ],
+            stdin=subprocess.PIPE,
+            stderr=log_fp,
+        )
+        assert proc.stdin is not None
+        rc = -1
+        try:
+            for f in range(start_f, end_f):
+                t = f / float(fps)
+                beat_idx = len(beats) - 1
+                beat = beats[-1]
+                for idx_b, b in enumerate(beats):
+                    if b["start"] <= t < b["end"]:
+                        beat_idx = idx_b
+                        beat = b
+                        break
+                b_vis = beat.get("visual") or {}
+                photo_img = images.get(b_vis.get("image_path", "")) if b_vis.get("type") == "archival_photo" else None
+                b_canvas = beat.get("canvas", "dark")
+                is_light = (
+                    False if photo_img is not None
+                    else (
+                        b_canvas == "light"
+                        or (style == "blueprint_keynote" and b_canvas != "dark")
+                        or (style == "paper_3d" and b_canvas != "dark")
+                        or (style == "motionmaxxing_biz" and b_canvas != "dark")
+                    )
                 )
-            )
-            th = _resolve_theme(palette, style, is_light)
-            local_t = max(0.0, t - beat["start"])
-            span = max(0.45, beat["end"] - beat["start"])
-            ent = _ease_out_quart(local_t / 0.22)
+                th = _resolve_theme(palette, style, is_light)
+                local_t = max(0.0, t - beat["start"])
+                span = max(0.45, beat["end"] - beat["start"])
+                ent = _ease_out_quart(local_t / 0.22)
 
-            # Alternating directional power4 camera transitions + Ken Burns push
-            trans_mode = str(beat.get("transition") or ("zoom_through", "whip_left", "whip_right", "flash_impact")[beat_idx % 4]).lower()
-            tp = _ease_out_quart(local_t / 0.22)
-            trans_x = 0.0
-            if trans_mode == "whip_left":
-                trans_x = (1.0 - tp) * 145.0
-                whip_zoom = 1.05 - 0.05 * tp
-            elif trans_mode == "whip_right":
-                trans_x = -(1.0 - tp) * 145.0
-                whip_zoom = 1.05 - 0.05 * tp
-            elif trans_mode == "zoom_through":
-                whip_zoom = 1.24 - 0.24 * tp
-            else:
-                whip_zoom = 1.15 - 0.15 * tp
-            push_zoom = 0.05 * _clamp(local_t / span, 0.0, 1.0)
-            micro_punch = 0.045 * _ease_out_cubic((local_t - span * 0.70) / 0.12) if local_t >= span * 0.70 else 0.0
-            cam_scale = whip_zoom + push_zoom + micro_punch
-            shake_x, shake_y = 0.0, 0.0
-            if (beat_idx == 0 or trans_mode == "flash_impact" or str(beat.get("sfx", "")).lower() in ("impact", "riser_drop")) and local_t < 0.22:
-                damp = math.exp(-local_t * 17.0)
-                shake_x = math.sin(local_t * 58.0) * 14.0 * damp
-                shake_y = math.cos(local_t * 49.0) * 10.0 * damp
+                # Alternating directional power4 camera transitions + Ken Burns push
+                trans_mode = str(beat.get("transition") or ("zoom_through", "whip_left", "whip_right", "flash_impact")[beat_idx % 4]).lower()
+                tp = _ease_out_quart(local_t / 0.22)
+                trans_x = 0.0
+                if trans_mode == "whip_left":
+                    trans_x = (1.0 - tp) * 145.0
+                    whip_zoom = 1.05 - 0.05 * tp
+                elif trans_mode == "whip_right":
+                    trans_x = -(1.0 - tp) * 145.0
+                    whip_zoom = 1.05 - 0.05 * tp
+                elif trans_mode == "zoom_through":
+                    whip_zoom = 1.24 - 0.24 * tp
+                else:
+                    whip_zoom = 1.15 - 0.15 * tp
+                push_zoom = 0.05 * _clamp(local_t / span, 0.0, 1.0)
+                micro_punch = 0.045 * _ease_out_cubic((local_t - span * 0.70) / 0.12) if local_t >= span * 0.70 else 0.0
+                cam_scale = whip_zoom + push_zoom + micro_punch
+                shake_x, shake_y = 0.0, 0.0
+                if (beat_idx == 0 or trans_mode == "flash_impact" or str(beat.get("sfx", "")).lower() in ("impact", "riser_drop")) and local_t < 0.22:
+                    damp = math.exp(-local_t * 17.0)
+                    shake_x = math.sin(local_t * 58.0) * 14.0 * damp
+                    shake_y = math.cos(local_t * 49.0) * 10.0 * damp
 
-            c = surf.getCanvas()
-            if photo_img is not None:
-                c.drawPaint(skia.Paint(Color=skia.Color(8, 12, 22, 255)))
+                c = surf.getCanvas()
+                if photo_img is not None:
+                    c.drawPaint(skia.Paint(Color=skia.Color(8, 12, 22, 255)))
+                    c.save()
+                    c.translate(W * 0.5 + shake_x + trans_x, H * 0.5 + shake_y)
+                    c.scale(cam_scale, cam_scale)
+                    c.translate(-W * 0.5, -H * 0.5)
+                    _draw_fullbleed_photo_bg(c, photo_img, b_vis, local_t, span, beat_idx, th, fonts)
+                    c.restore()
+                else:
+                    _draw_world_bg(c, t, style, b_canvas, th)
+
                 c.save()
                 c.translate(W * 0.5 + shake_x + trans_x, H * 0.5 + shake_y)
                 c.scale(cam_scale, cam_scale)
                 c.translate(-W * 0.5, -H * 0.5)
-                _draw_fullbleed_photo_bg(c, photo_img, b_vis, local_t, span, beat_idx, th, fonts)
-                c.restore()
-            else:
-                _draw_world_bg(c, t, style, b_canvas, th)
-
-            c.save()
-            c.translate(W * 0.5 + shake_x + trans_x, H * 0.5 + shake_y)
-            c.scale(cam_scale, cam_scale)
-            c.translate(-W * 0.5, -H * 0.5)
-            _draw_headline(c, beat, th, fonts, ent, style)
-            _draw_hero_widget(c, beat, t, local_t, span, th, fonts, images, dm_kw)
-            c.restore()
-
-            # Top-left Series / Breaking / Comedy Mode Pill (if set on spec or beat)
-            top_tag = str(beat.get("top_badge") or series_badge).strip().upper()
-            if top_tag:
-                f_top = skia.Font(fonts["display"], 25)
-                tw_t = f_top.measureText(top_tag) + 42.0
-                trect = skia.Rect.MakeXYWH(48.0, 44.0, tw_t, 46.0)
-                c.drawRoundRect(trect, 23, 23, skia.Paint(Color=_col(th["accent"], 238), AntiAlias=True))
-                c.drawString(top_tag, 69.0, 76.0, f_top, skia.Paint(Color=skia.Color(255, 255, 255, 255), AntiAlias=True))
-
-            # Render mid-beat overlay pill ONLY when beat explicitly specifies overlay_tag (zero generic slop)
-            vtype_cur = (beat.get("visual") or {}).get("type", "")
-            custom_ov = str(beat.get("overlay_tag", "")).strip().upper()
-            mid_trig = span * 0.42
-            if custom_ov and span > 1.15 and local_t >= mid_trig and vtype_cur != "dm_cta":
-                mp = _clamp((local_t - mid_trig) / 0.14, 0.0, 1.0)
-                m_scale = 1.24 - 0.24 * _ease_out_cubic(mp)
-                f_mid = skia.Font(fonts["display"], 28)
-                mw = f_mid.measureText(custom_ov) + 52.0
-                my = 1345.0
-                c.save()
-                c.translate(W * 0.5, my)
-                c.scale(m_scale, m_scale)
-                c.translate(-W * 0.5, -my)
-                mrect = skia.Rect.MakeXYWH((W - mw) / 2.0, my - 25.0, mw, 50.0)
-                c.drawRoundRect(mrect, 25, 25, skia.Paint(Color=_col(th["highlight"], int(245 * mp)), AntiAlias=True))
-                c.drawString(
-                    custom_ov, (W - mw) / 2.0 + 26.0, my + 10.0, f_mid,
-                    skia.Paint(Color=skia.Color(15, 23, 42, int(255 * mp)), AntiAlias=True),
-                )
+                _draw_headline(c, beat, th, fonts, ent, style)
+                _draw_hero_widget(c, beat, t, local_t, span, th, fonts, images, dm_kw)
                 c.restore()
 
-            _draw_caption(c, t, chunks, th, fonts)
+                # Top-left Series / Breaking / Comedy Mode Pill (if set on spec or beat)
+                top_tag = str(beat.get("top_badge") or series_badge).strip().upper()
+                if top_tag:
+                    f_top = skia.Font(fonts["display"], 25)
+                    tw_t = f_top.measureText(top_tag) + 42.0
+                    trect = skia.Rect.MakeXYWH(48.0, 44.0, tw_t, 46.0)
+                    c.drawRoundRect(trect, 23, 23, skia.Paint(Color=_col(th["accent"], 238), AntiAlias=True))
+                    c.drawString(top_tag, 69.0, 76.0, f_top, skia.Paint(Color=skia.Color(255, 255, 255, 255), AntiAlias=True))
 
-            # Crisp 2-frame optical cut flash + top retention progress bar
-            if beat_idx > 0 and local_t < 0.065:
-                fl_a = int(52.0 * (1.0 - local_t / 0.065))
-                c.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), skia.Paint(Color=skia.Color(255, 255, 255, fl_a)))
+                # Render mid-beat overlay pill ONLY when beat explicitly specifies overlay_tag (zero generic slop)
+                vtype_cur = (beat.get("visual") or {}).get("type", "")
+                custom_ov = str(beat.get("overlay_tag", "")).strip().upper()
+                mid_trig = span * 0.42
+                if custom_ov and span > 1.15 and local_t >= mid_trig and vtype_cur != "dm_cta":
+                    mp = _clamp((local_t - mid_trig) / 0.14, 0.0, 1.0)
+                    m_scale = 1.24 - 0.24 * _ease_out_cubic(mp)
+                    f_mid = skia.Font(fonts["display"], 28)
+                    mw = f_mid.measureText(custom_ov) + 52.0
+                    my = 1345.0
+                    c.save()
+                    c.translate(W * 0.5, my)
+                    c.scale(m_scale, m_scale)
+                    c.translate(-W * 0.5, -my)
+                    mrect = skia.Rect.MakeXYWH((W - mw) / 2.0, my - 25.0, mw, 50.0)
+                    c.drawRoundRect(mrect, 25, 25, skia.Paint(Color=_col(th["highlight"], int(245 * mp)), AntiAlias=True))
+                    c.drawString(
+                        custom_ov, (W - mw) / 2.0 + 26.0, my + 10.0, f_mid,
+                        skia.Paint(Color=skia.Color(15, 23, 42, int(255 * mp)), AntiAlias=True),
+                    )
+                    c.restore()
 
-            prog_w = W * _clamp(t / total_dur_est, 0.0, 1.0)
-            c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 9), skia.Paint(Color=skia.Color(0, 0, 0, 110)))
-            c.drawRect(skia.Rect.MakeXYWH(0, 0, prog_w, 9), skia.Paint(Color=_col(th["highlight"], 245)))
+                _draw_caption(c, t, chunks, th, fonts)
 
-            if cover_out and f == cover_frame_idx:
-                surf.makeImageSnapshot().save(str(cover_out), skia.kJPEG, 92)
+                # Crisp 2-frame optical cut flash + top retention progress bar
+                if beat_idx > 0 and local_t < 0.065:
+                    fl_a = int(52.0 * (1.0 - local_t / 0.065))
+                    c.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), skia.Paint(Color=skia.Color(255, 255, 255, fl_a)))
 
-            surf.readPixels(info, raw_buf, W * 4, 0, 0)
-            proc.stdin.write(raw_buf)
-    finally:
-        proc.stdin.close()
-        rc = proc.wait()
+                prog_w = W * _clamp(t / total_dur_est, 0.0, 1.0)
+                c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 9), skia.Paint(Color=skia.Color(0, 0, 0, 110)))
+                c.drawRect(skia.Rect.MakeXYWH(0, 0, prog_w, 9), skia.Paint(Color=_col(th["highlight"], 245)))
+
+                if cover_out and f == cover_frame_idx:
+                    surf.makeImageSnapshot().save(str(cover_out), skia.kJPEG, 92)
+
+                surf.readPixels(info, raw_buf, W * 4, 0, 0)
+                proc.stdin.write(raw_buf)
+        finally:
+            try:
+                proc.stdin.close()
+            except Exception:
+                pass
+            rc = proc.wait()
+            log_fp.close()
         if rc != 0:
-            raise RuntimeError(f"FFmpeg segment encode failed (rc={rc}) for {seg_mp4}")
+            tail = err_log.read_text(encoding="utf-8", errors="replace")[-800:] if err_log.exists() else ""
+            target_mp4.unlink(missing_ok=True)
+            raise RuntimeError(f"FFmpeg segment encode failed (rc={rc}) for {target_mp4}: {tail}")
+        err_log.unlink(missing_ok=True)
+
+    try:
+        _pipe_frames(seg_mp4, upscale_inline=use_4k)
+    except (BrokenPipeError, OSError, RuntimeError) as exc:
+        if not use_4k:
+            raise
+        print(f"[skia_shorts] Inline 4K pipe fallback to 2-stage low-RAM upscale: {exc}", flush=True)
+        seg_mp4.unlink(missing_ok=True)
+        seg_mp4.with_suffix(".ffmpeg.log").unlink(missing_ok=True)
+        seg_1080 = seg_mp4.with_name(seg_mp4.stem + "_1080.mp4")
+        _pipe_frames(seg_1080, upscale_inline=False)
+        del surf, raw_buf
+        images.clear()
+        up_log = seg_mp4.with_suffix(".upscale.log")
+        with open(up_log, "w", encoding="utf-8", errors="replace") as ulog:
+            up = subprocess.run(
+                [
+                    "ffmpeg", "-y", "-v", "error", "-i", str(seg_1080),
+                    "-vf", "scale=2160:3840:flags=lanczos,unsharp=5:5:0.45:5:5:0.0",
+                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                    "-c:v", "libx264", "-preset", "veryfast", "-rc-lookahead", "4", "-refs", "2", "-bf", "2", "-threads", "1",
+                    "-crf", "20", "-maxrate", "16M", "-bufsize", "18M", "-pix_fmt", "yuv420p",
+                    str(seg_mp4),
+                ],
+                stderr=ulog,
+            )
+        seg_1080.unlink(missing_ok=True)
+        if up.returncode != 0:
+            tail = up_log.read_text(encoding="utf-8", errors="replace")[-800:] if up_log.exists() else ""
+            seg_mp4.unlink(missing_ok=True)
+            raise RuntimeError(f"FFmpeg 2-stage 4K upscale failed (rc={up.returncode}) for {seg_mp4}: {tail}")
+        up_log.unlink(missing_ok=True)
     return str(seg_mp4)
 
 

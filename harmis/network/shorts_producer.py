@@ -407,6 +407,7 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
     )
     # Tight +0.05s tail (zero dead air!) so Beat -1 loops seamlessly back into 0.0s Beat 0!
     total_dur = _ffprobe_duration(voice_master) + 0.05
+    total_dur = max(1.0, math.floor(total_dur * 30.0) / 30.0)
     print(f"[shorts_audio:{ch['alias']}] CLONED VIRAL SOUND & VOICE via {used_provider} ({total_dur:.2f}s across {len(norm_beats)} micro-beats)", flush=True)
 
     timed_beats: list[dict] = []
@@ -539,7 +540,7 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
         idx_in += 1
 
     raw_mix_wav = audio_dir / "_premix.wav"
-    f_parts.append(f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0[out]")
+    f_parts.append(f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0,atrim=0:{max(0.5, total_dur - 0.02):.3f}[out]")
     _run([
         "ffmpeg", "-y", "-v", "error", *inputs,
         "-filter_complex", ";".join(f_parts),
@@ -557,10 +558,15 @@ def _synthesize_beats_audio(ch: dict, beats: list[dict], work_dir: Path) -> tupl
             f"measured_I={st_ln['input_i']}:measured_TP={st_ln['input_tp']}:"
             f"measured_LRA={st_ln['input_lra']}:measured_thresh={st_ln['input_thresh']}:"
             f"offset={st_ln['target_offset']}:linear=true,"
-            f"aresample=192000,alimiter=limit=0.68:attack=5:release=120:level=disabled:latency=1,aresample=48000"
+            f"aresample=192000,alimiter=limit=0.68:attack=5:release=120:level=disabled:latency=1,aresample=48000,"
+            f"afade=t=out:st={max(0.0, total_dur - 0.05):.3f}:d=0.03"
         )
     else:
-        master_af = "loudnorm=I=-14.2:TP=-2.2:LRA=5,aresample=192000,alimiter=limit=0.68:attack=5:release=120:level=disabled:latency=1,aresample=48000"
+        master_af = (
+            f"loudnorm=I=-14.2:TP=-2.2:LRA=5,aresample=192000,"
+            f"alimiter=limit=0.68:attack=5:release=120:level=disabled:latency=1,aresample=48000,"
+            f"afade=t=out:st={max(0.0, total_dur - 0.05):.3f}:d=0.03"
+        )
     _run([
         "ffmpeg", "-y", "-v", "error", "-i", str(raw_mix_wav),
         "-af", master_af, "-c:a", "aac", "-b:a", "256k", "-ar", "48000", str(final_mix),
@@ -847,7 +853,7 @@ def produce_short(
 
     # Synthesize mastered voice + Mixkit BGM + action-matched SFX (or reuse cached audio+spec on resume)
     cached_spec_f = work_dir / "spec.json"
-    cached_mix_cands = sorted((work_dir / "audio").glob("mix*.m4a")) if (work_dir / "audio").exists() else []
+    cached_mix_cands = [p for p in [work_dir / "audio" / "final_mix.m4a", *sorted((work_dir / "audio").glob("mix*.m4a"))] if p.exists()] if (work_dir / "audio").exists() else []
     if cached_spec_f.exists() and cached_mix_cands and cached_mix_cands[0].stat().st_size > 20_000:
         spec = json.loads(cached_spec_f.read_text(encoding="utf-8"))
         mix_audio = cached_mix_cands[0]
