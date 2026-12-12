@@ -1,13 +1,15 @@
-# 24/7 / 365-Day Flagship Viral Network (2 Best Videos/Channel/Day: 1 Long-Form + 1 Short)
+# 24/7 / 365-Day Flagship Viral Network (3 Videos/Channel/Day: 1 Long-Form + 2 Shorts = 15/Day)
 # Connected channels (`in1`, `in2`, `in3`, `in4`, `us5`, `us1`) with post-quota-reset scheduling:
+#   - 04:00 UTC (09:30 IST): Morning 3D Shorts Wave #1
 #   - 08:30 UTC (14:00 IST): Primary daily wave right after YouTube GCP quota reset (12:30-13:30 IST)
-#   - 14:00 UTC (19:30 IST): Zero-Miss Self-Healing Watchdog — exits in 3s if today's 2 uploads already exist, or catches up automatically!
-name: 5-Channel Flagship Network (2 Best Videos/Day)
+#   - 14:30 UTC (20:00 IST): Zero-Miss Watchdog — exits in 3s if today's 3 uploads already exist!
+name: 5-Channel Flagship Network (3 Videos/Day)
 
 on:
   schedule:
+    - cron: "0 4 * * *"
     - cron: "30 8 * * *"
-    - cron: "0 14 * * *"
+    - cron: "30 14 * * *"
   workflow_dispatch:
     inputs:
       target:
@@ -45,9 +47,9 @@ on:
         default: false
         type: boolean
       shorts_per_channel:
-        description: "Shorts count per channel per day (default 1 = 1 Long + 1 Short)"
+        description: "Shorts count per channel per day (default 2 = 1 Long + 2 Shorts = 3/day)"
         required: false
-        default: "1"
+        default: "2"
         type: string
 
 jobs:
@@ -221,7 +223,7 @@ jobs:
                                       if pub_dt >= cutoff:
                                           recent += 1
                               print(f"[zero-miss-guard:{alias}] Recent uploads in last 18h: {recent}")
-                              if recent >= 2:
+                              if recent >= 3:
                                   skip = True
               except Exception as exc:
                   err_s = str(exc)
@@ -262,7 +264,7 @@ jobs:
           pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch kokoro
           playwright install chromium --with-deps
 
-      - name: Run Daily 2-Best-Videos Wave (${{ matrix.alias }})
+      - name: Run Daily 3-Videos-Per-Channel Wave (${{ matrix.alias }})
         if: ${{ steps.guard.outputs.skip != 'true' }}
         env:
           ALLOW_ROBOTIC_FALLBACK: "0"
@@ -276,7 +278,7 @@ jobs:
           elif [ -n "${{ inputs.shorts_per_channel }}" ]; then
             EXTRA="--shorts-count ${{ inputs.shorts_per_channel }}"
           else
-            EXTRA="--shorts-count 1"
+            EXTRA="--shorts-count 2"
           fi
           if [ "${{ inputs.immediate }}" = "true" ]; then
             EXTRA="$EXTRA --immediate"

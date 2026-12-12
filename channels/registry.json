@@ -1,127 +1,18 @@
 [
   {
-    "id": "in1_neuralvortex_ai",
-    "alias": "in1",
-    "slot": 1,
-    "region": "IN",
-    "timezone": "Asia/Kolkata",
-    "daily_format": "best_1long_1short",
-    "daily_videos": 2,
-    "long_per_day": 1,
-    "shorts_per_day": 1,
-    "publish_slots_local": [
-      "12:30",
-      "19:30"
-    ],
-    "name": "NeuralVortex AI",
-    "handles": [
-      "@neuralvortex_ai",
-      "@NeuralVortexHindi",
-      "@VortexAITools"
-    ],
-    "niche": "Free AI Tools, Builder Workflows, Coding Hacks & Student Tech Freebies (Hinglish)",
-    "skills": [
-      "viral-reel-factory",
-      "video-shotcraft",
-      "motionmaxxing"
-    ],
-    "look": "studio",
-    "short_style": "blueprint_keynote",
-    "engine": "blueprint_v3",
-    "language": "hi",
-    "voice": "hi-IN-MadhurNeural",
-    "auto_dm": true,
-    "pdf_guide": true,
-    "dm_keyword": "AI",
-    "token_file": "secrets/yt_in1_neuralvortex_ai.json",
-    "ig_token_file": "secrets/ig_in1_neuralvortex_ai.json"
-  },
-  {
-    "id": "in3_paisa_blueprint",
-    "alias": "in3",
-    "slot": 2,
-    "region": "IN",
-    "timezone": "Asia/Kolkata",
-    "daily_format": "best_1long_1short",
-    "daily_videos": 2,
-    "long_per_day": 1,
-    "shorts_per_day": 1,
-    "publish_slots_local": [
-      "13:00",
-      "20:00"
-    ],
-    "name": "Paisa Blueprint",
-    "handles": [
-      "@PaisaBlueprintIN",
-      "@BharatBizCasebook",
-      "@BrandMechanicsIN"
-    ],
-    "niche": "Indian Business Case Studies, Brand Strategy & Economic History (Educational, Non-YMYL Hinglish)",
-    "skills": [
-      "motionmaxxing",
-      "cinematic-film",
-      "viral-reel-factory"
-    ],
-    "look": "paper",
-    "short_style": "motionmaxxing_biz",
-    "engine": "motionmaxxing_biz",
-    "language": "hi",
-    "voice": "hi-IN-MadhurNeural",
-    "auto_dm": true,
-    "pdf_guide": true,
-    "dm_keyword": "CASE",
-    "token_file": "secrets/yt_in3_paisa_blueprint.json",
-    "ig_token_file": "secrets/ig_in3_paisa_blueprint.json"
-  },
-  {
-    "id": "in2_cyber_shield",
-    "alias": "in2",
-    "slot": 3,
-    "region": "IN",
-    "timezone": "Asia/Kolkata",
-    "daily_format": "best_1long_1short",
-    "daily_videos": 2,
-    "long_per_day": 1,
-    "shorts_per_day": 1,
-    "publish_slots_local": [
-      "13:30",
-      "20:30"
-    ],
-    "name": "Cyber Shield India",
-    "handles": [
-      "@CyberShieldIN",
-      "@DigitalSurakshaLab",
-      "@ScamAlertHinglish"
-    ],
-    "niche": "Real Digital Safety, UPI Fraud Defense, AI Voice/Deepfake Alerts & Privacy Checks (Hinglish)",
-    "skills": [
-      "viral-reel-factory",
-      "cinematic-film"
-    ],
-    "look": "wall",
-    "short_style": "editorial_alert",
-    "engine": "editorial_alert",
-    "language": "hi",
-    "voice": "hi-IN-SwaraNeural",
-    "auto_dm": true,
-    "pdf_guide": true,
-    "dm_keyword": "SAFE",
-    "token_file": "secrets/yt_in2_cyber_shield.json",
-    "ig_token_file": "secrets/ig_in2_cyber_shield.json"
-  },
-  {
     "id": "ch1_ancient_body",
     "alias": "us1",
-    "slot": 4,
+    "slot": 1,
     "region": "US",
     "timezone": "America/New_York",
-    "daily_format": "best_1long_1short",
-    "daily_videos": 2,
+    "daily_format": "flagship_1long_2shorts",
+    "daily_videos": 3,
     "long_per_day": 1,
-    "shorts_per_day": 1,
+    "shorts_per_day": 2,
     "publish_slots_local": [
       "08:00",
-      "11:30"
+      "12:00",
+      "17:30"
     ],
     "name": "Ancient Human Lab",
     "handles": [
@@ -144,5 +35,158 @@
     "dm_keyword": "BODY",
     "token_file": "secrets/yt_ch1_ancient_body.json",
     "ig_token_file": "secrets/ig_ch1_ancient_body.json"
+  },
+  {
+    "id": "ch5_ai_saas_lab",
+    "alias": "us5",
+    "slot": 2,
+    "region": "US",
+    "timezone": "America/New_York",
+    "daily_format": "flagship_1long_2shorts",
+    "daily_videos": 3,
+    "long_per_day": 1,
+    "shorts_per_day": 2,
+    "publish_slots_local": [
+      "08:30",
+      "13:00",
+      "18:00"
+    ],
+    "name": "AI Systems Lab",
+    "handles": [
+      "@AISystemsLabHQ",
+      "@SaaSWorkflowLab",
+      "@BuildWithAILab"
+    ],
+    "niche": "3D Mega-Tech Cutaways, AI Supercomputer Infrastructure, Chip Choke-Points & Nuclear/Energy Physics ($18-$32 RPM)",
+    "skills": [
+      "motionmaxxing",
+      "video-shotcraft",
+      "cinematic-film",
+      "3dviz-pro-max"
+    ],
+    "look": "blueprint",
+    "short_style": "blueprint_3d",
+    "engine": "skia_cinematic",
+    "language": "en",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "STACK",
+    "token_file": "secrets/yt_ch5_ai_saas_lab.json",
+    "ig_token_file": "secrets/ig_ch5_ai_saas_lab.json"
+  },
+  {
+    "id": "in4_bharat_itihas",
+    "alias": "in4",
+    "slot": 3,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "daily_format": "flagship_1long_2shorts",
+    "daily_videos": 3,
+    "long_per_day": 1,
+    "shorts_per_day": 2,
+    "publish_slots_local": [
+      "09:30",
+      "14:00",
+      "19:30"
+    ],
+    "name": "Bharat Itihas Lab",
+    "handles": [
+      "@BharatItihasLab",
+      "@AncientIndiaUnpacked",
+      "@ItihasChroniclesIN"
+    ],
+    "niche": "Ancient Indian Engineering, Lost Civilizations, Maritime Empires & Real History (Hinglish)",
+    "skills": [
+      "cinematic-film",
+      "viral-reel-factory"
+    ],
+    "look": "slate",
+    "short_style": "archival_slate",
+    "engine": "archival_slate",
+    "language": "hi",
+    "voice": "hi-IN-MadhurNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "HISTORY",
+    "token_file": "secrets/yt_in4_bharat_itihas.json",
+    "ig_token_file": "secrets/ig_in4_bharat_itihas.json"
+  },
+  {
+    "id": "in2_cyber_shield",
+    "alias": "in2",
+    "slot": 4,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "daily_format": "flagship_1long_2shorts",
+    "daily_videos": 3,
+    "long_per_day": 1,
+    "shorts_per_day": 2,
+    "publish_slots_local": [
+      "10:00",
+      "15:00",
+      "20:00"
+    ],
+    "name": "Cyber Shield India",
+    "handles": [
+      "@CyberShieldIN",
+      "@DigitalSurakshaLab",
+      "@ScamAlertHinglish"
+    ],
+    "niche": "3D-Noir True Cyber-Heist Reconstructions, Digital Arrest & UPI Fraud Thrillers (Hinglish)",
+    "skills": [
+      "viral-reel-factory",
+      "cinematic-film",
+      "3dviz-pro-max"
+    ],
+    "look": "wall",
+    "short_style": "blueprint_3d",
+    "engine": "editorial_alert",
+    "language": "hi",
+    "voice": "hi-IN-SwaraNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "SAFE",
+    "token_file": "secrets/yt_in2_cyber_shield.json",
+    "ig_token_file": "secrets/ig_in2_cyber_shield.json"
+  },
+  {
+    "id": "in1_neuralvortex_ai",
+    "alias": "in1",
+    "slot": 5,
+    "region": "IN",
+    "timezone": "Asia/Kolkata",
+    "daily_format": "flagship_1long_2shorts",
+    "daily_videos": 3,
+    "long_per_day": 1,
+    "shorts_per_day": 2,
+    "publish_slots_local": [
+      "11:00",
+      "16:00",
+      "20:30"
+    ],
+    "name": "NeuralVortex AI",
+    "handles": [
+      "@neuralvortex_ai",
+      "@NeuralVortexHindi",
+      "@VortexAITools"
+    ],
+    "niche": "3D Future-Tech What-Ifs, Orbital AI & High-Retention Free AI Experiments (Hinglish)",
+    "skills": [
+      "viral-reel-factory",
+      "video-shotcraft",
+      "motionmaxxing",
+      "3dviz-pro-max"
+    ],
+    "look": "blueprint",
+    "short_style": "blueprint_3d",
+    "engine": "blueprint_v3",
+    "language": "hi",
+    "voice": "hi-IN-MadhurNeural",
+    "auto_dm": true,
+    "pdf_guide": true,
+    "dm_keyword": "AI",
+    "token_file": "secrets/yt_in1_neuralvortex_ai.json",
+    "ig_token_file": "secrets/ig_in1_neuralvortex_ai.json"
   }
 ]

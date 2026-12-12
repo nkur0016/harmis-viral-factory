@@ -55,9 +55,50 @@ def _hex_to_rgb(hex_col: str) -> tuple[int, int, int]:
     return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
 
 
-# ------------------------------------------------------------------ Wikimedia Commons Archival Fetcher
+# ------------------------------------------------------------------ Wikimedia Commons + 3D Cinema Visual Fetcher
+_COMMONS_BLOCKLIST = (
+    ".djvu", ".pdf", ".svg", "newspaper", "gazette", "manuscript", "_page", "page_",
+    "transcript", "statute", "ordinance", "stamp", "postage", "ussr", "post_of",
+    "post of", "kopeck", "ruble", "coat_of_arms", "flag_of", "diagram", "slide",
+    "chart", "powerpoint", "key points", "kernenergie", "map_of_germany", "logo",
+    "icon", "signature", "seal_of", "emblem", "infographic", "table_of",
+)
+
+
+def generate_cinema_plate(
+    prompt_or_query: str,
+    dst_path: Path,
+    ch_id: str = "ch1_ancient_body",
+    width: int = 1080,
+    height: int = 1920,
+    beat_idx: int = 0,
+    prefer_ai: bool = False,
+) -> Path | None:
+    """Generate a 3D WebGL/Blender or ZeroGPU FLUX cinema visual plate (zero random stamps/PPT slides)."""
+    tools_dir = Path(r"d:\master_studio\tools")
+    if not (tools_dir / "cinema_3d_engine.py").exists():
+        return None
+    try:
+        if str(tools_dir) not in sys.path:
+            sys.path.insert(0, str(tools_dir))
+        from cinema_3d_engine import generate_cinema_plate as _gen3d
+
+        return _gen3d(
+            prompt_or_query=prompt_or_query,
+            dst_path=dst_path,
+            ch_id=ch_id,
+            width=width,
+            height=height,
+            beat_idx=beat_idx,
+            prefer_ai=prefer_ai,
+        )
+    except Exception as exc:
+        print(f"[cinema_plate] 3D/FLUX fallback skipped ({str(exc)[:110]})", flush=True)
+        return None
+
+
 def fetch_commons_photos(query: str, dst_dir: Path, limit: int = 3) -> list[dict]:
-    """Fetch up to `limit` free-licensed (PD / CC0 / CC-BY) historical/science images from Wikimedia Commons."""
+    """Fetch up to `limit` high-res clean free-licensed photos from Wikimedia Commons (strictly blocking stamps/slides)."""
     dst_dir.mkdir(parents=True, exist_ok=True)
     saved: list[dict] = []
     if not query or not query.strip():
@@ -70,7 +111,7 @@ def fetch_commons_photos(query: str, dst_dir: Path, limit: int = 3) -> list[dict
             "generator": "search",
             "gsrsearch": query,
             "gsrnamespace": "6",
-            "gsrlimit": str(max(10, limit * 4)),
+            "gsrlimit": str(max(12, limit * 5)),
             "prop": "imageinfo",
             "iiprop": "url|size|mime|extmetadata",
             "iiurlwidth": "1800",
@@ -83,16 +124,19 @@ def fetch_commons_photos(query: str, dst_dir: Path, limit: int = 3) -> list[dict
             if len(saved) >= limit:
                 break
             title_l = str(page.get("title") or "").lower()
-            if any(b in title_l for b in (".djvu", ".pdf", "newspaper", "gazette", "manuscript", "_page", "page_", "transcript", "statute", "ordinance")):
+            if any(b in title_l for b in _COMMONS_BLOCKLIST):
                 continue
             ii = (page.get("imageinfo") or [{}])[0]
             mime = (ii.get("mime") or "").lower()
             if not any(m in mime for m in ("jpeg", "jpg", "png")):
                 continue
             w, h = ii.get("width") or 0, ii.get("height") or 0
-            if w < 500 or h < 350:
+            if w < 800 or h < 500:
                 continue
             md = ii.get("extmetadata") or {}
+            desc_l = html.unescape(re.sub(r"<[^>]+>", "", (md.get("ImageDescription") or {}).get("value", ""))).lower()
+            if any(b in desc_l for b in ("postage stamp", "postage", "powerpoint", "slide presentation", "soviet stamp")):
+                continue
             lic = html.unescape(re.sub(r"<[^>]+>", "", (md.get("LicenseShortName") or md.get("UsageTerms") or {}).get("value", ""))).strip()
             if not FREE_LIC.search(lic):
                 continue
@@ -694,23 +738,34 @@ def plan_documentary(ch: dict, topic: str, minutes: float) -> dict:
         print(f"[planner:{ch['id']}] Designing chapter {idx + 1}/{num_chapters} ({beats_per_ch} beats)...")
         chapters.append(_plan_chapter_llm(ch, topic, idx, num_chapters, beats_per_ch))
 
-    words = [w for w in re.sub(r"[^A-Za-z0-9 ]+", "", topic).split() if len(w) > 2][:6]
-    thumb_lines = [
-        " ".join(words[:2]) or "THE HIDDEN",
-        " ".join(words[2:4]) or "TRUTH",
-        " ".join(words[4:6]) or "REVEALED",
-    ]
+    clean_words = [w for w in re.sub(r"[^A-Za-z0-9$\- ]+", " ", topic).split() if len(w) >= 2]
+    # Keep punchy concrete words, never trailing partial fragments like "WHY DATA"
+    stop = {"why", "how", "the", "that", "this", "what", "when", "with", "into", "from", "now", "are", "for", "and"}
+    core_words = [w for w in clean_words if w.lower() not in stop][:5] or clean_words[:5]
+    thumb_lines: list[str] = []
+    cur = ""
+    for w in core_words:
+        cand = f"{cur} {w}".strip()
+        if len(cand) <= 13 or not cur:
+            cur = cand
+        else:
+            thumb_lines.append(cur.upper())
+            cur = w
+            if len(thumb_lines) >= 2:
+                break
+    if cur and len(thumb_lines) < 3:
+        thumb_lines.append(cur.upper())
     return {
-        "title": topic,
-        "thumb_lines": [ln for ln in thumb_lines if ln.strip()][:3],
-        "thumb_badge": ch["name"].upper(),
-        "thumb_stamp": "PROVEN",
+        "title": topic[:68].strip(),
+        "thumb_lines": thumb_lines or ["INSIDE", "THE MECHANISM"],
+        "thumb_badge": ch["name"].upper()[:18],
+        "thumb_stamp": "",
         "commons_query": chapters[0].get("commons_query", topic[:50]),
         "pinned_comment": (
-            f"How many of the pause-and-guess challenges did you get right on '{topic}'? "
-            f"Drop your score below and tell us what {ch['name']} should investigate next!"
+            f"How many of the interactive challenges did you solve in '{topic}'? "
+            f"Drop your score below and tell us what {ch['name']} should reconstruct next!"
         ),
-        "tags": ch["keywords"] + [w.lower() for w in words],
+        "tags": ch["keywords"] + [w.lower() for w in core_words],
         "chapters": chapters,
     }
 
@@ -1125,8 +1180,28 @@ def _render_single_chapter(
         except Exception:
             pass
 
-    # 1. Fetch real public-domain Wikimedia Commons photos (resilient fallback if none)
-    photos = fetch_commons_photos(chapter.get("commons_query", ""), proj / "assets" / "photos", limit=2)
+    # 1. Generate bespoke 3D Cinema visual plates first + verified non-slop archival photos
+    photos: list[dict] = []
+    if ch["id"] in ("ch2_evidence_wall", "in4_bharat_itihas") and chapter.get("commons_query"):
+        photos = fetch_commons_photos(chapter.get("commons_query", ""), proj / "assets" / "photos", limit=1)
+    for extra_i in range(len(photos), 2):
+        pid = f"P{extra_i + 1:02d}"
+        fname = f"{pid}.png"
+        cpath = proj / "assets" / "photos" / fname
+        q_str = chapter.get("commons_query") or chapter.get("title") or ch["name"]
+        gen_p = generate_cinema_plate(
+            q_str, cpath, ch_id=ch["id"], width=1280, height=720, beat_idx=ch_idx * 2 + extra_i, prefer_ai=(extra_i == 1),
+        )
+        if gen_p and gen_p.exists():
+            photos.append({
+                "id": pid,
+                "file": fname,
+                "kind": "photo",
+                "title": f"3D Cinema Reconstruction: {chapter.get('title', '')[:45]}",
+                "license": "Original 3D Render",
+                "credit": f"{ch['name']} 3D Engine",
+                "source": "",
+            })
     grade = "bw" if ch["look"] in ("wall", "slate") else "natural"
     (proj / "photos.json").write_text(json.dumps({"grade": grade, "photos": photos}, indent=2), encoding="utf-8")
 
@@ -1329,40 +1404,62 @@ def produce_episode(
             "-c", "copy", "-movflags", "+faststart", str(final_mp4),
         ])
 
-    # Master SRT captions
+    # Master SRT captions + Premiere/DaVinci FCP7 XML + optional DaVinci LUT finish
     _merge_srts(chapter_srts, work_dir / "captions.srt")
+    try:
+        tools_dir = Path(r"d:\master_studio\tools")
+        if (tools_dir / "cinema_grade_and_xml.py").exists():
+            if str(tools_dir) not in sys.path:
+                sys.path.insert(0, str(tools_dir))
+            from cinema_grade_and_xml import export_fcp7_xml
+            export_fcp7_xml(
+                final_mp4, work_dir / "project_premiere_resolve.xml",
+                title=plan["title"][:80], fps=30, width=1920, height=1080,
+            )
+    except Exception as xml_exc:
+        print(f"[xml:{ch['id']}] FCP7 export skipped ({str(xml_exc)[:80]})", flush=True)
 
-    # High-CTR 1280x720 Thumbnail
+    # High-CTR 1280x720 Full-Bleed 3D Cinema Thumbnail (never use stale small/broken photo_path)
+    hero_thumb_src = generate_cinema_plate(
+        f"{chosen_topic} 3D cutaway hero spotlight",
+        work_dir / "_thumb_3d_hero.png",
+        ch_id=ch["id"], width=1280, height=720, beat_idx=0, prefer_ai=False,
+    ) or hero_photo
     thumb_path = render_episode_thumbnail(
         work_dir / "thumbnail.jpg",
         ch["id"],
-        headline_lines=plan.get("thumb_lines") or [plan["title"][:16], "THE TRUTH"],
+        headline_lines=plan.get("thumb_lines") or [chosen_topic],
         stat_badge=plan.get("thumb_badge", ch["name"]),
-        sub_stamp=plan.get("thumb_stamp", "CASE PROVEN"),
-        photo_path=hero_photo,
+        sub_stamp="",
+        photo_path=hero_thumb_src,
     )
 
-    # Archival credits + clickable YouTube description
+    # Archival / 3D credits + high-retention clickable YouTube SEO description
     credits_lines = [
         f"- {p.get('title', p['id'])}: {p.get('credit', 'Archive')} ({p.get('license', 'Public Domain')}) {p.get('source', '')}"
         for p in all_credits
     ]
     if credits_lines:
-        (work_dir / "credits.md").write_text("# Archival Media Credits\n\n" + "\n".join(credits_lines) + "\n", encoding="utf-8")
+        (work_dir / "credits.md").write_text("# Media & 3D Asset Credits\n\n" + "\n".join(credits_lines) + "\n", encoding="utf-8")
 
+    htags = " ".join("#" + re.sub(r"[^a-z0-9]+", "", str(t).lower()) for t in (plan.get("tags") or ch["keywords"])[:3] if re.sub(r"[^a-z0-9]+", "", str(t).lower()))
     desc_parts = [
-        f"{plan['title']} — an interactive documentary investigation by {ch['name']}.",
+        f"{plan['title']} — 3D visual breakdown by {ch['name']}.",
+        "",
+        "In this episode, we reconstruct the exact physical mechanism step-by-step using 3D simulations and verified records.",
         "",
         "CHAPTERS:",
         *yt_chapters,
         "",
         "INTERACTIVE CHALLENGE:",
-        plan.get("pinned_comment", "Pause during the on-screen 3-2-1 challenge and drop your guess in the comments!"),
+        plan.get("pinned_comment", "Pause during the countdown challenge and share your answer in the comments!"),
         "",
-        f"Subscribe to {ch['name']} for a brand-new deep documentary every single day.",
+        f"Subscribe to {ch['name']} ({ch['handles'][0]}) for 3 daily 3D science, engineering & untold investigation drops.",
+        "",
+        htags or "#3danimation #documentary #explained",
     ]
     if credits_lines:
-        desc_parts += ["", "ARCHIVAL CREDITS:", *credits_lines[:10]]
+        desc_parts += ["", "SOURCES & CREDITS:", *credits_lines[:10]]
 
     total_dur = _ffprobe_duration(final_mp4)
     meta = {

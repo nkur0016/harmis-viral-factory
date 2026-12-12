@@ -1,10 +1,10 @@
-"""5-Channel Flagship Viral Media Network Registry (2 Best Videos/Channel/Day: 1 Long-Form + 1 Short = 10/Day).
+"""5-Channel Flagship Viral Media Network Registry (3 Videos/Channel/Day: 1 Long-Form + 2 Shorts = 15/Day).
 
 Architecture:
-- Strictly 5 high-conviction channels (`in1`, `in3`, `in2`, `us5`, `us1`) to protect API quotas & maximize quality.
-- Every channel publishes EXACTLY 2 flagship videos every single day (zero missed days):
-  1. 1 Best 16:9 Long-Form Interactive Documentary (8–10m, high retention + CTR thumbnail)
-  2. 1 Best 9:16 Viral Short/Reel (proof-first hook, <=1.8s visual shifts, cross-linking the Long-Form + PDF Auto-DM)
+- Strictly 5 high-conviction LIVE channels (`us1`, `us5`, `in4`, `in2`, `in1`; plus `in3` ready on reconnect).
+- Every channel publishes EXACTLY 3 flagship videos every single day (zero missed days):
+  1. 1 Best 16:9 Long-Form 3D Cinema Documentary (8–10m, 1M-CTR full-bleed thumbnail + DaVinci LUT grade)
+  2. 2 Best 9:16 Viral 3D Shorts/Reels (0–2s shock hook, <=1.8s 3D/cinema cuts, seamless loop, cross-linking Long-Form)
 """
 from __future__ import annotations
 
@@ -319,12 +319,12 @@ _ALL_CHANNEL_SPECS: list[dict] = [
         "dm_keyword": "STACK",
         "name": "AI Systems Lab",
         "handles": ["@AISystemsLabHQ", "@SaaSWorkflowLab", "@BuildWithAILab"],
-        "tagline": "HIGH-LEVERAGE AI WORKFLOWS & SAAS BREAKDOWNS",
-        "niche": "US AI Automation Workflows, Free Developer Stacks & Tech Economics ($15-$30 RPM)",
-        "skills": ["motionmaxxing", "video-shotcraft", "cinematic-film"],
+        "tagline": "INSIDE THE 3D MACHINES POWERING AI & THE MODERN WORLD",
+        "niche": "3D Mega-Tech Cutaways, AI Supercomputer Infrastructure, Chip Choke-Points & Nuclear/Energy Physics ($18-$32 RPM)",
+        "skills": ["motionmaxxing", "video-shotcraft", "cinematic-film", "3dviz-pro-max"],
         "engine": "skia_cinematic",
-        "short_style": "motionmaxxing_shotcraft",
-        "look": "charcoal",
+        "short_style": "blueprint_3d",
+        "look": "blueprint",
         "caption_style": "clean",
         "category_id": "28",
         "language": "en",
@@ -333,41 +333,41 @@ _ALL_CHANNEL_SPECS: list[dict] = [
         "bgm": "bgm_techhouse_130.mp3",
         "short_bgm": "bgm_techhouse_130.mp3",
         "palette": {
-            "bg": "#0B0F19",
-            "surface": "#151D2F",
-            "accent": "#6366F1",
-            "highlight": "#22D3EE",
+            "bg": "#081224",
+            "surface": "#12213C",
+            "accent": "#38BDF8",
+            "highlight": "#F59E0B",
             "ink": "#F8FAFC",
-            "muted": "#94A3B8",
+            "muted": "#93C5FD",
         },
         "keywords": [
-            "ai automation workflow", "free ai tools 2026", "saas breakdown",
-            "ai coding agents", "local llm setup", "solo founder tech stack",
-            "developer productivity ai", "tech economics explained",
+            "3d engineering animation", "how ai data centers work", "asml euv lithography 3d",
+            "subsea internet cables", "nuclear cooling tower 3d", "mega engineering explained",
+            "silicon chip factory", "ai systems lab",
         ],
         "about": (
-            "Stop paying $200/month for stitched-together SaaS tools when open-source AI agents and "
-            "free developer tiers build cleaner systems in minutes.\n\n"
-            "AI Systems Lab dissects real AI workflows, live software UIs, and the hidden unit economics "
-            "of modern tech — built for builders, founders, and engineers.\n\n"
-            "New deep-dive system breakdown + 4 actionable workflow shorts every single day."
+            "99% of global AI traffic travels through cables thinner than a garden hose lying 8,000 meters under the ocean. "
+            "One building in Taiwan manufactures over 90% of the world's most advanced AI silicon.\n\n"
+            "AI Systems Lab uses 3D engineering cutaways and real infrastructure telemetry to unpack the massive physical "
+            "machines, energy grids, and hidden choke-points behind modern AI.\n\n"
+            "2 rapid 3D explainers + 1 flagship documentary every single day."
         ),
         "topics": [
-            "How 4 Official Free Google AI Tools Replace a 150 Dollar Monthly Stack",
-            "How Local AI Agents Run 24/7 on an Ordinary Laptop for Zero API Cost",
-            "Why Most AI Startups Die in Month Six (The Hidden Token Margin Trap)",
-            "How One Developer Replaced Five Paid SaaS Tools With Open-Source CLI Agents",
-            "The 3-Layer Prompt Architecture That Cuts LLM Hallucinations by 80 Percent",
-            "How NotebookLM Turns Any 200-Page PDF Into an Interactive Research Studio",
-            "Inside the Free Cloudflare + GitHub Actions Stack That Hosts Apps for Zero Dollars",
-            "Why Context Engineering Beats Prompt Engineering in Production AI Systems",
-            "How Multi-Model LLM Routing Eliminates API Rate Limits Permanently",
-            "How Solo Founders Automate Customer Support With Zero-Cost Edge Workers",
-            "The Hidden GPU Economics Behind Why Free AI Tiers Actually Exist",
-            "How Automated Visual QA Gates Catch Broken Code Before Users Ever See It",
-            "Why Small 4B Local Models Are Quietly Beating Cloud APIs on Structured JSON",
-            "How Browser Automation Agents Research Competitors in 60 Seconds Flat",
-            "The Complete Zero-Cost Solo Creator Tech Stack for 2026",
+            "How One Machine in Europe Prints Transistors Smaller Than DNA (EUV 3D Cutaway)",
+            "Why One Tiny Cable Under the Ocean Runs the Entire Internet",
+            "Why AI Data Centers Are Buying Private Nuclear Reactors in 2026",
+            "How 92 Percent of Advanced AI Chips Depend on a Single Island Chokepoint",
+            "What Happens Inside a Liquid-Cooled 100,000-GPU AI Supercomputer",
+            "How One Missing Millimeter Shattered Silicon Wafers Worth $400 Million",
+            "Why Data Centers Consume Millions of Gallons of Clean Water Every Day",
+            "How Fiber Optic Lasers Bounce Light Signals 10,000 Kilometers Underwater",
+            "Inside the 10-Nanosecond Mirror That Steers Extreme Ultraviolet Light",
+            "Why Humanity Still Cannot Build a 1nm Silicon Chip Without Quantum Leaks",
+            "How Undersea Repair Ships Splice Snapped Internet Cables During Ocean Storms",
+            "The 3-Layer Thermal Shield Stopping High-Density GPU Racks From Melting",
+            "Why Small 4B Local AI Models Run Inside Phones Without Cloud GPUs",
+            "How Transformers Read 1 Million Words in Parallel Without Sequential Bottlenecks",
+            "How Submarine Power Cables Link Entire Continents Across Deep Ocean Trenches",
         ],
     },
 
@@ -392,12 +392,12 @@ _ALL_CHANNEL_SPECS: list[dict] = [
         "dm_keyword": "AI",
         "name": "NeuralVortex AI",
         "handles": ["@neuralvortex_ai", "@NeuralVortexHindi", "@VortexAITools"],
-        "tagline": "FREE AI TOOLS, WORKFLOWS & SMART HACKS IN HINGLISH",
-        "niche": "Free AI Tools, Builder Workflows, Coding Hacks & Student Tech Freebies (Hinglish)",
-        "skills": ["viral-reel-factory", "video-shotcraft", "motionmaxxing"],
+        "tagline": "3D FUTURE-TECH, HIGH-STAKES AI & ZERO-COST TOOLS IN HINGLISH",
+        "niche": "3D Future-Tech What-Ifs, Orbital AI & High-Retention Free AI Experiments (Hinglish)",
+        "skills": ["viral-reel-factory", "video-shotcraft", "motionmaxxing", "3dviz-pro-max"],
         "engine": "blueprint_v3",
-        "short_style": "blueprint_keynote",
-        "look": "studio",
+        "short_style": "blueprint_3d",
+        "look": "blueprint",
         "caption_style": "highlighter",
         "category_id": "28",
         "language": "hi",
@@ -406,39 +406,37 @@ _ALL_CHANNEL_SPECS: list[dict] = [
         "bgm": "bgm_techhouse_130.mp3",
         "short_bgm": "bgm_techhouse_130.mp3",
         "palette": {
-            "bg": "#FAFBFD",
-            "surface": "#FFFFFF",
-            "accent": "#059669",
-            "highlight": "#F59E0B",
-            "ink": "#0F172A",
-            "muted": "#475569",
+            "bg": "#081224",
+            "surface": "#12213C",
+            "accent": "#10B981",
+            "highlight": "#38BDF8",
+            "ink": "#F8FAFC",
+            "muted": "#93C5FD",
         },
         "keywords": [
-            "free ai tools hindi", "ai tools 2026 india", "google ai studio free",
-            "notebooklm tutorial hindi", "ai automation hindi", "free coding tools students",
+            "ai future tech hindi", "3d tech animation hindi", "free ai tools 2026 india",
+            "space ai data center", "how ai works 3d", "quantum chip hindi",
             "neuralvortex ai", "tech shorts hindi",
         ],
         "about": (
-            "Mahange AI subscriptions band karo! Roz 5 practical, 100% verified FREE AI tools, "
-            "automation workflows aur builder hacks — seedha 3-step blueprint + FREE PDF guide ke saath.\n\n"
-            "Comment the video keyword on Instagram @neuralvortex_ai to get the complete setup kit in your DM."
+            "Space mein solar AI data centers kaise kaam karenge? Ek 2nm chip ke andar 100 billion transistors kaise fit hote hain? "
+            "Aur ₹10,000 ke paid AI tools ko ₹0 open-source systems kaise replace karte hain?\n\n"
+            "NeuralVortex AI har roz 3 high-velocity 3D future-tech & practical AI breakdowns lata hai.\n\n"
+            "Comment AI on @neuralvortex_ai for instant setup kits."
         ),
         "topics": [
+            "2nm Silicon Chip Ke Andar 100 Billion Transistors Light Se Kaise Print Hote Hain (3D)",
             "₹10,000 Ka AI Bill ₹0 Kaise Karein — 4 Official Free Google AI Tools",
-            "Bina Coding 5 Minute Mein Live Portfolio Website Free AI Se Kaise Banayein",
+            "Samundar Ke 8,000 Meter Neeche AI Data Centers Paani Se Kaise Thande Hote Hain",
+            "3 Second Ki Awaz Se AI Voice Clone Bank Call Kaise Break Karta Hai (3D Security Test)",
+            "Laptop Par 100% Free Offline AI Agent 24/7 Bina Internet Kaise Chalayein",
+            "Orbit Mein Solar AI Satellites: Earth Ke Sabse Bade Power Grid Ka Secret Plan",
             "PDF Ya YouTube Lecture Ko 2-Host Hindi Podcast Mein Kaise Badlein (NotebookLM)",
-            "Laptop Par 100% Free Offline AI Agent 24/7 Kaise Chalayein (Ollama Guide)",
-            "Students Ke Liye 5 Hidden Free Cloud & GitHub Pro Perks Jo 99% Log Miss Karte Hain",
-            "Resume ATS Score 95+ Kaise Karein — 3-Step Free AI Audit Workflow",
-            "Excel Aur Google Sheets Ka 3 Ghante Ka Kaam 30 Second Mein Free AI Se",
+            "Bina Coding 5 Minute Mein Interactive 3D Web App Free AI Se Kaise Banayein",
             "Free AI CLI Tool Se Din Mein 1,000 Coding Prompts Bina Credit Card Kaise Use Karein",
-            "Apna Personal AI Research Assistant 10 Minute Mein Free Kaise Banayein",
-            "Bina Designer Professional Pitch Deck Aur Infographic 3 Minute Mein Free",
-            "English Speaking Practice Free AI Voice Coach Ke Saath Roz 15 Minute",
-            "YouTube Video Ke Notes, Mind-Map Aur Quiz 1 Click Mein Free Kaise Nikalein",
-            "Freelancers Ke Liye 3 Free AI Automation Systems Jo Roz 2 Ghante Bachate Hain",
-            "Phone Se Hi Free AI Video Subtitles Aur Studio Voice Clean Kaise Karein",
-            "Free Cloudflare + GitHub Pages Se Apna Digital Store ₹0 Hosting Par Kaise Launch Karein",
+            "Quantum Computer Zero Kelvin Par Liquid Helium Se Kaise Chalta Hai (3D Cutaway)",
+            "Students Ke Liye 5 Hidden Free Cloud & GitHub Pro Perks Jo 99% Log Miss Karte Hain",
+            "AI Agents Ka Future: Ek Solo Founder 50-Person Company Kaise Replace Kar Raha Hai",
         ],
     },
     {
@@ -459,11 +457,11 @@ _ALL_CHANNEL_SPECS: list[dict] = [
         "dm_keyword": "SAFE",
         "name": "Cyber Shield India",
         "handles": ["@CyberShieldIN", "@DigitalSurakshaLab", "@ScamAlertHinglish"],
-        "tagline": "UPI, AI VOICE & DIGITAL SCAM PROTECTION IN 45 SECONDS",
-        "niche": "Real Digital Safety, UPI Fraud Defense, AI Voice/Deepfake Alerts & Privacy Checks (Hinglish)",
-        "skills": ["viral-reel-factory", "cinematic-film"],
+        "tagline": "3D-NOIR CYBER HEISTS, SCAM ANATOMY & BANK DEFENSE IN 45S",
+        "niche": "3D-Noir True Cyber-Heist Reconstructions, Digital Arrest & UPI Fraud Thrillers (Hinglish)",
+        "skills": ["viral-reel-factory", "cinematic-film", "3dviz-pro-max"],
         "engine": "editorial_alert",
-        "short_style": "editorial_alert",
+        "short_style": "blueprint_3d",
         "look": "wall",
         "caption_style": "redbar",
         "category_id": "27",
@@ -481,15 +479,15 @@ _ALL_CHANNEL_SPECS: list[dict] = [
             "muted": "#94A3B8",
         },
         "keywords": [
-            "upi scam alert india", "cyber safety hindi", "ai voice scam",
-            "digital arrest fraud awareness", "whatsapp privacy settings",
-            "online fraud se kaise bache", "phone security hindi", "cyber shield india",
+            "cyber crime documentary hindi", "digital arrest scam exposed", "upi fraud thriller",
+            "ai voice clone scam india", "whatsapp apk hack explained",
+            "online fraud se kaise bache", "cyber heist reconstruction", "cyber shield india",
         ],
         "about": (
-            "Aaj ke digital India mein ek galat click ya fake AI voice call aapki poori savings uda sakta hai.\n\n"
-            "Cyber Shield India roz 5 crisp, verified safety alerts aur step-by-step phone protection guides "
-            "share karta hai — taaki aap aur aapki family 100% safe rahein.\n\n"
-            "Comment SAFE for our free Family Cyber Safety Checklist PDF."
+            "Sirf 3 second ki fake AI voice clip ya ek *401# call-forwarding trick — aur 40 second mein poora bank account khali!\n\n"
+            "Cyber Shield India real cyber-heist timelines ko 3D-Noir thriller reconstructions aur instant defense checklists "
+            "ke saath expose karta hai.\n\n"
+            "Comment SAFE for our free Family Cyber Defense PDF."
         ),
         "topics": [
             "3 Second Ki Voice Clip Se AI Clone Call Scam Kaise Hota Hai — 3 Instant Checks",
@@ -972,48 +970,53 @@ _ALL_CHANNEL_SPECS: list[dict] = [
 
 CHANNELS_BY_ID_ALL: dict[str, dict] = {c["id"]: c for c in _ALL_CHANNEL_SPECS}
 
-# Strictly lock active portfolio to 5 High-RPM Flagship Channels (`in1`, `in3`, `in2`, `us5`, `us1`):
-# Every channel publishes 2 Best Videos/Day (1 Long-Form + 1 Short-Form) with isolated account details & Repeatable-Watch structure.
+# Strictly lock active portfolio to 5 LIVE Connected High-RPM Flagship Channels (`us1`, `us5`, `in4`, `in2`, `in1`):
+# Every channel publishes EXACTLY 3 Videos/Day (1 Flagship Long-Form + 2 Distinct 3D Viral Shorts = 15 Videos/Day).
 ACTIVE_FIVE_IDS: tuple[str, ...] = (
-    "in1_neuralvortex_ai",
-    "in3_paisa_blueprint",
-    "in2_cyber_shield",
-    "ch5_ai_saas_lab",
     "ch1_ancient_body",
+    "ch5_ai_saas_lab",
+    "in4_bharat_itihas",
+    "in2_cyber_shield",
+    "in1_neuralvortex_ai",
 )
 
 STANDALONE_HOLD_IDS: tuple[str, ...] = tuple(
     c["id"] for c in _ALL_CHANNEL_SPECS if c["id"] not in ACTIVE_FIVE_IDS
 )
 
+# 3 staggered regional peak slots per channel: [Short #1, Flagship Long-Form, Short #2]
 _FIVE_SLOTS_LOCAL: dict[str, list[str]] = {
-    "in1_neuralvortex_ai": ["12:30", "19:30"],  # 12:30 IST Short -> 19:30 IST Flagship Long-Form
-    "in3_paisa_blueprint": ["13:00", "20:00"],  # 13:00 IST Short -> 20:00 IST Flagship Long-Form
-    "in2_cyber_shield": ["13:30", "20:30"],     # 13:30 IST Short -> 20:30 IST Flagship Long-Form
-    "ch5_ai_saas_lab": ["09:30", "13:00"],      # 09:30 EST Short -> 13:00 EST Flagship Long-Form ($18-$32 RPM)
-    "ch1_ancient_body": ["08:00", "11:30"],     # 08:00 EST Short -> 11:30 EST Flagship Long-Form ($14-$24 RPM)
+    "ch1_ancient_body": ["08:00", "12:00", "17:30"],      # EST peaks ($14-$24 RPM)
+    "ch5_ai_saas_lab": ["08:30", "13:00", "18:00"],       # EST peaks ($18-$32 RPM)
+    "in4_bharat_itihas": ["09:30", "14:00", "19:30"],     # IST peaks (High-CTR 3D-Noir Military & History)
+    "in2_cyber_shield": ["10:00", "15:00", "20:00"],      # IST peaks (3D Cyber Heist & Scam Thrillers)
+    "in1_neuralvortex_ai": ["11:00", "16:00", "20:30"],   # IST peaks (3D Future-Tech & Free AI Systems)
 }
 
 _HIGH_RPM_PROFILES: dict[str, dict[str, str]] = {
     "in1_neuralvortex_ai": {
-        "rpm_tier": "HIGH_RPM_AI_SAAS_DEV (₹350–₹900 / $6–$14 Global)",
-        "repeatable_watch": "3-Tool Exact Setup Stack + Pause-to-Read Prompt/CLI Card + Seamless Loop",
+        "rpm_tier": "HIGH_RPM_3D_AI_FUTURE_TECH (₹380–₹950 / $6–$15 Global)",
+        "repeatable_watch": "3D Tech Shock Open-Loop + Live Workflow/Mechanism + Seamless Loop",
+    },
+    "in4_bharat_itihas": {
+        "rpm_tier": "HIGH_RPM_3D_NOIR_DECLASSIFIED_HISTORY (₹350–₹850 / High Browse Velocity)",
+        "repeatable_watch": "3D Tactical Terrain/Radar Cutaway + Declassified Proof + Cliffhanger Loop",
     },
     "in3_paisa_blueprint": {
         "rpm_tier": "HIGH_RPM_WEALTH_BIZ_FINANCE (₹450–₹1,100 / $7–$16 Global)",
         "repeatable_watch": "Unit-Economics Margin Card + 3-Step Revenue Flywheel + Seamless Loop",
     },
     "in2_cyber_shield": {
-        "rpm_tier": "HIGH_RPM_FINTECH_SECURITY (₹320–₹850 / $5–$13 Global)",
-        "repeatable_watch": "Scam vs Lock Split-Screen + 3-Setting Banking/Phone Checklist + Loop",
+        "rpm_tier": "HIGH_RPM_3D_CYBER_THRILLER (₹350–₹900 / $5–$14 Global)",
+        "repeatable_watch": "3D Heist Attack-Path + True-Crime Tension + 3-Step Defense Loop",
     },
     "ch5_ai_saas_lab": {
-        "rpm_tier": "TIER1_US_B2B_SAAS_CLOUD ($18–$32 RPM)",
-        "repeatable_watch": "$150-vs-$0 Architecture Table + Copy-Paste CLI Stack + Seamless Loop",
+        "rpm_tier": "TIER1_US_3D_MEGA_TECH ($18–$32 RPM)",
+        "repeatable_watch": "3D Silicon/Cable/Reactor Cutaway + Scale Shock + Seamless Loop",
     },
     "ch1_ancient_body": {
-        "rpm_tier": "TIER1_US_LONGEVITY_BIOSYSTEMS ($14–$24 RPM)",
-        "repeatable_watch": "Ancient-vs-Modern Biomarker Chart + 3 Measurable Body Mechanisms + Loop",
+        "rpm_tier": "TIER1_US_3D_BODY_SCIENCE ($14–$24 RPM)",
+        "repeatable_watch": "Zack-D Style 3D Anatomy Cutaway + Biomarker Graph + Seamless Loop",
     },
 }
 
@@ -1021,14 +1024,14 @@ CHANNEL_SPECS: list[dict] = []
 for _idx, _cid in enumerate(ACTIVE_FIVE_IDS, start=1):
     _spec = dict(CHANNELS_BY_ID_ALL[_cid])
     _spec["slot"] = _idx
-    _spec["daily_format"] = "best_1long_1short"
+    _spec["daily_format"] = "flagship_1long_2shorts"
     _spec["long_per_day"] = 1
-    _spec["shorts_per_day"] = 1
+    _spec["shorts_per_day"] = 2
     _spec["long_minutes"] = 8.0
     _spec["publish_slots_local"] = list(_FIVE_SLOTS_LOCAL[_cid])
     _rpm_prof = _HIGH_RPM_PROFILES.get(_cid, {})
     _spec["rpm_tier"] = _rpm_prof.get("rpm_tier", "HIGH_RPM")
-    _spec["repeatable_watch"] = _rpm_prof.get("repeatable_watch", "Dense 3-Step Checklist + Loop")
+    _spec["repeatable_watch"] = _rpm_prof.get("repeatable_watch", "3D Visual Shock + Dense Payoff + Loop")
     CHANNEL_SPECS.append(_spec)
 
 STANDALONE_SPECS: list[dict] = [dict(CHANNELS_BY_ID_ALL[_cid]) for _cid in STANDALONE_HOLD_IDS]

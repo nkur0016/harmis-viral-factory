@@ -349,113 +349,204 @@ def build_all_brand_kits() -> list[Path]:
     return written
 
 
+def _clean_thumb_lines(headline_lines: list[str] | str) -> list[str]:
+    """Build 2-3 punchy whole-word thumbnail lines without ever truncating mid-word."""
+    raw = [str(x).strip() for x in (headline_lines if isinstance(headline_lines, (list, tuple)) else [headline_lines]) if str(x).strip()]
+    words = " ".join(raw).upper().split()
+    if not words:
+        return ["INSIDE", "THE SECRET"]
+    lines: list[str] = []
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip()
+        if len(cand) <= 13 or not cur:
+            cur = cand
+        else:
+            lines.append(cur)
+            cur = w
+            if len(lines) >= 2:
+                break
+    if cur and len(lines) < 3:
+        lines.append(cur[:16])
+    return lines[:3]
+
+
+def _ensure_cinema_hero_still(ch_id: str, out_dir: Path) -> Path | None:
+    """Render a 1280x720 PBR Blender 3D hero still when available, falling back to cinema_3d_engine."""
+    try:
+        from . import cinema_visuals
+
+        ch = get_channel(ch_id)
+        pal = ch.get("palette") or {}
+        blender_jpg = out_dir / "_thumb_3d_bg.jpg"
+        res = cinema_visuals.render_blender_hero_still(
+            blender_jpg,
+            preset=cinema_visuals.preset_for_channel(ch),
+            accent_hex=pal.get("accent", "#EF4444"),
+            secondary_hex=pal.get("highlight", "#38BDF8"),
+            vertical=False,
+        )
+        if res is not None and res.exists() and res.stat().st_size > 12_000:
+            return res
+    except Exception as exc:
+        print(f"[brand_kit] Blender 3D still fallback ({str(exc)[:90]})", flush=True)
+
+    tools_dir = Path(r"d:\master_studio\tools")
+    if not (tools_dir / "cinema_3d_engine.py").exists():
+        return None
+    try:
+        import sys as _sys
+        if str(tools_dir) not in _sys.path:
+            _sys.path.insert(0, str(tools_dir))
+        from cinema_3d_engine import channel_to_scene_type, render_3d_still
+
+        hero_png = out_dir / "_thumb_3d_hero.png"
+        render_3d_still(channel_to_scene_type(ch_id), hero_png, width=1280, height=720, camera_angle=1, hero_right_bias=True)
+        if hero_png.exists() and hero_png.stat().st_size > 15_000:
+            return hero_png
+    except Exception as exc:
+        print(f"[brand_kit] 3D hero thumbnail render fallback ({str(exc)[:100]})", flush=True)
+    return None
+
+
 def render_episode_thumbnail(
     out_path: Path,
     ch_id: str,
     headline_lines: list[str],
     stat_badge: str,
-    sub_stamp: str = "CASE PROVEN",
+    sub_stamp: str = "",
     photo_path: Path | None = None,
 ) -> Path:
-    """Render a crisp 1280x720 high-CTR editorial thumbnail matched to the channel's look."""
+    """Render a crisp 1280x720 full-bleed 1M-CTR cinema thumbnail (zero Polaroid clutter / zero truncated text)."""
     ch = get_channel(ch_id)
     p = ch["palette"]
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    if photo_path and Path(photo_path).exists():
-        b64 = base64.b64encode(Path(photo_path).read_bytes()).decode("ascii")
-        ext = Path(photo_path).suffix.lstrip(".").lower()
+    # Condense cleanly to max 4 impact words across up to 3 lines
+    raw_words: list[str] = []
+    for item in (headline_lines if isinstance(headline_lines, (list, tuple)) else [headline_lines]):
+        for tok in str(item or "").replace("<", "").replace(">", "").split():
+            if tok.strip():
+                raw_words.append(tok.strip())
+    clean_lines = _clean_thumb_lines(raw_words[:4])
+    hero_src = Path(photo_path) if (photo_path and Path(photo_path).exists()) else None
+    temp_3d_created = False
+    if hero_src is None:
+        hero_src = _ensure_cinema_hero_still(ch["id"], out_path.parent)
+        temp_3d_created = hero_src is not None
+
+    if hero_src and hero_src.exists():
+        b64 = base64.b64encode(hero_src.read_bytes()).decode("ascii")
+        ext = hero_src.suffix.lstrip(".").lower()
         mime = "jpeg" if ext in ("jpg", "jpeg") else "png"
-        photo_html = f"""
-        <div class="photo-card">
-          <div class="pin"></div>
-          <img src="data:image/{mime};base64,{b64}" />
-          <div class="stamp">{html.escape(sub_stamp)}</div>
-        </div>"""
+        bg_media_html = f'<img class="bg-hero" src="data:image/{mime};base64,{b64}" />'
     else:
-        emblem = _emblem_svg(ch["id"], p["accent"], p["highlight"], p["ink"])
-        photo_html = f"""
-        <div class="photo-card emblem-card">
-          <div class="pin"></div>
-          <div class="big-emblem">{emblem}</div>
-          <div class="stamp">{html.escape(sub_stamp)}</div>
-        </div>"""
+        bg_media_html = f'<div class="bg-fallback" style="background:radial-gradient(circle at 72% 45%, {p["accent"]}44 0%, {p["bg"]} 72%);"></div>'
 
     hl_html = "".join(
-        f'<div class="hl {"hl-accent" if i == len(headline_lines) - 1 else ""}">{html.escape(ln.upper())}</div>'
-        for i, ln in enumerate(headline_lines[:3])
+        f'<div class="hl {"hl-accent" if i == len(clean_lines) - 1 else ""}">{html.escape(ln)}</div>'
+        for i, ln in enumerate(clean_lines)
     )
-    grid_css = (
-        "background-image: linear-gradient(rgba(56,189,248,.16) 1px, transparent 1px), "
-        "linear-gradient(90deg, rgba(56,189,248,.16) 1px, transparent 1px); background-size: 40px 40px;"
-        if ch["look"] == "blueprint"
-        else "background-image: radial-gradient(circle at 25% 30%, rgba(255,255,255,.08), transparent 55%);"
+    badge_clean = str(stat_badge or "").strip().upper()
+    ch_name_up = str(ch.get("name") or "").strip().upper()
+    badge_html = (
+        f'<div class="badge">{html.escape(badge_clean[:18])}</div>'
+        if badge_clean and len(badge_clean) <= 18 and badge_clean != ch_name_up
+        else ""
     )
+
     html_doc = f"""<!doctype html><html><head><meta charset="utf-8"><style>
       * {{ box-sizing:border-box; margin:0; padding:0; }}
       body {{
         width:1280px; height:720px; overflow:hidden;
-        background:{p['bg']}; {grid_css}
-        display:flex; align-items:center; justify-content:space-between;
-        padding:54px 64px; gap:44px;
+        background:#070B14;
+        display:flex; align-items:center;
+        padding:52px 68px;
         font-family:'Impact','Arial Black','Segoe UI',sans-serif;
         position:relative;
       }}
-      .left {{ flex:1.15; z-index:2; }}
+      .bg-hero {{
+        position:absolute; inset:0; width:100%; height:100%;
+        object-fit:cover; object-position:center;
+        filter:contrast(1.16) saturate(1.20) brightness(1.04);
+        z-index:0;
+      }}
+      .bg-fallback {{ position:absolute; inset:0; z-index:0; }}
+      .scrim {{
+        position:absolute; inset:0; z-index:1;
+        background:linear-gradient(90deg, rgba(6,10,18,0.90) 0%, rgba(6,10,18,0.68) 46%, rgba(6,10,18,0.12) 78%, rgba(6,10,18,0.02) 100%);
+      }}
+      .left {{ max-width:740px; z-index:2; display:flex; flex-direction:column; gap:14px; }}
       .badge {{
-        display:inline-block; background:{p['highlight']}; color:#111;
+        align-self:flex-start;
+        background:{p['accent']}; color:#FFFFFF;
         font-family:'Segoe UI',Arial,sans-serif; font-weight:900;
-        font-size:28px; letter-spacing:3px; padding:10px 22px; border-radius:6px;
-        margin-bottom:24px; box-shadow:0 8px 20px rgba(0,0,0,.35);
+        font-size:24px; letter-spacing:2.5px; padding:9px 20px; border-radius:8px;
+        margin-bottom:8px; box-shadow:0 8px 24px rgba(0,0,0,.55);
       }}
       .hl {{
-        font-size:108px; line-height:0.95; color:{p['ink']}; letter-spacing:2px;
-        text-shadow:0 8px 24px rgba(0,0,0,.45);
+        font-size:112px; line-height:0.95; color:#FFFFFF; letter-spacing:1.5px;
+        -webkit-text-stroke:3px rgba(0,0,0,0.65);
+        text-shadow:0 10px 28px rgba(0,0,0,0.82);
+        white-space:nowrap;
       }}
       .hl-accent {{
         color:{p['highlight']};
-        -webkit-text-stroke: 2px rgba(0,0,0,.35);
       }}
-      .right {{ flex:0.85; display:flex; justify-content:center; align-items:center; position:relative; }}
-      .photo-card {{
-        width:470px; height:560px; background:#EFE6D4; padding:18px 18px 66px 18px;
-        transform:rotate(3.5deg); box-shadow:0 28px 58px rgba(0,0,0,.58);
-        position:relative; border-radius:4px;
-      }}
-      .emblem-card {{
-        background:{p['surface']}; border:6px solid {p['accent']};
-        display:flex; align-items:center; justify-content:center;
-      }}
-      .big-emblem {{ transform:scale(1.55); }}
-      .photo-card img {{ width:100%; height:100%; object-fit:cover; filter:contrast(1.12); display:block; }}
-      .pin {{
-        position:absolute; top:-16px; left:50%; transform:translateX(-50%);
-        width:38px; height:38px; border-radius:50%; background:{p['accent']};
-        box-shadow:0 6px 14px rgba(0,0,0,.5); border:4px solid #FFF;
-      }}
-      .stamp {{
-        position:absolute; bottom:24px; left:-36px; transform:rotate(-9deg);
-        border:6px solid {p['accent']}; color:{p['accent']};
-        background:rgba(255,255,255,0.92); padding:8px 22px; border-radius:8px;
-        font-size:38px; letter-spacing:3px; box-shadow:0 10px 24px rgba(0,0,0,.35);
-      }}
-      .string-svg {{ position:absolute; inset:0; pointer-events:none; z-index:1; }}
     </style></head><body>
-      <svg class="string-svg" viewBox="0 0 1280 720">
-        <path d="M 40 660 Q 480 540 940 90" fill="none" stroke="{p['accent']}" stroke-width="6" stroke-dasharray="14 8" opacity="0.55"/>
-      </svg>
+      {bg_media_html}
+      <div class="scrim"></div>
       <div class="left">
-        <div class="badge">{html.escape(stat_badge.upper())}</div>
+        {badge_html}
         {hl_html}
       </div>
-      <div class="right">{photo_html}</div>
     </body></html>"""
 
-    out_path = Path(out_path)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"])
-        page = browser.new_page(viewport={"width": 1280, "height": 720})
-        page.set_content(html_doc)
-        page.screenshot(path=str(out_path), type="jpeg", quality=92)
-        browser.close()
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
+            page = browser.new_page(viewport={"width": 1280, "height": 720})
+            page.set_content(html_doc, wait_until="domcontentloaded", timeout=90000)
+            page.screenshot(path=str(out_path), type="jpeg", quality=93, animations="disabled", timeout=90000)
+            browser.close()
+    except Exception as exc:
+        print(f"[brand_kit] Playwright thumbnail timed out ({exc}); rendering native Skia full-bleed 1280x720 thumbnail", flush=True)
+        import skia
+
+        def _rgb(hx: str):
+            h = hx.lstrip("#")
+            return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), 255)
+
+        surf = skia.Surface.MakeRaster(skia.ImageInfo.Make(1280, 720, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType))
+        c = surf.getCanvas()
+        c.clear(skia.Color(8, 12, 20, 255))
+        if hero_src and hero_src.exists():
+            try:
+                simg = skia.Image.open(str(hero_src))
+                c.drawImageRect(simg, skia.Rect.MakeXYWH(0, 0, 1280, 720))
+            except Exception:
+                pass
+        shader = skia.GradientShader.MakeLinear(
+            points=[(0.0, 360.0), (960.0, 360.0)],
+            colors=[skia.Color(6, 10, 18, 228), skia.Color(6, 10, 18, 20)],
+        )
+        c.drawRect(skia.Rect.MakeWH(1280, 720), skia.Paint(Shader=shader))
+        fm = skia.FontMgr.RefDefault()
+        tf_b = fm.matchFamilyStyle("Impact", skia.FontStyle.Bold()) or fm.legacyMakeTypeface("Arial", skia.FontStyle.Bold())
+        tf_s = fm.matchFamilyStyle("Segoe UI", skia.FontStyle.Bold()) or tf_b
+        if badge_clean and len(badge_clean) <= 18:
+            f_bdg = skia.Font(tf_s, 24)
+            bw = f_bdg.measureText(badge_clean) + 40
+            c.drawRoundRect(skia.Rect.MakeXYWH(68, 128, bw, 46), 8, 8, skia.Paint(Color=_rgb(p["accent"]), AntiAlias=True))
+            c.drawString(badge_clean, 88, 160, f_bdg, skia.Paint(Color=skia.Color(255, 255, 255, 255), AntiAlias=True))
+        f_hl = skia.Font(tf_b, 104)
+        hy = 272.0
+        stroke_p = skia.Paint(Color=skia.Color(0, 0, 0, 190), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=8.0)
+        for i, ln in enumerate(clean_lines):
+            col = _rgb(p["highlight"]) if i == len(clean_lines) - 1 else skia.Color(255, 255, 255, 255)
+            c.drawString(ln, 68, hy, f_hl, stroke_p)
+            c.drawString(ln, 68, hy, f_hl, skia.Paint(Color=col, AntiAlias=True))
+            hy += 112.0
+        surf.makeImageSnapshot().save(str(out_path), skia.kJPEG, 93)
     return out_path

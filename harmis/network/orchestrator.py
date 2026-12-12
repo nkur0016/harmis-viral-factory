@@ -1,9 +1,10 @@
-"""10-Channel Multi-Region Network Orchestrator (5 US Hybrid + 5 India High-Velocity = 50 Videos/Day).
+"""5-Channel Flagship Viral Network Orchestrator (3 Videos/Channel/Day = 15 Videos/Day: 1 Long + 2 Shorts).
 
-Daily Regional Wave Strategy:
-- US Slots (us1..us5): 1 Flagship Long-Form Documentary (10-12m) + 4 Distinct Staggered Shorts (EST peaks)
-  * Shorts automatically cross-link the day's Flagship Long-Form URL in description + pinned comment!
-- India Slots (in1..in5): 5 Distinct Staggered Shorts + Instagram Trial Reels + 4-Page PDF Auto-DM Funnels (IST peaks)
+Daily Wave Strategy (3/Day/Channel):
+- Every active channel publishes 1 Flagship 16:9 3D Cinema Documentary + 2 Distinct Staggered 9:16 3D Shorts
+- Shorts automatically cross-link the day's Flagship Long-Form URL in description + pinned comment!
+- Quota-safe failover: when YouTube Data API hits quotaExceeded/uploadLimitExceeded, automatically tries
+  Zernio/Upload-Post/Chrome CDP Studio overflow and leaves local `video.mp4` staged for 14:00 IST reset drain.
 """
 from __future__ import annotations
 
@@ -30,11 +31,44 @@ from .channels import (
 )
 
 
+def _quota_overflow_publish(ch: dict, work_dir: Path, privacy: str, exc: Exception) -> dict | None:
+    """When YouTube API hits quotaExceeded/uploadLimitExceeded, try 0-quota CDP Studio or Zernio/UploadPost."""
+    err_l = str(exc or "").lower()
+    if not any(k in err_l for k in ("quotaexceeded", "uploadlimitexceeded", "dailylimitexceeded", "exceeded")):
+        return None
+    try:
+        from ..config import ROOT
+        from ..hybrid_publisher import find_chrome_cdp_endpoint, upload_via_chrome_cdp_studio
+        if find_chrome_cdp_endpoint():
+            meta_f = work_dir / "meta.json"
+            meta = json.loads(meta_f.read_text(encoding="utf-8")) if meta_f.exists() else {}
+            conn_f = ROOT / "channels" / ch["id"] / "connected_channel.json"
+            yt_cid = None
+            if conn_f.exists():
+                try:
+                    yt_cid = json.loads(conn_f.read_text(encoding="utf-8")).get("youtube_channel_id")
+                except Exception:
+                    pass
+            res = upload_via_chrome_cdp_studio(
+                mp4_path=work_dir / "video.mp4",
+                title=str(meta.get("title") or work_dir.name)[:100],
+                description=str(meta.get("description") or ""),
+                visibility=privacy.upper(),
+                channel_id=yt_cid,
+            )
+            (work_dir / "upload_receipt.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+            print(f"[overflow:{ch['alias']}] Published via 0-quota Chrome CDP Studio: {res.get('url')}", flush=True)
+            return res
+    except Exception as ov_exc:
+        print(f"[overflow:{ch['alias']}] 0-quota overflow skipped ({str(ov_exc)[:110]})", flush=True)
+    return None
+
+
 def print_status(notify: bool = False) -> None:
     rows = network_status()
     n_total = len(rows)
-    daily_target = n_total * 2
-    print(f"\n=== {n_total}-CHANNEL FLAGSHIP NETWORK STATUS (2 BEST VIDEOS/DAY: 1 LONG + 1 SHORT = {daily_target}/DAY) ===")
+    daily_target = sum(int(c.get("long_per_day", 1)) + int(c.get("shorts_per_day", 2)) for c in resolve_targets("all"))
+    print(f"\n=== {n_total}-CHANNEL FLAGSHIP NETWORK STATUS (3 VIDEOS/DAY: 1 LONG + 2 SHORTS = {daily_target}/DAY) ===")
     print(f"{'SLOT':<5} {'REG':<4} {'ALIAS':<6} {'BRAND':<20} {'DAILY':<7} {'YT OAUTH':<9} {'IG GRAPH':<9} {'LINKED CHANNEL / IG'}")
     print("-" * 116)
     yt_linked = 0
@@ -171,19 +205,39 @@ def run_daily_wave(
         slots = list(ch["publish_slots_local"])
         long_url: str | None = None
 
-        # 1. US Flagship Long-Form Documentary (1/day at slot index 1, e.g. 11:00 EST)
+        # 1. US/IN Flagship Long-Form Documentary (reuse completed render across midnight-spanning wave)
+        recent_days = [(dt.date.today() - dt.timedelta(days=1)).isoformat(), dt.date.today().isoformat()]
         do_long = (ch["long_per_day"] > 0) and (not skip_long)
         if do_long:
             from .skia_producer import produce_episode
-            long_mins = 1.2 if preview else float(ch.get("long_minutes", 10.0))
-            long_dir = produce_episode(
-                ch["id"],
-                minutes=long_mins,
-                workers=workers,
-                burn_captions=False,
+            existing_long = next(
+                (
+                    d
+                    for day_tag in reversed(recent_days)
+                    for d in sorted(output_root_for(ch["id"]).glob(f"{day_tag}_*"))
+                    if d.is_dir() and d.name != "shorts" and (d / "video.mp4").exists() and (d / "meta.json").exists() and (d / "video.mp4").stat().st_size > 200_000
+                ),
+                None,
             )
+            if existing_long is not None and not preview:
+                print(f"[daily:{ch['alias']}] Reusing today's completed Long-Form: {existing_long}", flush=True)
+                long_dir = existing_long
+            else:
+                long_mins = 1.2 if preview else float(ch.get("long_minutes", 10.0))
+                long_dir = produce_episode(
+                    ch["id"],
+                    minutes=long_mins,
+                    workers=workers,
+                    burn_captions=False,
+                )
             lf_entry = {"work_dir": str(long_dir), "uploaded": False}
-            if not no_upload:
+            lf_rcpt = long_dir / "upload_receipt.json"
+            if lf_rcpt.exists():
+                rec = json.loads(lf_rcpt.read_text(encoding="utf-8"))
+                lf_entry["uploaded"] = True
+                lf_entry["url"] = rec.get("url")
+                long_url = rec.get("url")
+            elif not no_upload:
                 try:
                     pub_utc = compute_slot_publish_utc(ch, slots[1]) if schedule_staggered else None
                     rec = upload_episode(ch["id"], long_dir, privacy=privacy, publish_at=pub_utc)
@@ -196,8 +250,14 @@ def run_daily_wave(
                         lf_entry["ig_uploaded"] = True
                         lf_entry["ig_url"] = lf_ig.get("url")
                 except Exception as exc:
-                    print(f"[daily:{ch['alias']}] Long-form upload skipped: {exc}")
-                    lf_entry["error"] = str(exc)
+                    ov = _quota_overflow_publish(ch, long_dir, privacy, exc)
+                    if ov and ov.get("ok"):
+                        lf_entry["uploaded"] = True
+                        lf_entry["url"] = ov.get("url")
+                        long_url = ov.get("url")
+                    else:
+                        print(f"[daily:{ch['alias']}] Long-form upload skipped: {exc}")
+                        lf_entry["error"] = str(exc)
             ch_report["long_form"] = lf_entry
 
         # 2. Best Daily Viral Short / Instagram Trial Reel (1 Short/day cross-linking the Long-Form)
@@ -207,16 +267,28 @@ def run_daily_wave(
         batch = next_batch_topics(ch["id"], n_shorts)
 
         from .shorts_producer import produce_short
+        recent_days_s = [(dt.date.today() - dt.timedelta(days=1)).isoformat(), dt.date.today().isoformat()]
+        existing_shorts = [
+            d
+            for day_tag in reversed(recent_days_s)
+            for d in sorted(shorts_output_root_for(ch["id"]).glob(f"{day_tag}_s*"))
+            if d.is_dir() and (d / "video.mp4").exists() and (d / "meta.json").exists() and (d / "qa_report.json").exists()
+        ][:n_shorts]
         for idx, (s_topic, from_q) in enumerate(batch):
-            s_dir = produce_short(
-                ch["id"],
-                topic=s_topic,
-                slot_index=idx,
-                workers=workers,
-                preview_max_sec=18.0 if preview else None,
-            )
-            if from_q:
-                mark_topic_done(ch["id"], s_topic)
+            if idx < len(existing_shorts) and not preview:
+                s_dir = existing_shorts[idx]
+                s_topic = json.loads((s_dir / "meta.json").read_text(encoding="utf-8")).get("topic", s_topic)
+                print(f"[daily:{ch['alias']}] Reusing today's completed Short #{idx+1}: {s_dir}", flush=True)
+            else:
+                s_dir = produce_short(
+                    ch["id"],
+                    topic=s_topic,
+                    slot_index=idx,
+                    workers=workers,
+                    preview_max_sec=18.0 if preview else None,
+                )
+                if from_q:
+                    mark_topic_done(ch["id"], s_topic)
 
             qa_file = s_dir / "qa_report.json"
             qa_ok = json.loads(qa_file.read_text(encoding="utf-8")).get("passed", False) if qa_file.exists() else False
@@ -229,7 +301,13 @@ def run_daily_wave(
                 "ig_uploaded": False,
             }
 
-            if not no_upload and qa_ok:
+            s_rcpt = s_dir / "upload_receipt.json"
+            if s_rcpt.exists():
+                rec = json.loads(s_rcpt.read_text(encoding="utf-8"))
+                s_entry["yt_uploaded"] = True
+                s_entry["yt_url"] = rec.get("url")
+                s_entry["publish_at_utc"] = rec.get("publish_at_utc")
+            elif not no_upload and qa_ok:
                 # YouTube Short scheduled at staggered regional peak slot
                 try:
                     slot_hhmm = short_slots[idx % len(short_slots)]
@@ -250,8 +328,13 @@ def run_daily_wave(
                         s_entry["ig_media_id"] = ig_mir.get("media_id")
                         s_entry["trial_reel"] = ig_mir.get("trial_reel", True)
                 except Exception as exc:
-                    print(f"[daily:{ch['alias']}] YT Short #{idx+1} upload skipped: {exc}")
-                    s_entry["yt_error"] = str(exc)
+                    ov = _quota_overflow_publish(ch, s_dir, privacy, exc)
+                    if ov and ov.get("ok"):
+                        s_entry["yt_uploaded"] = True
+                        s_entry["yt_url"] = ov.get("url")
+                    else:
+                        print(f"[daily:{ch['alias']}] YT Short #{idx+1} upload skipped: {exc}")
+                        s_entry["yt_error"] = str(exc)
 
                 # Instagram Trial Reel fallback if YT upload didn't already auto-mirror it
                 if post_instagram and not s_entry["ig_uploaded"]:

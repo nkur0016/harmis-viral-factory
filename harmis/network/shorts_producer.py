@@ -45,7 +45,7 @@ from .channels import (
     slugify,
 )
 from .curated_scripts import get_curated_short
-from .skia_producer import fetch_commons_photos
+from .skia_producer import fetch_commons_photos, generate_cinema_plate
 from .skia_shorts import render_short_skia
 
 STAGE_HTML = Path(__file__).resolve().parent / "shorts_stage.html"
@@ -152,8 +152,8 @@ CTA RULE: {cta_instruction}
 
 JSON SCHEMA:
 {{
-  "title": "Punchy curiosity title <= 70 chars ending with #shorts",
-  "wikimedia_query": "2-4 English keywords for primary real photo on Wikimedia Commons",
+  "title": "High-CTR curiosity title <= 58 chars ending with #shorts",
+  "wikimedia_query": "2-4 English keywords for primary visual subject",
   "keyword": "{ch['dm_keyword']}",
   "beats": [
     {{
@@ -164,7 +164,8 @@ JSON SCHEMA:
       "subline": "Short 4-6 word story context",
       "voice": "6-9 punchy spoken storytelling words",
       "sfx": "impact" | "whoosh" | "pop" | "type" | "paper" | "tick" | "ping" | "riser_drop",
-      "visual_query": "2-4 vivid photography keywords on Wikimedia Commons (e.g. 'smartphone contactless payment', 'padlock circuit board', 'server rack lights' — NEVER books, newspapers, or scanned text)",
+      "scene_prompt": "5-10 word vivid 3D cinema visual matching this exact spoken line",
+      "visual_query": "2-4 vivid visual keywords matching THIS beat's spoken noun (never stamps/textbooks)",
       "visual": {{
         "type": "archival_photo | hero_stat | vs_split | steps_card | browser_cam | mesh_3d | bar_chart",
         "value": "e.g. $0 or 4,500 YRS",
@@ -179,7 +180,7 @@ JSON SCHEMA:
       }}
     }}
   ],
-  "yt_description": "3-4 line engaging SEO description with hashtags",
+  "yt_description": "Hook line + verified core insight + Watch Full Breakdown CTA + 3 targeted hashtags (#shorts ...)",
   "tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8", "shorts"],
   "pinned_comment": "High-engagement pinned question or CTA comment",
   "ig_caption": "Punchy Instagram Reel caption with clear CTA + 6 niche hashtags",
@@ -800,10 +801,10 @@ def produce_short(
     if preview_max_sec and preview_max_sec > 0:
         beats = beats[:6]
 
-    # Attach multiple distinct Wikimedia Commons photos across beats so each photo beat gets a fresh visual scene
-    needs_photo = any((b.get("visual") or {}).get("type") == "archival_photo" for b in beats)
+    # Attach bespoke 3D PBR cinema plates (Three.js r169 / Blender) + verified non-slop archival photos
     photos: list[dict] = []
-    if needs_photo or ch["short_style"] in ("evidence_board", "archival_slate"):
+    use_archival = ch["short_style"] in ("evidence_board", "archival_slate")
+    if use_archival:
         queries: list[str] = []
         for b in beats:
             vq = str(b.get("visual_query") or "").strip()
@@ -813,43 +814,60 @@ def produce_short(
         if base_q and base_q not in queries:
             queries.append(base_q)
         seen_files: set[str] = set()
-        for qi, q_str in enumerate(queries[:4]):
-            if len(photos) >= 6:
+        for qi, q_str in enumerate(queries[:2]):
+            if len(photos) >= 2:
                 break
             sub_dir = work_dir / "photos" / f"q{qi}"
-            for ph in fetch_commons_photos(q_str, sub_dir, limit=3):
+            for ph in fetch_commons_photos(q_str, sub_dir, limit=2):
                 ph_path = str(sub_dir / ph["file"])
                 if ph_path not in seen_files and Path(ph_path).exists():
                     seen_files.add(ph_path)
                     ph_copy = dict(ph)
                     ph_copy["abs_path"] = ph_path
                     photos.append(ph_copy)
-                    if len(photos) >= 6:
-                        break
-        if photos:
-            photo_cursor = 0
-            for b in beats:
-                v = dict(b.get("visual") or {})
-                if v.get("type") == "archival_photo":
-                    ph = photos[photo_cursor % len(photos)]
-                    photo_cursor += 1
-                    photo_fp = Path(ph["abs_path"])
-                    v["photo_data_uri"] = _img_to_data_uri(photo_fp)
-                    v["image_path"] = str(photo_fp)
-                    v["credit"] = ph.get("credit", "Wikimedia Commons")
-                b["visual"] = v
-            credits_lines = [
-                f"- {p.get('title', p['id'])}: {p.get('credit', 'Wikimedia Commons')} ({p.get('license', 'PD')}) {p.get('source', '')}"
-                for p in photos
-            ]
-            (work_dir / "credits.md").write_text("# Archival Media Credits\n\n" + "\n".join(credits_lines) + "\n", encoding="utf-8")
+
+    # Render distinct 1080x1920 3D cinema hero plates across photo beats (reuses angles cleanly & fast)
+    cinema_plate_dir = work_dir / "photos" / "cinema_3d"
+    cinema_plate_dir.mkdir(parents=True, exist_ok=True)
+    cached_3d_angles: list[Path] = []
+    for angle_i in range(3):
+        plate_p = cinema_plate_dir / f"angle_{angle_i}.png"
+        if not plate_p.exists() or plate_p.stat().st_size < 15_000:
+            gen = generate_cinema_plate(
+                chosen_topic, plate_p, ch_id=ch["id"], width=1080, height=1920, beat_idx=angle_i, prefer_ai=False,
+            )
+            if gen and gen.exists():
+                cached_3d_angles.append(gen)
         else:
-            for b in beats:
-                v = dict(b.get("visual") or {})
-                if v.get("type") == "archival_photo":
-                    v["type"] = "mesh_3d"
-                    v["mesh"] = v.get("mesh") or _pick_default_3d_mesh(ch)
-                b["visual"] = v
+            cached_3d_angles.append(plate_p)
+
+    photo_cursor = 0
+    for bi, b in enumerate(beats):
+        v = dict(b.get("visual") or {})
+        vtype = v.get("type", "archival_photo")
+        # Promote generic static mesh_3d / missing photo beats to rich WebGL/Blender 3D renders
+        if vtype in ("archival_photo", "mesh_3d"):
+            v["type"] = "archival_photo"
+            if use_archival and photos and (bi % 3 == 1):
+                ph = photos[photo_cursor % len(photos)]
+                photo_cursor += 1
+                photo_fp = Path(ph["abs_path"])
+                v["photo_data_uri"] = _img_to_data_uri(photo_fp)
+                v["image_path"] = str(photo_fp)
+                v["credit"] = ph.get("credit", "Wikimedia Commons")
+            elif cached_3d_angles:
+                plate_fp = cached_3d_angles[bi % len(cached_3d_angles)]
+                v["photo_data_uri"] = _img_to_data_uri(plate_fp)
+                v["image_path"] = str(plate_fp)
+                v["credit"] = f"{ch['name']} 3D Engine"
+        b["visual"] = v
+
+    if photos:
+        credits_lines = [
+            f"- {p.get('title', p['id'])}: {p.get('credit', 'Wikimedia Commons')} ({p.get('license', 'PD')}) {p.get('source', '')}"
+            for p in photos
+        ]
+        (work_dir / "credits.md").write_text("# Archival Media Credits\n\n" + "\n".join(credits_lines) + "\n", encoding="utf-8")
 
     # Synthesize mastered voice + Mixkit BGM + action-matched SFX (or reuse cached audio+spec on resume)
     cached_spec_f = work_dir / "spec.json"
@@ -917,6 +935,26 @@ def produce_short(
         cover_idx = min(total_frames - 1, max(12, int(fps * 0.7)))
         shutil.copy2(frames_dir / f"f_{cover_idx:05d}.jpg", cover_jpg)
         shutil.rmtree(frames_dir, ignore_errors=True)
+
+    # DaVinci .cube LUT film finish (preserves mastered -14.2 LUFS audio via -c:a copy) + FCP7 XML
+    try:
+        tools_dir = Path(r"d:\master_studio\tools")
+        if (tools_dir / "cinema_grade_and_xml.py").exists():
+            if str(tools_dir) not in sys.path:
+                sys.path.insert(0, str(tools_dir))
+            from cinema_grade_and_xml import apply_davinci_grade, export_fcp7_xml, look_for_channel
+            apply_davinci_grade(final_mp4, look=look_for_channel(ch["id"]))
+            export_fcp7_xml(
+                final_mp4,
+                work_dir / "project_premiere_resolve.xml",
+                title=str(plan.get("title", chosen_topic))[:80],
+                fps=fps,
+                width=1080,
+                height=1920,
+                beat_markers=timed_beats,
+            )
+    except Exception as grade_exc:
+        print(f"[grade:{ch['alias']}] LUT/XML skipped cleanly ({str(grade_exc)[:110]})", flush=True)
 
     # SRT captions + optional 4-page PDF guide
     _write_srt(caption_chunks, work_dir / "captions.srt")

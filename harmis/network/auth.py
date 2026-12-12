@@ -48,13 +48,22 @@ SCOPES = [
 IG_BASE = f"https://graph.facebook.com/{IG_GRAPH}"
 
 
-def _oauth_client_config(region: str = "US") -> dict:
+def _oauth_client_config(region: str = "US", alias: str = "") -> dict:
     reg = region.upper()
-    cid = os.getenv(f"YOUTUBE_CLIENT_ID_{reg}") or YOUTUBE_CLIENT_ID
-    csec = os.getenv(f"YOUTUBE_CLIENT_SECRET_{reg}") or YOUTUBE_CLIENT_SECRET
+    al = alias.strip().upper()
+    cid = (
+        (os.getenv(f"YOUTUBE_CLIENT_ID_{al}") if al else "")
+        or os.getenv(f"YOUTUBE_CLIENT_ID_{reg}")
+        or YOUTUBE_CLIENT_ID
+    )
+    csec = (
+        (os.getenv(f"YOUTUBE_CLIENT_SECRET_{al}") if al else "")
+        or os.getenv(f"YOUTUBE_CLIENT_SECRET_{reg}")
+        or YOUTUBE_CLIENT_SECRET
+    )
     if not cid or not csec:
         raise SystemExit(
-            f"YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET missing in .env (region={reg}). "
+            f"YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET missing in .env (region={reg}, alias={al}). "
             "Configure your Google Cloud Desktop OAuth Client first."
         )
     return {
@@ -174,7 +183,7 @@ def authorize_channel(ch_id: str, force: bool = False) -> dict:
         print(f"[YouTube OAuth] Niche: {ch['niche']}", flush=True)
         print("[YouTube OAuth] Opening Chrome -> pick the exact Google Account / Brand Channel and click Allow.", flush=True)
         print("[YouTube OAuth] (Or copy-paste the URL below directly into the Chrome profile for this account!)\n", flush=True)
-        flow = InstalledAppFlow.from_client_config(_oauth_client_config(ch["region"]), SCOPES)
+        flow = InstalledAppFlow.from_client_config(_oauth_client_config(ch["region"], ch.get("alias", "")), SCOPES)
         creds = _run_resilient_oauth_server(
             flow,
             port=int(os.getenv("YOUTUBE_OAUTH_PORT", "0") or "0"),
