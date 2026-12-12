@@ -350,25 +350,36 @@ def build_all_brand_kits() -> list[Path]:
 
 
 def _clean_thumb_lines(headline_lines: list[str] | str) -> list[str]:
-    """Build 2-3 punchy whole-word thumbnail lines without ever truncating mid-word."""
-    raw = [str(x).strip() for x in (headline_lines if isinstance(headline_lines, (list, tuple)) else [headline_lines]) if str(x).strip()]
-    words = " ".join(raw).upper().split()
+    """Build 2-3 punchy whole-word thumbnail lines without truncating or dangling stopwords."""
+    if isinstance(headline_lines, (list, tuple)):
+        explicit = [str(x).replace("<", "").replace(">", "").strip().upper() for x in headline_lines if str(x).strip()]
+        if 2 <= len(explicit) <= 3 and all(len(x) <= 16 for x in explicit):
+            return explicit
+
+    raw = [str(x).replace("<", "").replace(">", "").strip() for x in (headline_lines if isinstance(headline_lines, (list, tuple)) else [headline_lines]) if str(x).strip()]
+    words = " ".join(raw).upper().split()[:6]
     if not words:
         return ["INSIDE", "THE SECRET"]
+    stop = {"THE", "A", "AN", "YOUR", "MY", "TO", "OF", "IN", "ON", "FOR", "WITH", "AND", "WHY"}
     lines: list[str] = []
     cur = ""
     for w in words:
         cand = f"{cur} {w}".strip()
-        if len(cand) <= 13 or not cur:
+        if len(cand) <= 14 or not cur:
             cur = cand
         else:
             lines.append(cur)
             cur = w
             if len(lines) >= 2:
+                lines.append(cur[:16])
+                cur = ""
                 break
     if cur and len(lines) < 3:
         lines.append(cur[:16])
-    return lines[:3]
+    # Never leave a dangling lone stopword on the final line
+    if len(lines) >= 2 and lines[-1] in stop:
+        lines.pop()
+    return lines[:3] or ["INSIDE", "THE SECRET"]
 
 
 def _ensure_cinema_hero_still(ch_id: str, out_dir: Path) -> Path | None:
@@ -423,13 +434,7 @@ def render_episode_thumbnail(
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    # Condense cleanly to max 4 impact words across up to 3 lines
-    raw_words: list[str] = []
-    for item in (headline_lines if isinstance(headline_lines, (list, tuple)) else [headline_lines]):
-        for tok in str(item or "").replace("<", "").replace(">", "").split():
-            if tok.strip():
-                raw_words.append(tok.strip())
-    clean_lines = _clean_thumb_lines(raw_words[:4])
+    clean_lines = _clean_thumb_lines(headline_lines)
     hero_src = Path(photo_path) if (photo_path and Path(photo_path).exists()) else None
     temp_3d_created = False
     if hero_src is None:
