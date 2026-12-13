@@ -1,0 +1,98 @@
+name: Live Viral Breakout YouTube Fixer & v2.1 Wave
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  execute-live-breakout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install YouTube API dependencies
+        run: pip install -q requests google-auth google-auth-oauthlib google-api-python-client python-dotenv
+
+      - name: Restore All 17 YouTube OAuth Tokens & Client Credentials
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_CLIENT_ID_IN: ${{ secrets.YOUTUBE_CLIENT_ID_IN }}
+          YOUTUBE_CLIENT_SECRET_IN: ${{ secrets.YOUTUBE_CLIENT_SECRET_IN }}
+          YOUTUBE_CLIENT_ID_US: ${{ secrets.YOUTUBE_CLIENT_ID_US }}
+          YOUTUBE_CLIENT_SECRET_US: ${{ secrets.YOUTUBE_CLIENT_SECRET_US }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
+          YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
+          YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
+          YT_TOKEN_IN4: ${{ secrets.YT_TOKEN_IN4 }}
+          YT_TOKEN_IN5: ${{ secrets.YT_TOKEN_IN5 }}
+          YT_TOKEN_IN6: ${{ secrets.YT_TOKEN_IN6 }}
+          YT_TOKEN_IN7: ${{ secrets.YT_TOKEN_IN7 }}
+          YT_TOKEN_IN8: ${{ secrets.YT_TOKEN_IN8 }}
+          YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
+          YT_TOKEN_US2: ${{ secrets.YT_TOKEN_US2 }}
+          YT_TOKEN_US3: ${{ secrets.YT_TOKEN_US3 }}
+          YT_TOKEN_US4: ${{ secrets.YT_TOKEN_US4 }}
+          YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
+          YT_TOKEN_US6: ${{ secrets.YT_TOKEN_US6 }}
+          YT_TOKEN_US7: ${{ secrets.YT_TOKEN_US7 }}
+          YT_TOKEN_LIVECUT: ${{ secrets.YT_TOKEN_LIVECUT }}
+        run: |
+          mkdir -p secrets output
+          python - << 'PY'
+          import os
+          from pathlib import Path
+
+          env_keys = [
+              "YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET",
+              "YOUTUBE_CLIENT_ID_IN", "YOUTUBE_CLIENT_SECRET_IN",
+              "YOUTUBE_CLIENT_ID_US", "YOUTUBE_CLIENT_SECRET_US",
+          ]
+          env_lines = [f"{k}={os.environ[k]}" for k in env_keys if os.environ.get(k)]
+          Path(".env").write_text("\n".join(env_lines) + "\n", encoding="utf-8")
+
+          tok_map = {
+              "YOUTUBE_TOKEN_JSON": "secrets/youtube_token.json",
+              "YT_TOKEN_IN1": "secrets/yt_in1_neuralvortex_ai.json",
+              "YT_TOKEN_IN2": "secrets/yt_in2_cyber_shield.json",
+              "YT_TOKEN_IN3": "secrets/yt_in3_paisa_blueprint.json",
+              "YT_TOKEN_IN4": "secrets/yt_in4_bharat_itihas.json",
+              "YT_TOKEN_IN5": "secrets/yt_in5_3d_vigyan.json",
+              "YT_TOKEN_IN6": "secrets/yt_darkpsych_hi.json",
+              "YT_TOKEN_IN7": "secrets/yt_in7_smart_gadget_deals.json",
+              "YT_TOKEN_IN8": "secrets/yt_in8_ai_builder_playbook.json",
+              "YT_TOKEN_US1": "secrets/yt_ch1_ancient_body.json",
+              "YT_TOKEN_US2": "secrets/yt_ch2_evidence_wall.json",
+              "YT_TOKEN_US3": "secrets/yt_ch3_deep_blueprint.json",
+              "YT_TOKEN_US4": "secrets/yt_ch4_abyss_cosmos.json",
+              "YT_TOKEN_US5": "secrets/yt_ch5_ai_saas_lab.json",
+              "YT_TOKEN_US6": "secrets/yt_darkpsych_en.json",
+              "YT_TOKEN_US7": "secrets/yt_ch7_autonomous_wealth.json",
+              "YT_TOKEN_LIVECUT": "secrets/yt_livecut.json",
+          }
+          for sec_name, dst in tok_map.items():
+              val = os.environ.get(sec_name, "").strip()
+              if val:
+                  Path(dst).write_text(val, encoding="utf-8")
+          PY
+
+      - name: Execute Live YouTube Channel Fixes, Video Repairs & v2.1 Flagship Uploads
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -u tools/execute_viral_breakout_live.py
+
+      - name: Upload Live Execution Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: viral-breakout-live-report-${{ github.run_number }}
+          path: output/viral_breakout_live_report.json
+          retention-days: 14

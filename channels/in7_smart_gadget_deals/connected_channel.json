@@ -6,6 +6,7 @@
   "custom_url": "@neuralvortex_ai",
   "subscribers": "4",
   "videos": "11",
-  "shared_account_mode": true,
-  "playlist_id": "PLMrKpFPyCC8g"
+  "shared_account_mode": false,
+  "playlist_id": "PLMrKpFPyCC8g",
+  "paused_until_dedicated_channel": true
 }

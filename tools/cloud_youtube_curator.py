@@ -3,10 +3,11 @@
 
 Runs autonomously on GitHub Actions every 6 hours (and manually via CLI) to keep every
 connected channel clean, niche-locked, and optimized for views even when the laptop is OFF:
-  1. Instant Auto-Unlist Shield: broken P0D stubs, duplicates, and off-niche outliers -> Unlisted.
-  2. Smart Auto-Public Promotion: valid processed unlisted videos -> Public (or next peak slot) up to 2/24h.
-  3. 48h Low-View Re-Hook & 7-Day Dead-Weight Pruner: refreshes titles/tags once at 48h; prunes <15-view 7d flops.
-  4. Winner Pattern Digest + Optional Telegram Summary (`--notify`).
+  1. Scans ALL 17 secrets/*.json OAuth tokens & deduplicates dynamically by real `channel_id` (`UC...`)
+     so duplicate slot tokens never process a channel twice and misnamed slot tokens never skip Paisa Blueprint.
+  2. Instant Auto-Unlist Shield: broken P0D stubs, duplicates, and off-niche outliers -> Unlisted.
+  3. Smart Auto-Public Promotion with >= 6h upload spacing (zero same-minute burst spam throttle).
+  4. 48h Low-View Re-Hook & 7-Day Dead-Weight Pruner: refreshes titles/tags once at 48h; prunes <15-view 7d flops.
 """
 from __future__ import annotations
 
@@ -31,63 +32,82 @@ sys.path.insert(0, str(ROOT))
 STATE_FILE = ROOT / "output" / "cloud_curator_state.json"
 REPORT_FILE = ROOT / "output" / "cloud_curator_report.json"
 
-CURATOR_CHANNELS: dict[str, dict[str, Any]] = {
-    "in1": {
+MIN_UPLOAD_SPACING_SEC = 21600  # 6 hours strict spacing between uploads on the same channel
+
+BY_CHANNEL_ID: dict[str, dict[str, Any]] = {
+    "UC1KiVEq_2by7V091FpUNBbA": {
+        "slot": "in1",
         "name": "NeuralVortex AI",
-        "token_paths": [ROOT / "secrets" / "yt_in1_neuralvortex_ai.json"],
-        "tz": "Asia/Kolkata",
-        "peak_slots": ["12:30", "19:30"],
-        "off_niche": ("bjp", "congress", "ladakh", "car bomb", "mamata", "lalu", "cricket"),
-        "tags": ["ai tools 2026", "free ai tools", "automation", "neuralvortex ai", "coding ai", "productivity ai", "hindi tech", "shorts"],
-    },
-    "in2": {
-        "name": "Cyber Shield India",
-        "token_paths": [ROOT / "secrets" / "yt_in2_cyber_shield.json"],
-        "tz": "Asia/Kolkata",
-        "peak_slots": ["13:30", "20:30"],
-        "off_niche": ("bjp", "congress", "ladakh", "pakistan", "car bomb", "mamata", "lalu", "election", "wordle", "ex-cia", "recruited", "black hole"),
-        "tags": ["cyber shield india", "upi scam alert", "digital arrest scam", "cyber safety hindi", "ai voice clone scam", "online fraud", "1930 helpline", "shorts"],
-    },
-    "in3": {
-        "name": "Paisa Blueprint",
-        "token_paths": [ROOT / "secrets" / "yt_in3_paisa_blueprint.json"],
         "tz": "Asia/Kolkata",
         "peak_slots": ["13:00", "20:00"],
-        "off_niche": ("bjp", "congress", "ladakh", "car bomb", "svalbard", "doomsday"),
-        "tags": ["paisa blueprint", "indian business model", "smart money hindi", "case study", "unit economics", "startup india", "finance shorts", "shorts"],
+        "allow_promote": True,
+        "off_niche": ("bjp", "congress", "ladakh", "car bomb", "mamata", "lalu", "cricket", "ishowspeed", "kai cenat", "payal", "gta", "coaching classes", "usb cable", "airplane wings", "svalbard", "doomsday", "desi 2d comedy"),
+        "tags": ["free ai tools", "ai automation hindi", "neuralvortex ai", "ai coding workflow", "local llm ollama", "mcp server claude", "zero cost cloud stack", "ai agents india"],
     },
-    "in4": {
+    "UC7i9vxGBOyjTYWTD1aSdJOA": {
+        "slot": "in2",
+        "name": "Cyber Shield India",
+        "tz": "Asia/Kolkata",
+        "peak_slots": ["13:30", "20:30"],
+        "allow_promote": True,
+        "off_niche": ("bjp", "congress", "ladakh", "pakistan", "car bomb", "mamata", "lalu", "election", "wordle", "ex-cia", "recruited", "black hole", "ishowspeed", "gta"),
+        "tags": ["cyber shield india", "upi scam alert", "digital arrest scam", "cyber safety hindi", "ai voice clone scam", "online fraud", "1930 helpline", "sim swap fraud"],
+    },
+    "UCoi1bx98YVMCo_UbAWRHKYA": {
+        "slot": "in3",
+        "name": "Paisa Blueprint",
+        "tz": "Asia/Kolkata",
+        "peak_slots": ["12:30", "19:00"],
+        "allow_promote": True,
+        "off_niche": ("bjp", "congress", "ladakh", "car bomb", "svalbard", "doomsday", "ishowspeed", "kai cenat", "gta", "desi 2d comedy", "bantu", "papa ji"),
+        "tags": ["paisa blueprint", "indian business model", "smart money hindi", "business case study", "unit economics", "startup india", "dmart strategy", "finance explained"],
+    },
+    "UCiQ6RK9uI5G5elayucSsC4A": {
+        "slot": "in4",
         "name": "Bharat Itihas Lab",
-        "token_paths": [ROOT / "secrets" / "yt_in4_bharat_itihas.json"],
         "tz": "Asia/Kolkata",
-        "peak_slots": ["09:15", "16:15", "21:45"],
-        "off_niche": ("bjp", "congress", "ladakh", "upi scam", "valorant", "bgmi", "gta"),
-        "tags": ["bharat itihas lab", "indian history", "ancient india engineering", "pokhran 1998", "indian history facts", "hindi documentary", "shorts"],
+        "peak_slots": ["12:00", "19:30"],
+        "allow_promote": True,
+        "off_niche": ("bjp", "congress", "ladakh", "upi scam", "valorant", "bgmi", "gta", "khamosh raaton", "ishowspeed"),
+        "tags": ["bharat itihas lab", "indian history", "ancient india engineering", "pokhran 1998", "pns ghazi 1971", "indian history facts", "hindi documentary"],
     },
-    "us1": {
+    "UCxrDLzcim9lzFuFF_F3Bjbw": {
+        "slot": "us1",
         "name": "Ancient Human Lab",
-        "token_paths": [ROOT / "secrets" / "yt_ch1_ancient_body.json"],
         "tz": "America/New_York",
-        "peak_slots": ["08:00", "11:30"],
-        "off_niche": ("ocean cables", "black hole", "bjp", "congress", "upi scam", "digital arrest", "ex-cia", "ladakh"),
-        "tags": ["ancient human lab", "human evolution", "prehistoric biology", "evolutionary medicine", "human body secrets", "science explained", "shorts"],
+        "peak_slots": ["08:00", "15:00"],
+        "allow_promote": True,
+        "off_niche": ("ocean cables", "black hole", "bjp", "congress", "upi scam", "digital arrest", "ex-cia", "ladakh", "ishowspeed", "gta"),
+        "tags": ["ancient human lab", "human evolution", "prehistoric biology", "evolutionary medicine", "biomechanics", "human body mysteries", "science explained"],
     },
-    "us5": {
+    "UCBgkmSQxK17tZTCLJTXsChg": {
+        "slot": "us5",
         "name": "AI Systems Lab",
-        "token_paths": [ROOT / "secrets" / "yt_ch5_ai_saas_lab.json"],
         "tz": "America/New_York",
-        "peak_slots": ["09:30", "13:00"],
-        "off_niche": ("bjp", "congress", "pakistan", "ladakh", "upi scam", "mamata"),
-        "tags": ["ai systems lab", "ai automation", "local llm", "ai agents 2026", "saas engineering", "open source ai", "tech shorts", "shorts"],
+        "peak_slots": ["09:00", "16:00"],
+        "allow_promote": True,
+        "off_niche": ("bjp", "congress", "pakistan", "ladakh", "upi scam", "mamata", "ishowspeed", "gta", "desi 2d comedy"),
+        "tags": ["ai systems lab", "ai engineering", "llm architecture", "prompt caching", "context engineering", "ai agents", "system design"],
     },
-    "livecut": {
-        "name": "LiveCut Verdict",
-        "token_paths": [ROOT / "secrets" / "yt_livecut.json", Path(r"D:\stream-clip-factory\secrets\youtube_token.json")],
-        "tz": "Asia/Kolkata",
-        "peak_slots": ["14:00", "20:00"],
-        "off_niche": ("bjp", "congress", "upi scam", "digital arrest", "passports seized", "ladakh"),
-        "tags": ["livecut verdict", "gaming clips", "carryminati", "mortal", "ishowspeed", "gta 6", "streamer reaction", "shorts"],
+    "UC8PY0rkde8w2Ui7ksaW6o7w": {
+        "slot": "us5_archive",
+        "name": "AI Systems Lab Archive",
+        "tz": "America/New_York",
+        "peak_slots": ["09:30"],
+        "allow_promote": False,  # Consolidate/redirect to @AISystemsLab-p5s
+        "off_niche": (),
+        "tags": ["ai systems lab", "ai engineering"],
     },
+}
+
+DEFAULT_CURATOR_CFG: dict[str, Any] = {
+    "slot": "brand",
+    "name": "Brand Channel",
+    "tz": "America/New_York",
+    "peak_slots": ["09:00", "16:00"],
+    "allow_promote": True,
+    "off_niche": ("bjp", "congress", "ishowspeed", "kai cenat", "desi 2d comedy", "bantu"),
+    "tags": ["documentary", "science", "ai", "systems"],
 }
 
 
@@ -121,37 +141,61 @@ def _norm_title(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", t).strip()
 
 
-def _resolve_token_file(slot: str) -> Path | None:
-    for fp in CURATOR_CHANNELS[slot]["token_paths"]:
-        if fp.exists() and fp.stat().st_size > 20:
-            return fp
-    return None
+def _discover_token_files() -> list[Path]:
+    sec_dir = ROOT / "secrets"
+    if not sec_dir.exists():
+        return []
+    files: list[Path] = []
+    for p in sorted(sec_dir.glob("*.json")):
+        if (p.name == "youtube_token.json" or p.name.startswith("yt_")) and p.stat().st_size > 20:
+            files.append(p)
+    return files
 
 
-def _next_peak_utc(tz_name: str, peak_slots: list[str], now_utc: dt.datetime) -> dt.datetime:
+def _build_creds_from_file(tok_fp: Path) -> Credentials:
+    raw = json.loads(tok_fp.read_text(encoding="utf-8"))
+    if not raw.get("client_id") or not raw.get("client_secret"):
+        is_in = "_in" in tok_fp.name.lower()
+        cid = (os.getenv("YOUTUBE_CLIENT_ID_IN") if is_in else os.getenv("YOUTUBE_CLIENT_ID_US")) or os.getenv("YOUTUBE_CLIENT_ID", "")
+        csec = (os.getenv("YOUTUBE_CLIENT_SECRET_IN") if is_in else os.getenv("YOUTUBE_CLIENT_SECRET_US")) or os.getenv("YOUTUBE_CLIENT_SECRET", "")
+        if cid and csec:
+            raw["client_id"] = cid
+            raw["client_secret"] = csec
+    creds = Credentials.from_authorized_user_info(raw)
+    if creds.expired and creds.refresh_token:
+        creds.refresh(Request())
+        tok_fp.write_text(creds.to_json(), encoding="utf-8")
+    return creds
+
+
+def _next_peak_utc(tz_name: str, peak_slots: list[str], earliest_utc: dt.datetime) -> dt.datetime:
     tz = ZoneInfo(tz_name)
-    now_local = now_utc.astimezone(tz)
+    earliest_local = earliest_utc.astimezone(tz)
     cands: list[dt.datetime] = []
-    for day_off in (0, 1):
+    for day_off in (0, 1, 2):
         for hhmm in peak_slots:
             hh, mm = [int(x) for x in hhmm.split(":")]
-            cand = (now_local + dt.timedelta(days=day_off)).replace(hour=hh, minute=mm, second=0, microsecond=0)
-            if cand >= now_local + dt.timedelta(minutes=25):
+            cand = (earliest_local + dt.timedelta(days=day_off)).replace(hour=hh, minute=mm, second=0, microsecond=0)
+            if cand >= earliest_local:
                 cands.append(cand.astimezone(dt.timezone.utc))
-    return min(cands) if cands else (now_utc + dt.timedelta(hours=2))
+    return min(cands) if cands else earliest_utc
 
 
 def _improve_hook_title(raw_title: str, is_short: bool) -> str:
     t = re.sub(r"\s+", " ", str(raw_title or "")).strip()
     t = re.sub(r"^(did you know|kya aap jaante hain|the terrifying truth behind)\s*[:\-]?\s*", "", t, flags=re.I).strip()
-    if is_short:
-        has_short_tag = bool(re.search(r"#shorts?\b", t, flags=re.I))
-        if not has_short_tag:
-            base = t[:60].rstrip(" :-|")
-            t = f"{base} #shorts"
-    elif len(t) > 74:
-        t = t[:74].rstrip(" :-|")
-    return t[:95]
+    t = re.sub(r"\(Part\s*\d+/\d+\)", "", t, flags=re.I).strip()
+    t = re.sub(r"#shorts?\b", "", t, flags=re.I).strip(" :-|")
+    words = t.split()
+    if len(t) > 54:
+        kept: list[str] = []
+        for w in words:
+            if len(" ".join(kept + [w])) <= 54:
+                kept.append(w)
+            else:
+                break
+        t = " ".join(kept).rstrip(" :-|")
+    return t[:58]
 
 
 def _apply_video_update(
@@ -196,61 +240,66 @@ def _apply_video_update(
     return True
 
 
-def run_curator(dry_run: bool = False, max_updates: int = 10, notify: bool = False) -> dict[str, Any]:
+def run_curator(dry_run: bool = False, max_updates: int = 20, notify: bool = False) -> dict[str, Any]:
     now_utc = dt.datetime.now(dt.timezone.utc)
     state = _load_state()
     rehooked: dict[str, Any] = state.setdefault("rehooked_ids", {})
     auto_unlisted: dict[str, Any] = state.setdefault("auto_unlisted_ids", {})
 
     actions: list[dict[str, Any]] = []
-    expired_slots: list[str] = []
+    expired_tokens: list[str] = []
     channel_summaries: dict[str, Any] = {}
     updates_used = 0
 
-    for slot, cfg in CURATOR_CHANNELS.items():
-        tok_fp = _resolve_token_file(slot)
-        if not tok_fp:
-            continue
+    # Discover & deduplicate live channels across ALL token files by real channel_id
+    discovered: dict[str, dict[str, Any]] = {}
+    for tok_fp in _discover_token_files():
         try:
-            creds = Credentials.from_authorized_user_file(str(tok_fp))
-            if creds.expired and creds.refresh_token:
-                creds.refresh(Request())
-                if not dry_run:
-                    tok_fp.write_text(creds.to_json(), encoding="utf-8")
+            creds = _build_creds_from_file(tok_fp)
             yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
             ch_resp = yt.channels().list(part="snippet,statistics,contentDetails", mine=True).execute()
             items = ch_resp.get("items") or []
             if not items:
                 continue
             ch = items[0]
-            uploads_pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-            pl_resp = yt.playlistItems().list(part="contentDetails", playlistId=uploads_pl, maxResults=50).execute()
-            ids = [x["contentDetails"]["videoId"] for x in pl_resp.get("items", [])]
-            vids = (
-                yt.videos().list(part="snippet,status,statistics,contentDetails", id=",".join(ids)).execute().get("items", [])
-                if ids
-                else []
-            )
+            cid = ch["id"]
+            if cid not in discovered:
+                discovered[cid] = {"yt": yt, "ch": ch, "token_file": tok_fp.name}
         except Exception as exc:
             err_s = str(exc)
-            if "invalid_grant" in err_s.lower() or "revoked" in err_s.lower() or "expired" in err_s.lower():
-                expired_slots.append(slot)
-                print(f"[{slot}] EXPIRED token: {err_s[:100]}")
+            if any(k in err_s.lower() for k in ("invalid_grant", "revoked", "expired")):
+                expired_tokens.append(tok_fp.stem)
+                print(f"[{tok_fp.stem}] EXPIRED token: {err_s[:90]}")
             else:
-                print(f"[{slot}] ERROR: {err_s[:140]}")
-            continue
+                print(f"[{tok_fp.stem}] ERROR: {err_s[:120]}")
 
-        # Normalize inventory metrics
+    for cid, bundle in discovered.items():
+        yt = bundle["yt"]
+        ch = bundle["ch"]
+        cfg = BY_CHANNEL_ID.get(cid, {**DEFAULT_CURATOR_CFG, "name": ch["snippet"]["title"]})
+        slot = cfg["slot"]
+
+        uploads_pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+        pl_resp = yt.playlistItems().list(part="contentDetails", playlistId=uploads_pl, maxResults=50).execute()
+        ids = [x["contentDetails"]["videoId"] for x in pl_resp.get("items", [])]
+        vids = (
+            yt.videos().list(part="snippet,status,statistics,contentDetails", id=",".join(ids)).execute().get("items", [])
+            if ids
+            else []
+        )
+
         parsed: list[dict[str, Any]] = []
         recent_live_24h = 0
+        latest_live_dt: dt.datetime | None = None
         best_by_norm: dict[tuple[str, bool], tuple[int, str]] = {}
+
         for v in vids:
             vid = v["id"]
             sn = v.get("snippet") or {}
             st = v.get("status") or {}
             sc = v.get("statistics") or {}
             cd = v.get("contentDetails") or {}
-            pub_s = sn.get("publishedAt") or ""
+            pub_s = st.get("publishAt") or sn.get("publishedAt") or ""
             pub_dt = dt.datetime.fromisoformat(pub_s.replace("Z", "+00:00")) if pub_s else now_utc
             age_h = max(0.0, (now_utc - pub_dt).total_seconds() / 3600.0)
             priv = st.get("privacyStatus", "")
@@ -263,23 +312,27 @@ def run_curator(dry_run: bool = False, max_updates: int = 10, notify: bool = Fal
             is_short_fmt = dur_sec <= 65
             ntitle = _norm_title(sn.get("title", ""))
             dup_key = (ntitle, is_short_fmt)
-            if eff_priv in ("public", "scheduled") and age_h <= 24.0:
-                recent_live_24h += 1
+            if eff_priv in ("public", "scheduled"):
+                if age_h <= 24.0:
+                    recent_live_24h += 1
+                if latest_live_dt is None or pub_dt > latest_live_dt:
+                    latest_live_dt = pub_dt
             if eff_priv == "public" and ntitle:
                 prev = best_by_norm.get(dup_key)
                 if prev is None or views > prev[0]:
                     best_by_norm[dup_key] = (views, vid)
             parsed.append({
-                "raw": v, "id": vid, "title": sn.get("title", ""), "ntitle": ntitle, "dup_key": dup_key,
-                "priv": priv, "eff_priv": eff_priv, "uploadStatus": st.get("uploadStatus", ""),
-                "dur": dur, "dur_sec": dur_sec, "views": views, "likes": likes,
-                "age_h": age_h, "tags": list(sn.get("tags") or []),
+                "raw": v, "id": vid, "title": sn.get("title", ""), "desc": sn.get("description", ""),
+                "ntitle": ntitle, "dup_key": dup_key, "priv": priv, "eff_priv": eff_priv,
+                "uploadStatus": st.get("uploadStatus", ""), "dur": dur, "dur_sec": dur_sec,
+                "views": views, "likes": likes, "age_h": age_h, "tags": list(sn.get("tags") or []),
             })
 
-        # Winner pattern summary
         top_v = max(parsed, key=lambda x: x["views"], default=None)
-        channel_summaries[slot] = {
+        channel_summaries[cid] = {
+            "slot": slot,
             "channel": ch["snippet"]["title"],
+            "token_file": bundle["token_file"],
             "total_videos": len(parsed),
             "public": sum(1 for x in parsed if x["eff_priv"] == "public"),
             "scheduled": sum(1 for x in parsed if x["eff_priv"] == "scheduled"),
@@ -295,13 +348,23 @@ def run_curator(dry_run: bool = False, max_updates: int = 10, notify: bool = Fal
                 break
             vid = item["id"]
             tl = item["title"].lower()
-            is_off_niche = any(term in tl for term in off_terms)
+            dl = item["desc"].lower()
+            is_off_niche = any(term in tl for term in off_terms) or "ishowspeed" in dl or "payal" in tl
             is_broken = item["dur"] == "P0D" or (item["uploadStatus"] != "processed" and item["age_h"] >= 3.0)
             is_dup = bool(item["ntitle"] and item["dup_key"] in best_by_norm and best_by_norm[item["dup_key"]][1] != vid)
+            is_format_mismatch = "#shorts" in tl and item["dur_sec"] > 75
 
             # RULE 1: Instant Auto-Unlist Shield
             if item["eff_priv"] in ("public", "scheduled"):
-                reason = "broken_p0d" if is_broken else ("off_niche" if is_off_niche else ("duplicate" if is_dup else ""))
+                reason = (
+                    "broken_p0d"
+                    if is_broken
+                    else (
+                        "off_niche"
+                        if is_off_niche
+                        else ("format_mismatch" if is_format_mismatch else ("duplicate" if is_dup else ""))
+                    )
+                )
                 if reason:
                     if _apply_video_update(yt, item["raw"], privacy="unlisted", dry_run=dry_run):
                         updates_used += 1
@@ -310,24 +373,32 @@ def run_curator(dry_run: bool = False, max_updates: int = 10, notify: bool = Fal
                         actions.append({"slot": slot, "id": vid, "action": "unlist", "reason": reason, "title": item["title"][:65]})
                     continue
 
-            # RULE 2: Smart Auto-Public / Peak Promotion for valid unlisted videos
-            if item["eff_priv"] == "unlisted":
+            # RULE 2: Smart Auto-Public / Peak Promotion (>= 6h spacing!)
+            if item["eff_priv"] == "unlisted" and cfg.get("allow_promote", True):
                 if (
                     not is_broken
                     and not is_off_niche
                     and not is_dup
+                    and not is_format_mismatch
                     and vid not in auto_unlisted
                     and item["uploadStatus"] == "processed"
                     and (recent_live_24h + promoted_here) < 2
                 ):
-                    now_loc = now_utc.astimezone(ZoneInfo(cfg["tz"]))
-                    if 6 <= now_loc.hour <= 22:
+                    earliest = now_utc + dt.timedelta(minutes=25)
+                    if latest_live_dt is not None:
+                        min_next = latest_live_dt + dt.timedelta(seconds=MIN_UPLOAD_SPACING_SEC)
+                        if min_next > earliest:
+                            earliest = min_next
+                    if earliest <= now_utc + dt.timedelta(minutes=30):
                         ok = _apply_video_update(yt, item["raw"], privacy="public", dry_run=dry_run)
                         act_name = "promote_public"
+                        latest_live_dt = now_utc
                     else:
-                        pub_iso = _next_peak_utc(cfg["tz"], cfg["peak_slots"], now_utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                        pub_dt = _next_peak_utc(cfg["tz"], cfg["peak_slots"], earliest)
+                        pub_iso = pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
                         ok = _apply_video_update(yt, item["raw"], privacy="private", publish_at_utc=pub_iso, dry_run=dry_run)
                         act_name = f"schedule_peak({pub_iso})"
+                        latest_live_dt = pub_dt
                     if ok:
                         updates_used += 1
                         promoted_here += 1
@@ -360,7 +431,7 @@ def run_curator(dry_run: bool = False, max_updates: int = 10, notify: bool = Fal
                         auto_unlisted[vid] = {"reason": "dead_7d_low_views", "slot": slot, "ts": now_utc.isoformat()}
                     actions.append({"slot": slot, "id": vid, "action": "prune_7d_unlist", "views": item["views"], "title": item["title"][:65]})
 
-        print(f"[{slot}] {channel_summaries[slot]['channel']} -> pub={channel_summaries[slot]['public']} sched={channel_summaries[slot]['scheduled']} unl={channel_summaries[slot]['unlisted']} | total_actions_so_far={len(actions)}")
+        print(f"[{slot}:{cid}] {channel_summaries[cid]['channel']} -> pub={channel_summaries[cid]['public']} sched={channel_summaries[cid]['scheduled']} unl={channel_summaries[cid]['unlisted']} | total_actions={len(actions)}")
 
     if not dry_run:
         state["last_run_utc"] = now_utc.isoformat()
@@ -370,24 +441,24 @@ def run_curator(dry_run: bool = False, max_updates: int = 10, notify: bool = Fal
         "ran_at_utc": now_utc.isoformat(),
         "dry_run": dry_run,
         "updates_used": updates_used,
-        "expired_slots": expired_slots,
+        "expired_slots": expired_tokens,
         "actions": actions,
         "channels": channel_summaries,
     }
     REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
     REPORT_FILE.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    if notify and not dry_run and (actions or expired_slots):
+    if notify and not dry_run and (actions or expired_tokens):
         bt = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-        cid = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-        if bt and cid:
+        cid_tg = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+        if bt and cid_tg:
             lines = [f"🤖 24/7 Cloud Auto-Curator ({len(actions)} updates)"]
             for a in actions[:8]:
                 lines.append(f"• [{a['slot']}] {a['action']}: {a.get('title') or a.get('new_title','')}")
-            if expired_slots:
-                lines.append(f"⚠️ Expired OAuth tokens: {', '.join(expired_slots)} — click /auth/<slot> after Publish App")
+            if expired_tokens:
+                lines.append(f"⚠️ Expired token files: {', '.join(expired_tokens)}")
             try:
-                requests.post(f"https://api.telegram.org/bot{bt}/sendMessage", json={"chat_id": cid, "text": "\n".join(lines)[:3800]}, timeout=10)
+                requests.post(f"https://api.telegram.org/bot{bt}/sendMessage", json={"chat_id": cid_tg, "text": "\n".join(lines)[:3800]}, timeout=10)
             except Exception:
                 pass
 
@@ -397,7 +468,7 @@ def run_curator(dry_run: bool = False, max_updates: int = 10, notify: bool = Fal
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--max-updates", type=int, default=10)
+    ap.add_argument("--max-updates", type=int, default=20)
     ap.add_argument("--notify", action="store_true")
     args = ap.parse_args()
     rep = run_curator(dry_run=args.dry_run, max_updates=args.max_updates, notify=args.notify)

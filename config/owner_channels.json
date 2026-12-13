@@ -1,0 +1,219 @@
+{
+  "version": "2026-12-13",
+  "min_upload_spacing_sec": 21600,
+  "channels": [
+    {
+      "channel_id": "UC1KiVEq_2by7V091FpUNBbA",
+      "slug": "neuralvortex_ai",
+      "current_name": "NeuralVortex AI",
+      "recommended_name": "NeuralVortex AI",
+      "handle": "@neuralvortex_ai",
+      "status": "ACTIVE_PRIMARY",
+      "niche": "ch03_fast_tech_ai",
+      "language_mode": "hinglish_in",
+      "preferred_voices": [
+        "en-IN-PrabhatNeural",
+        "hi-IN-MadhurNeural",
+        "en-US-AndrewMultilingualNeural",
+        "en-IN-NeerjaNeural"
+      ],
+      "prime_upload_slots_utc": ["07:30", "14:30"],
+      "cta_keyword": "BUILD",
+      "youtube_category_id": "28",
+      "recommended_about": "Har mahine ₹10,000+ paid AI tools par kyun kharch karna jab wahi production workflows 100% FREE aur open-source stack se chal sakte hain?\n\nNeuralVortex AI par aapko milte hain daily 30-second proof-first breakdowns aur step-by-step blueprints — local LLMs, AI coding agents, free cloud hosting, aur automation systems.\n\n• 100% Original Scripts, Live Metrics & Verified Official Docs\n• Free Companion Blueprints: https://nkur0016.github.io/vault/\n• Daily Drops: 1:00 PM IST & 8:00 PM IST (Zero Spam, 100% Tested)",
+      "recommended_channel_keywords": "\"free ai tools\" \"ai tools hindi\" \"neuralvortex ai\" \"ai agents hindi\" \"mcp server\" \"local llm ollama\" \"free cloud hosting\" \"ai automation india\" \"coding with ai\" \"prompt caching\""
+    },
+    {
+      "channel_id": "UC7i9vxGBOyjTYWTD1aSdJOA",
+      "slug": "cyber_shield_india",
+      "current_name": "Cyber Shield India",
+      "recommended_name": "Cyber Shield India",
+      "handle": "@CyberShieldIN",
+      "status": "ACTIVE_PRIMARY",
+      "niche": "ch02_dark_docs",
+      "language_mode": "hinglish_in",
+      "preferred_voices": [
+        "en-IN-PrabhatNeural",
+        "hi-IN-MadhurNeural",
+        "en-US-AndrewMultilingualNeural",
+        "en-IN-NeerjaNeural"
+      ],
+      "prime_upload_slots_utc": ["08:00", "15:00"],
+      "cta_keyword": "SAFE",
+      "youtube_category_id": "28",
+      "recommended_about": "Ek 3-second ki fake AI voice call ya galat UPI collect request aapki poori life savings khatre mein daal sakti hai.\n\nCyber Shield India decodes real UPI scams, APK malware traps, SIM-swap attacks, aur AI deepfake frauds with CERT-In & RBI official safety checks.\n\n• Educational Cyber Awareness Only (Sourced from RBI / CERT-In / I4C 1930)\n• Free Safety Checklist Vault: https://nkur0016.github.io/vault/\n• New Alerts: 1:30 PM IST & 8:30 PM IST",
+      "recommended_channel_keywords": "\"cyber safety india\" \"upi scam alert\" \"digital arrest scam\" \"ai voice clone scam\" \"whatsapp apk fraud\" \"sim swap fraud\" \"cert-in advisory\" \"1930 cyber helpline\" \"online fraud protection\" \"cyber shield india\""
+    },
+    {
+      "channel_id": "UCBgkmSQxK17tZTCLJTXsChg",
+      "slug": "ai_systems_lab",
+      "current_name": "AI Systems Lab",
+      "recommended_name": "AI Systems Lab",
+      "handle": "@AISystemsLab-p5s",
+      "status": "ACTIVE_PRIMARY",
+      "niche": "ch03_fast_tech_ai",
+      "language_mode": "english_us",
+      "preferred_voices": [
+        "en-US-AndrewMultilingualNeural",
+        "en-US-BrianMultilingualNeural",
+        "en-US-GuyNeural",
+        "en-IN-PrabhatNeural"
+      ],
+      "prime_upload_slots_utc": ["13:30", "21:30"],
+      "cta_keyword": "STACK",
+      "youtube_category_id": "28",
+      "recommended_about": "Why do 90% of AI wrappers burn cash on token latency and vendor lock-in while lean engineering teams ship sub-15ms sovereign agents?\n\nAI Systems Lab breaks down real LLM architecture, context engineering, prompt caching, and zero-waste cloud stacks using published benchmarks and postmortems.\n\n• Verified Sources & Architecture Blueprints: https://nkur0016.github.io/vault/\n• US Prime Schedule: 9:30 AM EST & 5:30 PM EST",
+      "recommended_channel_keywords": "\"ai engineering\" \"ai systems architecture\" \"context engineering\" \"prompt caching\" \"llm latency\" \"production ai agents\" \"cloudflare workers ai\" \"quantized models\" \"ai systems lab\""
+    },
+    {
+      "channel_id": "UC8PY0rkde8w2Ui7ksaW6o7w",
+      "slug": "ai_systems_lab_legacy",
+      "current_name": "AI Systems Lab",
+      "recommended_name": "AI Systems Lab Archive (Migrate to @AISystemsLab-p5s)",
+      "handle": "@aisystemslabhq",
+      "status": "CONSOLIDATE_REDIRECT",
+      "niche": "ch03_fast_tech_ai",
+      "language_mode": "english_us",
+      "preferred_voices": [
+        "en-US-AndrewMultilingualNeural",
+        "en-US-BrianMultilingualNeural"
+      ],
+      "prime_upload_slots_utc": [],
+      "cta_keyword": "STACK",
+      "youtube_category_id": "28",
+      "recommended_about": "Duplicate legacy handle consolidated into our main active channel @AISystemsLab-p5s. Subscribe to @AISystemsLab-p5s for weekly AI architecture documentaries and daily system breakdowns.\n\n• Main Channel: https://www.youtube.com/@AISystemsLab-p5s\n• Free Blueprints: https://nkur0016.github.io/vault/",
+      "recommended_channel_keywords": "\"ai systems lab\" \"ai engineering\" \"rag architecture\" \"vector databases\" \"llm agents\" \"software architecture\""
+    },
+    {
+      "channel_id": "UCiQ6RK9uI5G5elayucSsC4A",
+      "slug": "bharat_itihas_lab",
+      "current_name": "Bharat Itihas Lab",
+      "recommended_name": "Bharat Itihas Lab",
+      "handle": "@BharatItihasLab",
+      "status": "ACTIVE_PRIMARY",
+      "niche": "ch02_dark_docs",
+      "language_mode": "hinglish_in",
+      "preferred_voices": [
+        "en-IN-PrabhatNeural",
+        "hi-IN-MadhurNeural",
+        "en-US-AndrewMultilingualNeural",
+        "en-IN-NeerjaNeural"
+      ],
+      "prime_upload_slots_utc": ["06:30", "14:00"],
+      "cta_keyword": "HISTORY",
+      "youtube_category_id": "27",
+      "recommended_about": "4,500 saal pehle Indus Valley ki underground drainage se lekar 1971 PNS Ghazi aur 1984 Siachen Operation Meghdoot ke declassified intelligence missions tak — Bharat ka asli itihas aur ancient engineering yahan decode hota hai.\n\n• 100% Archival & ASI / Military History Sources (No Fictional Filler)\n• Study Notes Vault: https://nkur0016.github.io/vault/\n• Daily Drops: 12:00 PM IST & 7:30 PM IST",
+      "recommended_channel_keywords": "\"bharat itihas lab\" \"indian history hindi\" \"operation meghdoot\" \"ancient indian engineering\" \"indus valley civilization\" \"ellora kailasa temple\" \"indian military history\" \"pns ghazi mystery\" \"pokhran 1998\""
+    },
+    {
+      "channel_id": "UCoi1bx98YVMCo_UbAWRHKYA",
+      "slug": "paisa_blueprint",
+      "current_name": "Nehal Kurve",
+      "recommended_name": "Paisa Blueprint",
+      "handle": "@nehalkurve1559",
+      "status": "ACTIVE_PRIMARY",
+      "niche": "ch04_money_economics",
+      "language_mode": "hinglish_in",
+      "preferred_voices": [
+        "en-IN-PrabhatNeural",
+        "hi-IN-MadhurNeural",
+        "en-US-AndrewMultilingualNeural",
+        "en-IN-NeerjaNeural"
+      ],
+      "prime_upload_slots_utc": ["07:00", "13:30"],
+      "cta_keyword": "CASE",
+      "youtube_category_id": "27",
+      "recommended_about": "DMart bina heavy ads ke har product sabse sasta kaise bechta hai? Quick commerce ₹100+ burn per order par kaise tikta hai? Amul ne ₹80,000 Cr+ cooperative empire kaise khada kiya?\n\nPaisa Blueprint par aapko milte hain India ke sharpest business unit-economics, supply chain, aur money psychology case studies.\n\n• Educational Business Breakdowns Only (No Stock Tips / Financial Advice)\n• Free Case Study PDFs: https://nkur0016.github.io/vault/",
+      "recommended_channel_keywords": "\"paisa blueprint\" \"indian business case study\" \"dmart business model\" \"amul case study\" \"quick commerce unit economics\" \"startup case study hindi\" \"business strategy hindi\" \"retail margins india\""
+    },
+    {
+      "channel_id": "UCxrDLzcim9lzFuFF_F3Bjbw",
+      "slug": "ancient_human_lab",
+      "current_name": "Ancient Human Lab",
+      "recommended_name": "Ancient Human Lab",
+      "handle": "@AncientHumanLab-d6r",
+      "status": "ACTIVE_PRIMARY",
+      "niche": "ch01_visual_curiosity",
+      "language_mode": "english_us",
+      "preferred_voices": [
+        "en-US-AndrewMultilingualNeural",
+        "en-US-BrianMultilingualNeural",
+        "en-US-GuyNeural",
+        "en-IN-PrabhatNeural"
+      ],
+      "prime_upload_slots_utc": ["13:00", "20:00"],
+      "cta_keyword": "3D",
+      "youtube_category_id": "27",
+      "recommended_about": "Why are human babies born neurologically unfinished compared to every other primate? How does your dive reflex cut heart rate by up to 25% underwater?\n\nAncient Human Lab decodes evolutionary biomechanics, prehistoric survival adaptations, and human anatomy through visual 20-35s explainers backed by peer-reviewed anthropology.\n\n• Educational Evolutionary Science Only (Smithsonian / Nature / PNAS Cited)\n• Visual Guides: https://nkur0016.github.io/vault/",
+      "recommended_channel_keywords": "\"ancient human lab\" \"human evolution\" \"evolutionary biology\" \"obstetric dilemma\" \"mammalian dive reflex\" \"prehistoric humans\" \"paleoanthropology\" \"human biomechanics\" \"science shorts\""
+    }
+  ],
+  "channel_blueprints_by_name": {
+    "3d vigyan lab": {
+      "slug": "3d_vigyan_lab",
+      "recommended_name": "3D Vigyan Lab",
+      "status": "ACTIVE_PRIMARY",
+      "niche": "ch01_visual_curiosity",
+      "language_mode": "hinglish_in",
+      "preferred_voices": ["en-IN-PrabhatNeural", "hi-IN-MadhurNeural", "en-US-AndrewMultilingualNeural"],
+      "prime_upload_slots_utc": ["07:45", "14:15"],
+      "cta_keyword": "3D",
+      "youtube_category_id": "28",
+      "recommended_about": "Bullet Train 320 km/h par bhi patari se kyun nahi utarti? Jet engine 1,500°C par kaise pighalne se bachta hai?\n\n3D Vigyan Lab aapko deta hai daily 25-second crisp 3D physics aur engineering cutaways backed by real scientific data.\n\n• Verified Physics & Engineering Explainers Only\n• Visual PDF Vault: https://nkur0016.github.io/vault/",
+      "recommended_channel_keywords": "\"3d vigyan lab\" \"3d science hindi\" \"physics explained hindi\" \"engineering cutaway\" \"bullet train physics\" \"jet engine 3d\" \"science shorts hindi\" \"how it works 3d\""
+    },
+    "evidence wall": {
+      "slug": "evidence_wall",
+      "recommended_name": "The Evidence Wall",
+      "status": "ACTIVE_PRIMARY",
+      "niche": "ch02_dark_docs",
+      "language_mode": "english_us",
+      "preferred_voices": ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"],
+      "prime_upload_slots_utc": ["14:00", "21:00"],
+      "cta_keyword": "FILES",
+      "youtube_category_id": "27",
+      "recommended_about": "How did a single 1854 street map stop a deadly plague overnight? How did one missing decimal point destroy a $125M Mars spacecraft?\n\nThe Evidence Wall investigates real archival disasters, forensic failures, and historical turning points with primary records.\n\n• Primary-Source Archival Investigations Only\n• Free Case Files: https://nkur0016.github.io/vault/",
+      "recommended_channel_keywords": "\"evidence wall\" \"the evidence wall\" \"investigative documentary\" \"historical forensics\" \"engineering disasters\" \"archival mystery\" \"case file documentary\""
+    },
+    "the evidence wall": {
+      "slug": "evidence_wall",
+      "recommended_name": "The Evidence Wall",
+      "status": "ACTIVE_PRIMARY",
+      "niche": "ch02_dark_docs",
+      "language_mode": "english_us",
+      "preferred_voices": ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"],
+      "prime_upload_slots_utc": ["14:00", "21:00"],
+      "cta_keyword": "FILES",
+      "youtube_category_id": "27",
+      "recommended_about": "How did a single 1854 street map stop a deadly plague overnight? How did one missing decimal point destroy a $125M Mars spacecraft?\n\nThe Evidence Wall investigates real archival disasters, forensic failures, and historical turning points with primary records.\n\n• Primary-Source Archival Investigations Only\n• Free Case Files: https://nkur0016.github.io/vault/",
+      "recommended_channel_keywords": "\"evidence wall\" \"the evidence wall\" \"investigative documentary\" \"historical forensics\" \"engineering disasters\" \"archival mystery\" \"case file documentary\""
+    },
+    "deep blueprint": {
+      "slug": "deep_blueprint",
+      "recommended_name": "Deep Blueprint",
+      "status": "ACTIVE_PRIMARY",
+      "niche": "ch01_visual_curiosity",
+      "language_mode": "english_us",
+      "preferred_voices": ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"],
+      "prime_upload_slots_utc": ["14:30", "22:00"],
+      "cta_keyword": "BLUEPRINT",
+      "youtube_category_id": "28",
+      "recommended_about": "Why did 2,000-year-old Roman concrete heal itself while modern concrete crumbles? Inside the hidden engineering of megastructures, chips, and extreme physics.\n\n• Published Engineering & Materials Science Only\n• Blueprint Vault: https://nkur0016.github.io/vault/",
+      "recommended_channel_keywords": "\"deep blueprint\" \"engineering explained\" \"megastructures\" \"roman concrete\" \"semiconductors explained\" \"materials science\" \"how machines work\""
+    },
+    "ai saas lab": {
+      "slug": "ai_saas_lab",
+      "recommended_name": "AI SaaS Lab",
+      "status": "ACTIVE_PRIMARY",
+      "niche": "ch03_fast_tech_ai",
+      "language_mode": "english_us",
+      "preferred_voices": ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"],
+      "prime_upload_slots_utc": ["15:00", "22:30"],
+      "cta_keyword": "SAAS",
+      "youtube_category_id": "28",
+      "recommended_about": "How 4 free official AI tools replace a $150/month SaaS stack — verified unit-economics workflows, coding agents, and solo founder automations.\n\n• Benchmarked Stack Breakdowns Only\n• Stack Blueprints: https://nkur0016.github.io/vault/",
+      "recommended_channel_keywords": "\"ai saas lab\" \"free ai tools\" \"saas stack\" \"solo founder automation\" \"ai workflows\" \"no code ai\" \"llm cost optimization\""
+    }
+  }
+}
+

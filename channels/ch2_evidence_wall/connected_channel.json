@@ -6,6 +6,7 @@
   "custom_url": "@nehalkurve1559",
   "subscribers": "0",
   "videos": "3",
-  "shared_account_mode": true,
-  "playlist_id": "PLd_ny4zhf_4U"
+  "shared_account_mode": false,
+  "playlist_id": "PLd_ny4zhf_4U",
+  "paused_until_dedicated_channel": true
 }
