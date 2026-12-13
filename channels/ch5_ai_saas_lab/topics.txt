@@ -11,7 +11,7 @@
 [DONE] The Silicon Chokepoint: Why One Single Factory in Taiwan Controls the Entire Global AI Economy
 [DONE] How One Machine Controls Every AI Chip on Earth
 [DONE] The Single $380M Machine Holding the Entire AI Industry Hostage
-Why Every Data Center Rack Uses Hot And Cold Air Aisles
+[DONE] Why Every Data Center Rack Uses Hot And Cold Air Aisles
 Why Microchips Are Built Inside Rooms Cleaner Than Operating Theaters
 Why One Tiny Mirror Inside EUV Lithography Machines Costs Millions
 Inside the 800-Volt Power Grids Feeding Billion-Dollar AI Clusters

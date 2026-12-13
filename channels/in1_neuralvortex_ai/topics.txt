@@ -8,7 +8,7 @@
 [DONE] Ek Chhota Microchip 1000 Supercomputers Ko Kaise Chalata Hai
 [DONE] AI Data Centers Ek Din Mein Kitni Bijli Aur Paani Peete Hain
 [DONE] Laser Se Silicon Par 2nm Transistors Kaise Chhape Jaate Hain
-USB Cable Ke Connector Mein 2 Chhote Holes Kyun Hote Hain
+[DONE] USB Cable Ke Connector Mein 2 Chhote Holes Kyun Hote Hain
 Phone Ke Airplane Mode Mein Chhupa Asli Secret Jo 99% Nahi Jaante
 Laptop Charger Ke Wire Par Gol Cylinder Kyun Laga Hota Hai
 2nm Silicon Chip Ke Andar 100 Billion Transistors Light Se Kaise Print Hote Hain (3D)

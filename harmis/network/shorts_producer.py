@@ -55,6 +55,8 @@ SITE_DIR = ROOT / "site"
 SITE_GUIDES_DIR = SITE_DIR / "guides"
 
 HOOK_MODES = [
+    "Everyday Object Hidden Reality (open on a hyper-familiar item viewers see daily, expose the hidden engineering reason in 2s)",
+    "Everyday Human Body/Brain Paradox (open on a weird daily experience viewers relate to instantly, reveal the evolutionary mechanism)",
     "Contrarian Myth-Buster (open by shattering a common assumption with a concrete number)",
     "Hidden Mechanism Reveal (open with a visual paradox: how does X do Y without Z?)",
     "Cost/Time Trap Flip (open with what 99% of people waste, then show the 3-step fix)",
@@ -227,9 +229,9 @@ def plan_short_script(ch: dict, topic: str, slot_index: int = 0) -> dict:
         f"You are an elite Zack D. Films / Johnny Harris / MagnatesMedia vertical storytelling director for '{ch['name']}' "
         f"(handle: {ch['handles'][0]}, {ch['region']} region, niche: {ch['niche']}). Current year is 2026.\n"
         f"STORYTELLING & RETENTION MANDATE (24s-34s STRICTLY UNDER 42s):\n"
-        f"(1) ZERO BANNED OPENERS: Never open with 'Did you know', 'Have you ever', 'Kya aap jaante hain', 'Hey guys', 'Welcome back', 'In this video', 'Today we', or 'I/We'. Frame 1 MUST drop straight into tension, conflict, or a concrete stake!\n"
-        f"(2) TRUE CONNECTED STORY ARC (NOT a random listicle): Every beat advances ONE cohesive story (Conflict -> Clue -> Escalation -> Micro-Twist -> Proof -> Climax Reveal -> Payoff -> Loop).\n"
-        f"(3) REAL MULTI-SCENE PHOTOGRAPHY: At least 4 beats MUST use visual.type='archival_photo' and each of those beats MUST specify its OWN unique 2-4 word English 'visual_query' for Wikimedia Commons photography matching THAT exact beat's action/noun!\n"
+        f"(1) ZERO BANNED OPENERS: Never open with 'Did you know', 'Have you ever', 'Kya aap jaante hain', 'Hey guys', 'Welcome back', 'In this video', 'Today we', or 'I/We'. Frame 1 MUST drop straight into tension, conflict, or a concrete stake in <=2.0s!\n"
+        f"(2) TRUE CONNECTED STORY ARC (NOT a random listicle): Every beat advances ONE cohesive story (Everyday Stakes/Conflict -> Clue -> Rapid Escalation -> Primary Standard/Science Proof -> Climax Reveal -> Payoff -> Loop), matching 1M-in-24h pacing (~175-195 WPM energetic delivery, 1.4-2.2s opening beats).\n"
+        f"(3) REAL MULTI-SCENE PHOTOGRAPHY: At least 4 beats MUST use visual.type='archival_photo' and each of those beats MUST specify its OWN unique SHORT 2-3 word English 'visual_query' (concrete physical object/scene nouns like 'usb cable connector', 'smartphone charger port', 'human hand water') so Wikimedia Commons always returns vivid bright photography matching THAT exact beat's action/noun!\n"
         f"(4) SEAMLESS INFINITE LOOP: Beat 8's final words MUST be an open clause that grammatically connects straight into Beat 0's first word (no 'subscribe', no 'thanks for watching').\n"
         f"Strictly use THIS account's details ONLY (brand '{ch['name']}', handle '{ch['handles'][0]}', keyword '{ch['dm_keyword']}'). Return ONLY valid JSON."
     )
@@ -963,14 +965,22 @@ def produce_short(
         base_q = str(plan.get("wikimedia_query") or chosen_topic).strip()
         if base_q and base_q not in queries:
             queries.append(base_q)
-        max_photos = 6 if is_mood_style else 3
-        max_q = 6 if is_mood_style else 3
+        max_photos = 6
+        max_q = 8
         seen_files: set[str] = set()
         for qi, q_str in enumerate(queries[:max_q]):
             if len(photos) >= max_photos:
                 break
             sub_dir = work_dir / "photos" / f"q{qi}"
-            for ph in fetch_commons_photos(q_str, sub_dir, limit=2):
+            found_ph = fetch_commons_photos(q_str, sub_dir, limit=2)
+            if not found_ph:
+                q_words = [w for w in re.findall(r"[A-Za-z0-9]+", q_str) if len(w) >= 3]
+                if len(q_words) >= 3:
+                    for sub_q in (" ".join(q_words[-2:]), " ".join(q_words[:2])):
+                        found_ph = fetch_commons_photos(sub_q, sub_dir, limit=2)
+                        if found_ph:
+                            break
+            for ph in found_ph:
                 ph_path = str(sub_dir / ph["file"])
                 if ph_path not in seen_files and Path(ph_path).exists():
                     seen_files.add(ph_path)
@@ -980,9 +990,9 @@ def produce_short(
                     if len(photos) >= max_photos:
                         break
 
-    # Render fallback static 3D plates ONLY when Blender 3D full animation engine is disabled
+    # Render fallback static 3D plates ONLY when Blender 3D full animation engine is disabled AND real photos are scarce
     cached_3d_angles: list[Path] = []
-    if not is_mood_style and not use_blender_3d:
+    if not is_mood_style and not use_blender_3d and len(photos) < 2:
         cinema_plate_dir = work_dir / "photos" / "cinema_3d"
         cinema_plate_dir.mkdir(parents=True, exist_ok=True)
         for angle_i in range(3):

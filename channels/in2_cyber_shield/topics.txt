@@ -8,7 +8,7 @@
 [DONE] Abroad Job ke naam par Visa Processing Fees maange toh savdhan! Ye naya 'Recruitment Trap' kaise kaam karta hai
 [DONE] High-Salary Remote Jobs from USA/UK: 5 Red Flags jo batate hain ki aapka data aur paisa dono khatre mein hai
 [DONE] Public Airport Aur Cafe Wi-Fi Par OTP Aur Banking Kyun Khatarnak Hai
-Unknown Missed Call Back Karne Se Phone Bill Kaise Udata Hai (Wangiri Scam)
+[DONE] Unknown Missed Call Back Karne Se Phone Bill Kaise Udata Hai (Wangiri Scam)
 Public Charging Cable Ke Andar Chhupa Micro-Chip Data Kaise Churata Hai
 QR Code Scan Karte Hi UPI PIN Maangne Ka Asli Fraud Trick
 Fake Tower Stingray Se Bina OTP Call Interception Kaise Hota Hai

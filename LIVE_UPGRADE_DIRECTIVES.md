@@ -31,3 +31,9 @@
 - **Full-Bleed 1M Thumbnails & Zero Stamps:** Use full-bleed Blender PBR 3D / clean photography (`w >= 800`, strictly blocking stamps/USSR postcards/SVGs/diagrams) with 2-4 condensed hero words and zero flat SVG/Polaroid stamps.
 - **YouTube 2026 Policy Gate & `@gumnaamaashiq2027` Archetype:** Validate every Short & Long-Form via `harmis.network.policy_gate.audit_packaging_and_policy()` (zero YMYL advice, zero slop templates, cited `sources[]`, accurate `containsSyntheticMedia`). Use `cinema_mood_story` (`slug_prefix="mood"`) for dark moody Hindi storytelling without AI faces or copyrighted clips.
 - **3 Videos/Day/Channel (`15/Day`) Quota Discipline:** Keep `YOUTUBE_SAVE_QUOTA=1` and auto-enqueue quota overflows via `orchestrator._enqueue_autofix_on_quota()` -> `tools/yt_autofix_uploader.py`; scale full 15/day capacity cleanly across 3 free GCP projects (`YOUTUBE_CLIENT_ID_<REGION|ALIAS>`).
+
+## 6. 1M-in-24h Everyday-Mystery Viral Reference DNA (`2026-12-13` Addendum)
+- **Measured Live Breakouts (`0–1 Day -> 1M+ Views`):**
+  - `BxH9kEKGyl8` (Hindi, `1.53M` views in `0.8d` = `1.93M/day`): `0.5–0.6s` rapid cuts over everyday objects in `0–2s`, `197 WPM` conversational Hinglish, primary official standard (`IEC 60417-5009`) proof by mid-video, `0` dead air (`opening_luma=93.3`, `mean_luma=102.5`).
+  - `xgrfQMgRBw0` (English, `2.72M` views in `0.6d` = `4.96M/day`): everyday human paradox opener (`0–3.5s`, bright `opening_luma=94.0` / `mean_luma=115.8`), rapid payoff contrast (`~10.9s`), evolutionary mechanism, seamless return to opener.
+- **Engine Mandate (`shorts_producer.py`):** Prioritize `Everyday Object Hidden Reality` & `Everyday Human Body/Brain Paradox` hooks with crisp `2–3` word English `visual_query` strings (zero wireframe fallbacks), `1.2–2.2s` opening cuts, primary cited evidence, and `-14.2 LUFS` / `<= -1.4 dBTP` mix.
