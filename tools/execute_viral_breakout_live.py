@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """24/7 Cloud Live YouTube Channel Configurator, Video Repair & v2.1 Flagship Uploader.
 
-Runs directly inside GitHub Actions using the 17 encrypted YouTube OAuth refresh tokens:
+Runs directly inside GitHub Actions using encrypted YouTube OAuth refresh tokens across GCP projects:
   Phase A: Configures Channel Keywords (<=480 chars), About Description, Country, Default Language,
            selfDeclaredMadeForKids=False, Unsubscribed Trailer, and clean Home Tab sections.
-  Phase B: Audits up to 50 live videos per channel; unlists toxic/off-niche/duplicate/archive items
-           and repairs broken Line-1 URLs, Hook IDs, and boilerplate titles/descriptions/tags live.
-  Phase C: Uploads or schedules (>=6h spacing!) all 6 Critic-passed v2.1 Flagship Shorts with
+  Phase B1: Unlists toxic/off-niche/duplicate/archive public videos (high priority).
+  Phase C: Uploads or schedules (>=6h spacing!) the 6 Critic-passed v2.1 Flagship Shorts with
            containsSyntheticMedia=True, Frame-0 cover thumbnail (best-effort), and pinned comment.
+  Phase B2: Repairs broken Line-1 URLs, Hook IDs, and boilerplate titles/descriptions/tags live.
+
+Quota-Resilient & Idempotent:
+  - Per-channel try/except so a quotaExceeded error on one GCP project never aborts other channels.
+  - Prioritizes Channel Settings -> Toxic Unlists -> New v2.1 Flagship Short -> Metadata Repairs.
+  - Always writes `output/viral_breakout_live_report.json` even on partial errors.
 """
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -100,7 +106,6 @@ def _token_priority(tok_path: Path, scopes: list[str] | tuple[str, ...] | None) 
     has_upload = any("youtube.upload" in s for s in sc_set)
     has_ssl = any("youtube.force-ssl" in s or "youtube" == s.rsplit("/", 1)[-1] for s in sc_set)
     scope_score = (2 if has_upload else 0) + (2 if has_ssl else 0)
-    # Prefer canonical channel token files (in1, in2, in4, us1, us5, youtube_token) over shared duplicates
     name = tok_path.name.lower()
     if any(k in name for k in ("in1", "in2", "in4", "ch1_ancient", "ch5_ai_saas", "youtube_token")):
         file_score = 3
@@ -111,11 +116,13 @@ def _token_priority(tok_path: Path, scopes: list[str] | tuple[str, ...] | None) 
     return (scope_score, file_score)
 
 
-def _discover_unique_channels() -> tuple[dict[str, dict[str, Any]], list[dict[str, str]]]:
+def _discover_unique_channels() -> tuple[dict[str, dict[str, Any]], list[dict[str, str]], list[dict[str, str]]]:
+    """Discovers unique channels; tries ALL tokens cleanly (never leaks secrets/emails)."""
     channels_by_id: dict[str, dict[str, Any]] = {}
+    token_inventory: list[dict[str, str]] = []
     token_errors: list[dict[str, str]] = []
     if not SECRETS_DIR.exists():
-        return channels_by_id, [{"token": "SECRETS_DIR", "error": "missing"}]
+        return channels_by_id, token_inventory, [{"token": "SECRETS_DIR", "error": "missing"}]
 
     tok_files = [
         p
@@ -134,6 +141,8 @@ def _discover_unique_channels() -> tuple[dict[str, dict[str, Any]], list[dict[st
                 if cid and csec:
                     raw["client_id"] = cid
                     raw["client_secret"] = csec
+
+            proj_tag = hashlib.sha256(str(raw.get("client_id", "")).encode("utf-8")).hexdigest()[:8]
             creds = Credentials.from_authorized_user_info(raw)
             if creds.expired and creds.refresh_token:
                 creds.refresh(Request())
@@ -146,22 +155,42 @@ def _discover_unique_channels() -> tuple[dict[str, dict[str, Any]], list[dict[st
             ).execute()
             items = ch_resp.get("items") or []
             if not items:
+                token_inventory.append({"token": tok_fp.stem, "gcp_proj": proj_tag, "status": "NO_CHANNEL"})
                 continue
             ch = items[0]
             cid = ch["id"]
+            token_inventory.append({
+                "token": tok_fp.stem,
+                "gcp_proj": proj_tag,
+                "channel_id": cid,
+                "channel_title": (ch.get("snippet") or {}).get("title", ""),
+                "status": "OK",
+            })
             prio = _token_priority(tok_fp, getattr(creds, "scopes", raw.get("scopes")))
             existing = channels_by_id.get(cid)
+            # Keep fallback credentials in list so if one GCP project hits quota, we can still check/inspect!
             if existing is None or prio > existing["prio"]:
                 channels_by_id[cid] = {
                     "yt": yt,
                     "ch": ch,
                     "token_file": tok_fp.name,
+                    "gcp_proj": proj_tag,
                     "prio": prio,
+                    "alt_bundles": ([existing] if existing else []),
                 }
+            else:
+                existing.setdefault("alt_bundles", []).append({
+                    "yt": yt,
+                    "ch": ch,
+                    "token_file": tok_fp.name,
+                    "gcp_proj": proj_tag,
+                    "prio": prio,
+                })
         except Exception as exc:
-            token_errors.append({"token": tok_fp.stem, "error": _redact(str(exc))[:160]})
+            err_s = _redact(str(exc))
+            token_errors.append({"token": tok_fp.stem, "error": err_s[:180]})
 
-    return channels_by_id, token_errors
+    return channels_by_id, token_inventory, token_errors
 
 
 def _match_owner_blueprint(ch: dict[str, Any], owner_cfg: dict[str, Any]) -> dict[str, Any] | None:
@@ -213,8 +242,6 @@ def _has_metadata_defect(title: str, desc: str, dur_sec: int, niche: str, is_arc
             break
     if "(part 1/" in tl or "(part 2/" in tl:
         defects.append("PART_SPLIT_SHORT")
-    if "neuralvortex" not in niche and "neuralvortex" in dl and "UC1KiVEq" not in niche:
-        pass
     if "paisa blueprint" in dl and niche != "ch04_money_economics":
         defects.append("CROSS_CHANNEL_SUBSCRIBE_LEAK")
     return defects
@@ -239,7 +266,6 @@ def _fallback_clean_metadata(
     if not t:
         t = "System Engineering & Case Breakdown"
 
-    niche = bp.get("niche", "ch03_fast_tech_ai")
     is_hi = bp.get("language_mode", "hinglish_in") == "hinglish_in"
     cta_kw = bp.get("cta_keyword", "VAULT")
     clean_bullets: list[str] = []
@@ -326,10 +352,10 @@ def _apply_phase_a_channel_settings(
         "branding_updated": False,
         "title_renamed": False,
         "sections_updated": False,
+        "quota_hit": False,
         "errors": [],
     }
 
-    # 1. Made for Kids = False
     try:
         if st.get("selfDeclaredMadeForKids") is not False:
             yt.channels().update(
@@ -337,10 +363,15 @@ def _apply_phase_a_channel_settings(
                 body={"id": cid, "status": {"selfDeclaredMadeForKids": False}},
             ).execute()
         res["made_for_kids_ok"] = True
+    except HttpError as he:
+        err_s = _redact(str(he))
+        res["errors"].append(f"kids_status:{err_s[:140]}")
+        if "quotaExceeded" in err_s:
+            res["quota_hit"] = True
+            return res
     except Exception as exc:
         res["errors"].append(f"kids_status:{_redact(str(exc))[:120]}")
 
-    # 2. BrandingSettings (Keywords <= 480 chars, About Description, Country, Language, Trailer, Title)
     is_hi = bp.get("language_mode", "hinglish_in") == "hinglish_in"
     country = "IN" if is_hi else "US"
     def_lang = "hi" if is_hi else "en"
@@ -366,6 +397,12 @@ def _apply_phase_a_channel_settings(
             yt.channels().update(part="brandingSettings", body={"id": cid, "brandingSettings": {"channel": try_bs}}).execute()
             res["branding_updated"] = True
             res["title_renamed"] = True
+        except HttpError as he:
+            err_s = _redact(str(he))
+            res["errors"].append(f"title_rename_fallback:{err_s[:120]}")
+            if "quotaExceeded" in err_s:
+                res["quota_hit"] = True
+                return res
         except Exception as exc:
             res["errors"].append(f"title_rename_fallback:{_redact(str(exc))[:100]}")
 
@@ -373,10 +410,15 @@ def _apply_phase_a_channel_settings(
         try:
             yt.channels().update(part="brandingSettings", body={"id": cid, "brandingSettings": {"channel": body_bs}}).execute()
             res["branding_updated"] = True
+        except HttpError as he:
+            err_s = _redact(str(he))
+            res["errors"].append(f"branding:{err_s[:140]}")
+            if "quotaExceeded" in err_s:
+                res["quota_hit"] = True
+                return res
         except Exception as exc:
             res["errors"].append(f"branding:{_redact(str(exc))[:140]}")
 
-    # 3. Clean Home Tab sections if missing popularUploads / recentUploads
     try:
         secs = yt.channelSections().list(part="id,snippet", mine=True).execute().get("items") or []
         sec_types = [(s.get("snippet") or {}).get("type") for s in secs]
@@ -399,23 +441,15 @@ def _apply_phase_a_channel_settings(
     return res
 
 
-def _apply_phase_b_video_repairs(
-    yt: Any,
+def _plan_video_repairs(
     vids: list[dict[str, Any]],
     bp: dict[str, Any],
     fix_by_vid: dict[str, dict[str, Any]],
-) -> dict[str, Any]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int]:
     is_archive = bp.get("status") == "CONSOLIDATE_REDIRECT"
     niche = bp.get("niche", "ch03_fast_tech_ai")
     default_cat = str(bp.get("youtube_category_id") or "28")
 
-    unlisted_ids: list[str] = []
-    updated_ids: list[str] = []
-    skipped_clean = 0
-    errors: list[str] = []
-    quota_hit = False
-
-    # Identify duplicate public titles (keep highest-view sibling)
     best_by_norm: dict[tuple[str, bool], tuple[int, str]] = {}
     for v in vids:
         st = v.get("status") or {}
@@ -431,9 +465,11 @@ def _apply_phase_b_video_repairs(
         if dk not in best_by_norm or views > best_by_norm[dk][0]:
             best_by_norm[dk] = (views, v["id"])
 
+    unlist_jobs: list[dict[str, Any]] = []
+    update_jobs: list[dict[str, Any]] = []
+    skipped_clean = 0
+
     for v in vids:
-        if quota_hit:
-            break
         vid = v["id"]
         sn = dict(v.get("snippet") or {})
         st = dict(v.get("status") or {})
@@ -458,27 +494,13 @@ def _apply_phase_b_video_repairs(
             or (fp_item is not None and fp_item.get("action") == "UNLIST_OR_PRIVATE_IMMEDIATELY")
             or any(d.startswith(("OFF_NICHE", "FORMAT_SHORTS_TAG")) for d in dyn_defects)
         )
-
         if should_unlist:
-            if cur_priv in ("public", "private") and (cur_priv == "public" or st.get("publishAt")):
-                try:
-                    yt.videos().update(
-                        part="status",
-                        body={"id": vid, "status": {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False}},
-                    ).execute()
-                    unlisted_ids.append(vid)
-                except HttpError as he:
-                    err_txt = str(he)
-                    errors.append(f"unlist:{vid}:{err_txt[:110]}")
-                    if "quotaExceeded" in err_txt:
-                        quota_hit = True
-                except Exception as exc:
-                    errors.append(f"unlist:{vid}:{_redact(str(exc))[:110]}")
+            if cur_priv == "public" or (cur_priv == "private" and st.get("publishAt")):
+                unlist_jobs.append({"id": vid})
             else:
                 skipped_clean += 1
             continue
 
-        # Only repair metadata on public/scheduled videos that need it
         if cur_priv != "public" and not st.get("publishAt"):
             skipped_clean += 1
             continue
@@ -511,33 +533,62 @@ def _apply_phase_b_video_repairs(
         }
         if sn.get("defaultLanguage"):
             new_sn["defaultLanguage"] = sn["defaultLanguage"]
-        new_st = {
-            "privacyStatus": cur_priv,
-            "selfDeclaredMadeForKids": False,
-        }
+        new_st = {"privacyStatus": cur_priv, "selfDeclaredMadeForKids": False}
         if st.get("publishAt") and cur_priv == "private":
             new_st["publishAt"] = st["publishAt"]
-        try:
-            yt.videos().update(part="snippet,status", body={"id": vid, "snippet": new_sn, "status": new_st}).execute()
-            updated_ids.append(vid)
-        except HttpError as he:
-            err_txt = str(he)
-            errors.append(f"update:{vid}:{err_txt[:110]}")
-            if "quotaExceeded" in err_txt:
-                quota_hit = True
-        except Exception as exc:
-            errors.append(f"update:{vid}:{_redact(str(exc))[:110]}")
 
-    return {
-        "scanned": len(vids),
-        "unlisted_count": len(unlisted_ids),
-        "unlisted_ids": unlisted_ids,
-        "metadata_updated_count": len(updated_ids),
-        "metadata_updated_ids": updated_ids,
-        "skipped_clean": skipped_clean,
-        "quota_hit": quota_hit,
-        "errors": errors,
-    }
+        update_jobs.append({
+            "id": vid,
+            "priority": 2 if dyn_defects else 1,
+            "snippet": new_sn,
+            "status": new_st,
+        })
+
+    # Repair severe metadata leaks (priority=2) before routine tag upgrades
+    update_jobs.sort(key=lambda j: -j["priority"])
+    return unlist_jobs, update_jobs, skipped_clean
+
+
+def _execute_unlist_jobs(yt: Any, jobs: list[dict[str, Any]]) -> tuple[list[str], bool, list[str]]:
+    done, errs, quota_hit = [], [], False
+    for job in jobs:
+        vid = job["id"]
+        try:
+            yt.videos().update(
+                part="status",
+                body={"id": vid, "status": {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False}},
+            ).execute()
+            done.append(vid)
+        except HttpError as he:
+            txt = _redact(str(he))
+            errs.append(f"unlist:{vid}:{txt[:120]}")
+            if "quotaExceeded" in txt:
+                quota_hit = True
+                break
+        except Exception as exc:
+            errs.append(f"unlist:{vid}:{_redact(str(exc))[:120]}")
+    return done, quota_hit, errs
+
+
+def _execute_update_jobs(yt: Any, jobs: list[dict[str, Any]], max_updates: int = 18) -> tuple[list[str], bool, list[str]]:
+    done, errs, quota_hit = [], [], False
+    for job in jobs[:max_updates]:
+        vid = job["id"]
+        try:
+            yt.videos().update(
+                part="snippet,status",
+                body={"id": vid, "snippet": job["snippet"], "status": job["status"]},
+            ).execute()
+            done.append(vid)
+        except HttpError as he:
+            txt = _redact(str(he))
+            errs.append(f"update:{vid}:{txt[:120]}")
+            if "quotaExceeded" in txt:
+                quota_hit = True
+                break
+        except Exception as exc:
+            errs.append(f"update:{vid}:{_redact(str(exc))[:120]}")
+    return done, quota_hit, errs
 
 
 def _apply_phase_c_flagship_upload(
@@ -555,7 +606,6 @@ def _apply_phase_c_flagship_upload(
     tz_name = "Asia/Kolkata" if bp.get("language_mode", "hinglish_in") == "hinglish_in" else "America/New_York"
     local_slots = bp.get("prime_upload_slots_local") or (["13:00", "20:00"] if tz_name == "Asia/Kolkata" else ["09:00", "16:00"])
 
-    # Compute latest active public/scheduled publish time excluding freshly unlisted videos
     latest_live_dt: dt.datetime | None = None
     existing_match: dict[str, Any] | None = None
     for v in vids:
@@ -578,6 +628,7 @@ def _apply_phase_c_flagship_upload(
             return {
                 "item_id": item_id,
                 "channel_id": cid,
+                "channel_name": item.get("channel_name", ""),
                 "status": "ALREADY_LIVE_OR_SCHEDULED",
                 "video_id": existing_match["id"],
                 "url": f"https://youtube.com/shorts/{existing_match['id']}",
@@ -587,7 +638,6 @@ def _apply_phase_c_flagship_upload(
     if not mp4_path.exists():
         return {"item_id": item_id, "channel_id": cid, "status": "MISSING_MP4", "path": str(mp4_path)}
 
-    # Enforce strict >= 6h spacing before going public immediately vs scheduling prime slot
     if latest_live_dt is None or (now_utc - latest_live_dt).total_seconds() >= MIN_UPLOAD_SPACING_SEC:
         priv_status = "public"
         publish_at_iso = None
@@ -622,11 +672,10 @@ def _apply_phase_c_flagship_upload(
         resp = req.execute()
         new_vid = resp["id"]
     except HttpError as he:
-        return {"item_id": item_id, "channel_id": cid, "status": "UPLOAD_ERROR", "error": _redact(str(he))[:200]}
+        return {"item_id": item_id, "channel_id": cid, "channel_name": item.get("channel_name", ""), "status": "UPLOAD_ERROR", "error": _redact(str(he))[:200]}
     except Exception as exc:
-        return {"item_id": item_id, "channel_id": cid, "status": "UPLOAD_ERROR", "error": _redact(str(exc))[:200]}
+        return {"item_id": item_id, "channel_id": cid, "channel_name": item.get("channel_name", ""), "status": "UPLOAD_ERROR", "error": _redact(str(exc))[:200]}
 
-    # Best-effort Frame-0 Cover Thumbnail
     thumb_ok = False
     cov_path = ROOT / item.get("local_cover_path", "")
     if cov_path.exists():
@@ -639,7 +688,6 @@ def _apply_phase_c_flagship_upload(
         except Exception:
             thumb_ok = False
 
-    # Best-effort Pinned Discussion Starter Comment (only possible once Public)
     comment_ok = False
     if priv_status == "public" and item.get("pinned_comment"):
         try:
@@ -686,67 +734,112 @@ def main() -> int:
         it["target_channel_id"]: it for it in wave_cfg.get("items", [])
     }
 
-    channels_by_id, token_errors = _discover_unique_channels()
+    channels_by_id, token_inventory, token_errors = _discover_unique_channels()
     channel_reports: list[dict[str, Any]] = []
     flagship_receipts: list[dict[str, Any]] = []
 
     for cid, bundle in channels_by_id.items():
-        yt = bundle["yt"]
         ch = bundle["ch"]
         bp = _match_owner_blueprint(ch, owner_cfg)
         if not bp:
             channel_reports.append({
                 "channel_id": cid,
                 "live_title": (ch.get("snippet") or {}).get("title", ""),
+                "gcp_proj": bundle.get("gcp_proj"),
                 "status": "NO_BLUEPRINT_MATCH",
             })
             continue
 
-        vids = _list_channel_videos(yt, ch, max_items=50)
-        # Find top on-niche public video for unsubscribedTrailer
-        niche = bp.get("niche", "ch03_fast_tech_ai")
-        is_archive = bp.get("status") == "CONSOLIDATE_REDIRECT"
-        clean_pub = [
-            v for v in vids
-            if (v.get("status") or {}).get("privacyStatus") == "public"
-            and not _has_metadata_defect(
-                (v.get("snippet") or {}).get("title", ""),
-                (v.get("snippet") or {}).get("description", ""),
-                _parse_iso_dur_sec((v.get("contentDetails") or {}).get("duration", "")),
-                niche,
-                is_archive,
-            )
-        ]
-        clean_pub.sort(key=lambda x: int((x.get("statistics") or {}).get("viewCount", 0)), reverse=True)
-        trailer_vid = clean_pub[0]["id"] if clean_pub else None
+        # Try primary token bundle + any alternate token bundles if quota hits on one GCP project
+        attempts = [bundle, *bundle.get("alt_bundles", [])]
+        done_ch = False
+        last_err = ""
+        for cand in attempts:
+            yt = cand["yt"]
+            try:
+                vids = _list_channel_videos(yt, cand["ch"], max_items=50)
+                niche = bp.get("niche", "ch03_fast_tech_ai")
+                is_archive = bp.get("status") == "CONSOLIDATE_REDIRECT"
+                clean_pub = [
+                    v for v in vids
+                    if (v.get("status") or {}).get("privacyStatus") == "public"
+                    and not _has_metadata_defect(
+                        (v.get("snippet") or {}).get("title", ""),
+                        (v.get("snippet") or {}).get("description", ""),
+                        _parse_iso_dur_sec((v.get("contentDetails") or {}).get("duration", "")),
+                        niche,
+                        is_archive,
+                    )
+                ]
+                clean_pub.sort(key=lambda x: int((x.get("statistics") or {}).get("viewCount", 0)), reverse=True)
+                trailer_vid = clean_pub[0]["id"] if clean_pub else None
 
-        phase_a = _apply_phase_a_channel_settings(yt, ch, bp, trailer_vid=trailer_vid)
-        phase_b = _apply_phase_b_video_repairs(yt, vids, bp, fix_by_vid=fix_by_vid)
+                # Order by priority: Channel settings -> Toxic Unlist -> New Flagship Upload -> Metadata Repairs
+                phase_a = _apply_phase_a_channel_settings(yt, cand["ch"], bp, trailer_vid=trailer_vid)
+                unlist_jobs, update_jobs, skipped_clean = _plan_video_repairs(vids, bp, fix_by_vid=fix_by_vid)
+                unlisted_ids, q_hit_u, err_u = _execute_unlist_jobs(yt, unlist_jobs)
 
-        flagship_res = None
-        if cid in wave_by_cid and not phase_b["quota_hit"] and not is_archive:
-            flagship_res = _apply_phase_c_flagship_upload(
-                yt,
-                vids,
-                unlisted_now_ids=set(phase_b["unlisted_ids"]),
-                bp=bp,
-                item=wave_by_cid[cid],
-                now_utc=now_utc,
-            )
-            flagship_receipts.append(flagship_res)
+                flagship_res = None
+                if cid in wave_by_cid and not q_hit_u and not phase_a.get("quota_hit") and not is_archive:
+                    flagship_res = _apply_phase_c_flagship_upload(
+                        yt,
+                        vids,
+                        unlisted_now_ids=set(unlisted_ids),
+                        bp=bp,
+                        item=wave_by_cid[cid],
+                        now_utc=now_utc,
+                    )
+                    flagship_receipts.append(flagship_res)
 
-        channel_reports.append({
-            "channel_id": cid,
-            "handle": (ch.get("snippet") or {}).get("customUrl", ""),
-            "token_file": bundle["token_file"],
-            "phase_a": phase_a,
-            "phase_b": phase_b,
-            "phase_c_flagship": flagship_res,
-        })
+                updated_ids, q_hit_m, err_m = (
+                    ([], True, [])
+                    if (q_hit_u or phase_a.get("quota_hit"))
+                    else _execute_update_jobs(yt, update_jobs, max_updates=18)
+                )
+
+                channel_reports.append({
+                    "channel_id": cid,
+                    "handle": (cand["ch"].get("snippet") or {}).get("customUrl", ""),
+                    "token_file": cand["token_file"],
+                    "gcp_proj": cand.get("gcp_proj"),
+                    "phase_a": phase_a,
+                    "phase_b": {
+                        "scanned": len(vids),
+                        "unlisted_count": len(unlisted_ids),
+                        "unlisted_ids": unlisted_ids,
+                        "metadata_updated_count": len(updated_ids),
+                        "metadata_updated_ids": updated_ids,
+                        "remaining_updates_queued": max(0, len(update_jobs) - len(updated_ids)),
+                        "skipped_clean": skipped_clean,
+                        "quota_hit": q_hit_u or q_hit_m,
+                        "errors": err_u + err_m,
+                    },
+                    "phase_c_flagship": flagship_res,
+                })
+                done_ch = True
+                break
+            except HttpError as he:
+                last_err = _redact(str(he))[:200]
+                if "quotaExceeded" in last_err:
+                    continue
+                break
+            except Exception as exc:
+                last_err = _redact(str(exc))[:200]
+                break
+
+        if not done_ch:
+            channel_reports.append({
+                "channel_id": cid,
+                "handle": (ch.get("snippet") or {}).get("customUrl", ""),
+                "gcp_proj": bundle.get("gcp_proj"),
+                "status": "CHANNEL_API_ERROR",
+                "error": last_err,
+            })
 
     report = {
         "executed_at_utc": now_utc.isoformat(),
         "discovered_channels_count": len(channels_by_id),
+        "token_inventory": token_inventory,
         "token_errors": token_errors,
         "channels": channel_reports,
         "flagship_uploads": flagship_receipts,
@@ -754,17 +847,19 @@ def main() -> int:
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # Optional non-secret Telegram summary
     bt = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     tg_cid = os.getenv("TELEGRAM_CHAT_ID", "").strip()
     if bt and tg_cid:
         lines = [f"🚀 Harmis Live YouTube Auto-Fix & v2.1 Wave ({len(channels_by_id)} channels)"]
         for cr in channel_reports:
             pa, pb = cr.get("phase_a", {}), cr.get("phase_b", {})
-            lines.append(
-                f"• {pa.get('target_name', cr.get('channel_id'))}: kw={'OK' if pa.get('branding_updated') else 'ERR'} "
-                f"| unl={pb.get('unlisted_count', 0)} | upd={pb.get('metadata_updated_count', 0)}"
-            )
+            if pa:
+                lines.append(
+                    f"• {pa.get('target_name', cr.get('channel_id'))}: kw={'OK' if pa.get('branding_updated') else 'ERR'} "
+                    f"| unl={pb.get('unlisted_count', 0)} | upd={pb.get('metadata_updated_count', 0)}"
+                )
+            else:
+                lines.append(f"• {cr.get('channel_id')}: {cr.get('status')} ({cr.get('error','')[:60]})")
         for fu in flagship_receipts:
             lines.append(f"🎬 {fu.get('channel_name')}: {fu.get('status')} -> {fu.get('url', fu.get('error', ''))}")
         try:
