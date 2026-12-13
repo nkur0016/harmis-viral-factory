@@ -98,72 +98,10 @@ def generate_cinema_plate(
 
 
 def fetch_commons_photos(query: str, dst_dir: Path, limit: int = 3) -> list[dict]:
-    """Fetch up to `limit` high-res clean free-licensed photos from Wikimedia Commons (strictly blocking stamps/slides)."""
-    dst_dir.mkdir(parents=True, exist_ok=True)
-    saved: list[dict] = []
-    if not query or not query.strip():
-        return saved
-    try:
-        params = {
-            "action": "query",
-            "format": "json",
-            "formatversion": "2",
-            "generator": "search",
-            "gsrsearch": query,
-            "gsrnamespace": "6",
-            "gsrlimit": str(max(12, limit * 5)),
-            "prop": "imageinfo",
-            "iiprop": "url|size|mime|extmetadata",
-            "iiurlwidth": "1800",
-        }
-        req = urllib.request.Request(COMMONS_API + "?" + urllib.parse.urlencode(params), headers={"User-Agent": COMMONS_UA})
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        pages = sorted((data.get("query") or {}).get("pages", []), key=lambda p: p.get("index", 999))
-        for page in pages:
-            if len(saved) >= limit:
-                break
-            title_l = str(page.get("title") or "").lower()
-            if any(b in title_l for b in _COMMONS_BLOCKLIST):
-                continue
-            ii = (page.get("imageinfo") or [{}])[0]
-            mime = (ii.get("mime") or "").lower()
-            if not any(m in mime for m in ("jpeg", "jpg", "png")):
-                continue
-            w, h = ii.get("width") or 0, ii.get("height") or 0
-            if w < 800 or h < 500:
-                continue
-            md = ii.get("extmetadata") or {}
-            desc_l = html.unescape(re.sub(r"<[^>]+>", "", (md.get("ImageDescription") or {}).get("value", ""))).lower()
-            if any(b in desc_l for b in ("postage stamp", "postage", "powerpoint", "slide presentation", "soviet stamp")):
-                continue
-            lic = html.unescape(re.sub(r"<[^>]+>", "", (md.get("LicenseShortName") or md.get("UsageTerms") or {}).get("value", ""))).strip()
-            if not FREE_LIC.search(lic):
-                continue
-            credit_raw = html.unescape(re.sub(r"<[^>]+>", "", (md.get("Artist") or md.get("Credit") or {}).get("value", "Wikimedia Commons")))
-            credit = re.sub(r"\s+", " ", credit_raw.split(".mw-")[0]).strip()[:80] or "Wikimedia Commons"
-            url = ii.get("thumburl") or ii.get("url")
-            if not url:
-                continue
-            pid = f"P{len(saved) + 1:02d}"
-            ext = ".png" if "png" in mime else ".jpg"
-            fname = f"{pid}{ext}"
-            fpath = dst_dir / fname
-            ireq = urllib.request.Request(url, headers={"User-Agent": COMMONS_UA})
-            with urllib.request.urlopen(ireq, timeout=30) as ir:
-                fpath.write_bytes(ir.read())
-            saved.append({
-                "id": pid,
-                "file": fname,
-                "kind": "photo",
-                "title": page.get("title", ""),
-                "license": lic,
-                "credit": credit,
-                "source": ii.get("descriptionurl", ""),
-            })
-    except Exception as exc:
-        print(f"[commons] Archival lookup skipped cleanly ({exc})")
-    return saved
+    """Fetch up to `limit` clean high-res photographic images from Wikimedia Commons (no stamps/USSR/slides)."""
+    from .cinema_visuals import fetch_clean_cinema_photos
+
+    return fetch_clean_cinema_photos(query, dst_dir, limit=limit)
 
 
 # ------------------------------------------------------------------ TTS Synthesis (Human Studio First -> Edge Fallback)
@@ -1419,19 +1357,21 @@ def produce_episode(
     except Exception as xml_exc:
         print(f"[xml:{ch['id']}] FCP7 export skipped ({str(xml_exc)[:80]})", flush=True)
 
-    # High-CTR 1280x720 Full-Bleed 3D Cinema Thumbnail (never use stale small/broken photo_path)
-    hero_thumb_src = generate_cinema_plate(
-        f"{chosen_topic} 3D cutaway hero spotlight",
-        work_dir / "_thumb_3d_hero.png",
-        ch_id=ch["id"], width=1280, height=720, beat_idx=0, prefer_ai=False,
-    ) or hero_photo
+    # Sanitize title & concise 2-4 word thumbnail lines, then run 1280x720 Cinema Thumbnail + 2026 Policy Gate
+    from . import policy_gate
+
+    clean_title, clean_thumb_words = policy_gate.sanitize_title_and_thumb_words(
+        plan["title"], plan.get("thumb_lines") or [chosen_topic]
+    )
+
+    # High-CTR 1280x720 Full-Bleed Blender 3D Hero Thumbnail (falls back cleanly if Blender unavailable)
     thumb_path = render_episode_thumbnail(
         work_dir / "thumbnail.jpg",
         ch["id"],
-        headline_lines=plan.get("thumb_lines") or [chosen_topic],
-        stat_badge=plan.get("thumb_badge", ch["name"]),
+        headline_lines=clean_thumb_words,
+        stat_badge=plan.get("thumb_badge", ""),
         sub_stamp="",
-        photo_path=hero_thumb_src,
+        photo_path=None,
     )
 
     # Archival / 3D credits + high-retention clickable YouTube SEO description
@@ -1444,7 +1384,7 @@ def produce_episode(
 
     htags = " ".join("#" + re.sub(r"[^a-z0-9]+", "", str(t).lower()) for t in (plan.get("tags") or ch["keywords"])[:3] if re.sub(r"[^a-z0-9]+", "", str(t).lower()))
     desc_parts = [
-        f"{plan['title']} — 3D visual breakdown by {ch['name']}.",
+        f"{clean_title} — 3D visual breakdown by {ch['name']}.",
         "",
         "In this episode, we reconstruct the exact physical mechanism step-by-step using 3D simulations and verified records.",
         "",
@@ -1454,24 +1394,45 @@ def produce_episode(
         "INTERACTIVE CHALLENGE:",
         plan.get("pinned_comment", "Pause during the countdown challenge and share your answer in the comments!"),
         "",
-        f"Subscribe to {ch['name']} ({ch['handles'][0]}) for 3 daily 3D science, engineering & untold investigation drops.",
+        f"Subscribe to {ch['name']} ({ch['handles'][0]}) for 3 daily science, engineering & untold investigation drops.",
         "",
         htags or "#3danimation #documentary #explained",
     ]
     if credits_lines:
         desc_parts += ["", "SOURCES & CREDITS:", *credits_lines[:10]]
 
+    doc_desc = "\n".join(desc_parts)
+    doc_lines = [str(cp.get("title") or "") for cp in plan.get("chapters", [])] + [
+        str(b.get("vo") or "")
+        for cp in plan.get("chapters", [])
+        for b in cp.get("beats", [])
+    ]
+    doc_sources = [str(p.get("source") or "") for p in all_credits if p.get("source")]
+    policy_rep = policy_gate.audit_packaging_and_policy(
+        ch=ch,
+        title=clean_title,
+        description=doc_desc,
+        beats_or_lines=doc_lines,
+        thumb_words=clean_thumb_words,
+        sources=doc_sources or ["https://commons.wikimedia.org/"],
+        is_short=False,
+        uses_photoreal_ai=False,
+        work_dir=work_dir,
+    )
+
     total_dur = _ffprobe_duration(final_mp4)
     meta = {
         "channel_id": ch["id"],
         "channel_name": ch["name"],
-        "title": plan["title"][:100],
-        "description": "\n".join(desc_parts),
+        "title": clean_title[:100],
+        "description": doc_desc,
         "tags": plan.get("tags", ch["keywords"]),
         "category_id": ch["category_id"],
         "pinned_comment": plan.get("pinned_comment", ""),
         "duration_sec": round(total_dur, 2),
         "chapters": yt_chapters,
+        "policy_passed": policy_rep.get("passed", True),
+        "contains_synthetic_media": policy_rep.get("contains_synthetic_media", False),
         "video": str(final_mp4),
         "thumbnail": str(thumb_path),
         "created_at": dt.datetime.now(dt.timezone.utc).isoformat(),

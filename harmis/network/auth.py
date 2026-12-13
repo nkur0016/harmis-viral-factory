@@ -572,6 +572,19 @@ def upload_episode(
         print(f"[upload:{ch['alias']}] dedup check warn: {dedup_exc}")
 
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}
+    policy_fp = work_dir / "policy_report.json"
+    if policy_fp.exists():
+        try:
+            pol = json.loads(policy_fp.read_text(encoding="utf-8"))
+            ypr = pol.get("youtube_policy_report") or {}
+            if ypr.get("ymyl_compliance_clear") is False:
+                raise RuntimeError(f"POLICY_GATE_BLOCK [{ch['alias']}]: {pol.get('issues')}")
+            if pol.get("contains_synthetic_media") is True:
+                status["containsSyntheticMedia"] = True
+        except RuntimeError:
+            raise
+        except Exception:
+            pass
     if publish_at is not None:
         status["privacyStatus"] = "private"
         status["publishAt"] = publish_at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
@@ -634,7 +647,8 @@ def upload_episode(
     pin_text = str(meta.get("pinned_comment", "")).strip()
     if related_video_url and pin_text and related_video_url not in pin_text:
         pin_text = f"{pin_text}\nFull Breakdown: {related_video_url}"
-    if pin_text and status["privacyStatus"] != "private":
+    # Preserve 50 API units/video under 15-videos/day quota mode unless YOUTUBE_SAVE_QUOTA=0
+    if pin_text and status["privacyStatus"] != "private" and os.getenv("YOUTUBE_SAVE_QUOTA", "1") != "1":
         try:
             yt.commentThreads().insert(
                 part="snippet",

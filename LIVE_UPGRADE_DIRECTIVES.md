@@ -1,14 +1,14 @@
-# 🚀 LIVE SELF-UPGRADE & MAX-CONVERSION DIRECTIVES (Generation v21)
+# 🚀 LIVE SELF-UPGRADE & MAX-CONVERSION DIRECTIVES (Generation v27)
 
-*Auto-generated & synced across all Antigravity workspaces at `2026-12-08T18:08:06.424900+00:00` by `harmis.self_upgrader`.*
+*Auto-generated & synced across all Antigravity workspaces at `2026-12-12T06:03:28.357632+00:00` by `harmis.self_upgrader`.*
 
 ## 1. Mandatory Video, Short & Reel Conversion Rules (Every Render Must Upgrade)
+- The Winner's Setup Leak: Frame high-volume technical guides as a 'Winner’s Entire [Tool] Setup' released 'For Free' to shift the perceived value from 'educational content' to 'exclusive competitive advantage,' significantly increasing CTR for AI and coding niches.
+- The Character-Logic Anchor: Replace generic self-improvement or psychological titles with specific fictional archetypes or named cognitive biases (e.g., 'Johan Liebert’s Rules' or 'The Decoy Trap') to trigger niche-specific curiosity and drive engagement rates above 10%.
 - Pillar 1 (High-RPM + Repeatable Watch): Every Instagram Reel & YouTube video MUST target High-CPM buyer niches (AI SaaS, Business/Wealth Math, FinTech Security, Longevity) with dense pause-to-read cheat-sheets + seamless Beat-N -> Beat-0 loop.
 - 0.0s–2.2s Proof-First Interrupt: Show the finished live result / shocking ₹-$ contrast frame FIRST before speaking a single intro word.
 - Specificity Beat Generalities: Use exact numbers & timeframes ('5 Min Mein ₹0 Live Website', '38,000 VPM + 6 Heads') — never vague claims.
 - 1.8s Visual State Change Rule: Swap visual layer, zoom vector, prop callout, or character expression every 1.5s–2.0s; zero static 4s holds.
-- Pillar 2 (12–15 Competitor Pattern Radar): Never invent random ideas; extract winning hook/title/rewatch patterns from 12–15 top niche competitors (`harmis.competitor_radar`) with 0% IP copying.
-- Pillar 3 (30-Day Consistency + Winner Double-Down): Never declare a channel flop early; publish daily for 30 days (`harmis.winner_analytics`) and shift 70%+ topics into sequels of our #1 highest-viewed video!
 
 ## 2. Mandatory Comment, Auto-DM & Lead Conversion Rules
 - Single-Keyword Value Exchange CTA: 'Comment [1-WORD KEYWORD] — is video ka exact step-by-step PDF + link turant aapke DM mein aa jayega!'
@@ -21,4 +21,13 @@
 - Profit-Protected Buy-Box Floor: Maintain >=28% net ROI after Flipkart commission, shipping, 18% fee GST, and 10-11% RTO buffer.
 
 ## 4. Live Viral Outlier Benchmarks (Reverse-Engineer Pacing, Never Copy IP)
-- Live outlier telemetry active via `YOUTUBE_API_KEY`.
+- **Johan Liebert Ke 4 Rules Jo Mind Control Karein 😱 | 2D Animation** — `49.6` views/day · `13.64%` engagement (https://youtu.be/3ZFASp_GBoA)
+- **The Decoy Trap: Why You Always Buy the Large Cup #shorts #viralvideo   #darkpsychology** — `59.4` views/day · `4.37%` engagement (https://youtu.be/Cda5OReXCFY)
+- **This Anthropic Hackathon Winner Just Released His Entire Claude Code Setup for Free - ECC** — `27062.2` views/day · `3.13%` engagement (https://youtu.be/g3Mh8Hws-jo)
+- **The Ultimate Beginner’s Guide to Claude AI** — `31529.1` views/day · `1.5%` engagement (https://youtu.be/9oJySubZRSA)
+
+## 5. Non-AI Cinema, Blender PBR 3D, DaVinci `.cube` LUTs & YouTube 2026 Policy Gate (`2026-12-13` Addendum)
+- **Bundled DaVinci `.cube` LUT Grading:** Always apply `harmis.network.cinema_visuals` LUT grading inline (`kodak_2383`, `universal_cinema`, `fuji_eterna_250d`, `fuji_reala_500d`) without double-grading passes, keeping dark cinema luminance >= 55.
+- **Full-Bleed 1M Thumbnails & Zero Stamps:** Use full-bleed Blender PBR 3D / clean photography (`w >= 800`, strictly blocking stamps/USSR postcards/SVGs/diagrams) with 2-4 condensed hero words and zero flat SVG/Polaroid stamps.
+- **YouTube 2026 Policy Gate & `@gumnaamaashiq2027` Archetype:** Validate every Short & Long-Form via `harmis.network.policy_gate.audit_packaging_and_policy()` (zero YMYL advice, zero slop templates, cited `sources[]`, accurate `containsSyntheticMedia`). Use `cinema_mood_story` (`slug_prefix="mood"`) for dark moody Hindi storytelling without AI faces or copyrighted clips.
+- **3 Videos/Day/Channel (`15/Day`) Quota Discipline:** Keep `YOUTUBE_SAVE_QUOTA=1` and auto-enqueue quota overflows via `orchestrator._enqueue_autofix_on_quota()` -> `tools/yt_autofix_uploader.py`; scale full 15/day capacity cleanly across 3 free GCP projects (`YOUTUBE_CLIENT_ID_<REGION|ALIAS>`).

@@ -268,6 +268,7 @@ jobs:
         if: ${{ steps.guard.outputs.skip != 'true' }}
         env:
           ALLOW_ROBOTIC_FALLBACK: "0"
+          YOUTUBE_SAVE_QUOTA: "1"
         run: |
           python tools/fetch_studio_audio.py || true
           python -m harmis.winner_analytics --target "${{ matrix.alias }}" --sync || true
@@ -311,6 +312,7 @@ jobs:
           path: |
             output/network/${{ env.CH_ID }}/**/qa_sheet.jpg
             output/network/${{ env.CH_ID }}/**/qa_report.json
+            output/network/${{ env.CH_ID }}/**/policy_report.json
             output/network/${{ env.CH_ID }}/**/meta.json
             output/network/${{ env.CH_ID }}/**/upload_receipt.json
             output/network/${{ env.CH_ID }}/**/guide.pdf

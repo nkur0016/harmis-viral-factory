@@ -428,13 +428,33 @@ def render_episode_thumbnail(
     sub_stamp: str = "",
     photo_path: Path | None = None,
 ) -> Path:
-    """Render a crisp 1280x720 full-bleed 1M-CTR cinema thumbnail (zero Polaroid clutter / zero truncated text)."""
+    """Render a crisp 1280x720 full-bleed 1M-CTR Blender 3D cinema thumbnail (zero Polaroid clutter / zero truncated text)."""
     ch = get_channel(ch_id)
     p = ch["palette"]
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     clean_lines = _clean_thumb_lines(headline_lines)
+    try:
+        import os as _os
+        from .blender_cinema_engine import find_blender_exe, render_blender_3d_thumbnail
+
+        if _os.getenv("USE_BLENDER_3D", "1").strip() != "0" and find_blender_exe() is not None:
+            raw_hero = (
+                Path(photo_path)
+                if (photo_path and Path(photo_path).exists() and "blender" in Path(photo_path).name.lower())
+                else None
+            )
+            return render_blender_3d_thumbnail(
+                out_path=out_path,
+                ch=ch,
+                thumb_words=clean_lines,
+                stat_badge=stat_badge or ch["name"],
+                raw_hero_png=raw_hero,
+            )
+    except Exception as _bl_exc:
+        print(f"[brand_kit] Blender 3D thumbnail fallback ({str(_bl_exc)[:90]})", flush=True)
+
     hero_src = Path(photo_path) if (photo_path and Path(photo_path).exists()) else None
     temp_3d_created = False
     if hero_src is None:

@@ -464,19 +464,27 @@ def _draw_3d_viewport(canvas, rect: skia.Rect, t: float, mode: str, label: str, 
 
 # ------------------------------------------------------------------ Beat Visual Widgets
 def _draw_headline(canvas, beat: dict, th: dict, fonts: dict, ent: float, style: str):
-    headline = str(beat.get("headline", "")).upper()
+    is_mood = style == "cinema_mood_story"
+    raw_hl = str(beat.get("headline", ""))
+    headline = raw_hl if is_mood else raw_hl.upper()
     accent_word = str(beat.get("accent_word", "")).lower()
     subline = str(beat.get("subline", ""))
 
-    tf = fonts["serif"] if style in ("paper_3d", "archival_slate", "evidence_board") else fonts["display"]
-    f_hl = skia.Font(tf, 74)
-    lines = _wrap_text(headline, f_hl, W - 136, max_lines=2)
+    tf = fonts["serif"] if (is_mood or style in ("paper_3d", "archival_slate", "evidence_board")) else fonts["display"]
+    f_hl = skia.Font(tf, 64 if is_mood else 74)
+    lines = _wrap_text(headline, f_hl, W - 150, max_lines=2)
 
     dy = (1.0 - ent) * 44.0
     alpha = int(_clamp(ent * 1.4, 0.0, 1.0) * 255)
-    y = 215.0 + dy
+    y = (230.0 if is_mood else 215.0) + dy
 
     for ln in lines:
+        if is_mood:
+            if not th["is_light"]:
+                canvas.drawString(ln, (W - f_hl.measureText(ln)) * 0.5, y + 4, f_hl, skia.Paint(Color=skia.Color(0, 0, 0, int(alpha * 0.65)), AntiAlias=True))
+            _draw_centered_text(canvas, ln, W * 0.5, y, f_hl, _col(th["ink"], alpha))
+            y += 82.0
+            continue
         words = ln.split()
         # Measure whole line with highlight padding
         space_w = f_hl.measureText(" ")
@@ -507,10 +515,10 @@ def _draw_headline(canvas, beat: dict, th: dict, fonts: dict, ent: float, style:
         y += 92.0
 
     if subline:
-        f_sub = skia.Font(fonts["bold"], 33)
-        for sl in _wrap_text(subline, f_sub, W - 150, max_lines=2):
-            _draw_centered_text(canvas, sl, W * 0.5, y + 10, f_sub, _col(th["muted"], alpha))
-            y += 44.0
+        f_sub = skia.Font(fonts["serif"] if is_mood else fonts["bold"], 30 if is_mood else 33)
+        for sl in _wrap_text(subline, f_sub, W - 160, max_lines=2):
+            _draw_centered_text(canvas, sl, W * 0.5, y + 10, f_sub, _col(th["muted"], int(alpha * 0.9)))
+            y += 42.0
 
 
 def _draw_hero_widget(canvas, beat: dict, t: float, local_t: float, span: float, th: dict, fonts: dict, images: dict, dm_kw: str):
@@ -678,7 +686,6 @@ def _draw_hero_widget(canvas, beat: dict, t: float, local_t: float, span: float,
         else:
             rect = skia.Rect.MakeXYWH(105, 560, 870, 660)
             _draw_3d_viewport(canvas, rect, t, v.get("mesh", "helix"), str(v.get("caption", "EVIDENCE")), th, fonts)
-        canvas.restore()
 
     elif vt == "mesh_3d":
         rect = skia.Rect.MakeXYWH(105, 560, 870, 660)
@@ -798,8 +805,11 @@ def _draw_fullbleed_photo_bg(canvas, sk_img, v: dict, local_t: float, span: floa
     )
     canvas.drawRect(skia.Rect.MakeXYWH(0, 1140, W, H - 1140), skia.Paint(Shader=bot_sh))
 
-    credit_clean = re.sub(r"[^\x20-\x7E]+", " ", str(v.get("credit") or "Wikimedia Commons").split(".mw-")[0])
-    credit = re.sub(r"\s+", " ", credit_clean).strip()[:28] or "Wikimedia Commons"
+    raw_credit = v.get("credit")
+    if raw_credit is None:
+        raw_credit = "Wikimedia Commons"
+    credit_clean = re.sub(r"[^\x20-\x7E]+", " ", str(raw_credit).split(".mw-")[0])
+    credit = re.sub(r"\s+", " ", credit_clean).strip()[:28]
     if credit:
         f_cr = skia.Font(fonts["regular"], 19)
         cw = f_cr.measureText(credit) + 24.0
@@ -810,7 +820,7 @@ def _draw_fullbleed_photo_bg(canvas, sk_img, v: dict, local_t: float, span: floa
         canvas.drawString(credit, W - cw - 24.0, 67.0, f_cr, skia.Paint(Color=skia.Color(226, 232, 240, 210), AntiAlias=True))
 
 
-def _draw_caption(canvas, t: float, chunks: list[dict], th: dict, fonts: dict):
+def _draw_caption(canvas, t: float, chunks: list[dict], th: dict, fonts: dict, style: str = ""):
     active = None
     for c in chunks:
         if c["start"] <= t < c["end"]:
@@ -821,15 +831,17 @@ def _draw_caption(canvas, t: float, chunks: list[dict], th: dict, fonts: dict):
     words = active["text"].split()
     if not words:
         return
+    is_mood = style == "cinema_mood_story"
     local = _clamp((t - active["start"]) / max(0.12, active["end"] - active["start"]), 0.0, 1.0)
-    pop = 0.88 + 0.14 * _ease_out_cubic((t - active["start"]) / 0.11)
+    pop = (0.97 + 0.03 * _ease_out_cubic((t - active["start"]) / 0.14)) if is_mood else (0.88 + 0.14 * _ease_out_cubic((t - active["start"]) / 0.11))
     active_idx = min(len(words) - 1, int(local * len(words)))
 
-    f_cap = skia.Font(fonts["display"], 64)
+    cap_tf = fonts["serif"] if is_mood else fonts["display"]
+    f_cap = skia.Font(cap_tf, 54 if is_mood else 64)
     sp_w = f_cap.measureText(" ")
     tot_w = sum(f_cap.measureText(w) for w in words) + sp_w * max(0, len(words) - 1)
     if tot_w > W - 180:
-        f_cap = skia.Font(fonts["display"], 52)
+        f_cap = skia.Font(cap_tf, 46 if is_mood else 52)
         sp_w = f_cap.measureText(" ")
         tot_w = sum(f_cap.measureText(w) for w in words) + sp_w * max(0, len(words) - 1)
 
@@ -840,10 +852,10 @@ def _draw_caption(canvas, t: float, chunks: list[dict], th: dict, fonts: dict):
     canvas.translate(-W * 0.5, -cy)
 
     stroke_p = skia.Paint(
-        Color=skia.Color(0, 0, 0, 245),
+        Color=skia.Color(0, 0, 0, 235 if is_mood else 245),
         AntiAlias=True,
         Style=skia.Paint.kStroke_Style,
-        StrokeWidth=10.5,
+        StrokeWidth=7.5 if is_mood else 10.5,
         StrokeJoin=skia.Paint.kRound_Join,
     )
     shadow_p = skia.Paint(Color=skia.Color(0, 0, 0, 165), AntiAlias=True)
@@ -853,11 +865,16 @@ def _draw_caption(canvas, t: float, chunks: list[dict], th: dict, fonts: dict):
     for idx, w in enumerate(words):
         ww = f_cap.measureText(w)
         is_act = idx == active_idx
-        col = skia.Color(250, 204, 21, 255) if is_act else skia.Color(255, 255, 255, 255)
+        col = (
+            (skia.Color(252, 211, 77, 255) if is_mood else skia.Color(250, 204, 21, 255))
+            if is_act
+            else skia.Color(248, 250, 252, 255)
+        )
         if is_act:
             canvas.save()
             canvas.translate(x + ww * 0.5, cy)
-            canvas.scale(1.10, 1.10)
+            act_sc = 1.04 if is_mood else 1.10
+            canvas.scale(act_sc, act_sc)
             canvas.translate(-(x + ww * 0.5), -cy)
             canvas.drawString(w, x, baseline + 6.0, f_cap, shadow_p)
             canvas.drawString(w, x, baseline, f_cap, stroke_p)
@@ -919,10 +936,23 @@ def _render_segment_worker(args: tuple) -> str:
     total_dur_est = max(1.0, float(beats[-1]["end"])) if beats else 25.0
     raw_buf = bytearray(W * H * 4)
 
+    raw_lut = str(spec.get("lut_path") or "").strip()
+    lut_file = Path(raw_lut) if raw_lut and Path(raw_lut).exists() else None
+    lut_vf = ""
+    if lut_file is not None:
+        from .cinema_visuals import build_cinema_grade_vf
+        lut_vf = build_cinema_grade_vf(lut_file, grain_strength=3)
+
     def _pipe_frames(target_mp4: Path, upscale_inline: bool) -> None:
+        vf_parts: list[str] = []
+        # Apply .cube LUT at 1080x1920 BEFORE 4K Lanczos upscale (4x faster on CPU with identical look!)
+        if lut_vf and (upscale_inline or not use_4k):
+            vf_parts.append(lut_vf)
+        if upscale_inline:
+            vf_parts.append("scale=2160:3840:flags=lanczos,unsharp=5:5:0.45:5:5:0.0")
         vf_args = (
-            ["-vf", "scale=2160:3840:flags=lanczos,unsharp=5:5:0.45:5:5:0.0", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
-            if upscale_inline
+            ["-vf", ",".join(vf_parts), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
+            if vf_parts
             else []
         )
         err_log = target_mp4.with_suffix(".ffmpeg.log")
@@ -1017,8 +1047,8 @@ def _render_segment_worker(args: tuple) -> str:
                 _draw_hero_widget(c, beat, t, local_t, span, th, fonts, images, dm_kw)
                 c.restore()
 
-                # Top-left Series / Breaking / Comedy Mode Pill (if set on spec or beat)
-                top_tag = str(beat.get("top_badge") or series_badge).strip().upper()
+                # Top-left Series / Breaking / Comedy Mode Pill (if set on spec or beat; hidden in cinema_mood_story)
+                top_tag = "" if style == "cinema_mood_story" else str(beat.get("top_badge") or series_badge).strip().upper()
                 if top_tag:
                     f_top = skia.Font(fonts["display"], 25)
                     tw_t = f_top.measureText(top_tag) + 42.0
@@ -1028,7 +1058,7 @@ def _render_segment_worker(args: tuple) -> str:
 
                 # Render mid-beat overlay pill ONLY when beat explicitly specifies overlay_tag (zero generic slop)
                 vtype_cur = (beat.get("visual") or {}).get("type", "")
-                custom_ov = str(beat.get("overlay_tag", "")).strip().upper()
+                custom_ov = "" if style == "cinema_mood_story" else str(beat.get("overlay_tag", "")).strip().upper()
                 mid_trig = span * 0.42
                 if custom_ov and span > 1.15 and local_t >= mid_trig and vtype_cur != "dm_cta":
                     mp = _clamp((local_t - mid_trig) / 0.14, 0.0, 1.0)
@@ -1048,7 +1078,7 @@ def _render_segment_worker(args: tuple) -> str:
                     )
                     c.restore()
 
-                _draw_caption(c, t, chunks, th, fonts)
+                _draw_caption(c, t, chunks, th, fonts, style=style)
 
                 # Crisp 2-frame optical cut flash + top retention progress bar
                 if beat_idx > 0 and local_t < 0.065:
@@ -1090,11 +1120,12 @@ def _render_segment_worker(args: tuple) -> str:
         del surf, raw_buf
         images.clear()
         up_log = seg_mp4.with_suffix(".upscale.log")
+        up_vf = "scale=2160:3840:flags=lanczos,unsharp=5:5:0.45:5:5:0.0" + (f",{lut_vf}" if lut_vf else "")
         with open(up_log, "w", encoding="utf-8", errors="replace") as ulog:
             up = subprocess.run(
                 [
                     "ffmpeg", "-y", "-v", "error", "-i", str(seg_1080),
-                    "-vf", "scale=2160:3840:flags=lanczos,unsharp=5:5:0.45:5:5:0.0",
+                    "-vf", up_vf,
                     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                     "-c:v", "libx264", "-preset", "veryfast", "-rc-lookahead", "4", "-refs", "2", "-bf", "2", "-threads", "1",
                     "-crf", "20", "-maxrate", "16M", "-bufsize", "18M", "-pix_fmt", "yuv420p",

@@ -177,6 +177,58 @@ def generate_staggered_slots(count: int, base_slots: list[str] | None = None) ->
     return out
 
 
+def _enqueue_autofix_on_quota(
+    ch: dict,
+    work_dir: Path,
+    err: Exception,
+    privacy: str,
+    publish_at: dt.datetime | None,
+) -> dict | None:
+    """Enqueue quota/limit-blocked uploads cleanly into yt_autofix_uploader for post-reset drain."""
+    low = str(err or "").lower()
+    if not any(tok in low for tok in ("quotaexceeded", "dailylimitexceeded", "uploadlimitexceeded", "exceeded the number of videos")):
+        return None
+    try:
+        import importlib.util
+
+        autofix_fp = Path(__file__).resolve().parent.parent.parent / "tools" / "yt_autofix_uploader.py"
+        if not autofix_fp.exists():
+            return None
+        spec = importlib.util.spec_from_file_location("yt_autofix_uploader", str(autofix_fp))
+        if spec is None or spec.loader is None:
+            return None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        meta = json.loads((work_dir / "meta.json").read_text(encoding="utf-8"))
+        mp4 = work_dir / "video.mp4"
+        thumb = work_dir / "thumbnail.jpg"
+        job = {
+            "job_id": f"{ch['alias']}_{work_dir.name[:44]}",
+            "slot": ch["alias"],
+            "mp4_path": str(mp4),
+            "thumb_path": str(thumb) if thumb.exists() and not meta.get("is_short") else None,
+            "title": str(meta.get("title") or work_dir.name)[:100],
+            "description": str(meta.get("description") or "")[:4950],
+            "tags": list(meta.get("tags") or ch.get("keywords") or [])[:15],
+            "category_id": str(meta.get("category_id") or ch.get("category_id") or "28"),
+            "default_lang": ch.get("language", "en"),
+            "privacy": "unlisted",
+            "receipt_path": str(work_dir / "upload_receipt.json"),
+            "metadata": {
+                "intended_privacy": privacy,
+                "publish_at_utc": publish_at.astimezone(dt.timezone.utc).isoformat() if publish_at else None,
+                "queued_reason": str(err)[:220],
+            },
+        }
+        res = mod.enqueue_job(job)
+        print(f"[autofix:{ch['alias']}] Queued '{job['job_id']}' for automatic post-reset drain", flush=True)
+        return res
+    except Exception as q_exc:
+        print(f"[autofix:{ch['alias']}] Queue warn: {q_exc}", flush=True)
+        return None
+
+
 def run_daily_wave(
     target: str = "all",
     preview: bool = False,
@@ -258,6 +310,8 @@ def run_daily_wave(
                     else:
                         print(f"[daily:{ch['alias']}] Long-form upload skipped: {exc}")
                         lf_entry["error"] = str(exc)
+                        if _enqueue_autofix_on_quota(ch, long_dir, exc, privacy=privacy, publish_at=pub_utc):
+                            lf_entry["queued_autofix"] = True
             ch_report["long_form"] = lf_entry
 
         # 2. Best Daily Viral Short / Instagram Trial Reel (1 Short/day cross-linking the Long-Form)
@@ -335,6 +389,8 @@ def run_daily_wave(
                     else:
                         print(f"[daily:{ch['alias']}] YT Short #{idx+1} upload skipped: {exc}")
                         s_entry["yt_error"] = str(exc)
+                        if _enqueue_autofix_on_quota(ch, s_dir, exc, privacy=privacy, publish_at=pub_utc):
+                            s_entry["queued_autofix"] = True
 
                 # Instagram Trial Reel fallback if YT upload didn't already auto-mirror it
                 if post_instagram and not s_entry["ig_uploaded"]:
