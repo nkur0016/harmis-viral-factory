@@ -52,7 +52,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation fontconfig
           pip install -q --upgrade pip
-          pip install -q pillow numpy requests soundfile "edge-tts>=7.0.2" gtts faster-whisper google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv
+          pip install -q pillow numpy requests soundfile "edge-tts>=7.0.2" gtts faster-whisper google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv gradio_client huggingface_hub
           pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch kokoro
           python tools/fetch_studio_audio.py || true
 
@@ -64,6 +64,10 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GH_PAT: ${{ secrets.GH_PAT }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HUGGINGFACE_HUB_TOKEN: ${{ secrets.HUGGINGFACE_HUB_TOKEN }}
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          CARTESIA_VOICE_ID: ${{ secrets.CARTESIA_VOICE_ID }}
           YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
           YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
           YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
@@ -75,7 +79,7 @@ jobs:
           python - << 'PY'
           import os
           from pathlib import Path
-          env_keys = ["GEMINI_API_KEY", "GROQ_API_KEY", "YOUTUBE_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GH_PAT"]
+          env_keys = ["GEMINI_API_KEY", "GROQ_API_KEY", "YOUTUBE_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GH_PAT", "HF_TOKEN", "HUGGINGFACE_HUB_TOKEN", "CARTESIA_API_KEY", "CARTESIA_VOICE_ID"]
           lines = [f"{k}={os.environ[k]}" for k in env_keys if os.environ.get(k)]
           Path("yt_empire/.env").write_text("\n".join(lines) + "\n", encoding="utf-8")
           tok_map = {
@@ -98,6 +102,8 @@ jobs:
           ALLOW_ROBOTIC_FALLBACK: "0"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HUGGINGFACE_HUB_TOKEN: ${{ secrets.HUGGINGFACE_HUB_TOKEN }}
           CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
           CARTESIA_VOICE_ID: ${{ secrets.CARTESIA_VOICE_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -105,7 +111,7 @@ jobs:
         run: |
           CH="${{ inputs.channel || 'ch01_visual_curiosity' }}"
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            PRIV="public"
+            PRIV="unlisted"
           else
             PRIV="${{ inputs.privacy || 'public' }}"
           fi

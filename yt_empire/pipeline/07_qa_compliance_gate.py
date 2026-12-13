@@ -79,6 +79,42 @@ def _audit_crop_safe_margins(run_dir: Path) -> tuple[bool, dict[str, float]]:
     return ok, {"short_border_p995_luma": round(max_short_border, 1), "long_border_p995_luma": round(max_long_border, 1)}
 
 
+def _intelligibility_wer(media: Path, script_lines: list[str], max_sec: float = 75.0) -> float:
+    """Word error rate of a Whisper transcript vs the script. Muddy or buried voice -> high WER.
+    (OAyApLx4-GU failed this badly: Whisper could not recover most of 26-50s.)"""
+    try:
+        import soundfile as sf
+        from faster_whisper import WhisperModel
+    except Exception:
+        return -1.0
+    wav = media.with_name(f"_wer_{media.stem}.wav")
+    run_cmd(["ffmpeg", "-y", "-v", "error", "-i", str(media), "-t", f"{max_sec:.1f}", "-ac", "1", "-ar", "16000", str(wav)])
+    y, _ = sf.read(str(wav), dtype="float32")
+    wav.unlink(missing_ok=True)
+    segs, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(y, language="en")
+    hyp = re.findall(r"[a-z0-9]+", " ".join(s.text for s in segs).lower())
+    ref_all = re.findall(r"[a-z0-9]+", " ".join(script_lines).lower())
+    ref = ref_all[: max(1, int(len(hyp) * 1.15) + 5)] if max_sec < 600 else ref_all
+    if not ref:
+        return 1.0
+    prev = list(range(len(hyp) + 1))
+    for i in range(1, len(ref) + 1):
+        cur = [i] + [0] * len(hyp)
+        for j in range(1, len(hyp) + 1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ref[i - 1] != hyp[j - 1]))
+        prev = cur
+    return round(prev[-1] / len(ref), 3)
+
+
+def _load_retention():
+    import importlib.util as ilu
+    from .common import EMPIRE_ROOT
+    spec = ilu.spec_from_file_location("yt_retention_check", EMPIRE_ROOT / "config" / "retention" / "check_script.py")
+    mod = ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    return mod
+
+
 def _grammar_check_loop_bridge(last_line: str, first_line: str) -> tuple[bool, str]:
     l_s = last_line.strip()
     f_s = first_line.strip()
@@ -167,20 +203,36 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
     s_max_cut = float((proj_manifest.get("short_output") or {}).get("max_visual_cut_sec") or 99.0)
     l_max_cut = float((proj_manifest.get("long_output") or {}).get("max_visual_cut_sec") or 99.0)
 
+    ret = _load_retention()
+    niche_rules = ret.RULES["niches"][storyboard["channel_id"]]
+    s_lo, s_hi = niche_rules["shorts_sec"]
+    l_min_lo = float(niche_rules["long_min"][0]) * 60.0
+    short_lines = [s["narration_line"] for s in storyboard["short"]["scenes"]]
+    short_sources = storyboard["short"].get("sources") or []
+    ret_verdict = ret.check(short_lines, short_sources, storyboard["channel_id"], "short")
+    short_wer = _intelligibility_wer(short_mp4, short_lines)
+    long_wer = _intelligibility_wer(long_mp4, [s["narration_line"] for s in storyboard["long"]["scenes"]], max_sec=60.0)
+    audio_meta = json.loads((run_dir / "03_audio_manifest.json").read_text(encoding="utf-8")) if (run_dir / "03_audio_manifest.json").exists() else {}
+    providers = [str(audio_meta.get("short_voice_provider", ""))] + [str(p) for p in audio_meta.get("long_voice_providers", [])]
+    robotic_voice = any(p.startswith(("gtts", "viral-neural", "edge")) or not p for p in providers)
+
     tech_checks = {
         "short_1080x1920": (s_w == 1080 and s_h == 1920),
         "short_yuv420p_tv_range": (s_vs.get("pix_fmt") == "yuv420p"),
         "short_60fps": (58.0 <= s_fps <= 61.0),
-        "short_duration_45_to_58s": (45.0 <= s_dur <= 58.5),
+        "short_duration_in_niche_window": (s_lo <= s_dur <= s_hi * 1.1),
         "short_audio_lufs_minus14_pm1": (abs(s_lufs + 14.0) <= 1.0 and bool(s_as)),
         "short_true_peak_le_minus1": (s_tp <= -1.0),
+        "short_voice_intelligible_wer_le_15pct": (0.0 <= short_wer <= 0.15),
         "short_non_blank_and_moving": (min(s_stds) >= 12.0 and max(s_deltas) >= 3.0),
         "long_1920x1080": (l_w == 1920 and l_h == 1080),
         "long_yuv420p_tv_range": (l_vs.get("pix_fmt") == "yuv420p"),
         "long_30fps_plus": (l_fps >= 29.5),
-        "long_duration_over_510s": (l_dur >= 510.0),
+        "long_duration_ge_niche_min": (l_dur >= l_min_lo),
         "long_audio_lufs_minus14_pm1": (abs(l_lufs + 14.0) <= 1.0 and bool(l_as)),
         "long_true_peak_le_minus1": (l_tp <= -1.0),
+        "long_voice_intelligible_wer_le_20pct": (0.0 <= long_wer <= 0.20),
+        "human_voice_only_no_robotic_tts": not robotic_voice,
         "long_non_blank_and_moving": (min(l_stds) >= 12.0 and max(l_deltas) >= 2.5),
         "crop_safe_margins_unclipped": margins_ok,
         "thumbnail_1280x720_exists": thumb_png.exists() and Image.open(thumb_png).size == (1280, 720),
@@ -200,7 +252,7 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
 
     hook_checks = {
         "zero_banned_intros_or_outros": len(banned_hits) == 0,
-        "short_word_count_in_125_145": (125 <= s_words <= 145),
+        "short_retention_checker_pass": ret_verdict["verdict"] == "PASS",
         "short_max_visual_cut_le_3_0s": (s_max_cut <= 3.0),
         "long_max_visual_cut_le_12_0s": (l_max_cut <= 12.0),
         "seamless_loop_connector_verified": loop_ok,
@@ -293,6 +345,10 @@ def run_qa_and_compliance_gate(run_dir: Path) -> dict[str, Any]:
             },
             "margin_safety": margin_stats,
             "cross_video_4gram_jaccard": cross_overlap,
+            "short_voice_wer": short_wer,
+            "long_voice_wer_first_60s": long_wer,
+            "voice_providers": providers,
+            "retention_check": ret_verdict,
         },
         "detailed_checks": {
             "technical": tech_checks,

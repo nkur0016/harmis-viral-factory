@@ -406,6 +406,9 @@ def _try_kokoro(beats: list[dict], work: Path, lang: str = "en", speed: float = 
             t += len(gap) / sr
     raw = work / "voice_raw.wav"
     sf.write(str(raw), np.concatenate(chunks), sr, subtype="PCM_16")
+    del pipe, chunks
+    import gc
+    gc.collect()
     return raw, ranges, f"kokoro:{voice}"
 
 

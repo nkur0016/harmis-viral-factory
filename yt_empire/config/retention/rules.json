@@ -1,0 +1,45 @@
+{
+  "version": "2026-12-01",
+  "notes": "Shorts/long windows derived from median durations of engagement-measured reference channels (YouTube Data API, 2026-12-01). Repo heuristics are unsourced; treat as defaults to A/B test.",
+  "universal": {
+    "hook_words": [8, 14],
+    "hook_tension_within_words": 12,
+    "tension_words": ["but", "never", "wrong", "until", "actually", "only", "hidden", "why", "secret", "instead", "except", "nobody", "real", "mistake", "lie", "worse", "wait", "because"],
+    "banned_openers": ["did you know", "have you ever", "hey guys", "hi guys", "welcome back", "in this video", "today we", "today i", "let me tell you", "so basically", "you won't believe", "what's up", "before we start"],
+    "banned_first_words": ["i", "we", "so", "okay", "ok", "hey"],
+    "banned_endings": ["thanks for watching", "subscribe", "see you next time", "like and subscribe", "that's all"],
+    "shorts_max_static_sec": 2.0,
+    "shorts_max_dead_air_ms": 300,
+    "caption_words_per_chunk": [1, 3],
+    "caption_sync_tolerance_ms": 120,
+    "caption_safe_px_1080x1920": {"top": 120, "bottom": 250, "right_rail": 140},
+    "long_first_30s": {"promise_by_sec": 10, "second_loop_by_sec": 18, "contract_by_sec": 28},
+    "long_rehook_every_sec": [60, 90],
+    "long_payoff_bump_pct": [40, 60],
+    "title_chars": [35, 55],
+    "thumbnail_words": [2, 4],
+    "loudness": {"integrated_lufs": -14.0, "tolerance_lu": 1.0, "true_peak_max_dbtp": -1.0}
+  },
+  "niches": {
+    "ch01_visual_curiosity": {
+      "shorts_sec": [15, 40], "shorts_ab_arms_sec": [[15, 22], [28, 35]], "shorts_words_per_sec": 2.8,
+      "shorts_cut_sec": [1.5, 2.5], "long_min": [8, 12], "long_cut_sec": [6, 10], "midroll": true
+    },
+    "ch02_dark_docs": {
+      "shorts_sec": [35, 58], "shorts_ab_arms_sec": [[35, 45], [50, 58]], "shorts_words_per_sec": 2.4,
+      "shorts_cut_sec": [2.0, 5.0], "shorts_slow_shot_requires_motion": true, "long_min": [18, 30], "long_cut_sec": [6, 12], "midroll": true
+    },
+    "ch03_fast_tech_ai": {
+      "shorts_sec": [25, 45], "shorts_ab_arms_sec": [[25, 32], [38, 45]], "shorts_words_per_sec": 2.9,
+      "shorts_cut_sec": [1.0, 2.5], "long_min": [6, 10], "long_cut_sec": [3, 8], "midroll": "only_if_natural_length_over_8min"
+    },
+    "ch04_money_economics": {
+      "shorts_sec": [25, 50], "shorts_ab_arms_sec": [[25, 32], [42, 50]], "shorts_words_per_sec": 2.6,
+      "shorts_cut_sec": [1.5, 3.0], "long_min": [14, 20], "long_cut_sec": [6, 12], "midroll": true
+    },
+    "ch05_animated_explainers": {
+      "shorts_sec": [45, 75], "shorts_ab_arms_sec": [[45, 55], [65, 75]], "shorts_words_per_sec": 2.6,
+      "shorts_cut_sec": [1.5, 3.0], "long_min": [10, 15], "long_cut_sec": [6, 12], "midroll": true
+    }
+  }
+}

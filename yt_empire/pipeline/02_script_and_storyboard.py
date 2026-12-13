@@ -67,7 +67,7 @@ def verify_seamless_loop(last_line: str, first_line: str) -> tuple[bool, str]:
     return ok, preview
 
 
-def _generate_bespoke_short_scenes(topic: str, unique_angle: str, ch_cfg: dict[str, Any]) -> list[dict[str, Any]]:
+def _generate_bespoke_short_scenes_legacy(topic: str, unique_angle: str, ch_cfg: dict[str, Any]) -> list[dict[str, Any]]:
     base_prompt = f"""Write an 18-scene US-English YouTube Short script specifically about:
 TOPIC: {topic}
 UNIQUE ANGLE: {unique_angle}
@@ -279,10 +279,13 @@ Return STRICT JSON ONLY:
 
 def generate_scripts_and_storyboard(channel_id: str, topic_data: dict[str, Any], run_dir: Path) -> dict[str, Any]:
     ch_cfg = load_channels_config()["channels"][channel_id]
+    ch_cfg = {**ch_cfg, "_channel_id": channel_id}
     topic = topic_data["selected_topic"]
     angle = topic_data["unique_angle"]
 
     short_scenes = _generate_bespoke_short_scenes(topic, angle, ch_cfg)
+    short_sources = short_scenes[0].pop("_sources", []) if short_scenes else []
+    short_retention = short_scenes[0].pop("_retention_check", {}) if short_scenes else {}
     acts, long_scenes = _generate_bespoke_long_acts(topic, angle, ch_cfg)
 
     loop_ok, loop_preview = verify_seamless_loop(short_scenes[-1]["narration_line"], short_scenes[0]["narration_line"])
@@ -299,6 +302,8 @@ def generate_scripts_and_storyboard(channel_id: str, topic_data: dict[str, Any],
             "topic_keyword_overlap": s_overlap,
             "seamless_loop_verified": loop_ok,
             "loop_bridge_check": loop_preview,
+            "sources": short_sources,
+            "retention_check": short_retention,
             "scenes": short_scenes,
         },
         "long": {
@@ -333,3 +338,110 @@ def generate_scripts_and_storyboard(channel_id: str, topic_data: dict[str, Any],
         md_lines.append(f"| {s['scene_id']} | Act {s['act_index']} | {s['start_sec']}s–{s['end_sec']}s | {mr} | **{s['headline']}** | {s['narration_line']} |")
     (run_dir / "storyboard.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
     return payload
+
+
+# =====================================================================================
+# Retention-rules Short generator (replaces the legacy fixed 125-145 word / 18-scene spec).
+# Duration window, words/sec and cut length come from config/retention/rules.json, measured
+# from engagement-verified reference channels. Every script must pass check_script.py
+# (banned openers, hook length, loop bridge, and sources[] for every number) before render.
+# =====================================================================================
+import datetime as _dt
+import importlib.util as _ilu
+
+_RET_DIR = Path(__file__).resolve().parent.parent / "config" / "retention"
+
+
+def _load_retention():
+    spec = _ilu.spec_from_file_location("yt_retention_check", _RET_DIR / "check_script.py")
+    mod = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    return mod
+
+
+def _generate_bespoke_short_scenes(topic: str, unique_angle: str, ch_cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    ret = _load_retention()
+    niche_id = ch_cfg.get("_channel_id") or "ch01_visual_curiosity"
+    nr = ret.RULES["niches"][niche_id]
+    wps = float(nr["shorts_words_per_sec"])
+    arms = nr["shorts_ab_arms_sec"]
+    arm = arms[_dt.date.today().toordinal() % len(arms)]  # alternate A/B duration arms day by day
+    w_lo, w_hi = int(arm[0] * wps), int(arm[1] * wps)
+    cut_hi = float(nr["shorts_cut_sec"][1])
+    n_scenes_lo = max(6, int(arm[0] / cut_hi))
+    n_scenes_hi = max(n_scenes_lo + 2, int(arm[1] / max(1.2, nr["shorts_cut_sec"][0])))
+    banned = ", ".join(f'"{b}"' for b in ret.U["banned_openers"])
+
+    base_prompt = f"""Write a US-English YouTube Short script about:
+TOPIC: {topic}
+ANGLE: {unique_angle}
+STYLE REFERENCE (structure only, never copy): {ch_cfg['benchmark_channel']} ({ch_cfg['niche']})
+
+HARD RULES:
+1. LENGTH: {w_lo}-{w_hi} spoken words total (~{arm[0]}-{arm[1]} seconds), split into {n_scenes_lo}-{n_scenes_hi} scenes; each scene is one visual beat of ~{nr['shorts_cut_sec'][0]}-{cut_hi}s.
+2. HOOK (scene 1): 8-14 words, states the stakes immediately and contains a tension word (but, never, only, actually, hidden, why, until, wrong) in the first 12 words. Never start with: {banned}, or with the words I / We / So.
+3. FACTS: only real, verifiable figures. EVERY number must be backed by a URL in "sources" (Wikipedia, government, academic, major news). If you cannot source a number, do not use it.
+4. LOOP: the last scene has no final punctuation and reads grammatically straight into scene 1 (read last + " " + first aloud), and repeats a distinctive word from the hook.
+5. No intro, no "subscribe", no "thanks for watching", never mention the channel name "{ch_cfg['name']}".
+6. Per scene give: 2-3 word HEADLINE, a short SUB_CALLOUT (stat or label), a FOOTER_FACT (6-10 words), and a concrete VISUAL description of what is on screen.
+
+Return STRICT JSON only:
+{{"wikimedia_search": "2-4 word photo search", "sources": ["https://..."],
+  "scenes": [{{"headline": "...", "sub_callout": "...", "visual_mode": "3d_cutaway|metric_hud|comparison_chart|timeline_flow|schematic_grid|callout_plate",
+              "narration": "...", "footer_fact": "...", "visual": "...", "bars": [{{"label": "...", "val": "...", "pct": 80}}], "steps": ["..."]}}]}}"""
+
+    last_err = ""
+    for attempt in range(1, 5):
+        prompt = base_prompt if attempt == 1 else f"{base_prompt}\n\nYOUR PREVIOUS DRAFT FAILED THESE CHECKS, FIX ALL OF THEM: {last_err}"
+        try:
+            res = llm_json(prompt, system="Senior YouTube Shorts writer and fact-checker. Output valid JSON only.", temperature=0.5)
+        except Exception as exc:
+            last_err = str(exc)[:160]
+            continue
+        raw = res.get("scenes") or []
+        sources = [str(s) for s in (res.get("sources") or []) if str(s).startswith("http")]
+        scenes: list[dict[str, Any]] = []
+        for i, it in enumerate(raw):
+            narr = _strip_channel_name_hallucination(sanitize_for_monetization(str(it.get("narration", ""))), ch_cfg["name"])
+            if i == len(raw) - 1:
+                narr = narr.rstrip(".!?; ")
+            if narr:
+                scenes.append({**it, "narration": narr})
+        lines = [s["narration"] for s in scenes]
+        verdict = ret.check(lines, sources, niche_id, "short")
+        overlap = compute_topic_overlap(" ".join(lines), topic)
+        problems = list(verdict["fails"])
+        if overlap < 0.34:
+            problems.append(f"topic keyword overlap {overlap} < 0.34; stay on the exact topic")
+        print(f"[02_script] Short attempt {attempt}: {verdict['verdict']} words={verdict.get('words')} fails={problems[:3]} warns={verdict['warns'][:2]}", flush=True)
+        if problems:
+            last_err = "; ".join(problems)
+            continue
+
+        out: list[dict[str, Any]] = []
+        cur = 0.0
+        wiki_q = str(res.get("wikimedia_search") or topic[:40])
+        for idx, it in enumerate(scenes, start=1):
+            dur = round(max(1.2, len(it["narration"].split()) / wps), 2)
+            out.append({
+                "scene_id": f"S{idx:02d}",
+                "start_sec": round(cur, 2),
+                "end_sec": round(cur + dur, 2),
+                "narration_line": it["narration"],
+                "headline": str(it.get("headline", f"STAGE {idx}")).upper()[:22],
+                "sub_callout": str(it.get("sub_callout", "")).upper()[:24],
+                "footer_fact": sanitize_for_monetization(str(it.get("footer_fact") or "")),
+                "visual_description": str(it.get("visual") or ""),
+                "bars": it.get("bars") if isinstance(it.get("bars"), list) else None,
+                "steps": it.get("steps") if isinstance(it.get("steps"), list) else None,
+                "wikimedia_search": wiki_q,
+                "visual_mode": it.get("visual_mode") if it.get("visual_mode") in VISUAL_MODES else VISUAL_MODES[(idx - 1) % len(VISUAL_MODES)],
+                "camera_motion": CAMERA_MOTIONS[(idx - 1) % len(CAMERA_MOTIONS)],
+                "sfx_cue": SFX_CUES[(idx - 1) % len(SFX_CUES)],
+                "caption_style": "center_safe_word_highlight",
+            })
+            cur += dur
+        out[0]["_sources"] = sources
+        out[0]["_retention_check"] = verdict
+        return out
+    raise RuntimeError(f"NEEDS_SCRIPT: Short failed retention/compliance checks after 4 attempts ({last_err})")

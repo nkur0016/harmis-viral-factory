@@ -129,16 +129,25 @@ def upload_hybrid_pair(
     long_pub = meta["schedule"]["long_publish_at_utc"] if use_sched else None
     short_pub = meta["schedule"]["short_publish_at_utc"] if use_sched else None
 
-    long_res = _upload_single_video(
-        yt,
-        mp4_path=run_dir / "long_final.mp4",
-        title=meta["selected_long_title"],
-        description=meta["long_description"],
-        tags=meta["tags"],
-        privacy=privacy,
-        publish_at_utc=long_pub,
-        thumb_jpg=run_dir / "thumbnail.jpg",
-    )
+    try:
+        long_res = _upload_single_video(
+            yt,
+            mp4_path=run_dir / "long_final.mp4",
+            title=meta["selected_long_title"],
+            description=meta["long_description"],
+            tags=meta["tags"],
+            privacy=privacy,
+            publish_at_utc=long_pub,
+            thumb_jpg=run_dir / "thumbnail.jpg",
+        )
+    except Exception as exc:
+        if "exceeded the number of videos" in str(exc):
+            telegram_bridge.send_telegram(
+                f"⚠️ YouTube daily upload limit reached for {ch_cfg['name']} ({channel_id}).\n"
+                f"Videos are rendered and saved; upload will retry on the next run."
+            )
+            return {"uploaded": False, "reason": "youtube_daily_upload_limit"}
+        raise
     long_url = f"https://youtu.be/{long_res['video_id']}"
 
     short_desc = f"WATCH FULL DOCUMENTARY BREAKDOWN: {long_url}\n\n" + meta["short_description"]
