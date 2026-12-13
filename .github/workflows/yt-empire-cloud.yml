@@ -3,8 +3,6 @@
 name: 5-Channel Tier-1 YouTube Empire (Short + Long Funnel)
 
 on:
-  schedule:
-    - cron: "30 15 * * *"  # 15:30 UTC = 10:30 AM EST (prepares & schedules into 12:00-17:00 EST US Peak window!)
   workflow_dispatch:
     inputs:
       channel:

@@ -2,7 +2,7 @@ name: 24/7 Cloud YouTube Auto-Curator (Public / Unlisted / Re-Hook)
 
 on:
   schedule:
-    - cron: "15 */6 * * *"   # Runs every 6 hours 24/7 with zero laptop required
+    - cron: "45 11,19 * * *"  # Runs after 08:03 UTC breakout rollout
   workflow_dispatch:
     inputs:
       dry_run:

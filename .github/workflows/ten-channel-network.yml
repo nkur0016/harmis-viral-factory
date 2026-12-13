@@ -6,10 +6,6 @@
 name: 5-Channel Flagship Network (3 Videos/Day)
 
 on:
-  schedule:
-    - cron: "0 4 * * *"
-    - cron: "30 8 * * *"
-    - cron: "30 14 * * *"
   workflow_dispatch:
     inputs:
       target:

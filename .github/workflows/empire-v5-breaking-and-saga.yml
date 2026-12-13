@@ -1,9 +1,6 @@
 name: Empire v5 4K Multi-Niche & First-Mover Breaking News
 
 on:
-  schedule:
-    - cron: '0 9 * * *'      # 14:30 IST Daily On-Niche Cyber Scam Breaking Short (post-quota reset)
-    - cron: '30 6 * * *'     # 12:00 IST Daily Full 6-Niche 4K Wave (3D Saga + IPO/GTA/BB + Motivation + Comedy)
   workflow_dispatch:
     inputs:
       mode:

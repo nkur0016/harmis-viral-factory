@@ -2,8 +2,6 @@
 # Uses ONLY Official YouTube Data API v3 & Official Meta Graph API (zero unofficial scraping / ban risk).
 name: comment-bot
 on:
-  schedule:
-    - cron: "0 */2 * * *"
   workflow_dispatch: {}
 jobs:
   reply:

@@ -2,7 +2,8 @@ name: Live Viral Breakout YouTube Fixer & v2.1 Wave
 
 on:
   schedule:
-    - cron: "10 8 * * *"   # Auto-retry cleanly right after 00:00 PST YouTube API quota reset
+    - cron: "3 8 * * *"    # Runs 3 mins after 08:00 UTC (00:00 PST) daily YouTube quota reset
+    - cron: "25 9 * * *"   # Idempotent backup pass (0 write units for already-applied items)
   workflow_dispatch: {}
 
 jobs:
