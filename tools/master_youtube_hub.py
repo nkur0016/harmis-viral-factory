@@ -317,7 +317,7 @@ def load_slots() -> dict[str, dict[str, Any]]:
             "slots_local": ch.get("publish_slots_local") or (["12:30", "19:30"] if reg == "IN" else ["08:00", "11:30"]),
             "default_lang": ch.get("language", "hi" if reg == "IN" else "en"),
             "default_cat": str(ch.get("category_id") or ("28" if "ai" in cid or "vigyan" in cid else "27")),
-            "initial_wave": 2,
+            "initial_wave": 3,
         }
 
     # Active Flagship Gaming Clip Channel: @LiveCutVerdict (Stream Clip Factory)
@@ -336,7 +336,7 @@ def load_slots() -> dict[str, dict[str, Any]]:
         "slots_local": ["08:30", "12:15", "16:30", "19:30", "21:15", "22:45"],
         "default_lang": "hi",
         "default_cat": "24",
-        "initial_wave": 2,
+        "initial_wave": 3,
     }
 
     # Order: Active Flagship Channels first in exact priority order, followed by Standalone Vault channels
@@ -651,6 +651,8 @@ def _scan_network_channel_dir(slot_id: str, ch_dir_name: str, default_cat: str, 
             raw_title = raw_title[:91] + " #shorts"
         desc = meta.get("description") or meta.get("yt_description") or f"{raw_title}\n\n#shorts"
         thumb = ed / "thumbnail.jpg"
+        if not thumb.exists():
+            thumb = ed / "cover_9x16.jpg"
         if not thumb.exists():
             thumb = ed / "cover.jpg"
         items.append({
@@ -1427,7 +1429,7 @@ def _auto_heal_audio_if_needed(mp4: Path, slot_id: str) -> Path:
 MAX_YOUTUBE_SAFE_DAILY_UPLOADS = 3
 
 
-def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
+def run_upload_wave(slot_id: str, limit: int = 2, target_mp4: str | None = None) -> list[dict[str, Any]]:
     slot_id = canonical_slot(slot_id)
     limit = max(1, min(int(limit), MAX_YOUTUBE_SAFE_DAILY_UPLOADS))
     with LOCK:
@@ -1465,8 +1467,34 @@ def run_upload_wave(slot_id: str, limit: int = 2) -> list[dict[str, Any]]:
             log_msg(f"[{slot_id}] All {len(queue)} queued videos are already uploaded!")
             return []
 
-        # Prioritize 9:16 vertical Reels/Shorts first as requested!
-        pending.sort(key=lambda it: (0 if it.get("is_short", True) else 1))
+        # Balance daily 3-video cadence per channel: 1st Short -> Flagship Long-Form -> 2nd Short
+        uploaded_today_shorts = sum(
+            1
+            for rk, r in receipts.items()
+            if not rk.startswith("live:")
+            and canonical_slot(str(r.get("slot_id") or "")) == slot_id
+            and str(r.get("uploaded_at") or "").startswith(today_ist)
+            and not r.get("skipped_duplicate_of")
+            and "/shorts/" in str(r.get("url") or "").lower()
+        )
+        uploaded_today_longs = max(0, uploaded_today_count - uploaded_today_shorts)
+        prefer_long_next = (uploaded_today_shorts >= 1) and (uploaded_today_longs == 0)
+        if target_mp4:
+            norm_tgt = os.path.normcase(os.path.abspath(target_mp4))
+            exact = [it for it in pending if os.path.normcase(os.path.abspath(str(it["mp4"]))) == norm_tgt]
+            if exact:
+                pending = exact
+        pending.sort(
+            key=lambda it: (
+                0 if (
+                    "_m1s" in str(it.get("key") or "")
+                    or "_m1l" in str(it.get("key") or "")
+                    or "_m1s" in str(it.get("mp4") or "")
+                    or "_m1l" in str(it.get("mp4") or "")
+                ) else 1,
+                0 if (bool(it.get("is_short", True)) is not prefer_long_next) else 1,
+            )
+        )
         batch = pending[:limit]
         taken_for_slot = {
             r.get("publish_at", "")
