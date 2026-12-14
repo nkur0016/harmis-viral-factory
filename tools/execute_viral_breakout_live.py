@@ -447,6 +447,16 @@ def _apply_phase_a_channel_settings(
     return res
 
 
+FORCE_UNLIST_IDS = {
+    "ENDgVeUZp2Y",  # Dec 14 dark blob Short (75v)
+    "0WlJ669qhDE",  # Dec 14 dark wireframe Short (1v)
+    "93OQl5poOuo",  # Dec 14 low-retention Short
+    "gerqiUxXpaE",  # Dec 14 dark wireframe Short (2v)
+    "e2m53rIisl0",  # Dec 14 duplicate heart topic / repeated stock (294v)
+    "GBDTwZ-WYSA",  # Dec 14 low-retention upload
+}
+
+
 def _plan_video_repairs(
     cid: str,
     vids: list[dict[str, Any]],
@@ -498,6 +508,7 @@ def _plan_video_repairs(
             is_archive
             or is_broken
             or is_dup
+            or vid in FORCE_UNLIST_IDS
             or (fp_item is not None and fp_item.get("action") == "UNLIST_OR_PRIVATE_IMMEDIATELY")
             or any(d.startswith(("OFF_NICHE", "FORMAT_SHORTS_TAG")) for d in dyn_defects)
         )
@@ -728,6 +739,7 @@ def main() -> int:
         clean_pub = [
             v for v in vids
             if (v.get("status") or {}).get("privacyStatus") == "public"
+            and v["id"] not in FORCE_UNLIST_IDS
             and not _has_metadata_defect(
                 (v.get("snippet") or {}).get("title", ""),
                 (v.get("snippet") or {}).get("description", ""),

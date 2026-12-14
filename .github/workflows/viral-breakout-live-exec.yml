@@ -1,9 +1,9 @@
-name: Live Viral Breakout YouTube Fixer & v2.1 Wave
+name: Live Viral Breakout YouTube Fixer & v3.0 Cinema Wave
 
 on:
   schedule:
-    - cron: "3 8 * * *"    # Runs 3 mins after 08:00 UTC (00:00 PST) daily YouTube quota reset
-    - cron: "25 9 * * *"   # Idempotent backup pass (0 write units for already-applied items)
+    - cron: "17 8 * * *"    # Runs 17 mins after 08:00 UTC daily quota reset (off-peak minute to avoid GH cron skip)
+    - cron: "41 9 * * *"    # Idempotent backup pass (0 write units for already-applied items)
   workflow_dispatch: {}
 
 jobs:

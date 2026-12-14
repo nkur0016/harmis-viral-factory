@@ -544,7 +544,10 @@ def upload_episode(
         desc = _re.sub(r"\s*#shorts\b", "", desc, flags=_re.I).strip()
         tags = [t for t in tags if "short" not in str(t).lower()]
     if related_video_url and related_video_url not in desc:
-        desc = f"WATCH FULL DOCUMENTARY: {related_video_url}\n\n" + desc
+        if bool(meta.get("is_short")) or (_vertical and 0 < _dur <= 180):
+            desc = desc.rstrip() + f"\n\nFull Documentary: {related_video_url}"
+        else:
+            desc = f"WATCH FULL DOCUMENTARY: {related_video_url}\n\n" + desc
     cfg_15_p = Path(__file__).resolve().parent.parent.parent / "channels" / "channel_15_settings_config.json"
     if cfg_15_p.exists() and "nkur0012@gmail.com" not in desc:
         try:

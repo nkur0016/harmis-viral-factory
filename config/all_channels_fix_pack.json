@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-13T14:42:37+00:00",
+  "generated_at": "2026-12-14T23:53:27+00:00",
   "channels_processed": 7,
-  "total_videos_fixed": 90,
-  "packaging_pass_count": 90,
-  "unlist_or_private_count": 24,
-  "update_metadata_count": 66,
+  "total_videos_fixed": 81,
+  "packaging_pass_count": 81,
+  "unlist_or_private_count": 21,
+  "update_metadata_count": 60,
   "master_md_path": "/home/antigravity/nkur0016/harmis-autonomous-core/state/ALL_CHANNELS_AND_VIDEOS_FIX_PACK.md",
   "channels": [
     {
@@ -16,58 +16,41 @@
       "fix_file": "/home/antigravity/nkur0016/harmis-autonomous-core/state/channel_fix_packs/neuralvortex_ai_FIX_TEXT.md",
       "videos": [
         {
-          "video_id": "h-6QLc4KNTc",
-          "link": "https://www.youtube.com/shorts/h-6QLc4KNTc",
+          "video_id": "ENDgVeUZp2Y",
+          "link": "https://www.youtube.com/shorts/ENDgVeUZp2Y",
           "format": "short",
-          "current_views": 2,
-          "current_title": "Desi Coaching Classes: The Billion Dollar Secret #shorts",
+          "current_views": 57,
+          "current_title": "AI Ka Dark Side: Paani Aur Bijli #shorts",
           "detected_defects": [
-            "OFF_NICHE_COHORT_DRIFT"
-          ],
-          "action": "UNLIST_OR_PRIVATE_IMMEDIATELY",
-          "action_reason": "Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.",
-          "fixed_title": "[SET PRIVATE/UNLIST] Remove Cohort/Policy Conflict Video",
-          "fixed_description": "Studio Action Required (h-6QLc4KNTc): Change visibility from Public to Private or Unlisted.\nReason: Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.\nDo not republish reused third-party streamer clips or off-niche tests on your core brand channel.",
-          "fixed_pinned_comment": "N/A — Unlist or set Private in YouTube Studio.",
-          "fixed_tags": "free ai tools, ai automation hindi, neuralvortex ai, ai coding workflow, local llm ollama, mcp server claude, zero cost cloud stack, ai agents india",
-          "studio_tip": "",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
-          "video_id": "UQXNq5FWwr0",
-          "link": "https://www.youtube.com/watch?v=UQXNq5FWwr0",
-          "format": "long",
-          "current_views": 0,
-          "current_title": "USB Cable Ke 2 Holes Ka Asli Sach: Hidden Engineering",
-          "detected_defects": [
-            "OFF_NICHE_COHORT_DRIFT"
-          ],
-          "action": "UNLIST_OR_PRIVATE_IMMEDIATELY",
-          "action_reason": "Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.",
-          "fixed_title": "[SET PRIVATE/UNLIST] Remove Cohort/Policy Conflict Video",
-          "fixed_description": "Studio Action Required (UQXNq5FWwr0): Change visibility from Public to Private or Unlisted.\nReason: Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.\nDo not republish reused third-party streamer clips or off-niche tests on your core brand channel.",
-          "fixed_pinned_comment": "N/A — Unlist or set Private in YouTube Studio.",
-          "fixed_tags": "free ai tools, ai automation hindi, neuralvortex ai, ai coding workflow, local llm ollama, mcp server claude, zero cost cloud stack, ai agents india",
-          "studio_tip": "",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
-          "video_id": "Nwya2lQ2LBk",
-          "link": "https://www.youtube.com/watch?v=Nwya2lQ2LBk",
-          "format": "long",
-          "current_views": 2,
-          "current_title": "Free AI Se High-Converting Business Landing Page 2 Min Mein (Zero Monthly Fees)",
-          "detected_defects": [
-            "UNRELATED_WIKIMEDIA_SPACE_STOCK",
-            "TRUNCATED_BOILERPLATE_TEXT"
+            "SAME_MINUTE_UPLOAD_BURST",
+            "RAW_URL_IN_SHORTS_LINE1"
           ],
           "action": "UPDATE_METADATA_AND_PIN_COMMENT",
           "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "Free AI Se High-Converting Business Landing Page 2 Min",
-          "fixed_description": "Free AI Se High-Converting Business Landing Page 2 Min Mein (Zero Monthly Fees): asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• INTERACTIVE CHALLENGE:\n• ₹0 open-source / official workflow steps for: Free AI Se High-Converting Business Landing Page 2 Min Mein (Zero Monthly Fees)\n• Paid subscription waste band karke fast local/cloud execution setup\n\nFree Companion Blueprint (BUILD): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• Official Docs & Engineering Notes — https://ai.google.dev/docs\n• Open Architecture & Free Vault Blueprints — https://nkur0016.github.io/vault/\n• Disclosure: Educational software & AI architecture breakdown verified against primary engineering documentation.\n\n#AIWorkflows #FreeAITools #TechHindi",
-          "fixed_pinned_comment": "Aapke hisaab se 'Free AI Se High-Converting Business Landing Page 2 Min Mein (Zero Monthly Fees)' ka sabse bada turning point kya hai? Comment mein 'BUILD' likho ya apna point share karo!",
+          "fixed_title": "AI Ka Dark Side: Paani Aur Bijli (Free AI Breakdown)",
+          "fixed_description": "AI Ka Dark Side: Paani Aur Bijli: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• AI data centers are consuming massive resources. Grab our free guide to learn more. Comment 'AI' for the full breakdown! #shorts #AI #NeuralVortex\n• ₹0 open-source / official workflow steps for: AI Ka Dark Side: Paani Aur Bijli\n• Paid subscription waste band karke fast local/cloud execution setup\n\nFree Companion Blueprint (BUILD): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• Official Docs & Engineering Notes — https://ai.google.dev/docs\n• Open Architecture & Free Vault Blueprints — https://nkur0016.github.io/vault/\n• Disclosure: Educational software & AI architecture breakdown verified against primary engineering documentation.\n\n#AIWorkflows #FreeAITools #TechHindi",
+          "fixed_pinned_comment": "Aapke hisaab se 'AI Ka Dark Side: Paani Aur Bijli' ka sabse bada turning point kya hai? Comment mein 'BUILD' likho ya apna point share karo!",
+          "fixed_tags": "free ai tools, ai automation hindi, neuralvortex ai, ai coding workflow, local llm ollama, mcp server claude, zero cost cloud stack, ai agents india",
+          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
+          "policy_check_ok": true,
+          "policy_check_fails": []
+        },
+        {
+          "video_id": "RPUTOndlCGY",
+          "link": "https://www.youtube.com/shorts/RPUTOndlCGY",
+          "format": "short",
+          "current_views": 1020,
+          "current_title": "USB Holes Secret Revealed! 🔌 #shorts",
+          "detected_defects": [
+            "SAME_MINUTE_UPLOAD_BURST",
+            "RAW_URL_IN_SHORTS_LINE1",
+            "OFF_NICHE_COHORT_DRIFT"
+          ],
+          "action": "UNLIST_OR_PRIVATE_IMMEDIATELY",
+          "action_reason": "Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.",
+          "fixed_title": "[SET PRIVATE/UNLIST] Remove Cohort/Policy Conflict Video",
+          "fixed_description": "Studio Action Required (RPUTOndlCGY): Change visibility from Public to Private or Unlisted.\nReason: Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.\nDo not republish reused third-party streamer clips or off-niche tests on your core brand channel.",
+          "fixed_pinned_comment": "N/A — Unlist or set Private in YouTube Studio.",
           "fixed_tags": "free ai tools, ai automation hindi, neuralvortex ai, ai coding workflow, local llm ollama, mcp server claude, zero cost cloud stack, ai agents india",
           "studio_tip": "",
           "policy_check_ok": true,
@@ -93,29 +76,10 @@
           "policy_check_fails": []
         },
         {
-          "video_id": "JvlgxWpQgOI",
-          "link": "https://www.youtube.com/shorts/JvlgxWpQgOI",
-          "format": "short",
-          "current_views": 6,
-          "current_title": "AI Agents Ka Kamal: Boss Se Bacho! #shorts",
-          "detected_defects": [
-            "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "AI Agents Ka Kamal: Boss Se Bacho! (Free AI Breakdown)",
-          "fixed_description": "AI Agents Ka Kamal: Boss Se Bacho!: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• AI Agents Ne 10 Ghante Ka Office Kaam 2 Minute Mein Kiya — Par Boss Ke Samne Galti Mat Karna!\n• Comment 'AI' for full verified breakdown & resources! #shorts #viral #trending\n• ₹0 open-source / official workflow steps for: AI Agents Ka Kamal: Boss Se Bacho!\n\nFree Companion Blueprint (BUILD): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• Official Docs & Engineering Notes — https://ai.google.dev/docs\n• Open Architecture & Free Vault Blueprints — https://nkur0016.github.io/vault/\n• Disclosure: Educational software & AI architecture breakdown verified against primary engineering documentation.\n\n#AIWorkflows #FreeAITools #TechHindi",
-          "fixed_pinned_comment": "Aapke hisaab se 'AI Agents Ka Kamal: Boss Se Bacho!' ka sabse bada turning point kya hai? Comment mein 'BUILD' likho ya apna point share karo!",
-          "fixed_tags": "free ai tools, ai automation hindi, neuralvortex ai, ai coding workflow, local llm ollama, mcp server claude, zero cost cloud stack, ai agents india",
-          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
           "video_id": "FpzRAfK2TAY",
           "link": "https://www.youtube.com/shorts/FpzRAfK2TAY",
           "format": "short",
-          "current_views": 57,
+          "current_views": 58,
           "current_title": "3 MCP Servers for Superhuman Claude Coding 🚀 #shorts #codinghacks",
           "detected_defects": [
             "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
@@ -131,33 +95,12 @@
           "policy_check_fails": []
         },
         {
-          "video_id": "9eyFx3lDtd4",
-          "link": "https://www.youtube.com/shorts/9eyFx3lDtd4",
-          "format": "short",
-          "current_views": 10,
-          "current_title": "Stop Paying For Visiting Cards! #shorts",
-          "detected_defects": [
-            "SAME_MINUTE_UPLOAD_BURST",
-            "RAW_URL_IN_SHORTS_LINE1"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "Stop Paying For Visiting Cards! (Free AI Breakdown)",
-          "fixed_description": "Stop Paying For Visiting Cards!: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• ₹0 open-source / official workflow steps for: Stop Paying For Visiting Cards!\n• Paid subscription waste band karke fast local/cloud execution setup\n• Copy-paste architecture checklist inside the free Vault link\n\nFree Companion Blueprint (BUILD): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• Official Docs & Engineering Notes — https://ai.google.dev/docs\n• Open Architecture & Free Vault Blueprints — https://nkur0016.github.io/vault/\n• Disclosure: Educational software & AI architecture breakdown verified against primary engineering documentation.\n\n#AIWorkflows #FreeAITools #TechHindi",
-          "fixed_pinned_comment": "Aapke hisaab se 'Stop Paying For Visiting Cards!' ka sabse bada turning point kya hai? Comment mein 'BUILD' likho ya apna point share karo!",
-          "fixed_tags": "free ai tools, ai automation hindi, neuralvortex ai, ai coding workflow, local llm ollama, mcp server claude, zero cost cloud stack, ai agents india",
-          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
           "video_id": "nKosLeyvuj8",
           "link": "https://www.youtube.com/shorts/nKosLeyvuj8",
           "format": "short",
-          "current_views": 68,
+          "current_views": 70,
           "current_title": "Build Agency-Level Digital Cards for FREE with AI #shorts",
           "detected_defects": [
-            "SAME_MINUTE_UPLOAD_BURST",
             "RAW_URL_IN_SHORTS_LINE1"
           ],
           "action": "UPDATE_METADATA_AND_PIN_COMMENT",
@@ -171,49 +114,10 @@
           "policy_check_fails": []
         },
         {
-          "video_id": "Rc9gST_I-jI",
-          "link": "https://www.youtube.com/shorts/Rc9gST_I-jI",
-          "format": "short",
-          "current_views": 6,
-          "current_title": "AI Agents: 10 Hours Work in 2 Mins! 🤖 #AevyTV #AI #Money #shorts",
-          "detected_defects": [
-            "COMPETITOR_HASHTAG_POLLUTION"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "AI Agents: 10 Hours Work in 2 Mins!",
-          "fixed_description": "AI Agents: 10 Hours Work in 2 Mins!: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• AI Agents Ne 10 Ghante Ka Office Kaam 2 Minute Mein Kiya — Par Boss Ke Samne Galti Mat Karna!\n• Comment 'AI' for full verified breakdown & resources! #shorts #viral #trending\n• ₹0 open-source / official workflow steps for: AI Agents: 10 Hours Work in 2 Mins!\n\nFree Companion Blueprint (BUILD): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• Official Docs & Engineering Notes — https://ai.google.dev/docs\n• Open Architecture & Free Vault Blueprints — https://nkur0016.github.io/vault/\n• Disclosure: Educational software & AI architecture breakdown verified against primary engineering documentation.\n\n#AIWorkflows #FreeAITools #TechHindi",
-          "fixed_pinned_comment": "Aapke hisaab se 'AI Agents: 10 Hours Work in 2 Mins!' ka sabse bada turning point kya hai? Comment mein 'BUILD' likho ya apna point share karo!",
-          "fixed_tags": "free ai tools, ai automation hindi, neuralvortex ai, ai coding workflow, local llm ollama, mcp server claude, zero cost cloud stack, ai agents india",
-          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
-          "video_id": "kVHKfiEZqKU",
-          "link": "https://www.youtube.com/shorts/kVHKfiEZqKU",
-          "format": "short",
-          "current_views": 895,
-          "current_title": "Payal Gaming Panics As Armed Squad Pulls Up Live! 😱🚗 #Shorts",
-          "detected_defects": [
-            "OFF_NICHE_COHORT_DRIFT",
-            "THIRD_PARTY_GAMING_CLIP"
-          ],
-          "action": "UNLIST_OR_PRIVATE_IMMEDIATELY",
-          "action_reason": "Raw third-party streamer clip risks YPP Reused Content rejection & splits channel cohort.",
-          "fixed_title": "[SET PRIVATE/UNLIST] Remove Cohort/Policy Conflict Video",
-          "fixed_description": "Studio Action Required (kVHKfiEZqKU): Change visibility from Public to Private or Unlisted.\nReason: Raw third-party streamer clip risks YPP Reused Content rejection & splits channel cohort.\nDo not republish reused third-party streamer clips or off-niche tests on your core brand channel.",
-          "fixed_pinned_comment": "N/A — Unlist or set Private in YouTube Studio.",
-          "fixed_tags": "free ai tools, ai automation hindi, neuralvortex ai, ai coding workflow, local llm ollama, mcp server claude, zero cost cloud stack, ai agents india",
-          "studio_tip": "",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
           "video_id": "dlgLmifd_XA",
           "link": "https://www.youtube.com/shorts/dlgLmifd_XA",
           "format": "short",
-          "current_views": 919,
+          "current_views": 921,
           "current_title": "Free AI Se Agency-Level Live Website 5 Min Mein (₹0 Forever) #shorts",
           "detected_defects": [
             "CLEAN_ORGANIC_BENCHMARK"
@@ -239,76 +143,38 @@
       "fix_file": "/home/antigravity/nkur0016/harmis-autonomous-core/state/channel_fix_packs/cyber_shield_india_FIX_TEXT.md",
       "videos": [
         {
-          "video_id": "_fvBrtes4mM",
-          "link": "https://www.youtube.com/watch?v=_fvBrtes4mM",
-          "format": "long",
-          "current_views": 0,
-          "current_title": "Why One Missed Call Could Empty Your Bank Account",
-          "detected_defects": [
-            "SAME_MINUTE_UPLOAD_BURST"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "Why One Missed Call Could Empty Your Bank Account",
-          "fixed_description": "Why One Missed Call Could Empty Your Bank Account: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Exact mechanism aur red-flag signal behind: Why One Missed Call Could Empty Your Bank Account\n• 3-second verification step jo bina third-party app ke protect karta hai\n• Official helpline 1930 / archival evidence breakdown\n\nFree Companion Blueprint (SAFE): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• Verified Advisory / Archival Record — https://cert-in.org.in / https://cybercrime.gov.in\n• Free Case Breakdown Vault — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
-          "fixed_pinned_comment": "Aapke hisaab se 'Why One Missed Call Could Empty Your Bank Account' ka sabse bada turning point kya hai? Comment mein 'SAFE' likho ya apna point share karo!",
-          "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
-          "studio_tip": "",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
-          "video_id": "rUbciRUR_J8",
-          "link": "https://www.youtube.com/shorts/rUbciRUR_J8",
+          "video_id": "0WlJ669qhDE",
+          "link": "https://www.youtube.com/shorts/0WlJ669qhDE",
           "format": "short",
           "current_views": 0,
-          "current_title": "Ek Call Aur Bank Khaali: Screen Trap! #Shorts",
+          "current_title": "Fake Mobile Tower Bina OTP Call Kaise Hack Karta Hai? #shorts",
           "detected_defects": [
-            "SAME_MINUTE_UPLOAD_BURST"
+            "RAW_URL_IN_SHORTS_LINE1"
           ],
           "action": "UPDATE_METADATA_AND_PIN_COMMENT",
           "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "Ek Call Aur Bank Khaali: Screen Trap!",
-          "fixed_description": "Ek Call Aur Bank Khaali: Screen Trap!: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Ek fake delivery call aur chhoti unknown file se scammers aapka UPI phone live screen-mirror kar lete hain.\n• Android Screen-Mirroring APK scam kaise kaam karta hai aur 2 second mein kaise bachein (CERT-In / I4C verified).\n• Exact mechanism aur red-flag signal behind: Ek Call Aur Bank Khaali: Screen Trap!\n\nFree Companion Blueprint (SAFE): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• Verified Advisory / Archival Record — https://cert-in.org.in / https://cybercrime.gov.in\n• Free Case Breakdown Vault — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
-          "fixed_pinned_comment": "Aapke hisaab se 'Ek Call Aur Bank Khaali: Screen Trap!' ka sabse bada turning point kya hai? Comment mein 'SAFE' likho ya apna point share karo!",
+          "fixed_title": "Fake Mobile Tower Bina OTP Call Kaise Hack Karta Hai?",
+          "fixed_description": "Fake Mobile Tower Bina OTP Call Kaise Hack Karta Hai?: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Comment SAFE to get our 4-page Anti-Spy Checklist for free! #shorts #cybersecurity #stingray #cybercrimeindia\n• Exact mechanism aur red-flag signal behind: Fake Mobile Tower Bina OTP Call Kaise Hack Karta Hai?\n• 3-second verification step jo bina third-party app ke protect karta hai\n\nFree Companion Blueprint (SAFE): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• Verified Advisory / Archival Record — https://cert-in.org.in / https://cybercrime.gov.in\n• Free Case Breakdown Vault — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
+          "fixed_pinned_comment": "Aapke hisaab se 'Fake Mobile Tower Bina OTP Call Kaise Hack Karta Hai?' ka sabse bada turning point kya hai? Comment mein 'SAFE' likho ya apna point share karo!",
           "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
           "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
           "policy_check_ok": true,
           "policy_check_fails": []
         },
         {
-          "video_id": "YMxkHQ07jIE",
-          "link": "https://www.youtube.com/shorts/YMxkHQ07jIE",
+          "video_id": "93OQl5poOuo",
+          "link": "https://www.youtube.com/shorts/93OQl5poOuo",
           "format": "short",
-          "current_views": 0,
-          "current_title": "How One Printer Jam Caught An $81M Cyber Heist",
+          "current_views": 2,
+          "current_title": "Public Charging Cable 10 Sec Mein Bank Kaise Khaali Karta Hai #shorts",
           "detected_defects": [
             "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
           ],
           "action": "UPDATE_METADATA_AND_PIN_COMMENT",
           "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "How One Printer Jam Caught An $81M Cyber Heist",
-          "fixed_description": "How One Printer Jam Caught An $81M Cyber Heist: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Hackers breached central bank vaults, but one tiny error exposed all.\n• Full 3D breakdown of World's 3 Biggest Cyber Heists aaj raat upload ho raha hai!\n• Exact mechanism aur red-flag signal behind: How One Printer Jam Caught An $81M Cyber Heist\n\nFree Companion Blueprint (SAFE): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• Verified Advisory / Archival Record — https://cert-in.org.in / https://cybercrime.gov.in\n• Free Case Breakdown Vault — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
-          "fixed_pinned_comment": "Aapke hisaab se 'How One Printer Jam Caught An $81M Cyber Heist' ka sabse bada turning point kya hai? Comment mein 'SAFE' likho ya apna point share karo!",
-          "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
-          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
-          "video_id": "90XAY-51nqk",
-          "link": "https://www.youtube.com/shorts/90XAY-51nqk",
-          "format": "short",
-          "current_views": 0,
-          "current_title": "USB Charging Port Se Data Chori Kaise? #shorts",
-          "detected_defects": [
-            "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "USB Charging Port Se Data Chori Kaise?",
-          "fixed_description": "USB Charging Port Se Data Chori Kaise?: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Are you falling for Juice Jacking? Public ports are dangerous. Stay SAFE. #shorts #CyberSecurity #India\n• Exact mechanism aur red-flag signal behind: USB Charging Port Se Data Chori Kaise?\n• 3-second verification step jo bina third-party app ke protect karta hai\n\nFree Companion Blueprint (SAFE): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• Verified Advisory / Archival Record — https://cert-in.org.in / https://cybercrime.gov.in\n• Free Case Breakdown Vault — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
-          "fixed_pinned_comment": "Aapke hisaab se 'USB Charging Port Se Data Chori Kaise?' ka sabse bada turning point kya hai? Comment mein 'SAFE' likho ya apna point share karo!",
+          "fixed_title": "Public Charging Cable 10 Sec Mein Bank Kaise Khaali",
+          "fixed_description": "Public Charging Cable 10 Sec Mein Bank Kaise Khaali Karta Hai: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Learn how hackers use public USB cables to steal your private data through juice jacking. Stay safe with these cyber security tips!\n• Exact mechanism aur red-flag signal behind: Public Charging Cable 10 Sec Mein Bank Kaise Khaali Karta Hai\n• 3-second verification step jo bina third-party app ke protect karta hai\n\nFree Companion Blueprint (SAFE): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• Verified Advisory / Archival Record — https://cert-in.org.in / https://cybercrime.gov.in\n• Free Case Breakdown Vault — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
+          "fixed_pinned_comment": "Aapke hisaab se 'Public Charging Cable 10 Sec Mein Bank Kaise Khaali Karta Hai' ka sabse bada turning point kya hai? Comment mein 'SAFE' likho ya apna point share karo!",
           "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
           "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
           "policy_check_ok": true,
@@ -357,7 +223,7 @@
           "video_id": "3jvcgr1KdK4",
           "link": "https://www.youtube.com/shorts/3jvcgr1KdK4",
           "format": "short",
-          "current_views": 60,
+          "current_views": 61,
           "current_title": "1 Click UPI Scam: Asli Sach! #shorts",
           "detected_defects": [
             "SAME_MINUTE_UPLOAD_BURST"
@@ -376,7 +242,7 @@
           "video_id": "tgpqVeEk3FI",
           "link": "https://www.youtube.com/shorts/tgpqVeEk3FI",
           "format": "short",
-          "current_views": 34,
+          "current_views": 37,
           "current_title": "5 Lakh Remote Job Scam Exposed! 🛑 #shorts",
           "detected_defects": [
             "SAME_MINUTE_UPLOAD_BURST",
@@ -396,7 +262,7 @@
           "video_id": "HEPLb9t1MsE",
           "link": "https://www.youtube.com/shorts/HEPLb9t1MsE",
           "format": "short",
-          "current_views": 15,
+          "current_views": 16,
           "current_title": "UPI Fraud Alert: Stay Safe Now! #CyberSecurity #India #shorts",
           "detected_defects": [
             "RAW_NEWS_RSS_DUMP",
@@ -435,7 +301,7 @@
           "video_id": "mt9XBf-SzSw",
           "link": "https://www.youtube.com/shorts/mt9XBf-SzSw",
           "format": "short",
-          "current_views": 198,
+          "current_views": 199,
           "current_title": "WhatsApp APK Wedding Card & Challan Trap: OTP Kaise Chori Hota Hai? #shorts",
           "detected_defects": [
             "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
@@ -489,29 +355,10 @@
           "policy_check_fails": []
         },
         {
-          "video_id": "bW-vqRyM6es",
-          "link": "https://www.youtube.com/shorts/bW-vqRyM6es",
-          "format": "short",
-          "current_views": 89,
-          "current_title": "Fake UPI Screenshot Scam Se 3 Second Mein Kaise Bachein! 🚨 #Shorts",
-          "detected_defects": [
-            "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "Fake UPI Screenshot Scam Se 3 Second Mein Kaise",
-          "fixed_description": "Fake UPI Screenshot Scam Se 3 Second Mein Kaise Bachein!: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Comment 'SAFE' for the Free Family Cyber Safety Checklist PDF!\n• Exact mechanism aur red-flag signal behind: Fake UPI Screenshot Scam Se 3 Second Mein Kaise Bachein!\n• 3-second verification step jo bina third-party app ke protect karta hai\n\nFree Companion Blueprint (SAFE): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• Verified Advisory / Archival Record — https://cert-in.org.in / https://cybercrime.gov.in\n• Free Case Breakdown Vault — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
-          "fixed_pinned_comment": "Aapke hisaab se 'Fake UPI Screenshot Scam Se 3 Second Mein Kaise Bachein!' ka sabse bada turning point kya hai? Comment mein 'SAFE' likho ya apna point share karo!",
-          "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
-          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
           "video_id": "55tnrhDg5N4",
           "link": "https://www.youtube.com/shorts/55tnrhDg5N4",
           "format": "short",
-          "current_views": 21,
+          "current_views": 22,
           "current_title": "Digital Arrest Scam Exposed: Hackers Ka Asli Trap! (1930 Alert) #shorts",
           "detected_defects": [
             "RAW_URL_IN_SHORTS_LINE1"
@@ -537,10 +384,50 @@
       "fix_file": "/home/antigravity/nkur0016/harmis-autonomous-core/state/channel_fix_packs/ai_systems_lab_FIX_TEXT.md",
       "videos": [
         {
+          "video_id": "gerqiUxXpaE",
+          "link": "https://www.youtube.com/shorts/gerqiUxXpaE",
+          "format": "short",
+          "current_views": 2,
+          "current_title": "The $300M Mirror Hiding in Your Phone #shorts",
+          "detected_defects": [
+            "RAW_URL_IN_SHORTS_LINE1",
+            "OFF_NICHE_COHORT_DRIFT"
+          ],
+          "action": "UNLIST_OR_PRIVATE_IMMEDIATELY",
+          "action_reason": "Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.",
+          "fixed_title": "[SET PRIVATE/UNLIST] Remove Cohort/Policy Conflict Video",
+          "fixed_description": "Studio Action Required (gerqiUxXpaE): Change visibility from Public to Private or Unlisted.\nReason: Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.\nDo not republish reused third-party streamer clips or off-niche tests on your core brand channel.",
+          "fixed_pinned_comment": "N/A — Unlist or set Private in YouTube Studio.",
+          "fixed_tags": "ai engineering, llm architecture, context engineering, prompt caching, production ai agents, ai systems lab, zero server ai, system design",
+          "studio_tip": "",
+          "policy_check_ok": true,
+          "policy_check_fails": []
+        },
+        {
+          "video_id": "uPMpy-u1yGw",
+          "link": "https://www.youtube.com/shorts/uPMpy-u1yGw",
+          "format": "short",
+          "current_views": 145,
+          "current_title": "Why Dust Specks Kill Supercomputers #shorts",
+          "detected_defects": [
+            "RAW_URL_IN_SHORTS_LINE1",
+            "OFF_NICHE_COHORT_DRIFT"
+          ],
+          "action": "UNLIST_OR_PRIVATE_IMMEDIATELY",
+          "action_reason": "Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.",
+          "fixed_title": "[SET PRIVATE/UNLIST] Remove Cohort/Policy Conflict Video",
+          "fixed_description": "Studio Action Required (uPMpy-u1yGw): Change visibility from Public to Private or Unlisted.\nReason: Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.\nDo not republish reused third-party streamer clips or off-niche tests on your core brand channel.",
+          "fixed_pinned_comment": "N/A — Unlist or set Private in YouTube Studio.",
+          "fixed_tags": "ai engineering, llm architecture, context engineering, prompt caching, production ai agents, ai systems lab, zero server ai, system design",
+          "studio_tip": "",
+          "policy_check_ok": true,
+          "policy_check_fails": []
+        },
+        {
           "video_id": "4sN9B1KgXOk",
           "link": "https://www.youtube.com/shorts/4sN9B1KgXOk",
           "format": "short",
-          "current_views": 1,
+          "current_views": 66,
           "current_title": "How One Machine Controls Every AI Chip on Earth #shorts",
           "detected_defects": [
             "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
@@ -559,7 +446,7 @@
           "video_id": "Q2kZwHba6Yg",
           "link": "https://www.youtube.com/shorts/Q2kZwHba6Yg",
           "format": "short",
-          "current_views": 30,
+          "current_views": 122,
           "current_title": "This $380M Laser Shoots Liquid Metal 50,000x/Sec ⚡ #Shorts",
           "detected_defects": [
             "RAW_URL_IN_SHORTS_LINE1",
@@ -576,48 +463,10 @@
           "policy_check_fails": []
         },
         {
-          "video_id": "w3AFuSIbmm0",
-          "link": "https://www.youtube.com/watch?v=w3AFuSIbmm0",
-          "format": "long",
-          "current_views": 0,
-          "current_title": "The $50 Trillion Power Gap: Why AI Data Centers Are Now Buying Their Own Nuclear Reactors",
-          "detected_defects": [
-            "TRUNCATED_BOILERPLATE_TEXT"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "The $50 Trillion Power Gap: Why AI Data Centers Are",
-          "fixed_description": "The $50 Trillion Power Gap: Why AI Data Centers Are Now Buying Their Own Nuclear Reactors — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• INTERACTIVE CHALLENGE:\n• Measured latency & token-cost breakdown for: The $50 Trillion Power Gap: Why AI Data Centers Are Now Buying Their Own Nuclear Reactors\n• Why naive API wrappers fail in production while lean stacks scale\n\nFree Architecture / Research Sheet (STACK): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Official Docs & Engineering Notes — https://ai.google.dev/docs\n• Open Architecture & Free Vault Blueprints — https://nkur0016.github.io/vault/\n• Disclosure: Educational software & AI architecture breakdown verified against primary engineering documentation.\n\n#AIEngineering #SystemDesign #LLMArchitecture",
-          "fixed_pinned_comment": "What surprised you most about 'The $50 Trillion Power Gap: Why AI Data Centers Are Now Buying Their Own Nuclear Reactors'? Drop your take below (or comment 'STACK' for the source sheet)!",
-          "fixed_tags": "ai engineering, llm architecture, context engineering, prompt caching, production ai agents, ai systems lab, zero server ai, system design",
-          "studio_tip": "",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
-          "video_id": "PQtkeyYrpSE",
-          "link": "https://www.youtube.com/watch?v=PQtkeyYrpSE",
-          "format": "long",
-          "current_views": 1,
-          "current_title": "From API Slave to Local Master: The 3-Step Workflow for Sovereign AI Agents",
-          "detected_defects": [
-            "TRUNCATED_BOILERPLATE_TEXT"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "From API Slave to Local Master: The 3-Step Workflow",
-          "fixed_description": "From API Slave to Local Master: The 3-Step Workflow for Sovereign AI Agents — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• INTERACTIVE CHALLENGE:\n• Measured latency & token-cost breakdown for: From API Slave to Local Master: The 3-Step Workflow for Sovereign AI Agents\n• Why naive API wrappers fail in production while lean stacks scale\n\nFree Architecture / Research Sheet (STACK): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Official Docs & Engineering Notes — https://ai.google.dev/docs\n• Open Architecture & Free Vault Blueprints — https://nkur0016.github.io/vault/\n• Disclosure: Educational software & AI architecture breakdown verified against primary engineering documentation.\n\n#AIEngineering #SystemDesign #LLMArchitecture",
-          "fixed_pinned_comment": "What surprised you most about 'From API Slave to Local Master: The 3-Step Workflow for Sovereign AI Agents'? Drop your take below (or comment 'STACK' for the source sheet)!",
-          "fixed_tags": "ai engineering, llm architecture, context engineering, prompt caching, production ai agents, ai systems lab, zero server ai, system design",
-          "studio_tip": "",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
           "video_id": "1JsoHukgrJ0",
           "link": "https://www.youtube.com/shorts/1JsoHukgrJ0",
           "format": "short",
-          "current_views": 165,
+          "current_views": 171,
           "current_title": "Why 90% of AI Automations Die #shorts",
           "detected_defects": [
             "RAW_URL_IN_SHORTS_LINE1"
@@ -636,7 +485,7 @@
           "video_id": "nVG8WMKCr7U",
           "link": "https://www.youtube.com/shorts/nVG8WMKCr7U",
           "format": "short",
-          "current_views": 1052,
+          "current_views": 1053,
           "current_title": "Why One Tiny Cable Under the Ocean Runs the Entire Internet! #shorts",
           "detected_defects": [
             "OFF_NICHE_COHORT_DRIFT"
@@ -696,7 +545,7 @@
           "video_id": "OvuYmUKAEN8",
           "link": "https://www.youtube.com/shorts/OvuYmUKAEN8",
           "format": "short",
-          "current_views": 363,
+          "current_views": 362,
           "current_title": "Why 99% Of AI Workflows Fail At Retention #shorts",
           "detected_defects": [
             "SAME_MINUTE_UPLOAD_BURST",
@@ -737,7 +586,7 @@
           "link": "https://www.youtube.com/shorts/RWS6-AZthbs",
           "format": "short",
           "current_views": 5,
-          "current_title": "Stop Paying SaaS Fees Forever #shorts",
+          "current_title": "Stop Paying SaaS Fees Forever",
           "detected_defects": [
             "SAME_MINUTE_UPLOAD_BURST",
             "RAW_URL_IN_SHORTS_LINE1"
@@ -756,7 +605,7 @@
           "video_id": "9VhlzVeh9w8",
           "link": "https://www.youtube.com/shorts/9VhlzVeh9w8",
           "format": "short",
-          "current_views": 65,
+          "current_views": 69,
           "current_title": "Build a 100% FREE Automated Faceless Channel 🤖 #shorts",
           "detected_defects": [
             "SAME_MINUTE_UPLOAD_BURST",
@@ -786,25 +635,6 @@
           "fixed_title": "Stop Overpaying for AI: The 2026 Open-Source Agent Flip",
           "fixed_description": "Stop Overpaying for AI: The 2026 Open-Source Agent Flip — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• Measured latency & token-cost breakdown for: Stop Overpaying for AI: The 2026 Open-Source Agent Flip\n• Why naive API wrappers fail in production while lean stacks scale\n• Complete configuration checklist inside the free Vault link\n\nFree Architecture / Research Sheet (STACK): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Official Docs & Engineering Notes — https://ai.google.dev/docs\n• Open Architecture & Free Vault Blueprints — https://nkur0016.github.io/vault/\n• Disclosure: Educational software & AI architecture breakdown verified against primary engineering documentation.\n\n#AIEngineering #SystemDesign #LLMArchitecture",
           "fixed_pinned_comment": "What surprised you most about 'Stop Overpaying for AI: The 2026 Open-Source Agent Flip'? Drop your take below (or comment 'STACK' for the source sheet)!",
-          "fixed_tags": "ai engineering, llm architecture, context engineering, prompt caching, production ai agents, ai systems lab, zero server ai, system design",
-          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
-          "video_id": "PQNSGshz4Qo",
-          "link": "https://www.youtube.com/shorts/PQNSGshz4Qo",
-          "format": "short",
-          "current_views": 13,
-          "current_title": "Why Simple AI Shorts Get 28x More Views Than Over-Edited Videos #shorts",
-          "detected_defects": [
-            "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "Why Simple AI Shorts Get 28x More Views Than",
-          "fixed_description": "Why Simple AI Shorts Get 28x More Views Than Over-Edited Videos — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• Measured latency & token-cost breakdown for: Why Simple AI Shorts Get 28x More Views Than Over-Edited Videos\n• Why naive API wrappers fail in production while lean stacks scale\n• Complete configuration checklist inside the free Vault link\n\nFree Architecture / Research Sheet (STACK): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Official Docs & Engineering Notes — https://ai.google.dev/docs\n• Open Architecture & Free Vault Blueprints — https://nkur0016.github.io/vault/\n• Disclosure: Educational software & AI architecture breakdown verified against primary engineering documentation.\n\n#AIEngineering #SystemDesign #LLMArchitecture",
-          "fixed_pinned_comment": "What surprised you most about 'Why Simple AI Shorts Get 28x More Views Than Over-Edited Videos'? Drop your take below (or comment 'STACK' for the source sheet)!",
           "fixed_tags": "ai engineering, llm architecture, context engineering, prompt caching, production ai agents, ai systems lab, zero server ai, system design",
           "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
           "policy_check_ok": true,
@@ -843,7 +673,7 @@
           "video_id": "t90b-dw-Bks",
           "link": "https://www.youtube.com/watch?v=t90b-dw-Bks",
           "format": "long",
-          "current_views": 325,
+          "current_views": 333,
           "current_title": "pstack: Run Your AI Coding Agents Like an Engineering Team (Even Solo)",
           "detected_defects": [
             "OFF_NICHE_COHORT_DRIFT"
@@ -1040,10 +870,29 @@
       "fix_file": "/home/antigravity/nkur0016/harmis-autonomous-core/state/channel_fix_packs/bharat_itihas_lab_FIX_TEXT.md",
       "videos": [
         {
+          "video_id": "z9ZHKBawNUs",
+          "link": "https://www.youtube.com/shorts/z9ZHKBawNUs",
+          "format": "short",
+          "current_views": 29,
+          "current_title": "1974 Pokhran: India Ne CIA Satellites Ko Kaise Dhokha Diya? #shorts",
+          "detected_defects": [
+            "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
+          ],
+          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
+          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
+          "fixed_title": "1974 Pokhran: India Ne CIA Satellites Ko Kaise Dhokha",
+          "fixed_description": "1974 Pokhran: India Ne CIA Satellites Ko Kaise Dhokha Diya?: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• 18 May 1974 ko Thar desert kaanp gaya, but American satellites blind thin!\n• Indian scientists ke is genius secret plan par proud ho? Comment 'JAI HIND'!\n• Exact mechanism aur red-flag signal behind: 1974 Pokhran: India Ne CIA Satellites Ko Kaise Dhokha Diya?\n\nFree Companion Blueprint (HISTORY): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• ASI / National Archives & Historical Records — https://asi.nic.in\n• Verified History Study Notes — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
+          "fixed_pinned_comment": "Aapke hisaab se '1974 Pokhran: India Ne CIA Satellites Ko Kaise Dhokha Diya?' ka sabse bada turning point kya hai? Comment mein 'HISTORY' likho ya apna point share karo!",
+          "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
+          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
+          "policy_check_ok": true,
+          "policy_check_fails": []
+        },
+        {
           "video_id": "BN8GKnaL8Dg",
           "link": "https://www.youtube.com/shorts/BN8GKnaL8Dg",
           "format": "short",
-          "current_views": 31,
+          "current_views": 155,
           "current_title": "1,600 Saal Mein Bhi Delhi Iron Pillar Par Jung Kyun Nahi Laga? #shorts",
           "detected_defects": [
             "SAME_MINUTE_UPLOAD_BURST"
@@ -1062,16 +911,16 @@
           "video_id": "GpnOfkL81qQ",
           "link": "https://www.youtube.com/shorts/GpnOfkL81qQ",
           "format": "short",
-          "current_views": 19,
-          "current_title": "1971 Night Strike: Small Boats vs Karachi Harbour",
+          "current_views": 82,
+          "current_title": "1971 Raat: Sirf 3 Chhoti Boats Ne Karachi Harbour Kaise Jalaya? #shorts",
           "detected_defects": [
             "SAME_MINUTE_UPLOAD_BURST"
           ],
           "action": "UPDATE_METADATA_AND_PIN_COMMENT",
           "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "1971 Night Strike: Small Boats vs Karachi Harbour",
-          "fixed_description": "1971 Night Strike: Small Boats vs Karachi Harbour: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Dec 4 1971 ko tiny boats aayin, but secret approach radar ne nahi pakda.\n• Indian Navy Day (4 Dec) ki asli Trident kahani ka 3D Long Documentary aaj aa raha hai!\n• Exact mechanism aur red-flag signal behind: 1971 Night Strike: Small Boats vs Karachi Harbour\n\nFree Companion Blueprint (HISTORY): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• ASI / National Archives & Historical Records — https://asi.nic.in\n• Verified History Study Notes — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
-          "fixed_pinned_comment": "Aapke hisaab se '1971 Night Strike: Small Boats vs Karachi Harbour' ka sabse bada turning point kya hai? Comment mein 'HISTORY' likho ya apna point share karo!",
+          "fixed_title": "1971 Raat: Sirf 3 Chhoti Boats Ne Karachi Harbour",
+          "fixed_description": "1971 Raat: Sirf 3 Chhoti Boats Ne Karachi Harbour Kaise Jalaya?: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Dec 4 1971 ko tiny boats aayin, but secret approach radar ne nahi pakda.\n• Indian Navy Day (4 Dec) ki asli Trident kahani ka 3D Long Documentary aaj aa raha hai!\n• Exact mechanism aur red-flag signal behind: 1971 Raat: Sirf 3 Chhoti Boats Ne Karachi Harbour Kaise Jalaya?\n\nFree Companion Blueprint (HISTORY): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• ASI / National Archives & Historical Records — https://asi.nic.in\n• Verified History Study Notes — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
+          "fixed_pinned_comment": "Aapke hisaab se '1971 Raat: Sirf 3 Chhoti Boats Ne Karachi Harbour Kaise Jalaya?' ka sabse bada turning point kya hai? Comment mein 'HISTORY' likho ya apna point share karo!",
           "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
           "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
           "policy_check_ok": true,
@@ -1081,7 +930,7 @@
           "video_id": "Xeqq42p54zI",
           "link": "https://www.youtube.com/shorts/Xeqq42p54zI",
           "format": "short",
-          "current_views": 116,
+          "current_views": 150,
           "current_title": "1984 Siachen: 4 Din Pehle India Ne Game Kaise Palta #Shorts",
           "detected_defects": [
             "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
@@ -1097,29 +946,10 @@
           "policy_check_fails": []
         },
         {
-          "video_id": "XnABcz3FNC4",
-          "link": "https://www.youtube.com/shorts/XnABcz3FNC4",
-          "format": "short",
-          "current_views": 1158,
-          "current_title": "Khamosh Raaton Mein Bheed Se Door Asli Sach #Shorts",
-          "detected_defects": [
-            "OFF_NICHE_COHORT_DRIFT"
-          ],
-          "action": "UNLIST_OR_PRIVATE_IMMEDIATELY",
-          "action_reason": "Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.",
-          "fixed_title": "[SET PRIVATE/UNLIST] Remove Cohort/Policy Conflict Video",
-          "fixed_description": "Studio Action Required (XnABcz3FNC4): Change visibility from Public to Private or Unlisted.\nReason: Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.\nDo not republish reused third-party streamer clips or off-niche tests on your core brand channel.",
-          "fixed_pinned_comment": "N/A — Unlist or set Private in YouTube Studio.",
-          "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
-          "studio_tip": "",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
           "video_id": "9rfscO0EtM0",
           "link": "https://www.youtube.com/shorts/9rfscO0EtM0",
           "format": "short",
-          "current_views": 415,
+          "current_views": 439,
           "current_title": "9 Ghante Mein Ek Desh Bachaya #shorts",
           "detected_defects": [
             "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
@@ -1138,7 +968,7 @@
           "video_id": "SpKKKJdJMb8",
           "link": "https://www.youtube.com/shorts/SpKKKJdJMb8",
           "format": "short",
-          "current_views": 1028,
+          "current_views": 1185,
           "current_title": "13 April 1984: How One London Coat Order Won India the Siachen Glacier! #shorts",
           "detected_defects": [
             "CLEAN_ORGANIC_BENCHMARK"
@@ -1174,35 +1004,13 @@
           "policy_check_fails": []
         },
         {
-          "video_id": "-cI7AiZtm-w",
-          "link": "https://www.youtube.com/shorts/-cI7AiZtm-w",
-          "format": "short",
-          "current_views": 4,
-          "current_title": "Operation Shakti (Pokhran 1998) (Part 1/2) #Shorts",
-          "detected_defects": [
-            "SAME_MINUTE_UPLOAD_BURST",
-            "RAW_URL_IN_SHORTS_LINE1",
-            "PART_SPLIT_SHORT",
-            "DUPLICATE_TOPIC_BURST_WITH__dKXfbyAz_k"
-          ],
-          "action": "UNLIST_OR_PRIVATE_IMMEDIATELY",
-          "action_reason": "Duplicate low-view burst upload competing against the higher-performing sibling.",
-          "fixed_title": "[SET PRIVATE/UNLIST] Remove Cohort/Policy Conflict Video",
-          "fixed_description": "Studio Action Required (-cI7AiZtm-w): Change visibility from Public to Private or Unlisted.\nReason: Duplicate low-view burst upload competing against the higher-performing sibling.\nDo not republish reused third-party streamer clips or off-niche tests on your core brand channel.",
-          "fixed_pinned_comment": "N/A — Unlist or set Private in YouTube Studio.",
-          "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
-          "studio_tip": "",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
           "video_id": "BlBC_i8egO0",
           "link": "https://www.youtube.com/shorts/BlBC_i8egO0",
           "format": "short",
           "current_views": 47,
           "current_title": "2 Lakh Ton Patthar Kaise Kata? #shorts",
           "detected_defects": [
-            "SAME_MINUTE_UPLOAD_BURST"
+            "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
           ],
           "action": "UPDATE_METADATA_AND_PIN_COMMENT",
           "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
@@ -1237,7 +1045,7 @@
           "video_id": "-7a3Tk2U1R4",
           "link": "https://www.youtube.com/shorts/-7a3Tk2U1R4",
           "format": "short",
-          "current_views": 97,
+          "current_views": 99,
           "current_title": "CIA Carried Nuclear Plutonium Up India's 7,816m Nanda Devi Peak in 1965! (Part 1/2) #Shorts",
           "detected_defects": [
             "PART_SPLIT_SHORT"
@@ -1293,25 +1101,6 @@
           "policy_check_fails": []
         },
         {
-          "video_id": "Rb72qnTsKR0",
-          "link": "https://www.youtube.com/shorts/Rb72qnTsKR0",
-          "format": "short",
-          "current_views": 6,
-          "current_title": "India Reached 20,000 ft Siachen Passes Just 4 Days Earlier! (Part 2/2) #Shorts",
-          "detected_defects": [
-            "PART_SPLIT_SHORT"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "India Reached 20,000 ft Siachen Passes Just 4 Days",
-          "fixed_description": "India Reached 20,000 ft Siachen Passes Just 4 Days Earlier!: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Part 2/2 — Operation Meghdoot 1984: How One London Shop Clue Won India the Siachen Glacier. Full Documentary channel par abhi dekho!\n• Exact mechanism aur red-flag signal behind: India Reached 20,000 ft Siachen Passes Just 4 Days Earlier!\n• 3-second verification step jo bina third-party app ke protect karta hai\n\nFree Companion Blueprint (HISTORY): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• ASI / National Archives & Historical Records — https://asi.nic.in\n• Verified History Study Notes — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
-          "fixed_pinned_comment": "Aapke hisaab se 'India Reached 20,000 ft Siachen Passes Just 4 Days Earlier!' ka sabse bada turning point kya hai? Comment mein 'HISTORY' likho ya apna point share karo!",
-          "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
-          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
           "video_id": "HTYSpqHReBg",
           "link": "https://www.youtube.com/shorts/HTYSpqHReBg",
           "format": "short",
@@ -1325,6 +1114,44 @@
           "fixed_title": "How ISRO Built India's 7-Satellite NavIC Shield After",
           "fixed_description": "How ISRO Built India's 7-Satellite NavIC Shield After 1999!: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Part 2/2 — Kargil 1999 GPS Denial: How a US Refusal Forced ISRO to Build India's Own NavIC. Full Documentary channel par abhi dekho!\n• Exact mechanism aur red-flag signal behind: How ISRO Built India's 7-Satellite NavIC Shield After 1999!\n• 3-second verification step jo bina third-party app ke protect karta hai\n\nFree Companion Blueprint (HISTORY): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• ASI / National Archives & Historical Records — https://asi.nic.in\n• Verified History Study Notes — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
           "fixed_pinned_comment": "Aapke hisaab se 'How ISRO Built India's 7-Satellite NavIC Shield After 1999!' ka sabse bada turning point kya hai? Comment mein 'HISTORY' likho ya apna point share karo!",
+          "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
+          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
+          "policy_check_ok": true,
+          "policy_check_fails": []
+        },
+        {
+          "video_id": "bRjGn08f-qE",
+          "link": "https://www.youtube.com/shorts/bRjGn08f-qE",
+          "format": "short",
+          "current_views": 148,
+          "current_title": "When US Refused GPS to India During the 1999 Kargil War! (Part 1/2) #Shorts",
+          "detected_defects": [
+            "PART_SPLIT_SHORT"
+          ],
+          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
+          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
+          "fixed_title": "When US Refused GPS to India During the 1999 Kargil",
+          "fixed_description": "When US Refused GPS to India During the 1999 Kargil War!: asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Part 1/2 — Kargil 1999 GPS Denial: How a US Refusal Forced ISRO to Build India's Own NavIC. Part 2 abhi dekho!\n• Exact mechanism aur red-flag signal behind: When US Refused GPS to India During the 1999 Kargil War!\n• 3-second verification step jo bina third-party app ke protect karta hai\n\nFree Companion Blueprint (HISTORY): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• ASI / National Archives & Historical Records — https://asi.nic.in\n• Verified History Study Notes — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
+          "fixed_pinned_comment": "Aapke hisaab se 'When US Refused GPS to India During the 1999 Kargil War!' ka sabse bada turning point kya hai? Comment mein 'HISTORY' likho ya apna point share karo!",
+          "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
+          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
+          "policy_check_ok": true,
+          "policy_check_fails": []
+        },
+        {
+          "video_id": "p7l-mc7Zs60",
+          "link": "https://www.youtube.com/shorts/p7l-mc7Zs60",
+          "format": "short",
+          "current_views": 255,
+          "current_title": "11 May 1998: Kaise India Ne CIA Spy Satellites Ko Andha Kar Diya! (Part 1) #shorts",
+          "detected_defects": [
+            "RAW_URL_IN_SHORTS_LINE1"
+          ],
+          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
+          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
+          "fixed_title": "11 May 1998: Kaise India Ne CIA Spy Satellites Ko",
+          "fixed_description": "11 May 1998: Kaise India Ne CIA Spy Satellites Ko Andha Kar Diya! (Part 1): asali mechanism, data proof, aur practical step-by-step breakdown jo 99% log miss kar dete hain.\n\nKey Takeaways:\n• Exact mechanism aur red-flag signal behind: 11 May 1998: Kaise India Ne CIA Spy Satellites Ko Andha Kar Diya! (Part 1)\n• 3-second verification step jo bina third-party app ke protect karta hai\n• Official helpline 1930 / archival evidence breakdown\n\nFree Companion Blueprint (HISTORY): Video mein cover kiya gaya checklist aur primary source links hamare pinned comment / Vault par hain.\n\nPrimary Sources & Compliance:\n• ASI / National Archives & Historical Records — https://asi.nic.in\n• Verified History Study Notes — https://nkur0016.github.io/vault/\n• Disclosure: Educational awareness & historical documentation compiled from public advisories and archival records.\n\n#CyberSafetyIndia #RealCaseStudy #IndiaAlert",
+          "fixed_pinned_comment": "Aapke hisaab se '11 May 1998: Kaise India Ne CIA Spy Satellites Ko Andha Kar Diya! (Part 1)' ka sabse bada turning point kya hai? Comment mein 'HISTORY' likho ya apna point share karo!",
           "fixed_tags": "cyber safety india, upi scam prevention, real case study hindi, indian history facts, bharat itihas, cyber shield india, archival investigation, fraud alert india",
           "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
           "policy_check_ok": true,
@@ -1528,13 +1355,89 @@
       "fix_file": "/home/antigravity/nkur0016/harmis-autonomous-core/state/channel_fix_packs/ancient_human_lab_FIX_TEXT.md",
       "videos": [
         {
+          "video_id": "GBDTwZ-WYSA",
+          "link": "https://www.youtube.com/watch?v=GBDTwZ-WYSA",
+          "format": "long",
+          "current_views": 0,
+          "current_title": "The -40°C Survival Switch: Inside Every Stage of Extreme Cold",
+          "detected_defects": [
+            "SAME_MINUTE_UPLOAD_BURST"
+          ],
+          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
+          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
+          "fixed_title": "The -40°C Survival Switch: Inside Every Stage of",
+          "fixed_description": "The -40°C Survival Switch: Inside Every Stage of Extreme Cold — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• The -40°C Survival Switch: Inside Every Stage of Extreme Cold — 3D physiological & evolutionary documentary by Ancient Human Lab.\n• At -40°C, your nervous system, vascular network, skeletal muscles, brown fat, and ancient cold-water reflexes activate in strict sequence.\n• Exact anatomical / physical mechanism driving: The -40°C Survival Switch: Inside Every Stage of Extreme Cold\n\nFree Architecture / Research Sheet (3D): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Peer-Reviewed Literature & Agency Data — https://www.si.edu / https://www.nature.com\n• Visual Science Guides — https://nkur0016.github.io/vault/\n• Disclosure: Educational scientific & biomechanics explainer based on peer-reviewed literature — not medical advice.\n\n#HumanEvolution #Biomechanics #ScienceShorts",
+          "fixed_pinned_comment": "What surprised you most about 'The -40°C Survival Switch: Inside Every Stage of Extreme Cold'? Drop your take below (or comment '3D' for the source sheet)!",
+          "fixed_tags": "human evolution, evolutionary biology, paleoanthropology, biomechanics, ancient human lab, anatomy explained, prehistoric humans, science shorts",
+          "studio_tip": "",
+          "policy_check_ok": true,
+          "policy_check_fails": []
+        },
+        {
+          "video_id": "e2m53rIisl0",
+          "link": "https://www.youtube.com/shorts/e2m53rIisl0",
+          "format": "short",
+          "current_views": 271,
+          "current_title": "Four Seconds Without A Pulse Changes You #shorts",
+          "detected_defects": [
+            "SAME_MINUTE_UPLOAD_BURST"
+          ],
+          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
+          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
+          "fixed_title": "Four Seconds Without A Pulse Changes You",
+          "fixed_description": "Four Seconds Without A Pulse Changes You — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• Exact anatomical / physical mechanism driving: Four Seconds Without A Pulse Changes You\n• Evolutionary or mechanical trade-off measured in peer-reviewed studies\n• Quick 2-minute takeaway — full visual sheet in the free Vault\n\nFree Architecture / Research Sheet (3D): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Peer-Reviewed Literature & Agency Data — https://www.si.edu / https://www.nature.com\n• Visual Science Guides — https://nkur0016.github.io/vault/\n• Disclosure: Educational scientific & biomechanics explainer based on peer-reviewed literature — not medical advice.\n\n#HumanEvolution #Biomechanics #ScienceShorts",
+          "fixed_pinned_comment": "What surprised you most about 'Four Seconds Without A Pulse Changes You'? Drop your take below (or comment '3D' for the source sheet)!",
+          "fixed_tags": "human evolution, evolutionary biology, paleoanthropology, biomechanics, ancient human lab, anatomy explained, prehistoric humans, science shorts",
+          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
+          "policy_check_ok": true,
+          "policy_check_fails": []
+        },
+        {
+          "video_id": "ETvJyzuf5Zg",
+          "link": "https://www.youtube.com/shorts/ETvJyzuf5Zg",
+          "format": "short",
+          "current_views": 244,
+          "current_title": "What Happens If Your Heart Stops For 4 Seconds #shorts",
+          "detected_defects": [
+            "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
+          ],
+          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
+          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
+          "fixed_title": "What Happens If Your Heart Stops For 4 Seconds",
+          "fixed_description": "What Happens If Your Heart Stops For 4 Seconds — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• Medical Education Reference: NIH / MSD Manuals.\n• Comment BODY below — would you feel a 4-second pause before blacking out?\n• Exact anatomical / physical mechanism driving: What Happens If Your Heart Stops For 4 Seconds\n\nFree Architecture / Research Sheet (3D): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Peer-Reviewed Literature & Agency Data — https://www.si.edu / https://www.nature.com\n• Visual Science Guides — https://nkur0016.github.io/vault/\n• Disclosure: Educational scientific & biomechanics explainer based on peer-reviewed literature — not medical advice.\n\n#HumanEvolution #Biomechanics #ScienceShorts",
+          "fixed_pinned_comment": "What surprised you most about 'What Happens If Your Heart Stops For 4 Seconds'? Drop your take below (or comment '3D' for the source sheet)!",
+          "fixed_tags": "human evolution, evolutionary biology, paleoanthropology, biomechanics, ancient human lab, anatomy explained, prehistoric humans, science shorts",
+          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
+          "policy_check_ok": true,
+          "policy_check_fails": []
+        },
+        {
+          "video_id": "_u3Zj0C676U",
+          "link": "https://www.youtube.com/shorts/_u3Zj0C676U",
+          "format": "short",
+          "current_views": 103,
+          "current_title": "5 Minutes Without Air: The Spleen Secret #shorts",
+          "detected_defects": [
+            "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
+          ],
+          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
+          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
+          "fixed_title": "5 Minutes Without Air: The Spleen Secret",
+          "fixed_description": "5 Minutes Without Air: The Spleen Secret — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• Watch Full Human Evolution Breakdowns on @AncientHumanLab\n• Exact anatomical / physical mechanism driving: 5 Minutes Without Air: The Spleen Secret\n• Evolutionary or mechanical trade-off measured in peer-reviewed studies\n\nFree Architecture / Research Sheet (3D): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Peer-Reviewed Literature & Agency Data — https://www.si.edu / https://www.nature.com\n• Visual Science Guides — https://nkur0016.github.io/vault/\n• Disclosure: Educational scientific & biomechanics explainer based on peer-reviewed literature — not medical advice.\n\n#HumanEvolution #Biomechanics #ScienceShorts",
+          "fixed_pinned_comment": "What surprised you most about '5 Minutes Without Air: The Spleen Secret'? Drop your take below (or comment '3D' for the source sheet)!",
+          "fixed_tags": "human evolution, evolutionary biology, paleoanthropology, biomechanics, ancient human lab, anatomy explained, prehistoric humans, science shorts",
+          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
+          "policy_check_ok": true,
+          "policy_check_fails": []
+        },
+        {
           "video_id": "ahW6mgsHZxA",
           "link": "https://www.youtube.com/shorts/ahW6mgsHZxA",
           "format": "short",
-          "current_views": 113,
+          "current_views": 678,
           "current_title": "Why Ocean Depth Crushes Lungs Into Fists #Shorts",
           "detected_defects": [
-            "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
+            "CLEAN_ORGANIC_BENCHMARK"
           ],
           "action": "UPDATE_METADATA_AND_PIN_COMMENT",
           "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
@@ -1547,32 +1450,13 @@
           "policy_check_fails": []
         },
         {
-          "video_id": "ZBtoV3UBgMU",
-          "link": "https://www.youtube.com/watch?v=ZBtoV3UBgMU",
-          "format": "long",
-          "current_views": 0,
-          "current_title": "3 Hidden Pressure Valves Keeping You Alive",
-          "detected_defects": [
-            "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "3 Hidden Pressure Valves Keeping You Alive",
-          "fixed_description": "3 Hidden Pressure Valves Keeping You Alive — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• Standing upright forces blood down into your veins until hidden check-valves catch every drop.\n• Watched all 3? Watch today's 3D Sneeze & Stitches Shorts on our channel!\n• Exact anatomical / physical mechanism driving: 3 Hidden Pressure Valves Keeping You Alive\n\nFree Architecture / Research Sheet (3D): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Peer-Reviewed Literature & Agency Data — https://www.si.edu / https://www.nature.com\n• Visual Science Guides — https://nkur0016.github.io/vault/\n• Disclosure: Educational scientific & biomechanics explainer based on peer-reviewed literature — not medical advice.\n\n#HumanEvolution #Biomechanics #ScienceShorts",
-          "fixed_pinned_comment": "What surprised you most about '3 Hidden Pressure Valves Keeping You Alive'? Drop your take below (or comment '3D' for the source sheet)!",
-          "fixed_tags": "human evolution, evolutionary biology, paleoanthropology, biomechanics, ancient human lab, anatomy explained, prehistoric humans, science shorts",
-          "studio_tip": "",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
           "video_id": "ThRgQz9wm-w",
           "link": "https://www.youtube.com/shorts/ThRgQz9wm-w",
           "format": "short",
-          "current_views": 450,
+          "current_views": 859,
           "current_title": "Your Skin Is Not A Sponge #shorts",
           "detected_defects": [
-            "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
+            "CLEAN_ORGANIC_BENCHMARK"
           ],
           "action": "UPDATE_METADATA_AND_PIN_COMMENT",
           "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
@@ -1588,7 +1472,7 @@
           "video_id": "kyZ7D67CWPc",
           "link": "https://www.youtube.com/shorts/kyZ7D67CWPc",
           "format": "short",
-          "current_views": 1296,
+          "current_views": 1319,
           "current_title": "Inside the Human Freeze at -40 Degrees #shorts",
           "detected_defects": [
             "CLEAN_ORGANIC_BENCHMARK"
@@ -1607,7 +1491,7 @@
           "video_id": "y05CfzsRovo",
           "link": "https://www.youtube.com/shorts/y05CfzsRovo",
           "format": "short",
-          "current_views": 241,
+          "current_views": 306,
           "current_title": "What Freezing Water Does to Your Heart in 60s #Shorts",
           "detected_defects": [
             "SAME_MINUTE_UPLOAD_BURST"
@@ -1626,7 +1510,7 @@
           "video_id": "S28iHBNv8YQ",
           "link": "https://www.youtube.com/shorts/S28iHBNv8YQ",
           "format": "short",
-          "current_views": 1262,
+          "current_views": 1287,
           "current_title": "What Cold Water Forces Inside Your Heart in Seconds",
           "detected_defects": [
             "SAME_MINUTE_UPLOAD_BURST"
@@ -1645,16 +1529,16 @@
           "video_id": "_Bggj_fWWmI",
           "link": "https://www.youtube.com/watch?v=_Bggj_fWWmI",
           "format": "long",
-          "current_views": 8,
-          "current_title": "Why Stone-Age Babies Crawled Months Earlier Than Modern Infants",
+          "current_views": 19,
+          "current_title": "Why Stone-Age Babies Crawled Months Earlier (Hidden Biology)",
           "detected_defects": [
             "TRUNCATED_BOILERPLATE_TEXT"
           ],
           "action": "UPDATE_METADATA_AND_PIN_COMMENT",
           "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "Why Stone-Age Babies Crawled Months Earlier Than",
-          "fixed_description": "Why Stone-Age Babies Crawled Months Earlier Than Modern Infants — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• INTERACTIVE CHALLENGE:\n• Exact anatomical / physical mechanism driving: Why Stone-Age Babies Crawled Months Earlier Than Modern Infants\n• Evolutionary or mechanical trade-off measured in peer-reviewed studies\n\nFree Architecture / Research Sheet (3D): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Peer-Reviewed Literature & Agency Data — https://www.si.edu / https://www.nature.com\n• Visual Science Guides — https://nkur0016.github.io/vault/\n• Disclosure: Educational scientific & biomechanics explainer based on peer-reviewed literature — not medical advice.\n\n#HumanEvolution #Biomechanics #ScienceShorts",
-          "fixed_pinned_comment": "What surprised you most about 'Why Stone-Age Babies Crawled Months Earlier Than Modern Infants'? Drop your take below (or comment '3D' for the source sheet)!",
+          "fixed_title": "Why Stone-Age Babies Crawled Months Earlier (Hidden",
+          "fixed_description": "Why Stone-Age Babies Crawled Months Earlier (Hidden Biology) — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• INTERACTIVE CHALLENGE:\n• Exact anatomical / physical mechanism driving: Why Stone-Age Babies Crawled Months Earlier (Hidden Biology)\n• Evolutionary or mechanical trade-off measured in peer-reviewed studies\n\nFree Architecture / Research Sheet (3D): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Peer-Reviewed Literature & Agency Data — https://www.si.edu / https://www.nature.com\n• Visual Science Guides — https://nkur0016.github.io/vault/\n• Disclosure: Educational scientific & biomechanics explainer based on peer-reviewed literature — not medical advice.\n\n#HumanEvolution #Biomechanics #ScienceShorts",
+          "fixed_pinned_comment": "What surprised you most about 'Why Stone-Age Babies Crawled Months Earlier (Hidden Biology)'? Drop your take below (or comment '3D' for the source sheet)!",
           "fixed_tags": "human evolution, evolutionary biology, paleoanthropology, biomechanics, ancient human lab, anatomy explained, prehistoric humans, science shorts",
           "studio_tip": "",
           "policy_check_ok": true,
@@ -1664,7 +1548,7 @@
           "video_id": "iRKiJl5jCtY",
           "link": "https://www.youtube.com/shorts/iRKiJl5jCtY",
           "format": "short",
-          "current_views": 471,
+          "current_views": 473,
           "current_title": "The Secret to Ancient Core Strength #shorts",
           "detected_defects": [
             "SEED_HOOK_OR_COHORT_SPLIT_NEEDED"
@@ -1683,10 +1567,10 @@
           "video_id": "qL1QnpJEWBc",
           "link": "https://www.youtube.com/shorts/qL1QnpJEWBc",
           "format": "short",
-          "current_views": 1573,
+          "current_views": 1584,
           "current_title": "Why Humans Are Born Prematurely #shorts",
           "detected_defects": [
-            "RAW_URL_IN_SHORTS_LINE1"
+            "CLEAN_ORGANIC_BENCHMARK"
           ],
           "action": "UPDATE_METADATA_AND_PIN_COMMENT",
           "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
@@ -1702,9 +1586,10 @@
           "video_id": "V9ohyQfjleY",
           "link": "https://www.youtube.com/shorts/V9ohyQfjleY",
           "format": "short",
-          "current_views": 1146,
+          "current_views": 1148,
           "current_title": "Your Body Has a Secret Underwater Survival Switch! #shorts",
           "detected_defects": [
+            "RAW_URL_IN_SHORTS_LINE1",
             "PIPELINE_HOOK_ID_LEAK",
             "TRUNCATED_BOILERPLATE_TEXT"
           ],
@@ -1722,7 +1607,7 @@
           "video_id": "x886cqy9H0g",
           "link": "https://www.youtube.com/shorts/x886cqy9H0g",
           "format": "short",
-          "current_views": 1827,
+          "current_views": 1843,
           "current_title": "Human Babies Are Born 'Unfinished' #shorts",
           "detected_defects": [
             "SAME_MINUTE_UPLOAD_BURST",
@@ -1752,66 +1637,6 @@
           "fixed_title": "Why Your Spine Wasn't Built to Stand",
           "fixed_description": "Why Your Spine Wasn't Built to Stand — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• That upright upgrade freed our hands, but stacked lifetime compressive load onto L4-L5 discs — made far worse by modern slouched chairs.\n• Exact anatomical / physical mechanism driving: Why Your Spine Wasn't Built to Stand\n• Evolutionary or mechanical trade-off measured in peer-reviewed studies\n\nFree Architecture / Research Sheet (3D): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Peer-Reviewed Literature & Agency Data — https://www.si.edu / https://www.nature.com\n• Visual Science Guides — https://nkur0016.github.io/vault/\n• Disclosure: Educational scientific & biomechanics explainer based on peer-reviewed literature — not medical advice.\n\n#HumanEvolution #Biomechanics #ScienceShorts",
           "fixed_pinned_comment": "What surprised you most about 'Why Your Spine Wasn't Built to Stand'? Drop your take below (or comment '3D' for the source sheet)!",
-          "fixed_tags": "human evolution, evolutionary biology, paleoanthropology, biomechanics, ancient human lab, anatomy explained, prehistoric humans, science shorts",
-          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
-          "video_id": "lazncvy70KY",
-          "link": "https://www.youtube.com/shorts/lazncvy70KY",
-          "format": "short",
-          "current_views": 35,
-          "current_title": "Inside a Submarine at Max Depth #shorts",
-          "detected_defects": [
-            "RAW_URL_IN_SHORTS_LINE1",
-            "OFF_NICHE_COHORT_DRIFT"
-          ],
-          "action": "UNLIST_OR_PRIVATE_IMMEDIATELY",
-          "action_reason": "Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.",
-          "fixed_title": "[SET PRIVATE/UNLIST] Remove Cohort/Policy Conflict Video",
-          "fixed_description": "Studio Action Required (lazncvy70KY): Change visibility from Public to Private or Unlisted.\nReason: Off-niche topic fractures YouTube's seed-audience graph and suppresses on-niche uploads.\nDo not republish reused third-party streamer clips or off-niche tests on your core brand channel.",
-          "fixed_pinned_comment": "N/A — Unlist or set Private in YouTube Studio.",
-          "fixed_tags": "human evolution, evolutionary biology, paleoanthropology, biomechanics, ancient human lab, anatomy explained, prehistoric humans, science shorts",
-          "studio_tip": "",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
-          "video_id": "7CyW9Wm6IAc",
-          "link": "https://www.youtube.com/shorts/7CyW9Wm6IAc",
-          "format": "short",
-          "current_views": 3,
-          "current_title": "The Ice-Age Metabolic Secret to Burning Fat While You Sleep #shorts",
-          "detected_defects": [
-            "SAME_MINUTE_UPLOAD_BURST",
-            "RAW_URL_IN_SHORTS_LINE1"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "The Ice-Age Metabolic Secret to Burning Fat While You",
-          "fixed_description": "The Ice-Age Metabolic Secret to Burning Fat While You Sleep — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• Exact anatomical / physical mechanism driving: The Ice-Age Metabolic Secret to Burning Fat While You Sleep\n• Evolutionary or mechanical trade-off measured in peer-reviewed studies\n• Quick 2-minute takeaway — full visual sheet in the free Vault\n\nFree Architecture / Research Sheet (3D): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Peer-Reviewed Literature & Agency Data — https://www.si.edu / https://www.nature.com\n• Visual Science Guides — https://nkur0016.github.io/vault/\n• Disclosure: Educational scientific & biomechanics explainer based on peer-reviewed literature — not medical advice.\n\n#HumanEvolution #Biomechanics #ScienceShorts",
-          "fixed_pinned_comment": "What surprised you most about 'The Ice-Age Metabolic Secret to Burning Fat While You Sleep'? Drop your take below (or comment '3D' for the source sheet)!",
-          "fixed_tags": "human evolution, evolutionary biology, paleoanthropology, biomechanics, ancient human lab, anatomy explained, prehistoric humans, science shorts",
-          "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
-          "policy_check_ok": true,
-          "policy_check_fails": []
-        },
-        {
-          "video_id": "KBXBCnAgMcU",
-          "link": "https://www.youtube.com/shorts/KBXBCnAgMcU",
-          "format": "short",
-          "current_views": 422,
-          "current_title": "Why Human Birth is a Biological Glitch #shorts",
-          "detected_defects": [
-            "SAME_MINUTE_UPLOAD_BURST",
-            "RAW_URL_IN_SHORTS_LINE1"
-          ],
-          "action": "UPDATE_METADATA_AND_PIN_COMMENT",
-          "action_reason": "Clean on-niche topic recoverable by fixing Title curiosity gap, removing raw Line-1 URL/Hook-ID leaks, attaching Related Video in Studio (not URL text), and pinning an engagement question.",
-          "fixed_title": "Why Human Birth is a Biological Glitch",
-          "fixed_description": "Why Human Birth is a Biological Glitch — exact mechanism, primary source data, and why most surface-level explanations get it backwards.\n\nKey Takeaways:\n• Exact anatomical / physical mechanism driving: Why Human Birth is a Biological Glitch\n• Evolutionary or mechanical trade-off measured in peer-reviewed studies\n• Quick 2-minute takeaway — full visual sheet in the free Vault\n\nFree Architecture / Research Sheet (3D): Grab the verified checklist via the channel Bio Vault link (or Studio Related Video).\n\nPrimary Sources & Compliance:\n• Peer-Reviewed Literature & Agency Data — https://www.si.edu / https://www.nature.com\n• Visual Science Guides — https://nkur0016.github.io/vault/\n• Disclosure: Educational scientific & biomechanics explainer based on peer-reviewed literature — not medical advice.\n\n#HumanEvolution #Biomechanics #ScienceShorts",
-          "fixed_pinned_comment": "What surprised you most about 'Why Human Birth is a Biological Glitch'? Drop your take below (or comment '3D' for the source sheet)!",
           "fixed_tags": "human evolution, evolutionary biology, paleoanthropology, biomechanics, ancient human lab, anatomy explained, prehistoric humans, science shorts",
           "studio_tip": "Set 'Related Video' inside YouTube Studio instead of pasting a URL on Line 1.",
           "policy_check_ok": true,
