@@ -33,11 +33,11 @@ CONFIG_DIR = ROOT / "config"
 REPORT_PATH = ROOT / "output" / "viral_breakout_live_report.json"
 
 MIN_UPLOAD_SPACING_SEC = 21600  # 6 hours strict upload separation
-EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+PERSONAL_EMAIL_RE = re.compile(r"\bnkur0012@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", re.I)
 
 
 def _redact(text: str) -> str:
-    return EMAIL_RE.sub("[REDACTED_EMAIL]", text or "")
+    return PERSONAL_EMAIL_RE.sub("[REDACTED_EMAIL]", text or "")
 
 
 def _classify_err(err_text: str) -> str:
@@ -255,9 +255,18 @@ def _has_metadata_defect(title: str, desc: str, dur_sec: int, niche: str, is_arc
         defects.append("OFF_NICHE_CH03_BLEED")
     if "#shorts" in tl and dur_sec > 75:
         defects.append("FORMAT_SHORTS_TAG_ON_LONGFORM")
+    if "#short" in tl or re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", title or ""):
+        defects.append("SHORTS_TITLE_TAG_OR_EMOJI")
     first_ln = (desc or "").splitlines()[0].strip().lower() if desc else ""
     if first_ln.startswith("watch full documentary") or "youtu.be/" in first_ln:
         defects.append("RAW_URL_IN_SHORTS_LINE1")
+    if (
+        "nkur0016.github.io/vault" in dl
+        or "instagram.com/neuralvortex_ai" in dl
+        or ("[redacted_email]" in dl)
+        or ("@ancienthumanlab" in dl and "@ancienthumanlab-d6r" not in dl)
+    ):
+        defects.append("CROSS_CHANNEL_LINK_LEAK")
     for frag in (
         "hook id:", "every speck in the hubble", "messier 100", "messier 87",
         "act 2: investigating", "news.google.com/rss", "breaking update:",
@@ -275,7 +284,9 @@ def _has_metadata_defect(title: str, desc: str, dur_sec: int, niche: str, is_arc
 
 def _fallback_clean_metadata(title: str, desc: str, bp: dict[str, Any]) -> tuple[str, str, list[str]]:
     t = re.sub(r"#\w+", "", title or "").strip()
-    t = re.sub(r"\(Part\s*\d+/\d+\)", "", t, flags=re.I).strip(" :-|")
+    t = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]+", "", t)
+    t = re.sub(r"\(Part\s*\d+/\d+\)", "", t, flags=re.I)
+    t = re.sub(r"\s+", " ", t).strip(" :-|–—")
     words = t.split()
     if len(t) > 54:
         kept: list[str] = []
@@ -289,13 +300,18 @@ def _fallback_clean_metadata(title: str, desc: str, bp: dict[str, Any]) -> tuple
         t = "System Engineering & Case Breakdown"
 
     is_hi = bp.get("language_mode", "hinglish_in") == "hinglish_in"
-    cta_kw = bp.get("cta_keyword", "VAULT")
+    ch_name = str(bp.get("recommended_name") or "Harmis Lab")
+    ch_handle = str(bp.get("handle") or "")
+    ch_slug = str(bp.get("slug") or "channel").replace("_", "")
+    contact_alias = str(bp.get("business_contact_alias") or f"contact.{ch_slug}@proton.me")
+
     clean_bullets: list[str] = []
     bad = (
         "watch full documentary", "http://", "https://", "hook id:", "hubble",
         "messier", "act 2:", "news.google.com", "breaking update", "audit your",
         "apply the 3-step", "#aevytv", "━━━━", "subscribe ", "follow on instagram",
         "business & sponsorships", "business inquiries", "studio tip:", "auto-dm",
+        "nkur0016.github.io", "vault", "[redacted_email]",
     )
     for ln in _redact(desc).splitlines():
         s = ln.strip(" -•*\t━─")
@@ -306,29 +322,31 @@ def _fallback_clean_metadata(title: str, desc: str, bp: dict[str, Any]) -> tuple
             break
     while len(clean_bullets) < 2:
         clean_bullets.append(
-            f"Verified mechanism & real-world breakdown: {t}"
+            f"Verified mechanism & primary evidence behind: {t}"
             if not is_hi
             else f"Asali mechanism, data proof aur practical steps: {t}"
         )
 
     if is_hi:
         l1 = f"{t}: asali mechanism, data proof, aur step-by-step breakdown jo 99% log miss kar dete hain."
-        cta = f"Free Companion Blueprint ({cta_kw}): Full checklist pinned comment / Vault par available hai."
-        tags = ["free tools india", "explainer hindi", bp.get("recommended_name", "harmis").lower(), "case study hindi", "deep breakdown"]
+        ch_line = f"Channel: {ch_name} ({ch_handle}) | Inquiries: {contact_alias}"
+        tags = ["free tools india", "explainer hindi", ch_name.lower(), "case study hindi", "deep breakdown"]
         ht = "#CaseStudy #Explainer #VerifiedData"
+        src_ref = "• Primary Advisories & Official Documentation Cited"
     else:
-        l1 = f"{t} — exact mechanism, primary source evidence, and the real variable behind how it works."
-        cta = f"Free Research Sheet ({cta_kw}): Full checklist available via the channel Vault."
-        tags = ["science explained", "system design", bp.get("recommended_name", "harmis").lower(), "case study", "engineering"]
+        l1 = f"{t} — exact mechanism, primary literature, and the measured engineering variable behind how it works."
+        ch_line = f"Channel: {ch_name} ({ch_handle}) | Inquiries: {contact_alias}"
+        tags = ["science explained", "system design", ch_name.lower(), "case study", "engineering"]
         ht = "#ScienceExplained #CaseStudy #DeepDive"
+        src_ref = "• Sourced from Published Peer-Reviewed Literature & Official Documentation"
 
     clean_desc = "\n".join([
         l1, "", "Key Takeaways:", f"• {clean_bullets[0]}", f"• {clean_bullets[1]}",
-        "", cta, "", "Primary Sources & Vault:",
-        "• Free Blueprints & Verified Docs — https://nkur0016.github.io/vault/",
+        "", ch_line, "", "Sources:",
+        src_ref,
         "", ht,
     ])
-    return t[:95], clean_desc[:4800], tags
+    return t[:55], clean_desc[:4800], tags
 
 
 def _list_channel_videos(yt: Any, ch: dict[str, Any], max_items: int = 50) -> list[dict[str, Any]]:
@@ -387,8 +405,8 @@ def _apply_phase_a_channel_settings(
         res["errors"].append(f"kids_status:{_redact(str(exc))[:120]}")
 
     is_hi = bp.get("language_mode", "hinglish_in") == "hinglish_in"
-    country = "IN" if is_hi else "US"
-    def_lang = "hi" if is_hi else "en"
+    country = str(bp.get("country") or ("IN" if is_hi else "US"))
+    def_lang = str(bp.get("video_language") or ("hi" if is_hi else "en-US"))
     target_kw = str(bp.get("recommended_channel_keywords") or ch_bs.get("keywords") or "")[:490]
     target_about = _redact(str(bp.get("recommended_about") or ch_bs.get("description") or ""))[:990]
 
@@ -396,6 +414,7 @@ def _apply_phase_a_channel_settings(
         str(ch_bs.get("keywords") or "").strip() == target_kw.strip()
         and str(ch_bs.get("description") or "").strip() == target_about.strip()
         and str(ch_bs.get("country") or "").strip() == country
+        and str(ch_bs.get("defaultLanguage") or "").strip() == def_lang
         and (not trailer_vid or str(ch_bs.get("unsubscribedTrailer") or "") == trailer_vid)
     )
     if already_clean:
@@ -533,10 +552,14 @@ def _plan_video_repairs(
             skipped_clean += 1
             continue
 
+        is_hi_bp = bp.get("language_mode", "hinglish_in") == "hinglish_in"
+        target_vid_lang = str(bp.get("video_language") or ("hi" if is_hi_bp else "en-US"))
         already_synced = (
             cur_title.strip() == tgt_title.strip()
             and cur_desc.strip() == tgt_desc.strip()
             and len(cur_tags) >= 3
+            and str(sn.get("defaultLanguage") or "").strip() == target_vid_lang
+            and str(sn.get("defaultAudioLanguage") or "").strip() == target_vid_lang
             and not dyn_defects
         )
         if already_synced:
@@ -548,9 +571,9 @@ def _plan_video_repairs(
             "description": tgt_desc,
             "categoryId": str(sn.get("categoryId") or default_cat),
             "tags": tgt_tags or cur_tags[:20],
+            "defaultLanguage": target_vid_lang,
+            "defaultAudioLanguage": target_vid_lang,
         }
-        if sn.get("defaultLanguage"):
-            new_sn["defaultLanguage"] = sn["defaultLanguage"]
         new_st = {"privacyStatus": cur_priv, "selfDeclaredMadeForKids": False}
         if st.get("publishAt") and cur_priv == "private":
             new_st["publishAt"] = st["publishAt"]
@@ -574,13 +597,15 @@ def _upload_flagship_item(
     bp: dict[str, Any],
     item: dict[str, Any],
     now_utc: dt.datetime,
+    scheduled_utc_slots: list[dt.datetime] | None = None,
 ) -> dict[str, Any]:
     cid = item["target_channel_id"]
     item_id = item["item_id"]
-    tgt_title = item["youtube_title"][:95]
+    tgt_title = item["youtube_title"][:55]
     tgt_norm = _norm_title(tgt_title)
-    tz_name = "Asia/Kolkata" if bp.get("language_mode", "hinglish_in") == "hinglish_in" else "America/New_York"
-    local_slots = bp.get("prime_upload_slots_local") or (["13:00", "20:00"] if tz_name == "Asia/Kolkata" else ["09:00", "16:00"])
+    is_hi = bp.get("language_mode", "hinglish_in") == "hinglish_in"
+    tz_name = "Asia/Kolkata" if is_hi else "America/New_York"
+    local_slots = bp.get("prime_upload_slots_local") or (["13:00", "20:00"] if is_hi else ["08:30", "16:30"])
 
     latest_live_dt: dt.datetime | None = None
     existing_match: dict[str, Any] | None = None
@@ -608,36 +633,44 @@ def _upload_flagship_item(
                 "status": "ALREADY_LIVE_OR_SCHEDULED",
                 "video_id": existing_match["id"],
                 "url": f"https://youtube.com/shorts/{existing_match['id']}",
+                "is_public_now": ex_st.get("privacyStatus") == "public",
+                "pinned_comment_pending": item.get("pinned_comment", "") if ex_st.get("privacyStatus") == "public" else "",
             }
 
     mp4_path = ROOT / item["local_mp4_path"]
     if not mp4_path.exists():
         return {"item_id": item_id, "channel_id": cid, "status": "MISSING_MP4", "path": str(mp4_path)}
 
-    if latest_live_dt is None or (now_utc - latest_live_dt).total_seconds() >= MIN_UPLOAD_SPACING_SEC:
-        priv_status = "public"
-        publish_at_iso = None
+    # NEVER blast public uploads simultaneously across channels; ALWAYS stage Private -> Scheduled (>=25m stagger)
+    slots_list = scheduled_utc_slots if scheduled_utc_slots is not None else []
+    base_earliest = now_utc + dt.timedelta(minutes=15 + 12 * len(slots_list))
+    if latest_live_dt is not None:
+        earliest = max(base_earliest, latest_live_dt + dt.timedelta(seconds=MIN_UPLOAD_SPACING_SEC))
     else:
-        earliest = max(now_utc + dt.timedelta(minutes=30), latest_live_dt + dt.timedelta(seconds=MIN_UPLOAD_SPACING_SEC))
-        pub_dt = _next_peak_utc(tz_name, local_slots, earliest)
-        priv_status = "private"
-        publish_at_iso = pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        earliest = base_earliest
+    pub_dt = _next_peak_utc(tz_name, local_slots, earliest)
+    while any(abs((pub_dt - prev).total_seconds()) < 1500 for prev in slots_list):
+        pub_dt += dt.timedelta(minutes=25)
+    slots_list.append(pub_dt)
+    priv_status = "private"
+    publish_at_iso = pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    lang_code = str(item.get("default_language") or bp.get("video_language") or ("hi" if is_hi else "en-US"))
+    synth_flag = bool(item.get("contains_synthetic_media", bp.get("contains_synthetic_media", False)))
     snippet = {
         "title": tgt_title,
         "description": _redact(item["youtube_description"])[:4900],
         "tags": item.get("tags_list", [])[:20],
         "categoryId": str(item.get("category_id") or "28"),
-        "defaultLanguage": item.get("default_language", "en"),
-        "defaultAudioLanguage": item.get("default_language", "en"),
+        "defaultLanguage": lang_code,
+        "defaultAudioLanguage": lang_code,
     }
     status_body: dict[str, Any] = {
         "privacyStatus": priv_status,
         "selfDeclaredMadeForKids": False,
-        "containsSyntheticMedia": True,
+        "containsSyntheticMedia": synth_flag,
+        "publishAt": publish_at_iso,
     }
-    if publish_at_iso:
-        status_body["publishAt"] = publish_at_iso
 
     try:
         req = yt.videos().insert(
@@ -664,11 +697,13 @@ def _upload_flagship_item(
         "item_id": item_id,
         "channel_id": cid,
         "channel_name": item.get("channel_name", ""),
-        "status": "PUBLISHED_PUBLIC" if priv_status == "public" else "SCHEDULED_PRIME_6H",
+        "status": "SCHEDULED_STAGGERED_PRIME",
         "video_id": new_vid,
         "url": f"https://youtube.com/shorts/{new_vid}",
-        "publish_at": publish_at_iso or "IMMEDIATE_PUBLIC",
-        "pinned_comment_pending": item.get("pinned_comment", "") if priv_status == "public" else "",
+        "publish_at": publish_at_iso,
+        "contains_synthetic_media": synth_flag,
+        "language": lang_code,
+        "pinned_comment_pending": "",
         "comment_posted": False,
     }
 
@@ -807,8 +842,9 @@ def main() -> int:
             except Exception as exc:
                 st["errors"].append(f"unlist:{vid}:{_redact(str(exc))[:110]}")
 
-    # WAVE 3: Global Flagship v2.1 Shorts Uploads (1,600u each) — priority order!
+    # WAVE 3: Global Flagship v3.1 Shorts Staggered Private->Scheduled Uploads (1,600u each)
     flagship_receipts: list[dict[str, Any]] = []
+    scheduled_utc_slots: list[dt.datetime] = []
     for item in wave_items:
         cid = item["target_channel_id"]
         if cid not in ch_state or "yt" not in ch_state[cid] or ch_state[cid]["is_archive"]:
@@ -829,22 +865,31 @@ def main() -> int:
             bp=st["bp"],
             item=item,
             now_utc=now_utc,
+            scheduled_utc_slots=scheduled_utc_slots,
         )
         st["phase_c_flagship"] = res_c
         flagship_receipts.append(res_c)
         if res_c.get("quota_hit"):
             global_quota_hit = True
 
-    # Post Pinned Comments on newly PUBLISHED_PUBLIC Flagship Shorts (after all Wave 3 uploads finish)
+    # Post Engagement Comments on public Flagship Shorts if none posted yet
     for res_c in flagship_receipts:
-        if global_quota_hit or res_c.get("status") != "PUBLISHED_PUBLIC":
-            res_c.pop("pinned_comment_pending", None)
-            continue
+        is_pub_ready = res_c.get("status") == "PUBLISHED_PUBLIC" or bool(res_c.get("is_public_now"))
         pc_text = res_c.pop("pinned_comment_pending", "")
-        if not pc_text:
+        if global_quota_hit or not is_pub_ready or not pc_text:
             continue
         cid = res_c["channel_id"]
         try:
+            existing_th = ch_state[cid]["yt"].commentThreads().list(
+                part="snippet", videoId=res_c["video_id"], maxResults=5
+            ).execute()
+            already_has = any(
+                pc_text[:28].lower() in str((it.get("snippet", {}).get("topLevelComment", {}).get("snippet", {}).get("textOriginal") or "")).lower()
+                for it in (existing_th.get("items") or [])
+            )
+            if already_has:
+                res_c["comment_posted"] = True
+                continue
             ch_state[cid]["yt"].commentThreads().insert(
                 part="snippet",
                 body={

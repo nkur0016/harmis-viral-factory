@@ -523,7 +523,6 @@ def upload_episode(
     tags = meta.get("tags") or meta.get("yt_tags") or ch["keywords"]
 
     # Format guard: a 16:9 video titled "#shorts" never reaches the Shorts feed and confuses viewers
-    # (this is exactly what happened to OAyApLx4-GU: 1920x1080, 80s, "#shorts" in title -> 4 views).
     try:
         import subprocess as _sp
         _pr = json.loads(_sp.run(
@@ -538,18 +537,43 @@ def upload_episode(
         _vertical, _dur = bool(meta.get("is_short")), 0.0
     if bool(meta.get("is_short")) and not (_vertical and 0 < _dur <= 180):
         raise RuntimeError(f"FORMAT_GUARD: is_short video must be vertical and <=180s (vertical={_vertical}, dur={_dur:.1f}s)")
+
+    import re as _re
     if not _vertical:
-        import re as _re
         title = _re.sub(r"\s*#shorts\b", "", title, flags=_re.I).strip()
         desc = _re.sub(r"\s*#shorts\b", "", desc, flags=_re.I).strip()
         tags = [t for t in tags if "short" not in str(t).lower()]
-    if related_video_url and related_video_url not in desc:
+    else:
+        # Clean Shorts title <= 55 chars with ZERO #shorts or emoji spam (hashtags go max 3 at end of desc)
+        title = _re.sub(r"#\w+", "", title)
+        title = _re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]+", "", title)
+        title = _re.sub(r"\s+", " ", title).strip(" :-|–—")
+
+    yt = get_channel_service(ch["id"], interactive=interactive)
+
+    def _is_public_live_youtube_url(yt_svc: Any, url_str: str) -> bool:
+        m = _re.search(r"(?:youtu\.be/|v=|shorts/)([A-Za-z0-9_-]{11})", str(url_str or ""))
+        if not m:
+            return False
+        vid_id = m.group(1)
+        try:
+            resp_v = yt_svc.videos().list(part="status", id=vid_id).execute()
+            v_items = resp_v.get("items") or []
+            if not v_items:
+                return False
+            vst = v_items[0].get("status") or {}
+            return vst.get("privacyStatus") == "public" and vst.get("uploadStatus") in ("processed", "uploaded")
+        except Exception:
+            return False
+
+    if related_video_url and related_video_url not in desc and _is_public_live_youtube_url(yt, related_video_url):
         if bool(meta.get("is_short")) or (_vertical and 0 < _dur <= 180):
             desc = desc.rstrip() + f"\n\nFull Documentary: {related_video_url}"
         else:
             desc = f"WATCH FULL DOCUMENTARY: {related_video_url}\n\n" + desc
+
     cfg_15_p = Path(__file__).resolve().parent.parent.parent / "channels" / "channel_15_settings_config.json"
-    if cfg_15_p.exists() and "nkur0012@gmail.com" not in desc:
+    if cfg_15_p.exists() and "Channel:" not in desc and "Business" not in desc:
         try:
             s15 = json.loads(cfg_15_p.read_text(encoding="utf-8")).get(ch["alias"]) or {}
             footer = str(s15.get("default_description_footer") or "")
@@ -558,7 +582,6 @@ def upload_episode(
         except Exception:
             pass
 
-    yt = get_channel_service(ch["id"], interactive=interactive)
     is_short = bool(meta.get("is_short"))
     try:
         from ..account_dedup_guard import find_duplicate_on_account
@@ -592,14 +615,19 @@ def upload_episode(
         status["privacyStatus"] = "private"
         status["publishAt"] = publish_at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
+    lang_code = (
+        "en-US"
+        if str(ch.get("country", "")).upper() == "US" or str(ch.get("language", "")).lower().startswith("en")
+        else "hi"
+    )
     body = {
         "snippet": {
             "title": title[:100],
             "description": desc[:4900],
             "tags": [str(t)[:40] for t in tags[:25]],
             "categoryId": str(meta.get("category_id", ch["category_id"])),
-            "defaultLanguage": ch["language"],
-            "defaultAudioLanguage": ch["language"],
+            "defaultLanguage": lang_code,
+            "defaultAudioLanguage": lang_code,
         },
         "status": status,
     }
