@@ -279,14 +279,27 @@ def run_curator(dry_run: bool = False, max_updates: int = 20, notify: bool = Fal
         cfg = BY_CHANNEL_ID.get(cid, {**DEFAULT_CURATOR_CFG, "name": ch["snippet"]["title"]})
         slot = cfg["slot"]
 
-        uploads_pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-        pl_resp = yt.playlistItems().list(part="contentDetails", playlistId=uploads_pl, maxResults=50).execute()
-        ids = [x["contentDetails"]["videoId"] for x in pl_resp.get("items", [])]
-        vids = (
-            yt.videos().list(part="snippet,status,statistics,contentDetails", id=",".join(ids)).execute().get("items", [])
-            if ids
-            else []
-        )
+        try:
+            uploads_pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+            pl_resp = yt.playlistItems().list(part="contentDetails", playlistId=uploads_pl, maxResults=50).execute()
+            ids = [x["contentDetails"]["videoId"] for x in pl_resp.get("items", [])]
+            vids = (
+                yt.videos().list(part="snippet,status,statistics,contentDetails", id=",".join(ids)).execute().get("items", [])
+                if ids
+                else []
+            )
+        except Exception as exc:
+            err_s = str(exc)
+            channel_summaries[cid] = {
+                "slot": slot,
+                "channel": ch["snippet"]["title"],
+                "status": "QUOTA_OR_API_ERROR",
+                "error": err_s[:180],
+            }
+            print(f"[{slot}:{cid}] {ch['snippet']['title']} -> QUOTA_OR_API_ERROR: {err_s[:120]}")
+            if "quotaExceeded" in err_s:
+                break
+            continue
 
         parsed: list[dict[str, Any]] = []
         recent_live_24h = 0

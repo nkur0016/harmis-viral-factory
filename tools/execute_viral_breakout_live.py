@@ -708,6 +708,75 @@ def _upload_flagship_item(
     }
 
 
+def _summarize_channel_live_analytics(ch: dict[str, Any], vids: list[dict[str, Any]]) -> dict[str, Any]:
+    ch_stats = ch.get("statistics") or {}
+    subscribers = int(ch_stats.get("subscriberCount", 0))
+    total_views = int(ch_stats.get("viewCount", 0))
+    total_video_count = int(ch_stats.get("videoCount", 0))
+
+    rows: list[dict[str, Any]] = []
+    public_count = 0
+    scheduled_count = 0
+    unlisted_count = 0
+    private_count = 0
+
+    for v in vids:
+        sn = v.get("snippet") or {}
+        st = v.get("status") or {}
+        sc = v.get("statistics") or {}
+        cd = v.get("contentDetails") or {}
+        priv_raw = str(st.get("privacyStatus") or "")
+        pub_at_sched = str(st.get("publishAt") or "")
+        privacy = "scheduled" if (priv_raw == "private" and pub_at_sched) else priv_raw
+        if privacy == "public":
+            public_count += 1
+        elif privacy == "scheduled":
+            scheduled_count += 1
+        elif privacy == "unlisted":
+            unlisted_count += 1
+        elif privacy == "private":
+            private_count += 1
+        rows.append({
+            "id": v["id"],
+            "title": str(sn.get("title") or "")[:80],
+            "privacy": privacy,
+            "published_at": str(sn.get("publishedAt") or ""),
+            "publish_at": pub_at_sched,
+            "views": int(sc.get("viewCount", 0)),
+            "likes": int(sc.get("likeCount", 0)),
+            "comments": int(sc.get("commentCount", 0)),
+            "dur_sec": _parse_iso_dur_sec(str(cd.get("duration") or "")),
+        })
+
+    pub_views = sorted(r["views"] for r in rows if r["privacy"] == "public")
+    if pub_views:
+        mid = len(pub_views) // 2
+        median_public_views = pub_views[mid] if len(pub_views) % 2 == 1 else (pub_views[mid - 1] + pub_views[mid]) // 2
+        max_public_views = pub_views[-1]
+    else:
+        median_public_views = 0
+        max_public_views = 0
+
+    return {
+        "channel_title": (ch.get("snippet") or {}).get("title", ""),
+        "subscribers": subscribers,
+        "total_views": total_views,
+        "total_video_count": total_video_count,
+        "public_count": public_count,
+        "scheduled_count": scheduled_count,
+        "unlisted_count": unlisted_count,
+        "private_count": private_count,
+        "median_public_views": median_public_views,
+        "max_public_views": max_public_views,
+        "recent_videos": sorted(rows, key=lambda r: r["published_at"], reverse=True)[:8],
+        "top_public_videos": sorted(
+            [r for r in rows if r["privacy"] == "public"],
+            key=lambda r: r["views"],
+            reverse=True,
+        )[:5],
+    }
+
+
 def main() -> int:
     _load_dotenv_if_present()
     now_utc = dt.datetime.now(dt.timezone.utc)
@@ -942,6 +1011,7 @@ def main() -> int:
             "handle": st["handle"],
             "token_file": st["token_file"],
             "gcp_proj": st["gcp_proj"],
+            "live_analytics": _summarize_channel_live_analytics(st["ch"], st["vids"]),
             "phase_a": st["phase_a"],
             "phase_b": {
                 "scanned": len(st["vids"]),
