@@ -40,6 +40,7 @@ PRIORITY_FOCUS_CHANNELS = [
     "UCxrDLzcim9lzFuFF_F3Bjbw",  # 1. Ancient Human Lab (@AncientHumanLab-d6r - US High RPM)
     "UC1KiVEq_2by7V091FpUNBbA",  # 2. NeuralVortex AI (@neuralvortex_ai - India Tech Hinglish)
 ]
+RETIRE_V1_SLIDESHOW_DRAFT_IDS = {"GeQNbWsifkg", "mMNrzK5-o0o", "YUzoO-Pw8kw", "QS-3XrT0_KI"}
 MIN_UPLOAD_SPACING_SEC = 21600  # 6 hours strict upload separation
 PERSONAL_EMAIL_RE = re.compile(r"\bnkur0012@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", re.I)
 
@@ -911,6 +912,7 @@ def main() -> int:
             "skipped_clean": skipped_clean,
             "unlisted_ids": [],
             "updated_ids": [],
+            "retired_v1_drafts": [],
             "errors": [],
             "phase_a": {},
             "phase_c_flagship": None,
@@ -933,6 +935,35 @@ def main() -> int:
         st["phase_a"] = pa
         if pa.get("quota_hit"):
             global_quota_hit = True
+
+    # WAVE 1b: Retire old private scheduled v1 slideshow drafts so zero outdated drafts ever publish
+    for cid in active_cids:
+        if global_quota_hit:
+            break
+        st = ch_state[cid]
+        kept_vids: list[dict[str, Any]] = []
+        retired_here: set[str] = set()
+        for v in st["vids"]:
+            vid = str(v.get("id") or "")
+            priv = str((v.get("status") or {}).get("privacyStatus") or "")
+            if vid in RETIRE_V1_SLIDESHOW_DRAFT_IDS and priv != "public":
+                try:
+                    st["yt"].videos().delete(id=vid).execute()
+                    st["retired_v1_drafts"].append(vid)
+                    retired_here.add(vid)
+                    continue
+                except HttpError as he:
+                    txt = _redact(str(he))
+                    st["errors"].append(f"retire:{vid}:{txt[:110]}")
+                    if "quotaExceeded" in txt:
+                        global_quota_hit = True
+                except Exception as exc:
+                    st["errors"].append(f"retire:{vid}:{_redact(str(exc))[:110]}")
+            kept_vids.append(v)
+        st["vids"] = kept_vids
+        if retired_here:
+            st["unlist_jobs"] = [j for j in st["unlist_jobs"] if j.get("id") not in retired_here]
+            st["update_jobs"] = [j for j in st["update_jobs"] if j.get("id") not in retired_here]
 
     # WAVE 2: Global Toxic / Off-Niche / Duplicate Unlisting (PRIORITY_FOCUS_CHANNELS first)
     for cid in active_cids:
@@ -1175,6 +1206,7 @@ def main() -> int:
                 "metadata_updated_ids": st["updated_ids"],
                 "remaining_updates_queued": max(0, len(st["update_jobs"]) - len(st["updated_ids"])),
                 "skipped_clean": st["skipped_clean"],
+                "retired_v1_drafts": st.get("retired_v1_drafts", []),
                 "errors": st["errors"],
             },
             "phase_c_flagship": st["phase_c_flagship"],

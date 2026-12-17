@@ -429,11 +429,11 @@ def render_mass_curiosity_short(topic_item: dict[str, Any], out_dir: Path) -> tu
     title_str = str(topic_item.get("title") or "")
     obj_badge = str(pvo.get("object_name") or "MECHANISM").upper()[:36]
 
-    # Prebuild gradient dark scrim strictly for readability behind captions & top pill
+    # Prebuild subtle lower-third caption contrast scrim only (no top darkening)
     scrim = np.ones((H, 1, 1), dtype=np.float32)
-    y_norm = np.linspace(0.0, 1.0, H, dtype=np.float32)[:, None, None]
-    scrim = np.where(y_norm > 0.62, 1.0 - 0.52 * ((y_norm - 0.62) / 0.38), scrim)
-    scrim = np.where(y_norm < 0.20, 0.72 + 0.28 * (y_norm / 0.20), scrim)
+    y_px = np.arange(H, dtype=np.float32)[:, None, None]
+    cap_dist = np.abs(y_px - 1245.0) / 170.0
+    scrim = 1.0 - 0.38 * np.clip(1.0 - cap_dist ** 2, 0.0, 1.0)
 
     cmd = [
         "ffmpeg", "-y", "-v", "error",
@@ -446,20 +446,44 @@ def render_mass_curiosity_short(topic_item: dict[str, Any], out_dir: Path) -> tu
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     assert proc.stdin is not None
 
-    cut_interval = 2.0
+    n_beats = max(1, len(cum) - 1)
     for f_idx in range(total_frames):
         t = f_idx / FPS
         in_loop = (total_dur >= 6.0) and ((total_dur - t) <= 0.45)
-        sub_cut = 0 if in_loop else int(t / cut_interval)
-        local_p = 0.0 if in_loop else (t % cut_interval) / cut_interval
-        src_arr = prep_imgs[0 if in_loop else (sub_cut % len(prep_imgs))]
+        beat_idx = 0
+        for bi in range(n_beats):
+            if cum[bi] <= t < cum[bi + 1]:
+                beat_idx = bi
+                break
+        if t >= cum[-1]:
+            beat_idx = n_beats - 1
+        b_dur = max(0.2, cum[beat_idx + 1] - cum[beat_idx])
+        beat_p = 0.0 if in_loop else min(1.0, max(0.0, (t - cum[beat_idx]) / b_dur))
+
+        if in_loop:
+            plate_idx = 0
+        elif len(prep_imgs) >= n_beats:
+            plate_idx = min(beat_idx, len(prep_imgs) - 1)
+        else:
+            plate_idx = min(len(prep_imgs) - 1, int(beat_idx * len(prep_imgs) / n_beats))
+
+        src_arr = prep_imgs[plate_idx]
         sh, sw = src_arr.shape[:2]
-        zoom = 1.0 + 0.07 * local_p
+        if beat_p < 0.52:
+            p1 = beat_p / 0.52
+            zoom = 1.00 + 0.07 * p1
+            pan_px = 0.50 + 0.06 * (p1 - 0.5) * (1.0 if beat_idx % 2 == 0 else -1.0)
+            pan_py = 0.46
+        else:
+            p2 = (beat_p - 0.52) / 0.48
+            zoom = 1.12 + 0.08 * p2
+            pan_px = 0.50 + 0.05 * (-1.0 if beat_idx % 2 == 0 else 1.0)
+            pan_py = 0.44 - 0.04 * p2
         cw, ch_box = int(W / zoom * (sw / W)), int(H / zoom * (sh / H))
         cw = min(sw, max(W, cw))
         ch_box = min(sh, max(H, ch_box))
-        dx = int((sw - cw) * (0.25 + 0.5 * ((sub_cut % 2) * (1.0 - local_p) + ((sub_cut + 1) % 2) * local_p)))
-        dy = int((sh - ch_box) * 0.42)
+        dx = int(max(0, sw - cw) * min(1.0, max(0.0, pan_px)))
+        dy = int(max(0, sh - ch_box) * min(1.0, max(0.0, pan_py)))
         patch = src_arr[dy : dy + ch_box, dx : dx + cw]
         base = cv2.resize(patch, (W, H), interpolation=cv2.INTER_LINEAR)
         base = np.clip(base.astype(np.float32) * scrim, 0, 255).astype(np.uint8)
@@ -467,22 +491,11 @@ def render_mass_curiosity_short(topic_item: dict[str, Any], out_dir: Path) -> tu
         img = Image.fromarray(base)
         draw = ImageDraw.Draw(img, "RGBA")
 
-        # Top pill header
-        draw.rounded_rectangle([54, 118, 916, 232], radius=22, fill=(10, 15, 28, 205), outline=(245, 158, 11, 240), width=3)
-        draw.text((78, 130), obj_badge, fill=(251, 191, 36, 255), font=f_sub)
-        t_lines = _wrap_text(draw, title_str, f_title, 790)
-        draw.text((78, 166), t_lines[0], fill=(255, 255, 255, 255), font=f_title)
-
-        # Progress bar
-        draw.rounded_rectangle([54, 1400, 916, 1412], radius=6, fill=(255, 255, 255, 65))
-        prog_w = max(12, int(862 * min(1.0, t / total_dur)))
-        draw.rounded_rectangle([54, 1400, 54 + prog_w, 1412], radius=6, fill=(245, 158, 11, 255))
-
         if f_idx == 0:
             img.save(str(cover_path), quality=94)
 
-        # Clean active 2-3 word caption strip (skip frame 0 for clean Shorts thumbnail)
-        if f_idx > 0 and not in_loop:
+        # Clean frameless stroked captions (skip first 4 frames for clean Shorts cover)
+        if f_idx >= 4 and not in_loop:
             active_idx = next((wi for wi, we in enumerate(word_events) if we["start"] <= t <= we["end"]), -1)
             if active_idx < 0:
                 past = [wi for wi, we in enumerate(word_events) if we["end"] < t]
@@ -493,10 +506,8 @@ def render_mass_curiosity_short(topic_item: dict[str, Any], out_dir: Path) -> tu
             if cap_txt:
                 bb = draw.textbbox((0, 0), cap_txt, font=f_cap)
                 tw = bb[2] - bb[0]
-                cx_t = max(54, min(916 - tw, (W - 140 - tw) // 2 + 20))
-                draw.rounded_rectangle([cx_t - 18, 1215, cx_t + tw + 18, 1300], radius=18, fill=(10, 15, 28, 195))
-                draw.text((cx_t + 2, 1229), cap_txt, fill=(0, 0, 0, 220), font=f_cap)
-                draw.text((cx_t, 1226), cap_txt, fill=(255, 255, 255, 255), font=f_cap)
+                cx_t = max(48, min(W - 48 - tw, (W - tw) // 2))
+                draw.text((cx_t, 1225), cap_txt, fill=(255, 255, 255, 255), font=f_cap, stroke_width=7, stroke_fill=(8, 12, 18, 255))
 
         proc.stdin.write(np.asarray(img, dtype=np.uint8).tobytes())
 
