@@ -3,6 +3,7 @@ name: Live Viral Breakout YouTube Fixer & v3.1 Cinema Wave
 on:
   schedule:
     - cron: "17 8 * * *"    # Runs 17 mins after 08:00 UTC daily quota reset (off-peak minute to avoid GH cron skip)
+    - cron: "47 8 * * *"    # Second post-reset pass (14:17 IST) inside fresh daily quota window
     - cron: "23 13 * * *"   # Post-reset afternoon backup pass (18:53 IST) inside fresh daily quota window
   workflow_dispatch: {}
 
@@ -19,8 +20,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install YouTube API dependencies
-        run: pip install -q requests google-auth google-auth-oauthlib google-api-python-client python-dotenv
+      - name: Install YouTube API & Cloud Short Renderer dependencies
+        run: |
+          which ffmpeg ffprobe || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q requests google-auth google-auth-oauthlib google-api-python-client python-dotenv edge-tts gTTS pillow opencv-python-headless numpy
 
       - name: Restore All 17 YouTube OAuth Tokens & Client Credentials
         env:

@@ -16,6 +16,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -28,10 +29,17 @@ from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 SECRETS_DIR = ROOT / "secrets"
 CONFIG_DIR = ROOT / "config"
 REPORT_PATH = ROOT / "output" / "viral_breakout_live_report.json"
 
+PRIORITY_FOCUS_CHANNELS = [
+    "UCxrDLzcim9lzFuFF_F3Bjbw",  # 1. Ancient Human Lab (@AncientHumanLab-d6r - US High RPM)
+    "UC1KiVEq_2by7V091FpUNBbA",  # 2. NeuralVortex AI (@neuralvortex_ai - India Tech Hinglish)
+]
 MIN_UPLOAD_SPACING_SEC = 21600  # 6 hours strict upload separation
 PERSONAL_EMAIL_RE = re.compile(r"\bnkur0012@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", re.I)
 
@@ -238,7 +246,14 @@ def _match_owner_blueprint(ch: dict[str, Any], owner_cfg: dict[str, Any]) -> dic
     return None
 
 
-def _has_metadata_defect(title: str, desc: str, dur_sec: int, niche: str, is_archive: bool) -> list[str]:
+def _has_metadata_defect(
+    title: str,
+    desc: str,
+    dur_sec: int,
+    niche: str,
+    is_archive: bool,
+    dead_ids: set[str] | None = None,
+) -> list[str]:
     if is_archive:
         return ["ARCHIVE_CONSOLIDATE"]
     tl = (title or "").lower()
@@ -257,20 +272,29 @@ def _has_metadata_defect(title: str, desc: str, dur_sec: int, niche: str, is_arc
         defects.append("FORMAT_SHORTS_TAG_ON_LONGFORM")
     if "#short" in tl or re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", title or ""):
         defects.append("SHORTS_TITLE_TAG_OR_EMOJI")
+    if "(" in (title or "") and ")" not in (title or ""):
+        defects.append("UNCLOSED_PAREN_TITLE")
     first_ln = (desc or "").splitlines()[0].strip().lower() if desc else ""
     if first_ln.startswith("watch full documentary") or "youtu.be/" in first_ln:
         defects.append("RAW_URL_IN_SHORTS_LINE1")
     if (
         "nkur0016.github.io/vault" in dl
         or "instagram.com/neuralvortex_ai" in dl
+        or bool(PERSONAL_EMAIL_RE.search(desc or ""))
         or ("[redacted_email]" in dl)
+        or ("contact.ancienthuman@proton.me" in dl)
+        or ("contact.neuralvortex@proton.me" in dl)
         or ("@ancienthumanlab" in dl and "@ancienthumanlab-d6r" not in dl)
     ):
         defects.append("CROSS_CHANNEL_LINK_LEAK")
+    check_dead = {*(dead_ids or set()), "gbdtwz-wysa", "w8s7ayqpsle", "endgveuzp2y", "e2m53riisl0"}
+    if any(did.lower() in dl for did in check_dead if did):
+        defects.append("DEAD_VIDEO_LINK")
     for frag in (
         "hook id:", "every speck in the hubble", "messier 100", "messier 87",
         "act 2: investigating", "news.google.com/rss", "breaking update:",
         "audit your current setup", "apply the 3-step mechanism", "#aevytv", "studio tip:",
+        "interactive challenge", "pause-and-guess", "pause and guess", "three, two, one",
     ):
         if frag in dl or frag in tl:
             defects.append(f"LEAK:{frag}")
@@ -287,6 +311,8 @@ def _fallback_clean_metadata(title: str, desc: str, bp: dict[str, Any]) -> tuple
     t = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]+", "", t)
     t = re.sub(r"\(Part\s*\d+/\d+\)", "", t, flags=re.I)
     t = re.sub(r"\s+", " ", t).strip(" :-|–—")
+    if "(" in t and ")" not in t:
+        t = t.split("(", 1)[0].strip(" :-|–—")
     words = t.split()
     if len(t) > 54:
         kept: list[str] = []
@@ -296,6 +322,10 @@ def _fallback_clean_metadata(title: str, desc: str, bp: dict[str, Any]) -> tuple
             else:
                 break
         t = " ".join(kept).rstrip(":,-|(")
+    words = t.split()
+    while len(words) > 3 and words[-1].lower() in {"of", "in", "to", "for", "with", "on", "at"}:
+        words.pop()
+    t = " ".join(words).strip(" :-|–—")
     if not t:
         t = "System Engineering & Case Breakdown"
 
@@ -311,7 +341,8 @@ def _fallback_clean_metadata(title: str, desc: str, bp: dict[str, Any]) -> tuple
         "messier", "act 2:", "news.google.com", "breaking update", "audit your",
         "apply the 3-step", "#aevytv", "━━━━", "subscribe ", "follow on instagram",
         "business & sponsorships", "business inquiries", "studio tip:", "auto-dm",
-        "nkur0016.github.io", "vault", "[redacted_email]",
+        "nkur0016.github.io", "vault", "[redacted_email]", "interactive challenge",
+        "pause-and-guess", "pause and guess", "three, two, one", "gbdtwz", "w8s7ayqpsle",
     )
     for ln in _redact(desc).splitlines():
         s = ln.strip(" -•*\t━─")
@@ -330,14 +361,14 @@ def _fallback_clean_metadata(title: str, desc: str, bp: dict[str, Any]) -> tuple
     if is_hi:
         l1 = f"{t}: asali mechanism, data proof, aur step-by-step breakdown jo 99% log miss kar dete hain."
         ch_line = f"Channel: {ch_name} ({ch_handle}) | Inquiries: {contact_alias}"
-        tags = ["free tools india", "explainer hindi", ch_name.lower(), "case study hindi", "deep breakdown"]
-        ht = "#CaseStudy #Explainer #VerifiedData"
+        tags = ["everyday tech india", "explainer hindi", ch_name.lower(), "physics hindi", "science breakdown"]
+        ht = "#TechExplained #ScienceHindi #VerifiedData"
         src_ref = "• Primary Advisories & Official Documentation Cited"
     else:
-        l1 = f"{t} — exact mechanism, primary literature, and the measured engineering variable behind how it works."
+        l1 = f"{t} — exact mechanism, primary literature, and the measured variable behind how it works."
         ch_line = f"Channel: {ch_name} ({ch_handle}) | Inquiries: {contact_alias}"
-        tags = ["science explained", "system design", ch_name.lower(), "case study", "engineering"]
-        ht = "#ScienceExplained #CaseStudy #DeepDive"
+        tags = ["science explained", "human anatomy", ch_name.lower(), "evolutionary biology", "biomechanics"]
+        ht = "#ScienceExplained #HumanBody #DeepDive"
         src_ref = "• Sourced from Published Peer-Reviewed Literature & Official Documentation"
 
     clean_desc = "\n".join([
@@ -473,6 +504,7 @@ FORCE_UNLIST_IDS = {
     "gerqiUxXpaE",  # Dec 14 dark wireframe Short (2v)
     "e2m53rIisl0",  # Dec 14 duplicate heart topic / repeated stock (294v)
     "GBDTwZ-WYSA",  # Dec 14 low-retention upload
+    "w8S7AYQPslE",  # Unavailable / private broken link ID
 }
 
 
@@ -486,10 +518,14 @@ def _plan_video_repairs(
     niche = bp.get("niche", "ch03_fast_tech_ai")
     default_cat = str(bp.get("youtube_category_id") or "28")
 
+    dead_ids_on_ch = set(FORCE_UNLIST_IDS)
     best_by_norm: dict[tuple[str, bool], tuple[int, str]] = {}
     for v in vids:
         st = v.get("status") or {}
-        if st.get("privacyStatus") != "public":
+        priv = st.get("privacyStatus")
+        if priv in ("private", "unlisted") and not st.get("publishAt"):
+            dead_ids_on_ch.add(v["id"])
+        if priv != "public":
             continue
         sn = v.get("snippet") or {}
         dur_s = _parse_iso_dur_sec((v.get("contentDetails") or {}).get("duration", ""))
@@ -521,7 +557,7 @@ def _plan_video_repairs(
         is_broken = cd.get("duration") == "P0D" or st.get("uploadStatus") == "rejected"
         is_dup = bool(cur_priv == "public" and nt and dk in best_by_norm and best_by_norm[dk][1] != vid)
         fp_item = fix_by_vid.get(vid)
-        dyn_defects = _has_metadata_defect(cur_title, cur_desc, dur_s, niche, is_archive)
+        dyn_defects = _has_metadata_defect(cur_title, cur_desc, dur_s, niche, is_archive, dead_ids=dead_ids_on_ch)
 
         should_unlist = (
             is_archive
@@ -578,10 +614,12 @@ def _plan_video_repairs(
         if st.get("publishAt") and cur_priv == "private":
             new_st["publishAt"] = st["publishAt"]
 
+        severe = any(d in ("CROSS_CHANNEL_LINK_LEAK", "DEAD_VIDEO_LINK") or d.startswith("LEAK:") for d in dyn_defects)
+        prio = 3 if severe else (2 if dyn_defects else 1)
         update_jobs.append({
             "channel_id": cid,
             "id": vid,
-            "priority": 2 if dyn_defects else 1,
+            "priority": prio,
             "snippet": new_sn,
             "status": new_st,
         })
@@ -598,6 +636,7 @@ def _upload_flagship_item(
     item: dict[str, Any],
     now_utc: dt.datetime,
     scheduled_utc_slots: list[dt.datetime] | None = None,
+    override_mp4_path: Path | None = None,
 ) -> dict[str, Any]:
     cid = item["target_channel_id"]
     item_id = item["item_id"]
@@ -637,7 +676,7 @@ def _upload_flagship_item(
                 "pinned_comment_pending": item.get("pinned_comment", "") if ex_st.get("privacyStatus") == "public" else "",
             }
 
-    mp4_path = ROOT / item["local_mp4_path"]
+    mp4_path = Path(override_mp4_path) if override_mp4_path else (ROOT / item["local_mp4_path"])
     if not mp4_path.exists():
         return {"item_id": item_id, "channel_id": cid, "status": "MISSING_MP4", "path": str(mp4_path)}
 
@@ -877,9 +916,15 @@ def main() -> int:
             "phase_c_flagship": None,
         }
 
-    active_cids = [cid for cid, st in ch_state.items() if "yt" in st]
+    raw_active = [cid for cid, st in ch_state.items() if "yt" in st]
+    active_cids = sorted(
+        raw_active,
+        key=lambda c: (PRIORITY_FOCUS_CHANNELS.index(c) if c in PRIORITY_FOCUS_CHANNELS else 999, c),
+    )
+    focus_cids = [c for c in PRIORITY_FOCUS_CHANNELS if c in ch_state and "yt" in ch_state[c]]
+    secondary_cids = [c for c in active_cids if c not in focus_cids]
 
-    # WAVE 1: Global Channel Settings (all discovered channels FIRST ~300u)
+    # WAVE 1: Global Channel Settings (PRIORITY_FOCUS_CHANNELS first)
     for cid in active_cids:
         if global_quota_hit:
             break
@@ -889,7 +934,7 @@ def main() -> int:
         if pa.get("quota_hit"):
             global_quota_hit = True
 
-    # WAVE 2: Global Toxic / Off-Niche / Duplicate Unlisting across ALL channels
+    # WAVE 2: Global Toxic / Off-Niche / Duplicate Unlisting (PRIORITY_FOCUS_CHANNELS first)
     for cid in active_cids:
         if global_quota_hit:
             break
@@ -911,12 +956,119 @@ def main() -> int:
             except Exception as exc:
                 st["errors"].append(f"unlist:{vid}:{_redact(str(exc))[:110]}")
 
-    # WAVE 3: Global Flagship v3.1 Shorts Staggered Private->Scheduled Uploads (1,600u each)
+    # WAVE 3 (PRIORITY CLEANUP WAVE — BEFORE ANY UPLOADS!):
+    # Clean EVERY leaked/broken video description, handle, email alias, and title on @AncientHumanLab-d6r & @neuralvortex_ai
+    for cid in focus_cids:
+        if global_quota_hit:
+            break
+        st = ch_state[cid]
+        for job in st["update_jobs"]:
+            if global_quota_hit:
+                break
+            vid = job["id"]
+            try:
+                st["yt"].videos().update(
+                    part="snippet,status",
+                    body={"id": vid, "snippet": job["snippet"], "status": job["status"]},
+                ).execute()
+                st["updated_ids"].append(vid)
+            except HttpError as he:
+                txt = _redact(str(he))
+                st["errors"].append(f"update:{vid}:{txt[:110]}")
+                if "quotaExceeded" in txt:
+                    global_quota_hit = True
+                    break
+            except Exception as exc:
+                st["errors"].append(f"update:{vid}:{_redact(str(exc))[:110]}")
+
+    # WAVE 4: Consecutive Clean Mass-Curiosity Uploads (Up to 2/day/focus-channel when scheduled queue < 4)
     flagship_receipts: list[dict[str, Any]] = []
     scheduled_utc_slots: list[dt.datetime] = []
+    mc_cfg_path = CONFIG_DIR / "mass_curiosity_100_topics.json"
+    mc_topics: list[dict[str, Any]] = []
+    if mc_cfg_path.exists():
+        try:
+            mc_topics = json.loads(mc_cfg_path.read_text(encoding="utf-8")).get("topics") or []
+        except Exception:
+            mc_topics = []
+
+    if mc_topics:
+        from tools.daily_mass_curiosity_renderer import ensure_topic_mp4
+
+        render_work_root = ROOT / "output" / "mass_curiosity_renders"
+        for cid in focus_cids:
+            if global_quota_hit:
+                break
+            st = ch_state[cid]
+            ch_vids = st["vids"]
+            seen_norms = {
+                _norm_title((v.get("snippet") or {}).get("title", ""))
+                for v in ch_vids
+                if _norm_title((v.get("snippet") or {}).get("title", ""))
+            }
+            sched_future = sum(
+                1 for v in ch_vids
+                if (v.get("status") or {}).get("privacyStatus") == "private"
+                and (v.get("status") or {}).get("publishAt")
+            )
+            quota_for_ch = max(0, min(2, 4 - sched_future))
+            if quota_for_ch == 0:
+                continue
+
+            ch_candidates = [t for t in mc_topics if t.get("target_channel_id") == cid]
+            uploaded_here = 0
+            for t in ch_candidates:
+                if global_quota_hit or uploaded_here >= quota_for_ch:
+                    break
+                tnorm = _norm_title(t.get("title", ""))
+                if not tnorm or tnorm in seen_norms:
+                    continue
+                try:
+                    mp4_p, _cov_p = ensure_topic_mp4(t, render_work_root)
+                except Exception as exc:
+                    st["errors"].append(f"render:{t.get('item_id')}:{_redact(str(exc))[:110]}")
+                    continue
+                item_payload = {
+                    "item_id": t["item_id"],
+                    "target_channel_id": cid,
+                    "channel_name": t.get("channel_name", ""),
+                    "youtube_title": t["title"][:55],
+                    "youtube_description": t["description"],
+                    "tags_list": t.get("tags", []),
+                    "category_id": t.get("category_id", "28"),
+                    "default_language": t.get("language", "en-US"),
+                    "contains_synthetic_media": bool(t.get("contains_synthetic_media", False)),
+                    "pinned_comment": t.get("pinned_comment", ""),
+                    "local_mp4_path": str(mp4_p),
+                }
+                res_mc = _upload_flagship_item(
+                    st["yt"],
+                    st["vids"],
+                    unlisted_now_ids=set(st["unlisted_ids"]),
+                    bp=st["bp"],
+                    item=item_payload,
+                    now_utc=now_utc,
+                    scheduled_utc_slots=scheduled_utc_slots,
+                    override_mp4_path=mp4_p,
+                )
+                flagship_receipts.append(res_mc)
+                if st["phase_c_flagship"] is None:
+                    st["phase_c_flagship"] = res_mc
+                if res_mc.get("status") == "SCHEDULED_STAGGERED_PRIME":
+                    uploaded_here += 1
+                    seen_norms.add(tnorm)
+                    st["vids"].append({
+                        "id": res_mc["video_id"],
+                        "snippet": {"title": item_payload["youtube_title"], "publishedAt": res_mc["publish_at"]},
+                        "status": {"privacyStatus": "private", "publishAt": res_mc["publish_at"]},
+                    })
+                if res_mc.get("quota_hit"):
+                    global_quota_hit = True
+
+    # WAVE 5: Secondary Channel Flagship Wave + Secondary Metadata Repairs (only if quota remains)
     for item in wave_items:
         cid = item["target_channel_id"]
-        if cid not in ch_state or "yt" not in ch_state[cid] or ch_state[cid]["is_archive"]:
+        if cid in focus_cids or cid not in ch_state or "yt" not in ch_state[cid] or ch_state[cid]["is_archive"]:
             continue
         st = ch_state[cid]
         if global_quota_hit:
@@ -941,7 +1093,7 @@ def main() -> int:
         if res_c.get("quota_hit"):
             global_quota_hit = True
 
-    # Post Engagement Comments on public Flagship Shorts if none posted yet
+    # Post Engagement Comments on public uploads if none posted yet
     for res_c in flagship_receipts:
         is_pub_ready = res_c.get("status") == "PUBLISHED_PUBLIC" or bool(res_c.get("is_public_now"))
         pc_text = res_c.pop("pinned_comment_pending", "")
@@ -972,13 +1124,13 @@ def main() -> int:
         except Exception:
             res_c["comment_posted"] = False
 
-    # WAVE 4: Round-Robin Video Metadata Repairs across ALL channels (severe leaks first)
-    if not global_quota_hit and active_cids:
-        max_len = max((len(ch_state[cid]["update_jobs"]) for cid in active_cids), default=0)
+    # Secondary Channels Round-Robin Metadata Repairs if quota remains
+    if not global_quota_hit and secondary_cids:
+        max_len = max((len(ch_state[cid]["update_jobs"]) for cid in secondary_cids), default=0)
         for idx in range(max_len):
             if global_quota_hit:
                 break
-            for cid in active_cids:
+            for cid in secondary_cids:
                 if global_quota_hit:
                     break
                 st = ch_state[cid]

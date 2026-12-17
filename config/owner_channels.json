@@ -15,7 +15,7 @@
       "video_language": "hi",
       "title_description_language": "hi",
       "contains_synthetic_media": false,
-      "business_contact_alias": "contact.neuralvortex@proton.me",
+      "business_contact_alias": "contact.neuralvortexai@proton.me",
       "preferred_voices": [
         "en-IN-PrabhatNeural",
         "hi-IN-MadhurNeural",
@@ -27,7 +27,7 @@
       "prime_upload_slots_local": ["13:00", "20:00"],
       "cta_keyword": "BUILD",
       "youtube_category_id": "28",
-      "recommended_about": "Paid AI subscriptions par mahine ka kharch zero kaise karein? NeuralVortex AI (@neuralvortex_ai) aapko deta hai 100% free local LLMs, Ollama stacks, MCP workflows aur developer benchmarks — real telemetry aur official docs ke saath.\n\n• Handle: @neuralvortex_ai\n• Schedule (IST): 1:00 PM & 8:00 PM IST\n• Business & Tool Inquiries: contact.neuralvortex@proton.me",
+      "recommended_about": "Paid AI subscriptions par mahine ka kharch zero kaise karein? NeuralVortex AI (@neuralvortex_ai) aapko deta hai 100% free local LLMs, Ollama stacks, MCP workflows aur developer benchmarks — real telemetry aur official docs ke saath.\n\n• Handle: @neuralvortex_ai\n• Schedule (IST): 1:00 PM & 8:00 PM IST\n• Business & Tool Inquiries: contact.neuralvortexai@proton.me",
       "recommended_channel_keywords": "\"free ai tools\" \"ai tools hindi\" \"neuralvortex ai\" \"ai agents hindi\" \"mcp server\" \"local llm ollama\" \"free cloud hosting\" \"ai automation india\" \"coding with ai\" \"prompt caching\""
     },
     {
@@ -181,7 +181,7 @@
       "video_language": "en-US",
       "title_description_language": "en-US",
       "contains_synthetic_media": false,
-      "business_contact_alias": "contact.ancienthuman@proton.me",
+      "business_contact_alias": "contact.ancienthumanlab@proton.me",
       "preferred_voices": [
         "en-US-AndrewMultilingualNeural",
         "en-US-BrianMultilingualNeural",
@@ -193,7 +193,7 @@
       "prime_upload_slots_local": ["08:00", "15:00"],
       "cta_keyword": "ANATOMY",
       "youtube_category_id": "27",
-      "recommended_about": "Why do human knees absorb 4x more shear stress than any primate joint? Ancient Human Lab (@AncientHumanLab-d6r) unpacks evolutionary biomechanics, prehistoric anatomy, and peer-reviewed paleoanthropology grounded in Nature, PNAS, and Smithsonian studies.\n\n• Educational Anatomy & Evolutionary Science (Not Medical Advice)\n• US Release Schedule: 8:00 AM & 3:00 PM EST\n• Business & Academic Inquiries: contact.ancienthuman@proton.me",
+      "recommended_about": "Why do human knees absorb 4x more shear stress than any primate joint? Ancient Human Lab (@AncientHumanLab-d6r) unpacks evolutionary biomechanics, prehistoric anatomy, and peer-reviewed paleoanthropology grounded in Nature, PNAS, and Smithsonian studies.\n\n• Educational Anatomy & Evolutionary Science (Not Medical Advice)\n• US Release Schedule: 8:00 AM & 3:00 PM EST\n• Business & Academic Inquiries: contact.ancienthumanlab@proton.me",
       "recommended_channel_keywords": "\"ancient human lab\" \"human evolution\" \"evolutionary biology\" \"obstetric dilemma\" \"mammalian dive reflex\" \"prehistoric humans\" \"paleoanthropology\" \"human biomechanics\" \"science shorts\""
     }
   ],

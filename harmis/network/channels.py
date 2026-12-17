@@ -41,7 +41,7 @@ _ALL_CHANNEL_SPECS: list[dict] = [
         "pdf_guide": False,
         "dm_keyword": "BODY",
         "name": "Ancient Human Lab",
-        "handles": ["@AncientHumanLab", "@PrehistoricBodyLab", "@HumanOriginLab"],
+        "handles": ["@AncientHumanLab-d6r", "@PrehistoricBodyLab", "@HumanOriginLab"],
         "tagline": "HOW YOUR BODY SURVIVED 300,000 YEARS",
         "niche": "Prehistoric Biology, Human Evolution & Ancient Body Secrets",
         "skills": ["cinematic-film", "3dviz-pro-max"],

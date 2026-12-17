@@ -326,16 +326,12 @@ def _curated_showcase_plan(ch: dict, topic: str) -> dict | None:
                             ],
                         },
                         {
-                            "visual": "quiz",
-                            "vo": "Pause and test your detective instinct right now. Why did all seventy workers at the Lion Brewery survive right next to the deadliest pump? Three, two, one — their bosses gave them a free daily ration of boiled malt beer, so none of them ever drank the raw pump water.",
-                            "question": "WHY DID 0 OF 70 BREWERY WORKERS DIE?",
-                            "options": [
-                                "A: Thick brick walls blocked bad air",
-                                "B: They drank boiled beer instead of pump water",
-                                "C: They left London every evening",
-                            ],
-                            "correct_idx": 1,
-                            "reveal_word": "their bosses",
+                            "visual": "paper_doc",
+                            "vo": "Their bosses gave every worker at the Lion Brewery a daily ration of boiled malt beer, so none of the seventy men drank raw pump water.",
+                            "header": ["LION BREWERY LOGBOOK", "ZERO CHOLERA CASES • 70 STAFF"],
+                            "sentence": "Boiling malt water during brewing destroyed the pathogen before it ever reached a single worker.",
+                            "highlight": "destroyed the pathogen before it ever reached",
+                            "stamp": "HEAT STERILIZED",
                         },
                         {
                             "visual": "timeline",
@@ -373,8 +369,7 @@ def _curated_showcase_plan(ch: dict, topic: str) -> dict | None:
             "thumb_stamp": "PROVEN",
             "commons_query": "Homo sapiens prehistoric skull jaw fossil",
             "pinned_comment": (
-                "Did you guess A, B, or C before our 3-second countdown? And do you still have all 4 of your "
-                "wisdom teeth, or did your dentist remove them? Drop your story below!"
+                "Do you still have all four wisdom teeth, or did crowding force them out? Share your take below."
             ),
             "tags": [
                 "why ancient humans had perfect teeth", "human evolution documentary", "ancient human lab",
@@ -419,16 +414,11 @@ def _curated_showcase_plan(ch: dict, topic: str) -> dict | None:
                             ],
                         },
                         {
-                            "visual": "quiz",
-                            "vo": "Test your biology instinct right now. Why do seventy percent of modern adults have impacted wisdom teeth when prehistoric humans almost never did? Three, two, one — our genes stayed nearly identical, but soft processed baby food reduced childhood jaw-bone stimulation, leaving jaws too small for the final four molars.",
-                            "question": "WHY ARE MODERN WISDOM TEETH IMPACTED?",
-                            "options": [
-                                "A: Humans evolved extra molars recently",
-                                "B: Soft modern diets shrank jaw growth",
-                                "C: Toothpaste weakens back molars",
-                            ],
-                            "correct_idx": 1,
-                            "reveal_word": "our genes stayed",
+                            "visual": "schematic",
+                            "vo": "Seventy percent of modern adults have impacted wisdom teeth not because genes mutated overnight, but because soft processed childhood food starved the growing jawbone of mechanical chewing load.",
+                            "title": "JAW LOAD & MOLAR SPACE",
+                            "kind": "arch",
+                            "callouts": ["TOUGH FIBER LOAD", "WIDE MANDIBLE", "ROOM FOR 32 TEETH"],
                         },
                         {
                             "visual": "timeline",
@@ -505,16 +495,11 @@ def _curated_showcase_plan(ch: dict, topic: str) -> dict | None:
                             "caption": "GROUNDED CITATIONS • AUDIO OVERVIEWS • FREE",
                         },
                         {
-                            "visual": "quiz",
-                            "vo": "Quick architecture check before we reveal tool four. Why do engineering companies offer generous free AI developer tiers? Three, two, one — ecosystem lock-in: once your prompts, repos, and workflows standardize on their SDK, enterprises gladly pay when they hit production scale.",
-                            "question": "WHY ARE FREE AI DEV TIERS SO GENEROUS?",
-                            "options": [
-                                "A: GPUs cost nothing to operate",
-                                "B: Ecosystem adoption drives enterprise scale",
-                                "C: Free tiers expire after 24 hours",
-                            ],
-                            "correct_idx": 1,
-                            "reveal_word": "ecosystem lock-in",
+                            "visual": "schematic",
+                            "vo": "Engineering platforms hand out generous free developer tiers because once your prompts, repos, and schemas standardize on one SDK, production teams naturally stay there as traffic scales.",
+                            "title": "FREE TIER TO CLOUD SCALE FLYWHEEL",
+                            "kind": "depth",
+                            "callouts": ["ZERO-COST PROTOTYPE", "STANDARDIZED SDK", "PRODUCTION RETENTION"],
                         },
                         {
                             "visual": "timeline",
@@ -540,49 +525,122 @@ def _curated_showcase_plan(ch: dict, topic: str) -> dict | None:
     return None
 
 
-def _plan_chapter_llm(ch: dict, topic: str, ch_idx: int, total_ch: int, target_beats: int) -> dict:
-    """Ask LLM router to write one deeply researched, interactive documentary chapter."""
+_DOC_STOPWORDS = {
+    "the", "and", "that", "this", "with", "from", "into", "when", "where", "which", "while",
+    "because", "about", "every", "never", "there", "their", "these", "those", "could", "would",
+    "should", "between", "through", "before", "after", "around", "under", "right", "exact", "single",
+}
+
+
+def _beat_tokens(text: str) -> set[str]:
+    return {
+        w
+        for w in re.findall(r"[a-z]{5,}", str(text or "").lower())
+        if w not in _DOC_STOPWORDS
+    }
+
+
+def deduplicate_documentary_chapters(chapters: list[dict], topic: str = "") -> list[dict]:
+    """Scrub countdown/quiz gimmicks and drop cross-chapter repetitive beats while keeping continuity."""
+    cleaned_chapters: list[dict] = []
+    seen_beat_tokens: list[set[str]] = []
+    scrub_re = re.compile(
+        r"(?:pause\s+(?:and|right\s+here\s+and)\s+(?:guess|test)[^.?!]*[.?!]?\s*|pause-and-guess|"
+        r"three,\s*two,\s*one\s*[—\-:]*\s*|3-2-1|pause\s+karke\s+comment\s+mein\s+guess[^.?!]*[.?!]?\s*)",
+        re.I,
+    )
+
+    for c_idx, ch_obj in enumerate(chapters or []):
+        new_beats: list[dict] = []
+        raw_beats = list(ch_obj.get("beats") or [])
+        for b in raw_beats:
+            nb = dict(b)
+            if nb.get("visual") == "quiz":
+                nb["visual"] = "schematic"
+                nb["title"] = str(nb.get("question") or "MECHANISM BREAKDOWN").rstrip("?")[:32]
+                nb["kind"] = "arch"
+                nb["callouts"] = [str(opt)[:26] for opt in (nb.get("options") or ["CAUSE", "MECHANISM", "PROOF"])[:3]]
+            vo = scrub_re.sub("", str(nb.get("vo") or "")).strip()
+            vo = re.sub(r"\s+", " ", vo)
+            if not vo:
+                continue
+            nb["vo"] = vo
+            toks = _beat_tokens(vo)
+            is_dup = False
+            if len(toks) >= 5 and c_idx > 0:
+                for prev in seen_beat_tokens:
+                    overlap = len(toks & prev) / max(1, min(len(toks), len(prev)))
+                    if overlap >= 0.40:
+                        is_dup = True
+                        break
+            if not is_dup:
+                if len(toks) >= 4:
+                    seen_beat_tokens.append(toks)
+                new_beats.append(nb)
+
+        if len(new_beats) < 4:
+            for b in raw_beats:
+                if len(new_beats) >= 4:
+                    break
+                b_clean = scrub_re.sub("", str(b.get("vo") or "")).strip()
+                if b_clean and all(b_clean != existing.get("vo") for existing in new_beats):
+                    nb_fb = dict(b)
+                    nb_fb["vo"] = b_clean
+                    new_beats.append(nb_fb)
+        cleaned_chapters.append({**ch_obj, "beats": new_beats})
+    return cleaned_chapters
+
+
+def _plan_chapter_llm(
+    ch: dict,
+    topic: str,
+    ch_idx: int,
+    total_ch: int,
+    target_beats: int,
+    prior_covered: list[str] | None = None,
+) -> dict:
+    """Ask LLM router to write one original, conversational, non-repetitive documentary chapter."""
     act_roles = [
-        "Cold-open physical/curiosity paradox hook, first archival evidence, initial misconception vs real clue",
-        "Deep hidden mechanism, primary historical/scientific document highlight, hard numbers comparison",
-        "First interactive viewer challenge (pause-and-guess quiz), surprising anomaly, timeline turning point",
-        "Escalation & shock twist, technical schematic breakdown, forgotten human witness",
-        "Second interactive viewer challenge, modern-day comparison meter, scale of impact",
-        "Final climax, verifiable breakthrough reveal, and cliffhanger bridge to tomorrow's episode",
+        "Act 1: Everyday Physical Scene & 1-Second Visual Paradox — open on a tangible physical object anyone recognizes instantly",
+        "Act 2: Microscopic / Mechanical Cutaway & Force Measurement — zoom inside the physical mechanism with real numbers",
+        "Act 3: Comparative Data & Real-World Experiment — contrast expectations against controlled lab measurements",
+        "Act 4: Unexpected Failure Mode / Evolutionary Trade-off — expose the counterintuitive constraint or limit",
+        "Act 5: Modern Everyday Impact & Physical Proof — connect the mechanism directly to daily habits and real objects",
+        "Act 6: Resolution & Synthesis — pull the whole mechanism together and tease tomorrow's mystery cleanly",
     ]
     act_role = act_roles[min(ch_idx, len(act_roles) - 1)]
     is_hi = str(ch.get("language", "")).lower().startswith("hi")
     vo_lang_rule = (
-        '- Write ALL "vo" narration lines in natural, high-retention conversational Indian Hinglish (Roman script so both Hindi & tech words flow seamlessly for Indian TTS, e.g. "Aaj se sirf paanch saal pehle..." — keep all visual card headlines/labels/options in crisp uppercase English/Roman ASCII so Skia typography renders cleanly).'
+        '- Write ALL "vo" narration lines in natural, crisp conversational Indian Hinglish (Roman script so both Hindi & tech words flow seamlessly for Indian TTS, e.g. "Aaj se sirf paanch saal pehle..." — keep all visual card headlines/labels/options in crisp uppercase English/Roman ASCII so Skia typography renders cleanly).'
         if is_hi
-        else '- Speak numbers as natural English words in "vo" (e.g., "nineteen twenty-nine", "six hundred") so TTS reads smoothly.'
+        else '- Write ALL "vo" narration lines in crisp, conversational everyday storytelling (Vox / Veritasium style) anchored to concrete physical objects you can point a camera at — NEVER dump academic textbook jargon lists or repeat facts across chapters. Speak numbers as natural English words (e.g., "nineteen twenty-nine", "six hundred").'
     )
-    quiz_example = (
-        '"Pause karke comment mein guess karo: [short question]? Three, two, one — [clear reveal of right answer]."'
-        if is_hi
-        else '"Pause and guess before the countdown ends: [short question]? Three, two, one — [clear reveal of right answer]."'
-    )
-    prompt = f"""You are an elite Vox / Johnny Harris / Veritasium senior documentary writer for the YouTube channel "{ch['name']}" (niche: {ch['niche']}).
-Write Chapter {ch_idx + 1} of {total_ch} for a 100% ORIGINAL, deeply researched, highly interactive explainer video on:
+    prior_block = ""
+    if prior_covered:
+        trimmed = "\n".join(f"- {x}" for x in prior_covered[-18:])
+        prior_block = f"\nALREADY COVERED IN EARLIER CHAPTERS (STRICTLY FORBIDDEN TO REPEAT):\n{trimmed}\n"
+
+    prompt = f"""You are an elite Vox / Veritasium documentary storyteller for the YouTube channel "{ch['name']}" (niche: {ch['niche']}).
+Write Chapter {ch_idx + 1} of {total_ch} for a 100% ORIGINAL documentary chapter on:
 TOPIC: "{topic}"
 CHAPTER FOCUS: {act_role}
-REQUIRED BEATS: exactly {target_beats} beats (each spoken VO line MUST be 16–26 words so visuals shift every ~5–8 seconds with punchy proof-first energy; zero fluff, zero clichés).
+REQUIRED BEATS: exactly {target_beats} beats (each spoken VO line MUST be 16–26 words so visuals shift cleanly every 5–8 seconds; zero filler, zero academic textbook tone).{prior_block}
 
-Allowed visual types (vary them dynamically so NO two adjacent beats use the same visual type; include AT LEAST ONE "quiz" beat and ONE "counter" or "comparison" beat):
+STRICT ANTI-GIMMICK RULE: NEVER include "pause and guess", "3-2-1 countdown", or quiz questions anywhere in any narration line.
+
+Allowed visual types (vary them dynamically so NO two adjacent beats use the same visual type; include at least one "counter" or "comparison" beat and one "schematic"):
 1. "hook_title": {{"visual":"hook_title","vo":"...","headline":"MAX 4 WORDS","sub":"MAX 6 WORDS","stamp":"2 WORDS"}}
 2. "photo_or_plate": {{"visual":"photo_or_plate","vo":"...","headline":"MAX 4 WORDS","sub":"SHORT ARCHIVE CAPTION","label":"SHORT LOCATION/YEAR","motif":"route|target|wave"}}
 3. "paper_doc": {{"visual":"paper_doc","vo":"...","header":["AGENCY OR BOOK TITLE","DATE & ARCHIVE REF"],"sentence":"One factual 12-18 word quote or finding.","highlight":"exact 4-6 word substring of sentence","stamp":"2 WORDS"}}
 4. "counter": {{"visual":"counter","vo":"...","value":1250,"prefix":"","suffix":" UNITS","caption":"SHORT FACT LABEL"}}
 5. "comparison": {{"visual":"comparison","vo":"...","title":"SHORT CHART TITLE","bars":[["ITEM A",100," units"],["ITEM B",25," units"],["ITEM C",5," units"]]}}
-6. "quiz": {{"visual":"quiz","vo":{quiz_example},"question":"SHORT QUESTION?","options":["A: ...","B: ...","C: ..."],"correct_idx":1,"reveal_word":"one"}}
-7. "timeline": {{"visual":"timeline","vo":"...","milestones":[["YEAR1","Event 1"],["YEAR2","Event 2"],["YEAR3","Event 3"],["YEAR4","Event 4"]]}}
-8. "schematic": {{"visual":"schematic","vo":"...","title":"MECHANISM TITLE","kind":"arch|depth|helix","callouts":["LABEL 1","LABEL 2","LABEL 3"]}}
-9. "finale_cta": {{"visual":"finale_cta","vo":"...","headline":"MAX 4 WORDS","sub":"TEASE NEXT EPISODE","stamp":"CASE CLOSED"}}
+6. "timeline": {{"visual":"timeline","vo":"...","milestones":[["YEAR1","Event 1"],["YEAR2","Event 2"],["YEAR3","Event 3"],["YEAR4","Event 4"]]}}
+7. "schematic": {{"visual":"schematic","vo":"...","title":"MECHANISM TITLE","kind":"arch|depth|helix","callouts":["LABEL 1","LABEL 2","LABEL 3"]}}
+8. "finale_cta": {{"visual":"finale_cta","vo":"...","headline":"MAX 4 WORDS","sub":"TEASE NEXT EPISODE","stamp":"CASE CLOSED"}}
 
 RULES:
-- Every fact, year, and number must be historically, technically, or economically accurate.
+- Every fact, year, and number must be historically, technically, or scientifically accurate and DISTINCT from previous chapters.
 {vo_lang_rule}
-- In "quiz", make sure "reveal_word" appears literally inside "vo" right where the answer begins (after "three, two, one").
 - Return STRICT JSON ONLY:
 {{"title":"Short Chapter Title","commons_query":"3-5 word Wikimedia Commons search query","beats":[...]}}
 """
@@ -594,59 +652,56 @@ RULES:
     except Exception as exc:
         print(f"[planner] LLM chapter {ch_idx + 1} failed ({exc}); using structured research template.")
 
-    # Resilient structured fallback (guarantees pipeline never crashes even offline)
+    # Resilient structured fallback (chapter-specific angles, zero repetition, zero quiz countdowns)
+    fallback_angles = [
+        ("Act 1: Physical Paradox", "Start with what your eyes notice right away: an everyday object hiding an engineered mechanism inside.", "PHYSICAL CLUE"),
+        ("Act 2: Inside The Structure", "Cut straight beneath the outer layer to see how tension, pressure, and geometry split incoming forces cleanly.", "CROSS SECTION"),
+        ("Act 3: Lab Measurement Gap", "Compare everyday intuition with calibrated lab sensors, and the hidden variable jumps off the scale immediately.", "SENSOR DATA"),
+        ("Act 4: Hidden Trade-Off", "Every structural advantage brings a sharp mechanical limit once external load passes a critical threshold.", "FAILURE LIMIT"),
+        ("Act 5: Daily Real-World Impact", "Notice how the exact same force equation governs machines, bones, and pocket gadgets you handle every morning.", "REAL WORLD"),
+        ("Act 6: Full System Proof", "Put every layer together and the mystery becomes clear physics you can verify with your own eyes.", "SYSTEM PROOF"),
+    ]
+    ang_title, ang_vo, ang_stamp = fallback_angles[min(ch_idx, len(fallback_angles) - 1)]
     return {
-        "title": f"Act {ch_idx + 1}: Investigating {topic[:36]}",
+        "title": f"{ang_title}: {topic[:32]}",
         "commons_query": " ".join(re.findall(r"[A-Za-z0-9]+", topic)[:5]),
         "beats": [
             {
                 "visual": "hook_title",
-                "vo": f"Most people hear about {topic} and assume the obvious answer — yet the primary evidence tells a far stranger story.",
-                "headline": topic.upper()[:28],
+                "vo": f"Chapter {ch_idx + 1} focuses on a distinct piece of {topic[:42]}: {ang_vo}",
+                "headline": ang_title.upper()[:28],
                 "sub": f"CHAPTER {ch_idx + 1} • EVIDENCE AUDIT",
-                "stamp": "LOOK CLOSER",
+                "stamp": ang_stamp,
             },
             {
                 "visual": "paper_doc",
-                "vo": "When researchers cross-checked the earliest physical records, one overlooked detail completely reversed the textbook explanation.",
-                "header": [ch["name"].upper() + " — ARCHIVE FILE", f"DOSSIER #{ch_idx + 1:02d}"],
-                "sentence": "Independent measurements confirmed that the true mechanism operated in the exact opposite direction of early assumptions.",
-                "highlight": "exact opposite direction of early assumptions",
+                "vo": f"Measured benchmarks from Act {ch_idx + 1} isolate a single structural variable nobody spots at normal speed.",
+                "header": [ch["name"].upper() + " — LAB FILE", f"DOSSIER #{ch_idx + 1:02d}"],
+                "sentence": f"Chapter {ch_idx + 1} measurements isolated the exact boundary condition controlling this behavior.",
+                "highlight": "exact boundary condition controlling",
                 "stamp": "VERIFIED",
             },
             {
                 "visual": "comparison",
-                "vo": "Put the conventional assumption side by side with measured real-world data, and the gap jumps off the page immediately.",
-                "title": "ASSUMPTION VS MEASURED EVIDENCE",
+                "vo": "Side-by-side sensor readings reveal a sharp gap between surface assumptions and measured physical load.",
+                "title": f"ACT {ch_idx + 1}: MEASURED VS EXPECTED",
                 "bars": [
-                    ["MEASURED REALITY", 92, "%"],
-                    ["POPULAR MYTH", 18, "%"],
-                    ["CONTROL BASELINE", 45, "%"],
+                    ["PEAK LOAD", 88 - ch_idx * 4, "%"],
+                    ["BASELINE", 42 + ch_idx * 3, "%"],
+                    ["ASSUMPTION", 18, "%"],
                 ],
-            },
-            {
-                "visual": "quiz",
-                "vo": "Pause right here and test your instinct. Which factor actually drove this breakthrough? Three, two, one — it was the hidden structural feedback loop hidden in plain sight.",
-                "question": "WHAT DROVE THE REAL BREAKTHROUGH?",
-                "options": [
-                    "A: Pure chance without any pattern",
-                    "B: A hidden structural feedback loop",
-                    "C: Modern industrial intervention",
-                ],
-                "correct_idx": 1,
-                "reveal_word": "it was",
             },
             {
                 "visual": "schematic",
-                "vo": "Zoom into the underlying system and every piece clicks together like clockwork — turning an apparent mystery into repeatable physics.",
-                "title": "CORE MECHANISM DIAGRAM",
+                "vo": "Tracing the physical cutaway shows why energy routes along that unexpected path in milliseconds.",
+                "title": f"ACT {ch_idx + 1} MECHANISM DIAGRAM",
                 "kind": "depth" if ch["look"] == "night" else ("helix" if ch["id"] == "ch1_ancient_body" else "arch"),
-                "callouts": ["PRIMARY FORCE", "CRITICAL THRESHOLD", "STABLE RESULT"],
+                "callouts": ["INPUT FORCE", "CRITICAL THRESHOLD", "NET OUTPUT"],
             },
             {
                 "visual": "finale_cta",
-                "vo": f"That single clue unlocks everything that happens next. Subscribe to {ch['name']} and drop your guess in the comments below.",
-                "headline": "EVIDENCE UNLOCKED",
+                "vo": f"That mechanism connects straight into the next stage of our {topic[:30]} breakdown on {ch['name']}.",
+                "headline": "MECHANISM PROVED",
                 "sub": f"DAILY ON {ch['name'].upper()}",
                 "stamp": "VERIFIED",
             },
@@ -672,9 +727,19 @@ def plan_documentary(ch: dict, topic: str, minutes: float) -> dict:
         beats_per_ch = min(beats_per_ch, 26)
 
     chapters = []
+    prior_covered: list[str] = []
     for idx in range(num_chapters):
         print(f"[planner:{ch['id']}] Designing chapter {idx + 1}/{num_chapters} ({beats_per_ch} beats)...")
-        chapters.append(_plan_chapter_llm(ch, topic, idx, num_chapters, beats_per_ch))
+        chap = _plan_chapter_llm(ch, topic, idx, num_chapters, beats_per_ch, prior_covered=prior_covered)
+        chapters.append(chap)
+        if chap.get("title"):
+            prior_covered.append(f"Ch{idx + 1} title: {chap['title']}")
+        for b in chap.get("beats") or []:
+            vo_line = str(b.get("vo") or "").strip()
+            if vo_line:
+                prior_covered.append(vo_line[:120])
+
+    chapters = deduplicate_documentary_chapters(chapters, topic=topic)
 
     clean_words = [w for w in re.sub(r"[^A-Za-z0-9$\- ]+", " ", topic).split() if len(w) >= 2]
     # Keep punchy concrete words, never trailing partial fragments like "WHY DATA"
@@ -700,8 +765,8 @@ def plan_documentary(ch: dict, topic: str, minutes: float) -> dict:
         "thumb_stamp": "",
         "commons_query": chapters[0].get("commons_query", topic[:50]),
         "pinned_comment": (
-            f"How many of the interactive challenges did you solve in '{topic}'? "
-            f"Drop your score below and tell us what {ch['name']} should reconstruct next!"
+            f"Which physical mechanism in '{topic}' surprised you most? "
+            f"Drop your thoughts below and tell us what {ch['name']} should reconstruct next!"
         ),
         "tags": ch["keywords"] + [w.lower() for w in core_words],
         "chapters": chapters,
@@ -1391,8 +1456,8 @@ def produce_episode(
         "CHAPTERS:",
         *yt_chapters,
         "",
-        "INTERACTIVE CHALLENGE:",
-        plan.get("pinned_comment", "Pause during the countdown challenge and share your answer in the comments!"),
+        "KEY QUESTION:",
+        plan.get("pinned_comment", f"Which physical mechanism in '{clean_title}' surprised you most? Share your thoughts below."),
         "",
         f"Subscribe to {ch['name']} ({ch['handles'][0]}) for 3 daily science, engineering & untold investigation drops.",
         "",

@@ -34,13 +34,26 @@ REPORT_FILE = ROOT / "output" / "cloud_curator_report.json"
 
 MIN_UPLOAD_SPACING_SEC = 21600  # 6 hours strict spacing between uploads on the same channel
 
+NEVER_PROMOTE_IDS = {
+    "ENDgVeUZp2Y",
+    "0WlJ669qhDE",
+    "93OQl5poOuo",
+    "gerqiUxXpaE",
+    "e2m53rIisl0",
+    "GBDTwZ-WYSA",
+    "RPUTOndlCGY",
+    "1bR6ronELi4",
+    "UfsPKsTWmVw",
+    "w8S7AYQPslE",
+}
+
 BY_CHANNEL_ID: dict[str, dict[str, Any]] = {
     "UC1KiVEq_2by7V091FpUNBbA": {
         "slot": "in1",
         "name": "NeuralVortex AI",
         "tz": "Asia/Kolkata",
         "peak_slots": ["13:00", "20:00"],
-        "allow_promote": True,
+        "allow_promote": False,
         "off_niche": ("bjp", "congress", "ladakh", "car bomb", "mamata", "lalu", "cricket", "ishowspeed", "kai cenat", "payal", "gta", "coaching classes", "usb cable", "airplane wings", "svalbard", "doomsday", "desi 2d comedy"),
         "tags": ["free ai tools", "ai automation hindi", "neuralvortex ai", "ai coding workflow", "local llm ollama", "mcp server claude", "zero cost cloud stack", "ai agents india"],
     },
@@ -49,7 +62,7 @@ BY_CHANNEL_ID: dict[str, dict[str, Any]] = {
         "name": "Cyber Shield India",
         "tz": "Asia/Kolkata",
         "peak_slots": ["13:30", "20:30"],
-        "allow_promote": True,
+        "allow_promote": False,
         "off_niche": ("bjp", "congress", "ladakh", "pakistan", "car bomb", "mamata", "lalu", "election", "wordle", "ex-cia", "recruited", "black hole", "ishowspeed", "gta"),
         "tags": ["cyber shield india", "upi scam alert", "digital arrest scam", "cyber safety hindi", "ai voice clone scam", "online fraud", "1930 helpline", "sim swap fraud"],
     },
@@ -58,7 +71,7 @@ BY_CHANNEL_ID: dict[str, dict[str, Any]] = {
         "name": "Paisa Blueprint",
         "tz": "Asia/Kolkata",
         "peak_slots": ["12:30", "19:00"],
-        "allow_promote": True,
+        "allow_promote": False,
         "off_niche": ("bjp", "congress", "ladakh", "car bomb", "svalbard", "doomsday", "ishowspeed", "kai cenat", "gta", "desi 2d comedy", "bantu", "papa ji"),
         "tags": ["paisa blueprint", "indian business model", "smart money hindi", "business case study", "unit economics", "startup india", "dmart strategy", "finance explained"],
     },
@@ -67,7 +80,7 @@ BY_CHANNEL_ID: dict[str, dict[str, Any]] = {
         "name": "Bharat Itihas Lab",
         "tz": "Asia/Kolkata",
         "peak_slots": ["12:00", "19:30"],
-        "allow_promote": True,
+        "allow_promote": False,
         "off_niche": ("bjp", "congress", "ladakh", "upi scam", "valorant", "bgmi", "gta", "khamosh raaton", "ishowspeed"),
         "tags": ["bharat itihas lab", "indian history", "ancient india engineering", "pokhran 1998", "pns ghazi 1971", "indian history facts", "hindi documentary"],
     },
@@ -76,7 +89,7 @@ BY_CHANNEL_ID: dict[str, dict[str, Any]] = {
         "name": "Ancient Human Lab",
         "tz": "America/New_York",
         "peak_slots": ["08:00", "15:00"],
-        "allow_promote": True,
+        "allow_promote": False,
         "off_niche": ("ocean cables", "black hole", "bjp", "congress", "upi scam", "digital arrest", "ex-cia", "ladakh", "ishowspeed", "gta"),
         "tags": ["ancient human lab", "human evolution", "prehistoric biology", "evolutionary medicine", "biomechanics", "human body mysteries", "science explained"],
     },
@@ -85,7 +98,7 @@ BY_CHANNEL_ID: dict[str, dict[str, Any]] = {
         "name": "AI Systems Lab",
         "tz": "America/New_York",
         "peak_slots": ["09:00", "16:00"],
-        "allow_promote": True,
+        "allow_promote": False,
         "off_niche": ("bjp", "congress", "pakistan", "ladakh", "upi scam", "mamata", "ishowspeed", "gta", "desi 2d comedy"),
         "tags": ["ai systems lab", "ai engineering", "llm architecture", "prompt caching", "context engineering", "ai agents", "system design"],
     },
@@ -105,7 +118,7 @@ DEFAULT_CURATOR_CFG: dict[str, Any] = {
     "name": "Brand Channel",
     "tz": "America/New_York",
     "peak_slots": ["09:00", "16:00"],
-    "allow_promote": True,
+    "allow_promote": False,
     "off_niche": ("bjp", "congress", "ishowspeed", "kai cenat", "desi 2d comedy", "bantu"),
     "tags": ["documentary", "science", "ai", "systems"],
 }
@@ -394,6 +407,7 @@ def run_curator(dry_run: bool = False, max_updates: int = 20, notify: bool = Fal
                     and not is_dup
                     and not is_format_mismatch
                     and vid not in auto_unlisted
+                    and vid not in NEVER_PROMOTE_IDS
                     and item["uploadStatus"] == "processed"
                     and (recent_live_24h + promoted_here) < 2
                 ):

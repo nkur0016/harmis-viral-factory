@@ -40,6 +40,12 @@ _DEFAULT_BANNED_PHRASES = (
     "thank you for watching",
     "don't forget to like and subscribe",
     "smash that like button",
+    "pause and guess",
+    "pause-and-guess",
+    "three, two, one",
+    "3-2-1",
+    "interactive challenge",
+    "pause karke comment mein guess",
 )
 
 _DEFAULT_YMYL_PHRASES = (
@@ -244,6 +250,24 @@ def audit_packaging_and_policy(
         warns.append("Factual numeric claims present without explicit sources[] citations")
     elif (not is_short) and ch_style != "cinema_mood_story" and not clean_sources:
         issues.append("Long-form documentary missing verifiable sources[] references")
+
+    if not is_short and len(lines_clean) >= 2:
+        seen_beat_toks: list[tuple[int, set[str]]] = []
+        for idx_ln, ln_txt in enumerate(lines_clean):
+            toks = {
+                t for t in _content_tokens(ln_txt)
+                if len(t) >= 5
+            }
+            if len(toks) < 5:
+                continue
+            for prev_idx, prev_toks in seen_beat_toks:
+                ratio = len(toks & prev_toks) / max(1, min(len(toks), len(prev_toks)))
+                if ratio >= 0.55:
+                    issues.append(
+                        f"Cross-chapter repetition detected between beat {prev_idx + 1} and beat {idx_ln + 1} ({ratio:.0%} overlap)"
+                    )
+                    break
+            seen_beat_toks.append((idx_ln, toks))
 
     retention = _run_retention_telemetry(ch, lines_clean, clean_sources, is_short=is_short)
 
