@@ -1539,6 +1539,58 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
 ]
 
+SPOKEN_LINES_OVERRIDES: dict[str, list[str]] = {
+    "nv_52_phone_extra_hole": [
+        "आख़िर फ़ोन के चार्जिंग पोर्ट के पास, ये छोटा सा होल क्यों होता है?",
+        "बहुत से लोग इसे सिम ट्रे का होल समझ कर, अंदर नोकदार पिन घुसा देते हैं!",
+        "असल में फ़ोन के अंदर, ये एक नब्बे डिग्री मुड़ा हुआ एल-शेप साउंड टनल है।",
+        "इंजीनियर्स इस टनल को मोड़ते हैं, ताकि सीधी पिन अंदर के महंगे माइक्रो-माइक को न तोड़े।",
+        "मगर ज़ोर से पिन डालने पर, अंदर की वॉटरप्रूफ़ नैनो-जाली फट जाती है, और पानी सीधा घुस सकता है!",
+        "इसलिए सिम निकालने के लिए सिर्फ़ ट्रे वाले रिंग में पिन डालो, और समझो कि",
+    ],
+    "nv_51_charger_cylinder": [
+        "आख़िर लैपटॉप चार्जर की केबल पर, ये भारी गोल सिलेंडर क्यों लगा होता है?",
+        "ये कोई साधारण प्लास्टिक ग्रिप नहीं, बल्कि आयरन ऑक्साइड से बना मैग्नेटिक फ़ेराइट कोर है!",
+        "हाई-स्पीड चार्जिंग के वक़्त लंबी पावर वायर, रेडियो एंटीना की तरह इलेक्ट्रोमैग्नेटिक नॉइज़ छोड़ती है।",
+        "इस सिलेंडर के अंदर से वायर गुज़रते ही, नब्बे परसेंट हाई-फ़्रीक्वेंसी नॉइज़ गर्मी में बदल जाती है।",
+        "अगर ये मैग्नेटिक सिलेंडर हटा दिया जाए, तो लैपटॉप का ट्रैकपैड और वाई-फ़ाई सिग्नल ग्लिच करने लगेंगे!",
+        "अगली बार अपना लैपटॉप चार्जर हाथ में उठाओ, तो ध्यान से देखो कि",
+    ],
+    "ahl_01_sleep_jerk": [
+        "Why your body violently jolts awake, right before you fall asleep.",
+        "As your muscles relax rapidly, your brainstem misreads that sudden drop in tension as falling from height.",
+        "Over seventy percent of healthy adults trigger this emergency hypnic reflex, during stage one sleep.",
+        "Within eighty milliseconds, your motor cortex fires a sharp electrical spike, straight down to your legs.",
+        "Evolution preserved that split-second tree-branch catch reflex from ancient primates, sleeping high above predators!",
+        "Next time your leg twitches on the mattress, remember the ancient survival alarm behind",
+    ],
+    "ahl_02_wet_finger_treads": [
+        "Why wet fingers wrinkle into rain tire treads, after five minutes underwater.",
+        "For decades, textbooks falsely claimed outer dead skin simply swells up like a kitchen sponge.",
+        "Instead, autonomic nerves actively constrict tiny blood vessels beneath your fingertips, after three hundred seconds.",
+        "Pulling tissue volume inward carves miniature drainage channels, that boost wet object grip by twenty percent.",
+        "Patients with severed median finger nerves never wrinkle in water, proving the brain controls it completely!",
+        "Look closely at soaked fingertips in the shower, and notice the active neural design behind",
+    ],
+}
+
+_HINGLISH_PHONETIC_SUBS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bise\b", re.I), "isay"),
+    (re.compile(r"\blog\b", re.I), "loag"),
+    (re.compile(r"\bfat\b", re.I), "phat"),
+    (re.compile(r"\btode\b", re.I), "toad-ay"),
+    (re.compile(r"\bme\b", re.I), "mein"),
+    (re.compile(r"\bnikalne\b", re.I), "nikaalne"),
+    (re.compile(r"\bghusa\b", re.I), "ghoosa"),
+]
+
+
+def _roman_hinglish_tts_phonetic_clean(line: str) -> str:
+    s = line.strip()
+    for pat, repl in _HINGLISH_PHONETIC_SUBS:
+        s = pat.sub(repl, s)
+    return s
+
 
 def _make_record(
     rank: int,
@@ -1550,6 +1602,16 @@ def _make_record(
     lines = [l1.strip(), l2.strip(), l3.strip(), l4.strip(), l5.strip(), l6.strip()]
     if is_hi and lines[0].startswith("Why ") and any(k in lines[0].lower() for k in ("kyon", "kyun", "kaise", "kya")):
         lines[0] = "Aakhir " + lines[0][4:]
+
+    if slug in SPOKEN_LINES_OVERRIDES:
+        spoken_lines = list(SPOKEN_LINES_OVERRIDES[slug])
+    elif is_hi:
+        spoken_lines = [_roman_hinglish_tts_phonetic_clean(ln) for ln in lines]
+    else:
+        spoken_lines = list(lines)
+
+    has_devanagari = any(bool(re.search(r"[\u0900-\u097F]", ln)) for ln in spoken_lines)
+
     if is_hi:
         cid = "UC1KiVEq_2by7V091FpUNBbA"
         cname = "NeuralVortex AI"
@@ -1558,7 +1620,11 @@ def _make_record(
         lang = "hi"
         cat_id = "28"
         email = "contact.neuralvortexai@proton.me"
-        voice_cand = ["en-IN-PrabhatNeural", "hi-IN-MadhurNeural", "en-US-AndrewMultilingualNeural"]
+        voice_cand = (
+            ["hi-IN-MadhurNeural", "en-IN-PrabhatNeural", "en-US-AndrewMultilingualNeural"]
+            if has_devanagari
+            else ["en-IN-PrabhatNeural", "en-US-AndrewMultilingualNeural"]
+        )
         desc = (
             f"{title} — rozmarra tech aur pocket gadgets ka real hardware aur physics breakdown.\n\n"
             f"Official Documentation: {src}\n"
@@ -1613,6 +1679,7 @@ def _make_record(
             "visual_cue": vcue,
         },
         "lines": lines,
+        "spoken_lines": spoken_lines,
         "sources": [src],
         "description": desc,
         "pinned_comment": pinned,

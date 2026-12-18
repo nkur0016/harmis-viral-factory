@@ -40,7 +40,16 @@ PRIORITY_FOCUS_CHANNELS = [
     "UCxrDLzcim9lzFuFF_F3Bjbw",  # 1. Ancient Human Lab (@AncientHumanLab-d6r - US High RPM)
     "UC1KiVEq_2by7V091FpUNBbA",  # 2. NeuralVortex AI (@neuralvortex_ai - India Tech Hinglish)
 ]
-RETIRE_V1_SLIDESHOW_DRAFT_IDS = {"GeQNbWsifkg", "mMNrzK5-o0o", "YUzoO-Pw8kw", "QS-3XrT0_KI"}
+RETIRE_V1_SLIDESHOW_DRAFT_IDS = {
+    "GeQNbWsifkg",
+    "mMNrzK5-o0o",
+    "YUzoO-Pw8kw",
+    "QS-3XrT0_KI",
+    "T_9i0ZHcwVM",
+    "MSEES55TDCo",
+    "71PAD8kaPWM",
+    "PFK2tjZLeJg",
+}
 MIN_UPLOAD_SPACING_SEC = 21600  # 6 hours strict upload separation
 PERSONAL_EMAIL_RE = re.compile(r"\bnkur0012@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", re.I)
 

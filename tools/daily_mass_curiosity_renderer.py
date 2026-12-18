@@ -239,18 +239,21 @@ def _synth_voice_and_3layer_mix(
     lines: list[str],
     voice: str,
     work_dir: Path,
+    spoken_lines: list[str] | None = None,
 ) -> tuple[Path, list[float], list[dict[str, Any]], float]:
     seg_wavs: list[Path] = []
     scene_durs: list[float] = []
     word_events: list[dict[str, Any]] = []
     cur_offset = 0.0
+    tts_lines = spoken_lines if (spoken_lines and len(spoken_lines) == len(lines)) else lines
 
-    for idx, line in enumerate(lines):
+    for idx, disp_line in enumerate(lines):
+        speak_line = tts_lines[idx]
         raw_mp3 = work_dir / f"seg_{idx:02d}.mp3"
         clean_wav = work_dir / f"seg_{idx:02d}.wav"
         bounds: list[dict[str, Any]] = []
         try:
-            bounds = asyncio.run(_edge_tts_with_boundaries(line, raw_mp3, voice=voice, rate="+7%"))
+            bounds = asyncio.run(_edge_tts_with_boundaries(speak_line, raw_mp3, voice=voice, rate="+8%"))
         except Exception:
             bounds = []
 
@@ -258,9 +261,9 @@ def _synth_voice_and_3layer_mix(
             try:
                 from gtts import gTTS
 
-                g_lang = "en"
-                g_tld = "co.in" if "IN" in voice else "com"
-                gTTS(text=line, lang=g_lang, tld=g_tld, slow=False).save(str(raw_mp3))
+                g_lang = "hi" if re.search(r"[\u0900-\u097F]", speak_line) else "en"
+                g_tld = "co.in" if ("IN" in voice or g_lang == "hi") else "com"
+                gTTS(text=speak_line, lang=g_lang, tld=g_tld, slow=False).save(str(raw_mp3))
             except Exception:
                 pass
 
@@ -268,11 +271,13 @@ def _synth_voice_and_3layer_mix(
             raise RuntimeError(f"TTS failed for segment {idx} ({voice})")
 
         atempo_af = "atempo=1.08," if not bounds else ""
+        pad_tail = 0.16 if idx < len(lines) - 1 else 0.0
+        pad_af = f",apad=pad_dur={pad_tail:.2f}" if pad_tail > 0.0 else ""
         subprocess.run(
             [
                 "ffmpeg", "-y", "-v", "error", "-i", str(raw_mp3),
                 "-af", f"{atempo_af}silenceremove=start_periods=1:start_duration=0.04:start_threshold=-42dB,"
-                "areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-42dB,areverse",
+                f"areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-42dB,areverse{pad_af}",
                 "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(clean_wav),
             ],
             check=True,
@@ -282,19 +287,11 @@ def _synth_voice_and_3layer_mix(
         if not has_a or dur < 0.3:
             raise RuntimeError(f"Invalid voice WAV duration on segment {idx}")
 
-        if bounds:
-            scale = dur / max(0.2, bounds[-1]["end"])
-            for b in bounds:
-                word_events.append({
-                    "word": b["word"],
-                    "start": cur_offset + b["start"] * scale,
-                    "end": cur_offset + b["end"] * scale,
-                })
-        else:
-            ws = line.split()
-            dt_w = dur / max(1, len(ws))
-            for wi, w in enumerate(ws):
-                word_events.append({"word": w, "start": cur_offset + wi * dt_w, "end": cur_offset + (wi + 1) * dt_w})
+        speak_dur = max(0.25, dur - pad_tail)
+        ws = disp_line.split()
+        dt_w = speak_dur / max(1, len(ws))
+        for wi, w in enumerate(ws):
+            word_events.append({"word": w, "start": cur_offset + wi * dt_w, "end": cur_offset + (wi + 1) * dt_w})
 
         seg_wavs.append(clean_wav)
         scene_durs.append(dur)
@@ -317,7 +314,7 @@ def _synth_voice_and_3layer_mix(
             "ffmpeg", "-y", "-v", "error",
             "-f", "lavfi", "-i", f"sine=frequency=110:sample_rate=48000:duration={total_dur:.2f}",
             "-f", "lavfi", "-i", f"sine=frequency=165:sample_rate=48000:duration={total_dur:.2f}",
-            "-filter_complex", "[0:a][1:a]amix=inputs=2:normalize=0,lowpass=f=380,volume=-26dB[out]",
+            "-filter_complex", "[0:a][1:a]amix=inputs=2:normalize=0,lowpass=f=380,volume=-23dB[out]",
             "-map", "[out]", "-c:a", "pcm_s16le", str(bgm_wav),
         ],
         check=True,
@@ -354,7 +351,7 @@ def _synth_voice_and_3layer_mix(
             "[0:a]asplit=2[vmain][vsc];"
             "[1:a][vsc]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=180[bgmd];"
             "[vmain][bgmd][2:a]amix=inputs=3:weights=1 0.85 0.65:normalize=0,"
-            "loudnorm=I=-14.0:TP=-1.2:LRA=4.0[m]",
+            "loudnorm=I=-14.0:TP=-1.5:LRA=11.0[m]",
             "-map", "[m]", "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(master_wav),
         ],
         check=True,
@@ -391,7 +388,10 @@ def render_mass_curiosity_short(topic_item: dict[str, Any], out_dir: Path) -> tu
         "en-IN-PrabhatNeural" if topic_item.get("language") == "hi" else "en-US-AndrewMultilingualNeural"
     )
     lines = [str(x).strip() for x in topic_item["lines"] if str(x).strip()]
-    master_wav, scene_durs, word_events, total_dur = _synth_voice_and_3layer_mix(lines, voice, out_dir)
+    spoken_lines = [str(x).strip() for x in (topic_item.get("spoken_lines") or lines) if str(x).strip()]
+    master_wav, scene_durs, word_events, total_dur = _synth_voice_and_3layer_mix(
+        lines, voice, out_dir, spoken_lines=spoken_lines
+    )
 
     pvo = topic_item.get("physical_visual_object") or {}
     queries = list(pvo.get("wikimedia_queries") or []) + [str(pvo.get("object_name") or ""), str(topic_item.get("title") or "")]
