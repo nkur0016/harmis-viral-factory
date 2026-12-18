@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -235,11 +236,43 @@ async def _edge_tts_with_boundaries(text: str, out_mp3: Path, voice: str, rate: 
     return boundaries
 
 
+def _resolve_trending_bgm_mp3(topic_item: dict[str, Any] | None = None) -> Path | None:
+    root = Path(__file__).resolve().parent.parent
+    bgm_dir = root / "assets" / "trending_bgm"
+    if not bgm_dir.exists():
+        return None
+    if topic_item:
+        tfile = str((topic_item.get("bgm_config") or {}).get("track_file") or "").strip()
+        if tfile:
+            p = bgm_dir / tfile
+            if p.exists() and p.is_file():
+                return p
+    m_path = bgm_dir / "manifest.json"
+    tracks: list[dict[str, Any]] = []
+    if m_path.exists():
+        try:
+            tracks = list((json.loads(m_path.read_text(encoding="utf-8")) or {}).get("tracks") or [])
+        except Exception:
+            tracks = []
+    niche = str((topic_item or {}).get("niche") or "ch03_fast_tech_ai")
+    slug = str((topic_item or {}).get("item_id") or "")
+    matched = [t for t in tracks if niche in (t.get("niches") or [])] or tracks
+    if matched:
+        matched.sort(key=lambda t: (int(t.get("trending_rank", 99)), str(t.get("file", ""))))
+        chosen = matched[zlib.crc32(slug.encode("utf-8")) % len(matched)] if slug else matched[0]
+        p = bgm_dir / str(chosen.get("file") or "")
+        if p.exists() and p.is_file():
+            return p
+    mp3s = sorted(bgm_dir.glob("*.mp3"))
+    return mp3s[0] if mp3s else None
+
+
 def _synth_voice_and_3layer_mix(
     lines: list[str],
     voice: str,
     work_dir: Path,
     spoken_lines: list[str] | None = None,
+    topic_item: dict[str, Any] | None = None,
 ) -> tuple[Path, list[float], list[dict[str, Any]], float]:
     seg_wavs: list[Path] = []
     scene_durs: list[float] = []
@@ -307,19 +340,33 @@ def _synth_voice_and_3layer_mix(
     )
 
     total_dur = max(1.0, sum(scene_durs))
-    # Generate subtle harmonic BGM + hook riser/cut SFX at -14 LUFS master via ffmpeg filter_complex
+    # Layer 2: Subtle continuous trending Drive BGM (-25.5dB under voice, smooth 580ms release) + SFX
     bgm_wav = work_dir / "bgm.wav"
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-v", "error",
-            "-f", "lavfi", "-i", f"sine=frequency=110:sample_rate=48000:duration={total_dur:.2f}",
-            "-f", "lavfi", "-i", f"sine=frequency=165:sample_rate=48000:duration={total_dur:.2f}",
-            "-filter_complex", "[0:a][1:a]amix=inputs=2:normalize=0,lowpass=f=380,volume=-23dB[out]",
-            "-map", "[out]", "-c:a", "pcm_s16le", str(bgm_wav),
-        ],
-        check=True,
-        timeout=30,
-    )
+    trending_mp3 = _resolve_trending_bgm_mp3(topic_item)
+    if trending_mp3 is not None:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-stream_loop", "-1", "-i", str(trending_mp3),
+                "-t", f"{total_dur:.2f}",
+                "-af", "highpass=f=65,equalizer=f=2450:t=q:w=1.3:g=-3.0,volume=-17.0dB",
+                "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(bgm_wav),
+            ],
+            check=True,
+            timeout=30,
+        )
+    else:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-f", "lavfi", "-i", f"sine=frequency=110:sample_rate=48000:duration={total_dur:.2f}",
+                "-f", "lavfi", "-i", f"sine=frequency=165:sample_rate=48000:duration={total_dur:.2f}",
+                "-filter_complex", "[0:a][1:a]amix=inputs=2:normalize=0,lowpass=f=380,volume=-23dB[out]",
+                "-map", "[out]", "-c:a", "pcm_s16le", str(bgm_wav),
+            ],
+            check=True,
+            timeout=30,
+        )
 
     sfx_wav = work_dir / "sfx.wav"
     cut_times = [0.0]
@@ -349,7 +396,7 @@ def _synth_voice_and_3layer_mix(
             "-i", str(voice_raw), "-i", str(bgm_wav), "-i", str(sfx_wav),
             "-filter_complex",
             "[0:a]asplit=2[vmain][vsc];"
-            "[1:a][vsc]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=180[bgmd];"
+            "[1:a][vsc]sidechaincompress=threshold=0.03:ratio=3:attack=20:release=580[bgmd];"
             "[vmain][bgmd][2:a]amix=inputs=3:weights=1 0.85 0.65:normalize=0,"
             "loudnorm=I=-14.0:TP=-1.5:LRA=11.0[m]",
             "-map", "[m]", "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(master_wav),
@@ -390,7 +437,7 @@ def render_mass_curiosity_short(topic_item: dict[str, Any], out_dir: Path) -> tu
     lines = [str(x).strip() for x in topic_item["lines"] if str(x).strip()]
     spoken_lines = [str(x).strip() for x in (topic_item.get("spoken_lines") or lines) if str(x).strip()]
     master_wav, scene_durs, word_events, total_dur = _synth_voice_and_3layer_mix(
-        lines, voice, out_dir, spoken_lines=spoken_lines
+        lines, voice, out_dir, spoken_lines=spoken_lines, topic_item=topic_item
     )
 
     pvo = topic_item.get("physical_visual_object") or {}

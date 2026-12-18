@@ -10,11 +10,31 @@ from __future__ import annotations
 import json
 import re
 import sys
+import zlib
 from pathlib import Path
 from typing import Any
 
 VF_ROOT = Path(__file__).resolve().parent.parent
 CORE_ROOT = Path("/home/antigravity/nkur0016/harmis-autonomous-core")
+_TRENDING_BGM_TRACKS_CACHE: list[dict[str, Any]] | None = None
+
+
+def _pick_trending_bgm_for_topic(niche: str, slug: str) -> tuple[str, str]:
+    global _TRENDING_BGM_TRACKS_CACHE
+    if _TRENDING_BGM_TRACKS_CACHE is None:
+        m_path = VF_ROOT / "assets" / "trending_bgm" / "manifest.json"
+        if m_path.exists():
+            data = json.loads(m_path.read_text(encoding="utf-8"))
+            _TRENDING_BGM_TRACKS_CACHE = list(data.get("tracks") or [])
+        else:
+            _TRENDING_BGM_TRACKS_CACHE = []
+    tracks = _TRENDING_BGM_TRACKS_CACHE
+    matched = [t for t in tracks if niche in (t.get("niches") or [])] or tracks
+    if not matched:
+        return ("", "")
+    matched.sort(key=lambda t: (int(t.get("trending_rank", 99)), str(t.get("file", ""))))
+    chosen = matched[zlib.crc32(slug.encode("utf-8")) % len(matched)]
+    return str(chosen.get("file") or ""), str(chosen.get("drive_file_id") or "")
 
 
 def _words(s: str) -> list[str]:
@@ -1660,6 +1680,7 @@ def _make_record(
         if cq and cq not in clean_wq:
             clean_wq.append(cq)
 
+    chosen_bgm_file, chosen_bgm_fid = _pick_trending_bgm_for_topic(niche, slug)
     return {
         "rank": rank,
         "item_id": slug,
@@ -1685,6 +1706,14 @@ def _make_record(
         "pinned_comment": pinned,
         "tags": tags,
         "voice_candidates": voice_cand,
+        "bgm_config": {
+            "mode": "trending",
+            "trending_selected": True,
+            "under_voice_db": -19.5,
+            "source_drive_folder_id": "1YJCzV7xx5F9sZaedl-3CMzDPfyF-1Zxd",
+            "track_file": chosen_bgm_file,
+            "drive_file_id": chosen_bgm_fid,
+        },
         "contains_synthetic_media": False,
         "release_mp4_url": "",
         "release_cover_url": "",

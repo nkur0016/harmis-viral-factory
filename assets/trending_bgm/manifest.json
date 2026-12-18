@@ -1,0 +1,134 @@
+{
+  "version": "1.0",
+  "source_drive_folder_id": "1YJCzV7xx5F9sZaedl-3CMzDPfyF-1Zxd",
+  "source_drive_url": "https://drive.google.com/drive/folders/1YJCzV7xx5F9sZaedl-3CMzDPfyF-1Zxd",
+  "default_mode": "trending",
+  "trending_selected": true,
+  "default_under_voice_db": -19.5,
+  "target_lufs": -18.0,
+  "sample_rate": 24000,
+  "tracks": [
+    {
+      "file": "blade_runner_2049_synthwave.mp3",
+      "drive_file_id": "1dSPbwnNMhwzWtqzIecSjLiW20XgtzsjD",
+      "original_title": "synthwave goose - blade runner 2049 - 128.MP3",
+      "trending_rank": 1,
+      "niches": [
+        "ch03_fast_tech_ai",
+        "ch04_money_economics"
+      ],
+      "duration_sec": 50.0,
+      "source_start_sec": 166.0,
+      "opening_rms_ratio": 0.94,
+      "continuity_p15_p85": 0.859,
+      "size_bytes": 601101
+    },
+    {
+      "file": "snowfall_curiosity_ambient.mp3",
+      "drive_file_id": "1d6TPCtdekcVO_Y2N1_AKS7WWY6xs9WTW",
+      "original_title": "vidssave.com snowfall 480P.mp4",
+      "trending_rank": 1,
+      "niches": [
+        "ch01_visual_curiosity",
+        "ch05_animated_explainers"
+      ],
+      "duration_sec": 50.0,
+      "source_start_sec": 61.5,
+      "opening_rms_ratio": 1.03,
+      "continuity_p15_p85": 0.839,
+      "size_bytes": 601101
+    },
+    {
+      "file": "black_vertigo_suspense.mp3",
+      "drive_file_id": "1GQJ71jKlocIQzKB-In7yiG71RPpYAz3T",
+      "original_title": "vidssave.com Alexandre Brovelli - Black Vertigo 480P.mp4",
+      "trending_rank": 2,
+      "niches": [
+        "ch01_visual_curiosity",
+        "ch02_dark_docs"
+      ],
+      "duration_sec": 50.0,
+      "source_start_sec": 183.0,
+      "opening_rms_ratio": 0.84,
+      "continuity_p15_p85": 0.702,
+      "size_bytes": 601101
+    },
+    {
+      "file": "succession_theme_piano.mp3",
+      "drive_file_id": "1sM-k4yb6ZA3M7pxbbozqJtk6aH-XoSyO",
+      "original_title": "vidssave.com Succession Opening Credits Theme Song _ Succession _ HBO 360P.mp4",
+      "trending_rank": 2,
+      "niches": [
+        "ch03_fast_tech_ai",
+        "ch04_money_economics"
+      ],
+      "duration_sec": 50.0,
+      "source_start_sec": 24.0,
+      "opening_rms_ratio": 1.12,
+      "continuity_p15_p85": 0.818,
+      "size_bytes": 601101
+    },
+    {
+      "file": "feeling_blue_cinematic.mp3",
+      "drive_file_id": "19AhXQQ2qIItuL82ZFfFxj-H8pIO2wVXP",
+      "original_title": "Caleb Arredondo - Feeling Blue.mp3",
+      "trending_rank": 3,
+      "niches": [
+        "ch01_visual_curiosity",
+        "ch04_money_economics",
+        "ch05_animated_explainers"
+      ],
+      "duration_sec": 50.0,
+      "source_start_sec": 2.0,
+      "opening_rms_ratio": 1.299,
+      "continuity_p15_p85": 0.532,
+      "size_bytes": 601101
+    },
+    {
+      "file": "l_theme_detective_pulse.mp3",
+      "drive_file_id": "1m0vfMEOaX5AFDV0AinI68NULmpdCXC6z",
+      "original_title": "vidssave.com L no Theme 144P.mp4",
+      "trending_rank": 3,
+      "niches": [
+        "ch03_fast_tech_ai",
+        "ch04_money_economics",
+        "ch02_dark_docs"
+      ],
+      "duration_sec": 50.0,
+      "source_start_sec": 22.0,
+      "opening_rms_ratio": 0.657,
+      "continuity_p15_p85": 0.881,
+      "size_bytes": 601101
+    },
+    {
+      "file": "the_scientist_instrumental.mp3",
+      "drive_file_id": "1PZbnA32plSWM55H3MoGYT1NBq57GliID",
+      "original_title": "vidssave.com Coldplay The Scientist Instrumental Official 360P.mp4",
+      "trending_rank": 4,
+      "niches": [
+        "ch02_dark_docs",
+        "ch05_animated_explainers"
+      ],
+      "duration_sec": 50.0,
+      "source_start_sec": 232.0,
+      "opening_rms_ratio": 1.01,
+      "continuity_p15_p85": 0.872,
+      "size_bytes": 601101
+    },
+    {
+      "file": "luminary_violin_drama.mp3",
+      "drive_file_id": "1t05Hid4L-nQotbcAT3A2c_vROeSape5R",
+      "original_title": "joel sunny - luminary (official music video) - Joel Sunny.mp3",
+      "trending_rank": 4,
+      "niches": [
+        "ch02_dark_docs",
+        "ch01_visual_curiosity"
+      ],
+      "duration_sec": 50.0,
+      "source_start_sec": 132.5,
+      "opening_rms_ratio": 0.903,
+      "continuity_p15_p85": 0.743,
+      "size_bytes": 601101
+    }
+  ]
+}
