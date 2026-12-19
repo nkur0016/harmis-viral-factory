@@ -1,0 +1,793 @@
+[
+  {
+    "id": "ep01_ghostfreak_dna_breach",
+    "slug": "ep01_ghostfreak_dna_breach",
+    "title": "Ben 10 Ka Sabse Khatarnak Alien Heatblast Nahi Tha",
+    "hook_banner": "HEATBLAST ❌  REAL #1?",
+    "cta_keyword": "ALIEN",
+    "theme": "ghostfreak",
+    "sources": [
+      "Ben 10 Classic (2005) — Season 2 Episode 11: 'Ghostfreaked Out' (Ectonurite DNA consciousness & escape)",
+      "Ben 10 Classic (2005) — Season 1 Episode 1: 'And Then There Were 10' (Original 10 Omnitrix playlist)"
+    ],
+    "youtube_tags": [
+      "ben 10 explained hindi",
+      "ben 10 secrets",
+      "ghostfreak story hindi",
+      "omnitrix hidden secrets",
+      "ben 10 classic lore",
+      "cartoon explained hindi",
+      "shorts"
+    ],
+    "ig_caption": "Original 10 aliens mein sabse dangerous kaun tha? Heatblast nahi — asli threat watch ke andar hi chhupa tha! 👁️⚡\n\nComment \"ALIEN\" — Original 10 Aliens ki complete Power Tier List + Secret Weaknesses PDF DM mein bhej dunga!\n\n#ben10hindi #ben10explained #omnitrix #cartoonnostalgia #hindishorts #reelsindia",
+    "pinned_comment": "Comment \"ALIEN\" — Original 10 Aliens ki Power Tier List + har alien ki hidden weakness ka breakdown mil jayega! Tumhara favourite Season 1 alien kaun sa tha?",
+    "dm_reply": "Ye raha Ben 10 Original 10 Power Tier List Summary: #1 Ghostfreak (DNA consciousness threat), #2 Upgrade (tech takeover), #3 Diamondhead (near-indestructible crystal), #4 Heatblast (supernova heat), #5 XLR8 (300+ mph speed). Next kaun se alien ka breakdown chahiye reply mein batao!",
+    "beats": [
+      {
+        "voice": "Ben 10 ke Original 10 aliens mein sabse khatarnak Heatblast nahi tha —",
+        "spoken": "बेन टेन के ओरिजिनल टेन एलियंस में सबसे खतरनाक हीटब्लास्ट नहीं था,",
+        "caption": "HEATBLAST ❌ REAL #1?",
+        "scene_type": "power_comparison",
+        "hud_label": "OMNITRIX THREAT SCAN",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "stats": [["HEATBLAST", 78], ["FOUR ARMS", 74], ["UNKNOWN #1", 99]],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "kyunki ek alien ne khud Omnitrix ka control andar se tod diya tha.",
+        "spoken": "क्योंकि एक एलियन ने खुद ओम्निट्रिक्स का कंट्रोल अंदर से तोड़ दिया था।",
+        "caption": "OMNITRIX BROKEN INSIDE",
+        "scene_type": "omnitrix_core",
+        "hud_label": "CORE OVERRIDE: 94%",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "stats": [["LOCK STATUS", 12], ["BREACH RISK", 96]],
+        "sfx": "glitch_hit"
+      },
+      {
+        "voice": "Starting mein sabko laga Ghostfreak sirf invisibility wala normal alien hai.",
+        "spoken": "स्टार्टिंग में सबको लगा घोस्टफ्रीक सिर्फ इनविजिबिलिटी वाला नॉर्मल एलियन है।",
+        "caption": "NOT A NORMAL ALIEN",
+        "scene_type": "alien_silhouette",
+        "hud_label": "SPECIES: ECTONURITE",
+        "accent": "#9D4EDD",
+        "secondary": "#39FF14",
+        "stats": [["STEALTH", 95], ["VISIBLE THREAT", 32]],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Par uske andar villain Zs'Skayr ki asli consciousness zinda thi —",
+        "spoken": "पर उसके अंदर विलेन ज़ेस्केयर की असली कॉन्शसनेस जिंदा थी,",
+        "caption": "ZS'SKAYR WAS ALIVE",
+        "scene_type": "alien_silhouette",
+        "hud_label": "ALERT: HIGH ECTO-LORD",
+        "accent": "#FF2A6D",
+        "secondary": "#9D4EDD",
+        "stats": [["HOST CONTROL", 18], ["VILLAIN MIND", 98]],
+        "sfx": "alarm"
+      },
+      {
+        "voice": "kyunki Ectonurite species ka dimaag ek single DNA strand mein bhi survive karta hai.",
+        "spoken": "क्योंकि एक्टोन्यूराइट स्पीशीज़ का दिमाग एक सिंगल डीएनए स्ट्रैंड में भी सर्वाइव करता है।",
+        "caption": "1 DNA STRAND = ALIVE",
+        "scene_type": "dna_helix",
+        "hud_label": "DNA MEMORY: 100%",
+        "accent": "#C77DFF",
+        "secondary": "#39FF14",
+        "stats": [["CELL SURVIVAL", 100], ["MIND COPY", 100]],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Jab Omnitrix ne uska DNA scan kiya, villain khud watch ke andar trap ho gaya.",
+        "spoken": "जब ओम्निट्रिक्स ने उसका डीएनए स्कैन किया, विलेन खुद वॉच के अंदर ट्रैप हो गया।",
+        "caption": "TRAPPED INSIDE WATCH",
+        "scene_type": "omnitrix_core",
+        "hud_label": "SAMPLE CAPTURED",
+        "accent": "#39FF14",
+        "secondary": "#C77DFF",
+        "stats": [["DNA LOCK", 45], ["CORRUPTION", 88]],
+        "sfx": "omnitrix_charge"
+      },
+      {
+        "voice": "Isliye jab bhi Ben Ghostfreak banta, use ajeeb darkness aur control loss feel hota.",
+        "spoken": "इसलिए जब भी बेन घोस्टफ्रीक बनता, उसे अजीब डार्कनेस और कंट्रोल लॉस फील होता।",
+        "caption": "BEN LOST CONTROL",
+        "scene_type": "power_comparison",
+        "hud_label": "NEURAL SYNC FAILURE",
+        "accent": "#FF3B5C",
+        "secondary": "#9D4EDD",
+        "stats": [["BEN WILLPOWER", 24], ["ZS'SKAYR SYNC", 94]],
+        "sfx": "glitch_hit"
+      },
+      {
+        "voice": "Aur Ghostfreaked Out episode mein usne watch tod kar Ben ki body possess karni chahi.",
+        "spoken": "और घोस्टफ्रीक्ड आउट एपिसोड में उसने वॉच तोड़ कर बेन की बॉडी पज़ेस करनी चाही।",
+        "caption": "ESCAPED THE OMNITRIX",
+        "scene_type": "breach_shatter",
+        "hud_label": "CONTAINMENT FAILED",
+        "accent": "#FF2A6D",
+        "secondary": "#39FF14",
+        "stats": [["ESCAPE VELOCITY", 100], ["WATCH SEAL", 0]],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Baaki 9 aliens sirf weapons the, par ye akela Ben ke liye death trap tha.",
+        "spoken": "बाकी नौ एलियंस सिर्फ वेपन्स थे, पर ये अकेला बेन के लिए डेथ ट्रैप था।",
+        "caption": "9 SAFE vs 1 DEATH TRAP",
+        "scene_type": "power_comparison",
+        "hud_label": "PLAYLIST AUDIT: 9/10",
+        "accent": "#39FF14",
+        "secondary": "#FF2A6D",
+        "stats": [["SAFE ALIENS", 90], ["DEADLY GLITCH", 100]],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Sirf direct sunlight ki wajah se Ben us din zinda bacha —",
+        "spoken": "सिर्फ डायरेक्ट सनलाइट की वजह से बेन उस दिन जिंदा बचा,",
+        "caption": "SUNLIGHT SAVED BEN",
+        "scene_type": "solar_burst",
+        "hud_label": "WEAKNESS: PURE UV",
+        "accent": "#FFD166",
+        "secondary": "#FF9F1C",
+        "stats": [["UV INTENSITY", 100], ["SHADOW SHIELD", 5]],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "aur isi dark secret ne prove kar diya ki",
+        "spoken": "और इसी डार्क सीक्रेट ने प्रूव कर दिया कि",
+        "caption": "THE DARKEST SECRET",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT #1",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "stats": [["HEATBLAST", 78], ["GHOSTFREAK", 99]],
+        "sfx": "omnitrix_charge"
+      }
+    ]
+  },
+  {
+    "id": "ep02_omnitrix_failsafe_immortal",
+    "slug": "ep02_omnitrix_failsafe_immortal",
+    "title": "Omnitrix Ka Secret Failsafe Jo Ben Ko Marne Nahi Deta",
+    "hook_banner": "BEN CANNOT DIE? ⚡",
+    "cta_keyword": "FAILSAFE",
+    "theme": "omnitrix",
+    "sources": [
+      "Ben 10: Omniverse — Season 8 Episode 10: 'A New Dawn' (Omnitrix life-preservation failsafe against Annihilarrgh Big Bang)",
+      "Ben 10 Classic (2005) — Azmuth's Omnitrix prototype security protocols"
+    ],
+    "youtube_tags": [
+      "omnitrix failsafe explained",
+      "ben 10 immortal secret",
+      "ben 10 hindi explained",
+      "azmuth omnitrix secret",
+      "shorts"
+    ],
+    "ig_caption": "Kya Ben Tennyson ko koi bhi villain sach mein maar sakta hai? Azmuth ka hidden failsafe code sunke shock ho jaoge! ⚡\n\nComment \"FAILSAFE\" — Omnitrix ke Top 7 Hidden Protocols PDF DM mein mil jayega!\n\n#ben10hindi #omnitrix #ben10lore #explainedhindi #reelsindia",
+    "pinned_comment": "Comment \"FAILSAFE\" — Omnitrix ke 7 secret Azmuth protocols ki list bhej dunga! Tumhe kya lagta hai kaun sa villain Ben ko hara sakta hai?",
+    "dm_reply": "Omnitrix Top Failsafes: 1) Auto-Transform on Fatal Threat, 2) DNA Repair Wave, 3) Anti-Removal Shockwave, 4) Timeout Energy Shield, 5) Self-Destruct Override. Agla episode kis topic par chahiye?",
+    "beats": [
+      {
+        "voice": "Ben 10 ko koi bhi villain aasani se maar nahi sakta —",
+        "spoken": "बेन टेन को कोई भी विलेन आसानी से मार नहीं सकता,",
+        "caption": "BEN CANNOT DIE?",
+        "scene_type": "omnitrix_core",
+        "hud_label": "LIFE PROTECT: ACTIVE",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [["SURVIVAL RATE", 100], ["REACTION MS", 1]],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "kyunki Azmuth ne Omnitrix mein ek secret failsafe program lock kiya tha.",
+        "spoken": "क्योंकि अज़मुथ ने ओम्निट्रिक्स में एक सीक्रेट फेलसेफ प्रोग्राम लॉक किया था।",
+        "caption": "AZMUTH'S SECRET CODE",
+        "scene_type": "dna_helix",
+        "hud_label": "PROTOCOL: ZERO-DEATH",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [["AI SPEED", 99], ["OVERRIDE", 100]],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Jaise hi Ben ki jaan par fatal attack aata hai, watch human brain se fast react karti hai.",
+        "spoken": "जैसे ही बेन की जान पर फेटल अटैक आता है, वॉच ह्यूमन ब्रेन से फास्ट रिएक्ट करती है।",
+        "caption": "FASTER THAN LIGHT",
+        "scene_type": "power_comparison",
+        "hud_label": "REACTION LATENCY",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "stats": [["HUMAN REFLEX", 15], ["OMNITRIX AI", 100]],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Omniverse finale mein jab Big Bang explosion Ben ke haath mein hua —",
+        "spoken": "ओम्निवर्स फिनाले में जब बिग बैंग एक्सप्लोजन बेन के हाथ में हुआ,",
+        "caption": "BIG BANG AT POINT BLANK",
+        "scene_type": "solar_burst",
+        "hud_label": "ANNIHILARRGH BLAST",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "stats": [["BLAST ENERGY", 100], ["TIME LEFT", 2]],
+        "sfx": "alarm"
+      },
+      {
+        "voice": "tab Omnitrix ne millisecond mein Ben ke saare aliens cycle kar diye.",
+        "spoken": "तब ओम्निट्रिक्स ने मिलीसेकंड में बेन के सारे एलियंस साइकिल कर दिए।",
+        "caption": "AUTO-CYCLE ACTIVATED",
+        "scene_type": "omnitrix_core",
+        "hud_label": "RAPID DNA SWAP",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [["CYCLES/SEC", 98], ["SHIELD", 95]],
+        "sfx": "omnitrix_charge"
+      },
+      {
+        "voice": "Aur exact wahi alien select kiya jo pure universe ki energy absorb kar sake — Feedback.",
+        "spoken": "और एग्जैक्ट वही एलियन सेलेक्ट किया जो पूरे यूनिवर्स की एनर्जी एब्जॉर्ब कर सके, फीडबैक।",
+        "caption": "FEEDBACK SELECTED",
+        "scene_type": "alien_silhouette",
+        "hud_label": "ABSORPTION: INFINITE",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [["ENERGY ABSORB", 100], ["SURVIVAL", 100]],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Matlab Ben ko dial press karne ki bhi zaroorat nahi hoti —",
+        "spoken": "मतलब बेन को डायल प्रेस करने की भी ज़रूरत नहीं होती,",
+        "caption": "ZERO BUTTON NEEDED",
+        "scene_type": "breach_shatter",
+        "hud_label": "AUTO-DEFENSE LOCK",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "stats": [["MANUAL INPUT", 0], ["AUTO TRIGGER", 100]],
+        "sfx": "glitch_hit"
+      },
+      {
+        "voice": "watch khud usko exact survival form mein badal deti hai.",
+        "spoken": "वॉच खुद उसको एग्जैक्ट सर्वाइवल फॉर्म में बदल देती है।",
+        "caption": "INSTANT SURVIVAL FORM",
+        "scene_type": "dna_helix",
+        "hud_label": "GENETIC ARMOR",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [["ADAPTATION", 100], ["DAMAGE", 0]],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Yahi reason hai ki Vilgax jaisa galaxy warlord bhi Ben ko khatam nahi kar paya —",
+        "spoken": "यही रीज़न है कि विलगैक्स जैसा गैलेक्सी वॉरलॉर्ड भी बेन को खत्म नहीं कर पाया,",
+        "caption": "EVEN VILGAX FAILED",
+        "scene_type": "power_comparison",
+        "hud_label": "THREAT COMPARISON",
+        "accent": "#FF3B5C",
+        "secondary": "#39FF14",
+        "stats": [["VILGAX FORCE", 86], ["FAILSAFE WALL", 100]],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "aur isi hidden technology ki wajah se",
+        "spoken": "और इसी हिडन टेक्नोलॉजी की वजह से",
+        "caption": "UNSTOPPABLE TECH",
+        "scene_type": "omnitrix_core",
+        "hud_label": "PROTOCOL VERIFIED",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [["SURVIVAL RATE", 100], ["FAILSAFE", 100]],
+        "sfx": "omnitrix_charge"
+      }
+    ]
+  },
+  {
+    "id": "ep03_omnitrix_wrong_alien_truth",
+    "slug": "ep03_omnitrix_wrong_alien_truth",
+    "title": "Omnitrix Ben Ko Hamesha Galat Alien Kyun Deta Tha?",
+    "hook_banner": "GLITCH NAHI THA! 🤯",
+    "cta_keyword": "WATCH",
+    "theme": "omnitrix",
+    "sources": [
+      "Ben 10: Omniverse — Season 4 Episode 10: 'For a Few Brains More' (Azmuth confirms slapping the dial randomizes timeout/selection)",
+      "Ben 10: Omniverse — Season 8 Episode 10: 'A New Dawn' (Ben realizes the Omnitrix gives him the alien he needs, not wants)"
+    ],
+    "youtube_tags": [
+      "omnitrix wrong alien reason",
+      "ben 10 theory confirmed",
+      "ben 10 hindi breakdown",
+      "azmuth explained",
+      "shorts"
+    ],
+    "ig_caption": "Bachpan mein hume lagta tha Omnitrix kharab hai, par Azmuth ne asli reason khud reveal kiya tha! 🤯⚡\n\nComment \"WATCH\" — Omnitrix ke 5 mind-blowing Canon Facts DM mein le lo!\n\n#ben10hindi #omnitrix #ben10facts #cartoonexplained #reelsindia",
+    "pinned_comment": "Comment \"WATCH\" — Omnitrix ke 5 canon secrets bhej dunga jo 90% fans miss kar dete hain!",
+    "dm_reply": "Omnitrix Wrong Alien Canon Truth: 1) Ben slams the dial too hard -> randomizes the timer/dial; 2) The Omnitrix AI overrides Ben's impulsive picks to give him the exact alien needed to survive!",
+    "beats": [
+      {
+        "voice": "Omnitrix Ben ko galat alien kisi glitch ki wajah se nahi deta tha —",
+        "spoken": "ओम्निट्रिक्स बेन को गलत एलियन किसी ग्लिच की वजह से नहीं देता था,",
+        "caption": "NOT A GLITCH!",
+        "scene_type": "omnitrix_core",
+        "hud_label": "SYSTEM DIAGNOSTIC",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "stats": [["BUG RATE", 0], ["AI OVERRIDE", 100]],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "iska asli reason khud creator Azmuth ne reveal kiya tha.",
+        "spoken": "इसका असली रीज़न खुद क्रिएटर अज़मुथ ने रिवील किया था।",
+        "caption": "AZMUTH CONFIRMED IT",
+        "scene_type": "dna_helix",
+        "hud_label": "CREATOR LOG #01",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [["GALVAN IQ", 100], ["PRECISION", 99]],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Pehla reason: Ben hamesha Omnitrix ke dial ko zor se thappad maarta tha.",
+        "spoken": "पहला रीज़न: बेन हमेशा ओम्निट्रिक्स के डायल को ज़ोर से थप्पड़ मारता था।",
+        "caption": "HE SLAPPED THE DIAL",
+        "scene_type": "breach_shatter",
+        "hud_label": "IMPACT DETECTED",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "stats": [["DIAL FORCE", 96], ["RANDOMIZER", 88]],
+        "sfx": "glitch_hit"
+      },
+      {
+        "voice": "Azmuth ne seedha bola ki dial par zor se maarne se timeout aur selection randomize ho jata hai.",
+        "spoken": "अज़मुथ ने सीधा बोला कि डायल पर ज़ोर से मारने से टाइमआउट और सेलेक्शन रैंडमाइज़ हो जाता है।",
+        "caption": "TIMEOUT RANDOMIZED",
+        "scene_type": "power_comparison",
+        "hud_label": "HARDWARE STRESS",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "stats": [["GENTLE PRESS", 100], ["BEN SLAM", 18]],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Par doosra reason aur zyada genius hai —",
+        "spoken": "पर दूसरा रीज़न और ज़्यादा जीनियस है,",
+        "caption": "REASON #2 IS GENIUS",
+        "scene_type": "omnitrix_core",
+        "hud_label": "AI MODE: ENABLED",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [["TACTICAL AI", 99], ["ACCURACY", 100]],
+        "sfx": "omnitrix_charge"
+      },
+      {
+        "voice": "Ben har fight mein sirf Humungousaur ya Four Arms jaisa brute power chahta tha.",
+        "spoken": "बेन हर फाइट में सिर्फ ह्यूमंगोसॉर या फोर आर्म्स जैसा ब्रूट पावर चाहता था।",
+        "caption": "BEN WANTED POWER",
+        "scene_type": "power_comparison",
+        "hud_label": "USER SELECTION",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "stats": [["BRUTE FORCE", 95], ["STRATEGY", 22]],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Par Omnitrix ka smart AI situation scan karke wahi alien deta jo us moment mein zaroori tha.",
+        "spoken": "पर ओम्निट्रिक्स का स्मार्ट एआई सिचुएशन स्कैन करके वही एलियन देता जो उस मोमेंट में ज़रूरी था।",
+        "caption": "AI PICKED THE BEST",
+        "scene_type": "dna_helix",
+        "hud_label": "THREAT MATCH: 100%",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [["THREAT SCAN", 100], ["WIN CHANCE", 97]],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Jaise Grey Matter jab brain chahiye, ya Ripjaws jab underwater rescue karna ho.",
+        "spoken": "जैसे ग्रे मैटर जब ब्रेन चाहिए, या रिपजॉज़ जब अंडरवॉटर रेस्क्यू करना हो।",
+        "caption": "RIGHT ALIEN EVERY TIME",
+        "scene_type": "alien_silhouette",
+        "hud_label": "OPTIMAL FORM",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [["IQ BOOST", 99], ["RESCUE", 96]],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Finale mein Ben ne khud accept kiya ki watch hamesha use wahi deti thi jo uske liye best tha —",
+        "spoken": "फिनाले में बेन ने खुद एक्सेप्ट किया कि वॉच हमेशा उसे वही देती थी जो उसके लिए बेस्ट था,",
+        "caption": "BEN ADMITTED IT",
+        "scene_type": "solar_burst",
+        "hud_label": "TRUTH UNLOCKED",
+        "accent": "#FFD166",
+        "secondary": "#39FF14",
+        "stats": [["TRUST LEVEL", 100], ["SYNC", 100]],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "aur isi smart design ki wajah se",
+        "spoken": "और इसी स्मार्ट डिज़ाइन की वजह से",
+        "caption": "GENIUS DESIGN",
+        "scene_type": "omnitrix_core",
+        "hud_label": "LOOP CONFIRMED",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "stats": [["BUG RATE", 0], ["AI OVERRIDE", 100]],
+        "sfx": "omnitrix_charge"
+      }
+    ]
+  },
+  {
+    "id": "ep04_max_tennyson_real_recipient",
+    "slug": "ep04_max_tennyson_real_recipient",
+    "title": "Omnitrix Ben Ke Liye Nahi — Grandpa Max Ke Liye Aayi Thi",
+    "hook_banner": "BEN WAS ACCIDENT! 😱",
+    "cta_keyword": "MAX",
+    "theme": "plumbers",
+    "sources": [
+      "Ben 10 Classic (2005) — Season 1 Episode 13: 'Secrets' & Season 4: 'Secret of the Omnitrix' (Xylene sent the Omnitrix to Max Tennyson; Ben matched Max's DNA)"
+    ],
+    "youtube_tags": [
+      "grandpa max omnitrix secret",
+      "ben 10 season 1 secrets",
+      "ben 10 hindi explained",
+      "xylene max tennyson",
+      "shorts"
+    ],
+    "ig_caption": "Episode 1 mein Omnitrix Ben par kyun chipak gayi? Asli target Ben nahi, Grandpa Max the! 😱⚡\n\nComment \"MAX\" — Grandpa Max ki secret Plumber backstory PDF DM mein bhej dunga!\n\n#ben10hindi #grandpamax #ben10season1 #explainedhindi #reelsindia",
+    "pinned_comment": "Comment \"MAX\" — Grandpa Max ke 5 hidden Plumber secrets DM mein mil jayenge! Kya aapko ye Episode 1 twist pehle se pata tha?",
+    "dm_reply": "Grandpa Max Secret Lore: Xylene coded the Omnitrix pod to lock onto Max Tennyson's DNA. Because Ben is Max's grandson and shares matching genetic markers, the watch jumped onto Ben's wrist instead!",
+    "beats": [
+      {
+        "voice": "Omnitrix kabhi bhi 10 saal ke Ben Tennyson ke liye bheji hi nahi gayi thi —",
+        "spoken": "ओम्निट्रिक्स कभी भी दस साल के बेन टेनिसन के लिए भेजी ही नहीं गई थी,",
+        "caption": "NOT SENT FOR BEN!",
+        "scene_type": "omnitrix_core",
+        "hud_label": "DNA TARGET CHECK",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "stats": [["TARGET: BEN", 0], ["TARGET: MAX", 100]],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Episode 1 mein pod ka asli target the legendary Plumber — Grandpa Max.",
+        "spoken": "एपिसोड वन में पॉड का असली टारगेट थे लेजेंडरी प्लंबर, ग्रैंडपा मैक्स।",
+        "caption": "TARGET: GRANDPA MAX",
+        "scene_type": "alien_silhouette",
+        "hud_label": "PLUMBER LEGEND",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [["PLUMBER RANK", 100], ["COMBAT IQ", 96]],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Jab Vilgax ne space mein ship par attack kiya, Xylene ne Omnitrix Earth par launch ki.",
+        "spoken": "जब विलगैक्स ने स्पेस में शिप पर अटैक किया, ज़ायलीन ने ओम्निट्रिक्स अर्थ पर लॉन्च की।",
+        "caption": "LAUNCHED TO EARTH",
+        "scene_type": "solar_burst",
+        "hud_label": "ORBITAL DROP",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "stats": [["POD SPEED", 99], ["INTERCEPT", 12]],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Usne pod ko specifically Max Tennyson ke DNA signature par lock kiya tha.",
+        "spoken": "उसने पॉड को स्पेसिफिकली मैक्स टेनिसन के डीएनए सिग्नेचर पर लॉक किया था।",
+        "caption": "LOCKED TO MAX'S DNA",
+        "scene_type": "dna_helix",
+        "hud_label": "TENNYSON GENOME",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [["DNA KEY", 100], ["MATCH LOCK", 98]],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Par forest mein pod ke paas Max nahi, unka grandson Ben pehle pahunch gaya.",
+        "spoken": "पर फॉरेस्ट में पॉड के पास मैक्स नहीं, उनका ग्रैंडसन बेन पहले पहुंच गया।",
+        "caption": "BEN REACHED FIRST",
+        "scene_type": "omnitrix_core",
+        "hud_label": "PROXIMITY ALERT",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "stats": [["DISTANCE", 99], ["SCAN ACTIVE", 100]],
+        "sfx": "omnitrix_charge"
+      },
+      {
+        "voice": "Aur kyunki Ben aur Max ka Tennyson DNA closely match karta tha —",
+        "spoken": "और क्योंकि बेन और मैक्स का टेनिसन डीएनए क्लोज़ली मैच करता था,",
+        "caption": "DNA MATCH TRIGGERED",
+        "scene_type": "dna_helix",
+        "hud_label": "GENETIC MATCH: 92%",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [["SHARED DNA", 92], ["WATCH JUMP", 100]],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Omnitrix ne Ben ko hi rightful wearer samajh kar uski kalai par lock kar liya.",
+        "spoken": "ओम्निट्रिक्स ने बेन को ही राइटफुल वियरर समझ कर उसकी कलाई पर लॉक कर लिया।",
+        "caption": "LOCKED ON BEN'S WRIST",
+        "scene_type": "breach_shatter",
+        "hud_label": "PERMANENT BOND",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "stats": [["WRIST LOCK", 100], ["REMOVAL", 0]],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Isliye Season 1 mein Max ko har alien tech aur Vilgax ki history pehle se pata thi.",
+        "spoken": "इसलिए सीज़न वन में मैक्स को हर एलियन टेक और विलगैक्स की हिस्ट्री पहले से पता थी।",
+        "caption": "MAX KNEW EVERYTHING",
+        "scene_type": "power_comparison",
+        "hud_label": "HIDDEN KNOWLEDGE",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "stats": [["BEN INTEL", 15], ["MAX INTEL", 98]],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Ek random forest walk ne poori galaxy ka hero badal diya —",
+        "spoken": "एक रैंडम फॉरेस्ट वॉक ने पूरी गैलेक्सी का हीरो बदल दिया,",
+        "caption": "HISTORY CHANGED",
+        "scene_type": "solar_burst",
+        "hud_label": "DESTINY SHIFT",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "stats": [["HERO ORIGIN", 100], ["LUCK", 100]],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "jabki sach ye tha ki",
+        "spoken": "जबकि सच ये था कि",
+        "caption": "THE REAL TRUTH",
+        "scene_type": "omnitrix_core",
+        "hud_label": "LOOP REVEAL",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "stats": [["TARGET: BEN", 0], ["TARGET: MAX", 100]],
+        "sfx": "omnitrix_charge"
+      }
+    ]
+  },
+  {
+    "id": "ep05_upgrade_strongest_modern_alien",
+    "slug": "ep05_upgrade_strongest_modern_alien",
+    "title": "Aaj Ke AI World Mein Ben 10 Ka Sabse Powerful Alien Kaun Hota?",
+    "hook_banner": "UPGRADE = GOD MODE? 🤖",
+    "cta_keyword": "UPGRADE",
+    "theme": "upgrade",
+    "sources": [
+      "Ben 10 Classic (2005) — Galvanic Mechamorph species lore (created by Azmuth on Galvan B; merges with and upgrades any technology)"
+    ],
+    "youtube_tags": [
+      "ben 10 upgrade explained",
+      "galvanic mechamorph lore",
+      "ben 10 ai world",
+      "ben 10 hindi shorts",
+      "shorts"
+    ],
+    "ig_caption": "2026 ke AI aur smart-tech world mein Ben 10 ka sabse OP alien Alien X nahi — Upgrade hota! 🤖💚\n\nComment \"UPGRADE\" — Galvanic Mechamorph origin + top feats guide DM mein milega!\n\n#ben10hindi #upgrade #ben10lore #scifiexplained #reelsindia",
+    "pinned_comment": "Comment \"UPGRADE\" — Upgrade ke 5 insane sci-fi abilities ka sheet DM mein bhej dunga! Kya Upgrade Iron Man ka suit hack kar sakta hai?",
+    "dm_reply": "Upgrade (Galvanic Mechamorph) Breakdown: Born from Azmuth's nanotechnology experiment on moon Galvan B. Can merge with satellites, servers, weapons & vehicles — turning normal tech into futuristic plasma machines!",
+    "beats": [
+      {
+        "voice": "2026 ke AI aur smart world mein Ben 10 ka sabse खतरनाक alien Four Arms nahi — Upgrade hota.",
+        "spoken": "दो हज़ार छब्बीस के एआई और स्मार्ट वर्ल्ड में बेन टेन का सबसे खतरनाक एलियन फोर आर्म्स नहीं, अपग्रेड होता।",
+        "caption": "UPGRADE = GOD MODE?",
+        "scene_type": "power_comparison",
+        "hud_label": "2026 TECH ERA SCAN",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [["FOUR ARMS", 64], ["UPGRADE", 99]],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Upgrade ek natural alien nahi, balki Azmuth ke nanotechnology experiment se bana Galvanic Mechamorph hai.",
+        "spoken": "अपग्रेड एक नेचुरल एलियन नहीं, बल्कि अज़मुथ के नैनोटेक्नोलॉजी एक्सपेरिमेंट से बना गैल्वैनिक मेकामॉर्फ है।",
+        "caption": "LIVING NANOTECH",
+        "scene_type": "dna_helix",
+        "hud_label": "ORIGIN: GALVAN B",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [["NANO-CELLS", 100], ["TECH SYNC", 100]],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Uski poori body billions of liquid nanites se bani hai jo kisi bhi machine mein merge ho jati hai.",
+        "spoken": "उसकी पूरी बॉडी बिलियंस ऑफ लिक्विड नैनाइट्स से बनी है जो किसी भी मशीन में मर्ज हो जाती है।",
+        "caption": "MERGES WITH ANY TECH",
+        "scene_type": "omnitrix_core",
+        "hud_label": "NANITE ASSIMILATION",
+        "accent": "#39FF14",
+        "secondary": "#00FFAA",
+        "stats": [["LIQUID FORM", 98], ["MERGE SPEED", 97]],
+        "sfx": "omnitrix_charge"
+      },
+      {
+        "voice": "Socho agar Upgrade aaj ke cloud data center ya satellite network ko touch kar le —",
+        "spoken": "सोचो अगर अपग्रेड आज के क्लाउड डेटा सेंटर या सैटेलाइट नेटवर्क को टच कर ले,",
+        "caption": "GLOBAL NETWORK HACK",
+        "scene_type": "alien_silhouette",
+        "hud_label": "GRID TAKEOVER",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [["SATELLITES", 100], ["AI SERVERS", 100]],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "wo sirf machines ko control nahi karta, unhe 100 saal aage ki sci-fi tech mein upgrade kar deta hai.",
+        "spoken": "वो सिर्फ मशीन्स को कंट्रोल नहीं करता, उन्हें सौ साल आगे की साइंस-फिक्शन टेक में अपग्रेड कर देता है।",
+        "caption": "100 YEARS AHEAD TECH",
+        "scene_type": "solar_burst",
+        "hud_label": "HYPER-EVOLUTION",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "stats": [["OUTPUT BOOST", 100], ["FIREPOWER", 96]],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Ek normal bike plasma jet ban jati hai, aur ek phone laser cannon mein badal sakta hai.",
+        "spoken": "एक नॉर्मल बाइक प्लाज़्मा जेट बन जाती है, और एक फोन लेज़र कैनन में बदल सकता है।",
+        "caption": "ANY DEVICE = WEAPON",
+        "scene_type": "power_comparison",
+        "hud_label": "WEAPONIZE RATIO",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "stats": [["BASE DEVICE", 12], ["UPGRADED", 98]],
+        "sfx": "glitch_hit"
+      },
+      {
+        "voice": "Par uski ek badi weakness hai: Ben ka human DNA mix hone se wo machines ki blueprints yaad nahi rakh pata.",
+        "spoken": "पर उसकी एक बड़ी वीकनेस है: बेन का ह्यूमन डीएनए मिक्स होने से वो मशीन्स की ब्लूप्रिंट्स याद नहीं रख पाता।",
+        "caption": "1 HUGE WEAKNESS",
+        "scene_type": "breach_shatter",
+        "hud_label": "MEMORY LIMITATION",
+        "accent": "#FF3B5C",
+        "secondary": "#39FF14",
+        "stats": [["HYBRID DNA", 50], ["BLUEPRINT SAVE", 10]],
+        "sfx": "alarm"
+      },
+      {
+        "voice": "Phir bhi har smartphone, car aur drone se bhari duniya mein koi usse bach nahi pata —",
+        "spoken": "फिर भी हर स्मार्टफोन, कार और ड्रोन से भरी दुनिया में कोई उससे बच नहीं पाता,",
+        "caption": "EVERY DEVICE IS HIS",
+        "scene_type": "alien_silhouette",
+        "hud_label": "TOTAL DOMINION",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [["EARTH TECH", 100], ["COUNTER", 8]],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "aur isi unlimited tech control ki wajah se",
+        "spoken": "और इसी अनलिमिटेड टेक कंट्रोल की वजह से",
+        "caption": "UNLIMITED CONTROL",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [["FOUR ARMS", 64], ["UPGRADE", 99]],
+        "sfx": "omnitrix_charge"
+      }
+    ]
+  },
+  {
+    "id": "ep06_vilgax_true_fear_waybig",
+    "slug": "ep06_vilgax_true_fear_waybig",
+    "title": "Vilgax Sirf Ek Alien Ko Dekh Kar Bhaag Gaya Tha",
+    "hook_banner": "VILGAX RAN AWAY! 😱",
+    "cta_keyword": "WAYBIG",
+    "theme": "waybig",
+    "sources": [
+      "Ben 10: Secret of the Omnitrix (2007) — Azmuth unlocks Way Big (To'kustar) who casually throws Vilgax into deep space"
+    ],
+    "youtube_tags": [
+      "way big vs vilgax hindi",
+      "ben 10 secret of the omnitrix",
+      "ben 10 strongest classic alien",
+      "shorts"
+    ],
+    "ig_caption": "Poori Season 1 mein Ben ko darane wala Vilgax sirf ek alien ko dekh kar freeze ho gaya tha! ⚡🌌\n\nComment \"WAYBIG\" — To'kustar species ke Cosmic Storm origin facts DM mein le lo!\n\n#ben10hindi #waybig #vilgax #ben10classic #reelsindia",
+    "pinned_comment": "Comment \"WAYBIG\" — Way Big ki cosmic beam aur To'kustar origin breakdown DM mein bhej dunga!",
+    "dm_reply": "Way Big (To'kustar) Facts: Born inside cosmic storms in deep space, stands over 100+ feet tall, fires planet-busting cosmic rays, and tossed Vilgax straight into space in Secret of the Omnitrix!",
+    "beats": [
+      {
+        "voice": "Poori classic series mein Vilgax sirf ek alien ko dekh kar sach mein darr gaya tha —",
+        "spoken": "पूरी क्लासिक सीरीज़ में विलगैक्स सिर्फ एक एलियन को देख कर सच में डर गया था,",
+        "caption": "VILGAX WAS TERRIFIED",
+        "scene_type": "power_comparison",
+        "hud_label": "COSMIC THREAT SCAN",
+        "accent": "#FF3B5C",
+        "secondary": "#39FF14",
+        "stats": [["VILGAX", 84], ["WAY BIG", 100]],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "aur wo alien kisi planet par nahi, balki space ke cosmic storms mein paida hota hai.",
+        "spoken": "और वो एलियन किसी प्लैनेट पर नहीं, बल्कि स्पेस के कॉस्मिक स्टॉर्म्स में पैदा होता है।",
+        "caption": "BORN IN COSMIC STORMS",
+        "scene_type": "solar_burst",
+        "hud_label": "SPECIES: TO'KUSTAR",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "stats": [["COSMIC BIRTH", 100], ["PLANET", 0]],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Secret of the Omnitrix mein jab Vilgax ki army ne Ben ko gher liya —",
+        "spoken": "सीक्रेट ऑफ द ओम्निट्रिक्स में जब विलगैक्स की आर्मी ने बेन को घेर लिया,",
+        "caption": "BEN SURROUNDED",
+        "scene_type": "breach_shatter",
+        "hud_label": "ARMY ATTACK: 1000+",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "stats": [["DRONES", 98], ["ESCAPE", 5]],
+        "sfx": "alarm"
+      },
+      {
+        "voice": "tab Azmuth ne khud Omnitrix ke locked vault se ek giant form unlock kiya: Way Big.",
+        "spoken": "तब अज़मुथ ने खुद ओम्निट्रिक्स के लॉक्ड वॉल्ट से एक जायंट फॉर्म अनलॉक किया: वे बिग।",
+        "caption": "WAY BIG UNLOCKED",
+        "scene_type": "omnitrix_core",
+        "hud_label": "AZMUTH OVERRIDE",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "stats": [["HEIGHT FT", 100], ["POWER", 100]],
+        "sfx": "omnitrix_charge"
+      },
+      {
+        "voice": "100 feet se zyada tall aur cosmic ray beams fire karne ki power ke saath —",
+        "spoken": "सौ फीट से ज़्यादा टॉल और कॉस्मिक रे बीम्स फायर करने की पावर के साथ,",
+        "caption": "100+ FEET COSMIC GIANT",
+        "scene_type": "alien_silhouette",
+        "hud_label": "COSMIC RAY CHARGED",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "stats": [["SIZE SCALE", 100], ["BEAM ENERGY", 99]],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Way Big ne Vilgax ke giant bioid robots ko khilaune ki tarah kuchal diya.",
+        "spoken": "वे बिग ने विलगैक्स के जायंट बायोइड रोबोट्स को खिलौने की तरह कुचल दिया।",
+        "caption": "CRUSHED LIKE TOYS",
+        "scene_type": "breach_shatter",
+        "hud_label": "ARMY WIPED: 100%",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "stats": [["VILGAX ARMY", 2], ["WAY BIG HP", 100]],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Aur jab Vilgax khud ladne aaya, Way Big ne use ek haath se uthakar seedha deep space mein fenk diya.",
+        "spoken": "और जब विलगैक्स खुद लड़ने आया, वे बिग ने उसे एक हाथ से उठाकर सीधा डीप स्पेस में फेंक दिया।",
+        "caption": "THROWN INTO SPACE!",
+        "scene_type": "solar_burst",
+        "hud_label": "ONE-HAND KO",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "stats": [["THROW FORCE", 100], ["VILGAX DEFENSE", 0]],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Us din pehli baar galaxy ke sabse bade conqueror ko apni asli aukaat dikh gayi —",
+        "spoken": "उस दिन पहली बार गैलेक्सी के सबसे बड़े कॉन्करर को अपनी असली औकात दिख गई,",
+        "caption": "CONQUEROR HUMBLED",
+        "scene_type": "power_comparison",
+        "hud_label": "POWER GAP",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "stats": [["VILGAX", 18], ["WAY BIG", 100]],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "aur isi brutal defeat ne sabit kiya ki",
+        "spoken": "और इसी ब्रूटल डिफीट ने साबित किया कि",
+        "caption": "BRUTAL DEFEAT",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#FF3B5C",
+        "secondary": "#39FF14",
+        "stats": [["VILGAX", 84], ["WAY BIG", 100]],
+        "sfx": "omnitrix_charge"
+      }
+    ]
+  }
+]

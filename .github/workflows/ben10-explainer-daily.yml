@@ -1,0 +1,100 @@
+name: Ben 10 Explainer Daily Factory (YouTube Shorts + Instagram Reels)
+
+on:
+  schedule:
+    # Daily 1:00 PM IST (07:30 UTC) — Zero VPN, official YouTube & Instagram APIs
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "Optional specific episode ID (leave blank for next queued daily episode)"
+        required: false
+        default: ""
+      publish_yt:
+        description: "Publish directly to YouTube Shorts (requires YT_TOKEN_BEN10_LORE_HI secret)"
+        required: false
+        default: "true"
+      publish_ig:
+        description: "Publish directly to Instagram Reels (requires IG_BEN10_USER_ID & IG_BEN10_ACCESS_TOKEN)"
+        required: false
+        default: "true"
+      privacy:
+        description: "YouTube privacy (public, unlisted, private)"
+        required: false
+        default: "public"
+
+permissions:
+  contents: write
+
+jobs:
+  daily-ben10-explainer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout harmis-viral-factory
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg, bold fonts & Python media dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libsndfile1 libglib2.0-0 fonts-noto-core fonts-dejavu-core
+          pip install -q numpy scipy soundfile opencv-python-headless Pillow edge-tts requests google-api-python-client google-auth-oauthlib
+
+      - name: Restore isolated Ben 10 YouTube OAuth token (if configured)
+        env:
+          YT_TOKEN_BEN10_LORE_HI: ${{ secrets.YT_TOKEN_BEN10_LORE_HI }}
+        run: |
+          mkdir -p secrets
+          if [ -n "$YT_TOKEN_BEN10_LORE_HI" ]; then
+            printf '%s' "$YT_TOKEN_BEN10_LORE_HI" > secrets/yt_ben10_lore_hi.json
+          fi
+
+      - name: Produce Daily Ben 10 Explainer (Visuals + 3-Layer Sound) & Publish
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_CLIENT_ID_IN: ${{ secrets.YOUTUBE_CLIENT_ID_IN }}
+          YOUTUBE_CLIENT_SECRET_IN: ${{ secrets.YOUTUBE_CLIENT_SECRET_IN }}
+          IG_BEN10_USER_ID: ${{ secrets.IG_BEN10_USER_ID }}
+          IG_BEN10_ACCESS_TOKEN: ${{ secrets.IG_BEN10_ACCESS_TOKEN }}
+        run: |
+          python -u -m harmis.ben10_explainer.publisher refresh-yt || true
+          EP_ARG=""
+          if [ -n "${{ github.event.inputs.episode_id }}" ]; then
+            EP_ARG="--episode ${{ github.event.inputs.episode_id }}"
+          fi
+          YT_FLAG=""
+          if [ "${{ github.event.inputs.publish_yt || 'true' }}" = "true" ]; then YT_FLAG="--publish-yt"; fi
+          IG_FLAG=""
+          if [ "${{ github.event.inputs.publish_ig || 'true' }}" = "true" ]; then IG_FLAG="--publish-ig"; fi
+          python -u -m harmis.ben10_explainer.factory \
+            $EP_ARG $YT_FLAG $IG_FLAG \
+            --privacy "${{ github.event.inputs.privacy || 'public' }}" \
+            --mark-completed
+
+      - name: Upload Rendered MP4, Thumbnail & Metadata Artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ben10-explainer-daily-${{ github.run_number }}
+          path: |
+            output/ben10_lore_hi/**/*.mp4
+            output/ben10_lore_hi/**/*_thumb.jpg
+            output/ben10_lore_hi/**/metadata.json
+          retention-days: 14
+
+      - name: Commit Daily Queue Progress Back to Repo
+        run: |
+          git config user.name "Harmis Ben10 Factory"
+          git config user.email "harmis-core@users.noreply.github.com"
+          if [ -n "$(git status --porcelain channels/ben10_lore_hi/published_state.json)" ]; then
+            git add channels/ben10_lore_hi/published_state.json
+            git commit -m "Ben10 Explainer daily queue sync [skip ci]"
+            git push
+          fi
