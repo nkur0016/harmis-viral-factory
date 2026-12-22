@@ -255,6 +255,7 @@ def publish_instagram_reel(
     mp4_path: Path,
     episode: dict[str, Any],
     trial: bool = False,
+    thumb_path: Path | None = None,
 ) -> dict[str, Any]:
     """Publishes vertical MP4 to Instagram Reels via Official Meta Graph API or persisted mobile session."""
     ig_user_id = (os.getenv("IG_BEN10_USER_ID") or os.getenv("IG_USER_ID") or "").strip()
@@ -323,7 +324,10 @@ def publish_instagram_reel(
             cl = Client()
             cl.delay_range = [1, 3]
             cl.load_settings(str(sess_file))
-            media = cl.clip_upload(mp4_path, caption=caption[:2150])
+            upload_kwargs: dict[str, Any] = {"caption": caption[:2150]}
+            if thumb_path and thumb_path.exists():
+                upload_kwargs["thumbnail"] = thumb_path
+            media = cl.clip_upload(mp4_path, **upload_kwargs)
             code = getattr(media, "code", "")
             return {
                 "status": "PUBLISHED",

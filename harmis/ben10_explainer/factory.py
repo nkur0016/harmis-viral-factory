@@ -166,7 +166,7 @@ def produce_episode(
         print(f"[explainer]     YouTube result: {json.dumps(pub_results['youtube'], ensure_ascii=False)}", flush=True)
     if publish_ig:
         print("[explainer] 4/4 Publishing Instagram Reel remotely...", flush=True)
-        pub_results["instagram"] = publish_instagram_reel(mp4_path, ep, trial=False)
+        pub_results["instagram"] = publish_instagram_reel(mp4_path, ep, trial=False, thumb_path=thumb_path)
         print(f"[explainer]     Instagram result: {json.dumps(pub_results['instagram'], ensure_ascii=False)}", flush=True)
 
     meta = {
