@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from .publisher import publish_instagram_reel, publish_youtube_short
+from .publisher import publish_instagram_reel, publish_youtube_short, send_telegram_alert
 from .sound_engine import build_episode_audio
 from .visual_engine import generate_channel_branding, render_episode_video
 
@@ -123,6 +123,7 @@ def produce_episode(
     publish_ig: bool = False,
     privacy: str = "public",
     mark_completed: bool = False,
+    preferred_yt_slot: str | None = None,
 ) -> dict[str, Any]:
     generate_channel_branding(CHANNEL_DIR)
     ep = select_next_episode(episode_id)
@@ -133,13 +134,13 @@ def produce_episode(
     qa_dir = ep_dir / "qa"
     ep_dir.mkdir(parents=True, exist_ok=True)
 
-    print(f"[ben10] 1/4 Synthesizing 3-layer broadcast sound ({voice_name}) for {ep['id']}...", flush=True)
+    print(f"[explainer] 1/4 Synthesizing 3-layer broadcast sound ({voice_name}) for {ep['id']}...", flush=True)
     audio_res = build_episode_audio(ep, work_dir=work_dir, voice_name=voice_name)
-    print(f"[ben10]     Audio ready: {audio_res.duration_sec}s, {len(audio_res.word_captions)} timed words", flush=True)
+    print(f"[explainer]     Audio ready: {audio_res.duration_sec}s, {len(audio_res.word_captions)} timed words", flush=True)
 
     mp4_path = ep_dir / f"{ep['slug']}.mp4"
     thumb_path = ep_dir / f"{ep['slug']}_thumb.jpg"
-    print(f"[ben10] 2/4 Rendering 1080x1920 @ 30fps procedural sci-fi frames...", flush=True)
+    print(f"[explainer] 2/4 Rendering 1080x1920 @ 30fps procedural sci-fi/cinema frames...", flush=True)
     render_episode_video(
         episode=ep,
         audio_wav=audio_res.mastered_wav,
@@ -149,20 +150,24 @@ def produce_episode(
         out_mp4=mp4_path,
         out_thumb=thumb_path,
     )
-    print(f"[ben10]     Video ready: {mp4_path} ({mp4_path.stat().st_size / 1024:.1f} KB)", flush=True)
+    print(f"[explainer]     Video ready: {mp4_path} ({mp4_path.stat().st_size / 1024:.1f} KB)", flush=True)
 
     qa_summary = {}
     if run_qa:
-        print(f"[ben10] 3/4 Running Audio Self-Reader + Visual Self-Critic QA...", flush=True)
+        print(f"[explainer] 3/4 Running Audio Self-Reader + Visual Self-Critic QA...", flush=True)
         qa_summary = run_critic_qa(mp4_path, qa_dir)
 
     pub_results: dict[str, Any] = {}
     if publish_yt:
-        print("[ben10] 4/4 Publishing YouTube Short...", flush=True)
-        pub_results["youtube"] = publish_youtube_short(mp4_path, thumb_path, ep, privacy=privacy)
+        print("[explainer] 4/4 Publishing YouTube Short remotely...", flush=True)
+        pub_results["youtube"] = publish_youtube_short(
+            mp4_path, thumb_path, ep, privacy=privacy, preferred_slot=preferred_yt_slot
+        )
+        print(f"[explainer]     YouTube result: {json.dumps(pub_results['youtube'], ensure_ascii=False)}", flush=True)
     if publish_ig:
-        print("[ben10] 4/4 Publishing Instagram Reel...", flush=True)
+        print("[explainer] 4/4 Publishing Instagram Reel remotely...", flush=True)
         pub_results["instagram"] = publish_instagram_reel(mp4_path, ep, trial=False)
+        print(f"[explainer]     Instagram result: {json.dumps(pub_results['instagram'], ensure_ascii=False)}", flush=True)
 
     meta = {
         "episode_id": ep["id"],
@@ -182,6 +187,9 @@ def produce_episode(
     }
     (ep_dir / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
 
+    if publish_yt or publish_ig:
+        send_telegram_alert(meta)
+
     if mark_completed or pub_results.get("youtube", {}).get("status") == "PUBLISHED" or pub_results.get("instagram", {}).get("status") == "PUBLISHED":
         st = load_state()
         if ep["id"] not in st["completed_ids"]:
@@ -199,12 +207,13 @@ def produce_episode(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Omnitrix Decode Hindi — Daily Ben 10 Explainer Factory")
+    parser = argparse.ArgumentParser(description="Cinema & Cartoon Decode Hindi — Remote Daily Explainer Factory")
     parser.add_argument("--episode", default=None, help="Specific episode id (default: next unpublished)")
     parser.add_argument("--voice", default="hi-IN-MadhurNeural", help="Neural TTS voice")
     parser.add_argument("--skip-qa", action="store_true", help="Skip critic QA scripts")
-    parser.add_argument("--publish-yt", action="store_true", help="Publish to YouTube Shorts if token exists")
-    parser.add_argument("--publish-ig", action="store_true", help="Publish to Instagram Reels if token exists")
+    parser.add_argument("--publish-yt", action="store_true", help="Publish to YouTube Shorts remotely")
+    parser.add_argument("--publish-ig", action="store_true", help="Publish to Instagram Reels remotely")
+    parser.add_argument("--yt-slot", default=None, help="Preferred YouTube secret slot (e.g. IN6, IN3, IN4)")
     parser.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
     parser.add_argument("--mark-completed", action="store_true", help="Advance daily queue state")
     args = parser.parse_args()
@@ -217,6 +226,7 @@ def main() -> None:
         publish_ig=args.publish_ig,
         privacy=args.privacy,
         mark_completed=args.mark_completed,
+        preferred_yt_slot=args.yt_slot,
     )
     print(json.dumps(res["meta"], indent=2, ensure_ascii=False))
 

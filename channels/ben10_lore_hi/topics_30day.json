@@ -31,7 +31,20 @@
         "hud_label": "OMNITRIX THREAT SCAN",
         "accent": "#39FF14",
         "secondary": "#FF3B5C",
-        "stats": [["HEATBLAST", 78], ["FOUR ARMS", 74], ["UNKNOWN #1", 99]],
+        "stats": [
+          [
+            "HEATBLAST",
+            78
+          ],
+          [
+            "FOUR ARMS",
+            74
+          ],
+          [
+            "UNKNOWN #1",
+            99
+          ]
+        ],
         "sfx": "impact_boom"
       },
       {
@@ -42,7 +55,16 @@
         "hud_label": "CORE OVERRIDE: 94%",
         "accent": "#39FF14",
         "secondary": "#FF3B5C",
-        "stats": [["LOCK STATUS", 12], ["BREACH RISK", 96]],
+        "stats": [
+          [
+            "LOCK STATUS",
+            12
+          ],
+          [
+            "BREACH RISK",
+            96
+          ]
+        ],
         "sfx": "glitch_hit"
       },
       {
@@ -53,7 +75,16 @@
         "hud_label": "SPECIES: ECTONURITE",
         "accent": "#9D4EDD",
         "secondary": "#39FF14",
-        "stats": [["STEALTH", 95], ["VISIBLE THREAT", 32]],
+        "stats": [
+          [
+            "STEALTH",
+            95
+          ],
+          [
+            "VISIBLE THREAT",
+            32
+          ]
+        ],
         "sfx": "whoosh"
       },
       {
@@ -64,7 +95,16 @@
         "hud_label": "ALERT: HIGH ECTO-LORD",
         "accent": "#FF2A6D",
         "secondary": "#9D4EDD",
-        "stats": [["HOST CONTROL", 18], ["VILLAIN MIND", 98]],
+        "stats": [
+          [
+            "HOST CONTROL",
+            18
+          ],
+          [
+            "VILLAIN MIND",
+            98
+          ]
+        ],
         "sfx": "alarm"
       },
       {
@@ -75,7 +115,16 @@
         "hud_label": "DNA MEMORY: 100%",
         "accent": "#C77DFF",
         "secondary": "#39FF14",
-        "stats": [["CELL SURVIVAL", 100], ["MIND COPY", 100]],
+        "stats": [
+          [
+            "CELL SURVIVAL",
+            100
+          ],
+          [
+            "MIND COPY",
+            100
+          ]
+        ],
         "sfx": "dna_scan"
       },
       {
@@ -86,7 +135,16 @@
         "hud_label": "SAMPLE CAPTURED",
         "accent": "#39FF14",
         "secondary": "#C77DFF",
-        "stats": [["DNA LOCK", 45], ["CORRUPTION", 88]],
+        "stats": [
+          [
+            "DNA LOCK",
+            45
+          ],
+          [
+            "CORRUPTION",
+            88
+          ]
+        ],
         "sfx": "omnitrix_charge"
       },
       {
@@ -97,7 +155,16 @@
         "hud_label": "NEURAL SYNC FAILURE",
         "accent": "#FF3B5C",
         "secondary": "#9D4EDD",
-        "stats": [["BEN WILLPOWER", 24], ["ZS'SKAYR SYNC", 94]],
+        "stats": [
+          [
+            "BEN WILLPOWER",
+            24
+          ],
+          [
+            "ZS'SKAYR SYNC",
+            94
+          ]
+        ],
         "sfx": "glitch_hit"
       },
       {
@@ -108,7 +175,16 @@
         "hud_label": "CONTAINMENT FAILED",
         "accent": "#FF2A6D",
         "secondary": "#39FF14",
-        "stats": [["ESCAPE VELOCITY", 100], ["WATCH SEAL", 0]],
+        "stats": [
+          [
+            "ESCAPE VELOCITY",
+            100
+          ],
+          [
+            "WATCH SEAL",
+            0
+          ]
+        ],
         "sfx": "impact_boom"
       },
       {
@@ -119,7 +195,16 @@
         "hud_label": "PLAYLIST AUDIT: 9/10",
         "accent": "#39FF14",
         "secondary": "#FF2A6D",
-        "stats": [["SAFE ALIENS", 90], ["DEADLY GLITCH", 100]],
+        "stats": [
+          [
+            "SAFE ALIENS",
+            90
+          ],
+          [
+            "DEADLY GLITCH",
+            100
+          ]
+        ],
         "sfx": "whoosh"
       },
       {
@@ -130,7 +215,16 @@
         "hud_label": "WEAKNESS: PURE UV",
         "accent": "#FFD166",
         "secondary": "#FF9F1C",
-        "stats": [["UV INTENSITY", 100], ["SHADOW SHIELD", 5]],
+        "stats": [
+          [
+            "UV INTENSITY",
+            100
+          ],
+          [
+            "SHADOW SHIELD",
+            5
+          ]
+        ],
         "sfx": "solar_flare"
       },
       {
@@ -141,7 +235,16 @@
         "hud_label": "LOOP VERDICT #1",
         "accent": "#39FF14",
         "secondary": "#FF3B5C",
-        "stats": [["HEATBLAST", 78], ["GHOSTFREAK", 99]],
+        "stats": [
+          [
+            "HEATBLAST",
+            78
+          ],
+          [
+            "GHOSTFREAK",
+            99
+          ]
+        ],
         "sfx": "omnitrix_charge"
       }
     ]
@@ -176,7 +279,16 @@
         "hud_label": "LIFE PROTECT: ACTIVE",
         "accent": "#39FF14",
         "secondary": "#00E5FF",
-        "stats": [["SURVIVAL RATE", 100], ["REACTION MS", 1]],
+        "stats": [
+          [
+            "SURVIVAL RATE",
+            100
+          ],
+          [
+            "REACTION MS",
+            1
+          ]
+        ],
         "sfx": "impact_boom"
       },
       {
@@ -187,7 +299,16 @@
         "hud_label": "PROTOCOL: ZERO-DEATH",
         "accent": "#00E5FF",
         "secondary": "#39FF14",
-        "stats": [["AI SPEED", 99], ["OVERRIDE", 100]],
+        "stats": [
+          [
+            "AI SPEED",
+            99
+          ],
+          [
+            "OVERRIDE",
+            100
+          ]
+        ],
         "sfx": "dna_scan"
       },
       {
@@ -198,7 +319,16 @@
         "hud_label": "REACTION LATENCY",
         "accent": "#39FF14",
         "secondary": "#FFD166",
-        "stats": [["HUMAN REFLEX", 15], ["OMNITRIX AI", 100]],
+        "stats": [
+          [
+            "HUMAN REFLEX",
+            15
+          ],
+          [
+            "OMNITRIX AI",
+            100
+          ]
+        ],
         "sfx": "whoosh"
       },
       {
@@ -209,7 +339,16 @@
         "hud_label": "ANNIHILARRGH BLAST",
         "accent": "#FFD166",
         "secondary": "#FF3B5C",
-        "stats": [["BLAST ENERGY", 100], ["TIME LEFT", 2]],
+        "stats": [
+          [
+            "BLAST ENERGY",
+            100
+          ],
+          [
+            "TIME LEFT",
+            2
+          ]
+        ],
         "sfx": "alarm"
       },
       {
@@ -220,7 +359,16 @@
         "hud_label": "RAPID DNA SWAP",
         "accent": "#39FF14",
         "secondary": "#00E5FF",
-        "stats": [["CYCLES/SEC", 98], ["SHIELD", 95]],
+        "stats": [
+          [
+            "CYCLES/SEC",
+            98
+          ],
+          [
+            "SHIELD",
+            95
+          ]
+        ],
         "sfx": "omnitrix_charge"
       },
       {
@@ -231,7 +379,16 @@
         "hud_label": "ABSORPTION: INFINITE",
         "accent": "#00E5FF",
         "secondary": "#39FF14",
-        "stats": [["ENERGY ABSORB", 100], ["SURVIVAL", 100]],
+        "stats": [
+          [
+            "ENERGY ABSORB",
+            100
+          ],
+          [
+            "SURVIVAL",
+            100
+          ]
+        ],
         "sfx": "impact_boom"
       },
       {
@@ -242,7 +399,16 @@
         "hud_label": "AUTO-DEFENSE LOCK",
         "accent": "#39FF14",
         "secondary": "#FF3B5C",
-        "stats": [["MANUAL INPUT", 0], ["AUTO TRIGGER", 100]],
+        "stats": [
+          [
+            "MANUAL INPUT",
+            0
+          ],
+          [
+            "AUTO TRIGGER",
+            100
+          ]
+        ],
         "sfx": "glitch_hit"
       },
       {
@@ -253,7 +419,16 @@
         "hud_label": "GENETIC ARMOR",
         "accent": "#39FF14",
         "secondary": "#00E5FF",
-        "stats": [["ADAPTATION", 100], ["DAMAGE", 0]],
+        "stats": [
+          [
+            "ADAPTATION",
+            100
+          ],
+          [
+            "DAMAGE",
+            0
+          ]
+        ],
         "sfx": "dna_scan"
       },
       {
@@ -264,7 +439,16 @@
         "hud_label": "THREAT COMPARISON",
         "accent": "#FF3B5C",
         "secondary": "#39FF14",
-        "stats": [["VILGAX FORCE", 86], ["FAILSAFE WALL", 100]],
+        "stats": [
+          [
+            "VILGAX FORCE",
+            86
+          ],
+          [
+            "FAILSAFE WALL",
+            100
+          ]
+        ],
         "sfx": "whoosh"
       },
       {
@@ -275,7 +459,16 @@
         "hud_label": "PROTOCOL VERIFIED",
         "accent": "#39FF14",
         "secondary": "#00E5FF",
-        "stats": [["SURVIVAL RATE", 100], ["FAILSAFE", 100]],
+        "stats": [
+          [
+            "SURVIVAL RATE",
+            100
+          ],
+          [
+            "FAILSAFE",
+            100
+          ]
+        ],
         "sfx": "omnitrix_charge"
       }
     ]
@@ -310,7 +503,16 @@
         "hud_label": "SYSTEM DIAGNOSTIC",
         "accent": "#39FF14",
         "secondary": "#FFD166",
-        "stats": [["BUG RATE", 0], ["AI OVERRIDE", 100]],
+        "stats": [
+          [
+            "BUG RATE",
+            0
+          ],
+          [
+            "AI OVERRIDE",
+            100
+          ]
+        ],
         "sfx": "impact_boom"
       },
       {
@@ -321,7 +523,16 @@
         "hud_label": "CREATOR LOG #01",
         "accent": "#00E5FF",
         "secondary": "#39FF14",
-        "stats": [["GALVAN IQ", 100], ["PRECISION", 99]],
+        "stats": [
+          [
+            "GALVAN IQ",
+            100
+          ],
+          [
+            "PRECISION",
+            99
+          ]
+        ],
         "sfx": "dna_scan"
       },
       {
@@ -332,7 +543,16 @@
         "hud_label": "IMPACT DETECTED",
         "accent": "#FF3B5C",
         "secondary": "#FFD166",
-        "stats": [["DIAL FORCE", 96], ["RANDOMIZER", 88]],
+        "stats": [
+          [
+            "DIAL FORCE",
+            96
+          ],
+          [
+            "RANDOMIZER",
+            88
+          ]
+        ],
         "sfx": "glitch_hit"
       },
       {
@@ -343,7 +563,16 @@
         "hud_label": "HARDWARE STRESS",
         "accent": "#FFD166",
         "secondary": "#FF3B5C",
-        "stats": [["GENTLE PRESS", 100], ["BEN SLAM", 18]],
+        "stats": [
+          [
+            "GENTLE PRESS",
+            100
+          ],
+          [
+            "BEN SLAM",
+            18
+          ]
+        ],
         "sfx": "whoosh"
       },
       {
@@ -354,7 +583,16 @@
         "hud_label": "AI MODE: ENABLED",
         "accent": "#39FF14",
         "secondary": "#00E5FF",
-        "stats": [["TACTICAL AI", 99], ["ACCURACY", 100]],
+        "stats": [
+          [
+            "TACTICAL AI",
+            99
+          ],
+          [
+            "ACCURACY",
+            100
+          ]
+        ],
         "sfx": "omnitrix_charge"
       },
       {
@@ -365,7 +603,16 @@
         "hud_label": "USER SELECTION",
         "accent": "#FF3B5C",
         "secondary": "#FFD166",
-        "stats": [["BRUTE FORCE", 95], ["STRATEGY", 22]],
+        "stats": [
+          [
+            "BRUTE FORCE",
+            95
+          ],
+          [
+            "STRATEGY",
+            22
+          ]
+        ],
         "sfx": "whoosh"
       },
       {
@@ -376,7 +623,16 @@
         "hud_label": "THREAT MATCH: 100%",
         "accent": "#39FF14",
         "secondary": "#00E5FF",
-        "stats": [["THREAT SCAN", 100], ["WIN CHANCE", 97]],
+        "stats": [
+          [
+            "THREAT SCAN",
+            100
+          ],
+          [
+            "WIN CHANCE",
+            97
+          ]
+        ],
         "sfx": "dna_scan"
       },
       {
@@ -387,7 +643,16 @@
         "hud_label": "OPTIMAL FORM",
         "accent": "#00E5FF",
         "secondary": "#39FF14",
-        "stats": [["IQ BOOST", 99], ["RESCUE", 96]],
+        "stats": [
+          [
+            "IQ BOOST",
+            99
+          ],
+          [
+            "RESCUE",
+            96
+          ]
+        ],
         "sfx": "whoosh"
       },
       {
@@ -398,7 +663,16 @@
         "hud_label": "TRUTH UNLOCKED",
         "accent": "#FFD166",
         "secondary": "#39FF14",
-        "stats": [["TRUST LEVEL", 100], ["SYNC", 100]],
+        "stats": [
+          [
+            "TRUST LEVEL",
+            100
+          ],
+          [
+            "SYNC",
+            100
+          ]
+        ],
         "sfx": "solar_flare"
       },
       {
@@ -409,7 +683,16 @@
         "hud_label": "LOOP CONFIRMED",
         "accent": "#39FF14",
         "secondary": "#FFD166",
-        "stats": [["BUG RATE", 0], ["AI OVERRIDE", 100]],
+        "stats": [
+          [
+            "BUG RATE",
+            0
+          ],
+          [
+            "AI OVERRIDE",
+            100
+          ]
+        ],
         "sfx": "omnitrix_charge"
       }
     ]
@@ -443,7 +726,16 @@
         "hud_label": "DNA TARGET CHECK",
         "accent": "#39FF14",
         "secondary": "#FF3B5C",
-        "stats": [["TARGET: BEN", 0], ["TARGET: MAX", 100]],
+        "stats": [
+          [
+            "TARGET: BEN",
+            0
+          ],
+          [
+            "TARGET: MAX",
+            100
+          ]
+        ],
         "sfx": "impact_boom"
       },
       {
@@ -454,7 +746,16 @@
         "hud_label": "PLUMBER LEGEND",
         "accent": "#00E5FF",
         "secondary": "#39FF14",
-        "stats": [["PLUMBER RANK", 100], ["COMBAT IQ", 96]],
+        "stats": [
+          [
+            "PLUMBER RANK",
+            100
+          ],
+          [
+            "COMBAT IQ",
+            96
+          ]
+        ],
         "sfx": "whoosh"
       },
       {
@@ -465,7 +766,16 @@
         "hud_label": "ORBITAL DROP",
         "accent": "#FFD166",
         "secondary": "#FF3B5C",
-        "stats": [["POD SPEED", 99], ["INTERCEPT", 12]],
+        "stats": [
+          [
+            "POD SPEED",
+            99
+          ],
+          [
+            "INTERCEPT",
+            12
+          ]
+        ],
         "sfx": "solar_flare"
       },
       {
@@ -476,7 +786,16 @@
         "hud_label": "TENNYSON GENOME",
         "accent": "#39FF14",
         "secondary": "#00E5FF",
-        "stats": [["DNA KEY", 100], ["MATCH LOCK", 98]],
+        "stats": [
+          [
+            "DNA KEY",
+            100
+          ],
+          [
+            "MATCH LOCK",
+            98
+          ]
+        ],
         "sfx": "dna_scan"
       },
       {
@@ -487,7 +806,16 @@
         "hud_label": "PROXIMITY ALERT",
         "accent": "#39FF14",
         "secondary": "#FFD166",
-        "stats": [["DISTANCE", 99], ["SCAN ACTIVE", 100]],
+        "stats": [
+          [
+            "DISTANCE",
+            99
+          ],
+          [
+            "SCAN ACTIVE",
+            100
+          ]
+        ],
         "sfx": "omnitrix_charge"
       },
       {
@@ -498,7 +826,16 @@
         "hud_label": "GENETIC MATCH: 92%",
         "accent": "#00E5FF",
         "secondary": "#39FF14",
-        "stats": [["SHARED DNA", 92], ["WATCH JUMP", 100]],
+        "stats": [
+          [
+            "SHARED DNA",
+            92
+          ],
+          [
+            "WATCH JUMP",
+            100
+          ]
+        ],
         "sfx": "dna_scan"
       },
       {
@@ -509,7 +846,16 @@
         "hud_label": "PERMANENT BOND",
         "accent": "#39FF14",
         "secondary": "#FF3B5C",
-        "stats": [["WRIST LOCK", 100], ["REMOVAL", 0]],
+        "stats": [
+          [
+            "WRIST LOCK",
+            100
+          ],
+          [
+            "REMOVAL",
+            0
+          ]
+        ],
         "sfx": "impact_boom"
       },
       {
@@ -520,7 +866,16 @@
         "hud_label": "HIDDEN KNOWLEDGE",
         "accent": "#00E5FF",
         "secondary": "#FFD166",
-        "stats": [["BEN INTEL", 15], ["MAX INTEL", 98]],
+        "stats": [
+          [
+            "BEN INTEL",
+            15
+          ],
+          [
+            "MAX INTEL",
+            98
+          ]
+        ],
         "sfx": "whoosh"
       },
       {
@@ -531,7 +886,16 @@
         "hud_label": "DESTINY SHIFT",
         "accent": "#39FF14",
         "secondary": "#FFD166",
-        "stats": [["HERO ORIGIN", 100], ["LUCK", 100]],
+        "stats": [
+          [
+            "HERO ORIGIN",
+            100
+          ],
+          [
+            "LUCK",
+            100
+          ]
+        ],
         "sfx": "solar_flare"
       },
       {
@@ -542,7 +906,16 @@
         "hud_label": "LOOP REVEAL",
         "accent": "#39FF14",
         "secondary": "#FF3B5C",
-        "stats": [["TARGET: BEN", 0], ["TARGET: MAX", 100]],
+        "stats": [
+          [
+            "TARGET: BEN",
+            0
+          ],
+          [
+            "TARGET: MAX",
+            100
+          ]
+        ],
         "sfx": "omnitrix_charge"
       }
     ]
@@ -576,7 +949,16 @@
         "hud_label": "2026 TECH ERA SCAN",
         "accent": "#39FF14",
         "secondary": "#00E5FF",
-        "stats": [["FOUR ARMS", 64], ["UPGRADE", 99]],
+        "stats": [
+          [
+            "FOUR ARMS",
+            64
+          ],
+          [
+            "UPGRADE",
+            99
+          ]
+        ],
         "sfx": "impact_boom"
       },
       {
@@ -587,7 +969,16 @@
         "hud_label": "ORIGIN: GALVAN B",
         "accent": "#39FF14",
         "secondary": "#00E5FF",
-        "stats": [["NANO-CELLS", 100], ["TECH SYNC", 100]],
+        "stats": [
+          [
+            "NANO-CELLS",
+            100
+          ],
+          [
+            "TECH SYNC",
+            100
+          ]
+        ],
         "sfx": "dna_scan"
       },
       {
@@ -598,7 +989,16 @@
         "hud_label": "NANITE ASSIMILATION",
         "accent": "#39FF14",
         "secondary": "#00FFAA",
-        "stats": [["LIQUID FORM", 98], ["MERGE SPEED", 97]],
+        "stats": [
+          [
+            "LIQUID FORM",
+            98
+          ],
+          [
+            "MERGE SPEED",
+            97
+          ]
+        ],
         "sfx": "omnitrix_charge"
       },
       {
@@ -609,7 +1009,16 @@
         "hud_label": "GRID TAKEOVER",
         "accent": "#00E5FF",
         "secondary": "#39FF14",
-        "stats": [["SATELLITES", 100], ["AI SERVERS", 100]],
+        "stats": [
+          [
+            "SATELLITES",
+            100
+          ],
+          [
+            "AI SERVERS",
+            100
+          ]
+        ],
         "sfx": "dna_scan"
       },
       {
@@ -620,7 +1029,16 @@
         "hud_label": "HYPER-EVOLUTION",
         "accent": "#39FF14",
         "secondary": "#FFD166",
-        "stats": [["OUTPUT BOOST", 100], ["FIREPOWER", 96]],
+        "stats": [
+          [
+            "OUTPUT BOOST",
+            100
+          ],
+          [
+            "FIREPOWER",
+            96
+          ]
+        ],
         "sfx": "solar_flare"
       },
       {
@@ -631,7 +1049,16 @@
         "hud_label": "WEAPONIZE RATIO",
         "accent": "#39FF14",
         "secondary": "#FF3B5C",
-        "stats": [["BASE DEVICE", 12], ["UPGRADED", 98]],
+        "stats": [
+          [
+            "BASE DEVICE",
+            12
+          ],
+          [
+            "UPGRADED",
+            98
+          ]
+        ],
         "sfx": "glitch_hit"
       },
       {
@@ -642,7 +1069,16 @@
         "hud_label": "MEMORY LIMITATION",
         "accent": "#FF3B5C",
         "secondary": "#39FF14",
-        "stats": [["HYBRID DNA", 50], ["BLUEPRINT SAVE", 10]],
+        "stats": [
+          [
+            "HYBRID DNA",
+            50
+          ],
+          [
+            "BLUEPRINT SAVE",
+            10
+          ]
+        ],
         "sfx": "alarm"
       },
       {
@@ -653,7 +1089,16 @@
         "hud_label": "TOTAL DOMINION",
         "accent": "#39FF14",
         "secondary": "#00E5FF",
-        "stats": [["EARTH TECH", 100], ["COUNTER", 8]],
+        "stats": [
+          [
+            "EARTH TECH",
+            100
+          ],
+          [
+            "COUNTER",
+            8
+          ]
+        ],
         "sfx": "whoosh"
       },
       {
@@ -664,7 +1109,16 @@
         "hud_label": "LOOP VERDICT",
         "accent": "#39FF14",
         "secondary": "#00E5FF",
-        "stats": [["FOUR ARMS", 64], ["UPGRADE", 99]],
+        "stats": [
+          [
+            "FOUR ARMS",
+            64
+          ],
+          [
+            "UPGRADE",
+            99
+          ]
+        ],
         "sfx": "omnitrix_charge"
       }
     ]
@@ -697,7 +1151,16 @@
         "hud_label": "COSMIC THREAT SCAN",
         "accent": "#FF3B5C",
         "secondary": "#39FF14",
-        "stats": [["VILGAX", 84], ["WAY BIG", 100]],
+        "stats": [
+          [
+            "VILGAX",
+            84
+          ],
+          [
+            "WAY BIG",
+            100
+          ]
+        ],
         "sfx": "impact_boom"
       },
       {
@@ -708,7 +1171,16 @@
         "hud_label": "SPECIES: TO'KUSTAR",
         "accent": "#FFD166",
         "secondary": "#FF3B5C",
-        "stats": [["COSMIC BIRTH", 100], ["PLANET", 0]],
+        "stats": [
+          [
+            "COSMIC BIRTH",
+            100
+          ],
+          [
+            "PLANET",
+            0
+          ]
+        ],
         "sfx": "solar_flare"
       },
       {
@@ -719,7 +1191,16 @@
         "hud_label": "ARMY ATTACK: 1000+",
         "accent": "#FF3B5C",
         "secondary": "#FFD166",
-        "stats": [["DRONES", 98], ["ESCAPE", 5]],
+        "stats": [
+          [
+            "DRONES",
+            98
+          ],
+          [
+            "ESCAPE",
+            5
+          ]
+        ],
         "sfx": "alarm"
       },
       {
@@ -730,7 +1211,16 @@
         "hud_label": "AZMUTH OVERRIDE",
         "accent": "#39FF14",
         "secondary": "#FF3B5C",
-        "stats": [["HEIGHT FT", 100], ["POWER", 100]],
+        "stats": [
+          [
+            "HEIGHT FT",
+            100
+          ],
+          [
+            "POWER",
+            100
+          ]
+        ],
         "sfx": "omnitrix_charge"
       },
       {
@@ -741,7 +1231,16 @@
         "hud_label": "COSMIC RAY CHARGED",
         "accent": "#FF3B5C",
         "secondary": "#00E5FF",
-        "stats": [["SIZE SCALE", 100], ["BEAM ENERGY", 99]],
+        "stats": [
+          [
+            "SIZE SCALE",
+            100
+          ],
+          [
+            "BEAM ENERGY",
+            99
+          ]
+        ],
         "sfx": "whoosh"
       },
       {
@@ -752,7 +1251,16 @@
         "hud_label": "ARMY WIPED: 100%",
         "accent": "#FF3B5C",
         "secondary": "#FFD166",
-        "stats": [["VILGAX ARMY", 2], ["WAY BIG HP", 100]],
+        "stats": [
+          [
+            "VILGAX ARMY",
+            2
+          ],
+          [
+            "WAY BIG HP",
+            100
+          ]
+        ],
         "sfx": "impact_boom"
       },
       {
@@ -763,7 +1271,16 @@
         "hud_label": "ONE-HAND KO",
         "accent": "#00E5FF",
         "secondary": "#FF3B5C",
-        "stats": [["THROW FORCE", 100], ["VILGAX DEFENSE", 0]],
+        "stats": [
+          [
+            "THROW FORCE",
+            100
+          ],
+          [
+            "VILGAX DEFENSE",
+            0
+          ]
+        ],
         "sfx": "solar_flare"
       },
       {
@@ -774,7 +1291,16 @@
         "hud_label": "POWER GAP",
         "accent": "#39FF14",
         "secondary": "#FF3B5C",
-        "stats": [["VILGAX", 18], ["WAY BIG", 100]],
+        "stats": [
+          [
+            "VILGAX",
+            18
+          ],
+          [
+            "WAY BIG",
+            100
+          ]
+        ],
         "sfx": "whoosh"
       },
       {
@@ -785,7 +1311,1160 @@
         "hud_label": "LOOP VERDICT",
         "accent": "#FF3B5C",
         "secondary": "#39FF14",
-        "stats": [["VILGAX", 84], ["WAY BIG", 100]],
+        "stats": [
+          [
+            "VILGAX",
+            84
+          ],
+          [
+            "WAY BIG",
+            100
+          ]
+        ],
+        "sfx": "omnitrix_charge"
+      }
+    ]
+  },
+  {
+    "id": "ep07_interstellar_millers_planet_tick",
+    "slug": "ep07_interstellar_millers_planet_tick",
+    "title": "Interstellar Ke Har 1.25 Second Tick Ka Dark Secret",
+    "hook_banner": "1 TICK = 1 DAY! ⏳",
+    "cta_keyword": "SPACE",
+    "theme": "movie_scifi",
+    "sources": [
+      "Interstellar (2014, dir. Christopher Nolan, score by Hans Zimmer) — Miller's Planet 1 hour = 7 Earth years time dilation; soundtrack 'Mountains' ticks every 1.25 seconds = 1 Earth day"
+    ],
+    "youtube_tags": [
+      "interstellar explained hindi",
+      "movie hidden details hindi",
+      "hans zimmer secret",
+      "christopher nolan details",
+      "shorts"
+    ],
+    "ig_caption": "Interstellar movie dekhte time aapne ye chilling audio detail miss kar di hogi! Har 1.25 second ka tick = Earth par 1 poora din khatam! ⏳🌌\n\nComment \"SPACE\" — Interstellar ke 5 Mind-Blowing Hidden Science Facts DM mein bhej dunga!\n\n#interstellar #movieexplainedhindi #hiddendetails #scifimovies #reelsindia",
+    "pinned_comment": "Comment \"SPACE\" — Interstellar ke 5 hidden physics secrets bhej dunga! Kya aapko ye 1.25s tick detail pehle pata thi?",
+    "dm_reply": "Interstellar Hidden Science: 1) On Miller's Planet, 1 hour = 7 Earth years, so 1.25 seconds = 1 full Earth day (exact Hans Zimmer tick interval!). 2) Gargantua's black hole visual was simulated using Kip Thorne's real relativistic equations!",
+    "beats": [
+      {
+        "voice": "Interstellar ke water planet scene mein background ka tick sirf music nahi tha —",
+        "spoken": "इंटरस्टेलर के वॉटर प्लैनेट सीन में बैकग्राउंड का टिक सिर्फ म्यूज़िक नहीं था,",
+        "caption": "NOT JUST MUSIC!",
+        "scene_type": "omnitrix_core",
+        "hud_label": "TIME DILATION: 1H = 7Y",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "PLANET TIME",
+            1
+          ],
+          [
+            "EARTH YEARS",
+            7
+          ]
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "us har ek tick ke saath Earth par ek poora din khatam ho raha tha.",
+        "spoken": "उस हर एक टिक के साथ अर्थ पर एक पूरा दिन खत्म हो रहा था।",
+        "caption": "1 TICK = 1 EARTH DAY",
+        "scene_type": "power_comparison",
+        "hud_label": "HANS ZIMMER MATH",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "1.25 SEC",
+            15
+          ],
+          [
+            "24 HOURS",
+            100
+          ]
+        ],
+        "sfx": "alarm"
+      },
+      {
+        "voice": "Miller's Planet supermassive black hole Gargantua ke itna paas orbit kar raha tha —",
+        "spoken": "मिलर्स प्लैनेट सुपरमैसिव ब्लैक होल गार्गैंटुआ के इतना पास ऑर्बिट कर रहा था,",
+        "caption": "NEXT TO BLACK HOLE",
+        "scene_type": "solar_burst",
+        "hud_label": "GARGANTUA GRAVITY",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "GRAVITY PULL",
+            100
+          ],
+          [
+            "LIGHT ESCAPE",
+            2
+          ]
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "ki Einstein ki General Relativity ke hisaab se wahan time 61,000 guna slow chalta tha.",
+        "spoken": "कि आइंस्टीन की जनरल रिलेटिविटी के हिसाब से वहां टाइम इकसठ हज़ार गुना स्लो चलता था।",
+        "caption": "61,000X SLOWER TIME",
+        "scene_type": "dna_helix",
+        "hud_label": "RELATIVITY FACTOR",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "TIME DRAG",
+            99
+          ],
+          [
+            "SYNC",
+            1
+          ]
+        ],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Matlab wahan ka 1 ghanta Earth ke 7 saal ke barabar tha.",
+        "spoken": "मतलब वहां का एक घंटा अर्थ के सात साल के बराबर था।",
+        "caption": "1 HOUR = 7 YEARS",
+        "scene_type": "power_comparison",
+        "hud_label": "TIME GAP",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "COOPER",
+            14
+          ],
+          [
+            "MURPH AGE",
+            98
+          ]
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Composer Hans Zimmer ne exact math calculate karke har 1.25 second par ek loud tick lagaya.",
+        "spoken": "कंपोज़र हांस ज़िमर ने एग्जैक्ट मैथ कैलकुलेट करके हर एक पॉइंट दो पांच सेकंड पर एक लाउड टिक लगाया।",
+        "caption": "EXACT 1.25s INTERVAL",
+        "scene_type": "omnitrix_core",
+        "hud_label": "SOUNDTRACK CODE",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "PRECISION",
+            100
+          ],
+          [
+            "EMOTION",
+            100
+          ]
+        ],
+        "sfx": "glitch_hit"
+      },
+      {
+        "voice": "Jab crew sirf 3 ghante planet par phansa raha, Earth par 23 saal guzar gaye.",
+        "spoken": "जब क्रू सिर्फ तीन घंटे प्लैनेट पर फंसा रहा, अर्थ पर तेईस साल गुज़र गए।",
+        "caption": "23 YEARS LOST!",
+        "scene_type": "breach_shatter",
+        "hud_label": "MISSION COST",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "HOURS SPENT",
+            12
+          ],
+          [
+            "YEARS GONE",
+            100
+          ]
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Isliye Christopher Nolan ki is film ka sound design aaj bhi cinema history ka masterpiece hai —",
+        "spoken": "इसलिए क्रिस्टोफर नोलन की इस फिल्म का साउंड डिज़ाइन आज भी सिनेमा हिस्ट्री का मास्टरपीस है,",
+        "caption": "CINEMA MASTERPIECE",
+        "scene_type": "solar_burst",
+        "hud_label": "NOLAN X ZIMMER",
+        "accent": "#FFD166",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "DETAIL LEVEL",
+            100
+          ],
+          [
+            "GENIUS",
+            100
+          ]
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "kyunki har viewer ko tab samajh aata hai ki",
+        "spoken": "क्योंकि हर व्यूअर को तब समझ आता है कि",
+        "caption": "MIND BLOWN",
+        "scene_type": "omnitrix_core",
+        "hud_label": "LOOP REVEAL",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "PLANET TIME",
+            1
+          ],
+          [
+            "EARTH YEARS",
+            7
+          ]
+        ],
+        "sfx": "omnitrix_charge"
+      }
+    ]
+  },
+  {
+    "id": "ep08_inception_totem_real_truth",
+    "slug": "ep08_inception_totem_real_truth",
+    "title": "Inception Mein Cobb Ka Asli Totem Spinning Top Nahi Tha",
+    "hook_banner": "SPINNING TOP FAKE? 🌀",
+    "cta_keyword": "DREAM",
+    "theme": "movie_thriller",
+    "sources": [
+      "Inception (2010, dir. Christopher Nolan) — Cobb's spinning top originally belonged to Mal; Cobb only wears his wedding ring inside dream sequences and never in reality"
+    ],
+    "youtube_tags": [
+      "inception ending explained hindi",
+      "cobb real totem",
+      "christopher nolan secret",
+      "movie explained hindi",
+      "shorts"
+    ],
+    "ig_caption": "16 saal se log Inception ka spinning top dekh rahe the — par Cobb ka asli totem kuch aur hi tha! 🌀🤯\n\nComment \"DREAM\" — Inception ending ka 100% proof breakdown DM mein bhej dunga!\n\n#inception #movieexplainedhindi #endingexplained #hollywoodhindi #reelsindia",
+    "pinned_comment": "Comment \"DREAM\" — Inception ke 3 hidden clues ka proof sheet bhej dunga! Ending dream thi ya reality?",
+    "dm_reply": "Inception Real Totem Proof: The spinning top belonged to Mal (breaking the rule that nobody else can touch your totem). Cobb's real totem is his wedding ring — visible in every dream scene and absent in every real-world scene, including the airport finale!",
+    "beats": [
+      {
+        "voice": "Inception ke ending mein log aaj bhi spinning top dekhte hain, par wo Cobb ka totem tha hi nahi —",
+        "spoken": "इंसेप्शन के एंडिंग में लोग आज भी स्पिनिंग टॉप देखते हैं, पर वो कॉब का टोटेम था ही नहीं,",
+        "caption": "SPINNING TOP WAS FAKE!",
+        "scene_type": "power_comparison",
+        "hud_label": "INCEPTION CLUE #1",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "SPIN TOP",
+            12
+          ],
+          [
+            "REAL TOTEM",
+            100
+          ]
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "movie ka sabse strict rule tha: aapka totem koi aur insaan kabhi touch nahi kar sakta.",
+        "spoken": "मूवी का सबसे स्ट्रिक्ट रूल था: आपका टोटेम कोई और इंसान कभी टच नहीं कर सकता।",
+        "caption": "RULE #1 BROKEN",
+        "scene_type": "breach_shatter",
+        "hud_label": "TOTEM PROTOCOL",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "SECURITY",
+            0
+          ],
+          [
+            "COMPROMISED",
+            100
+          ]
+        ],
+        "sfx": "glitch_hit"
+      },
+      {
+        "voice": "Aur spinning top originally Cobb ka nahi, uski wife Mal ka totem tha.",
+        "spoken": "और स्पिनिंग टॉप ओरिजिनली कॉब का नहीं, उसकी वाइफ माल का टोटेम था।",
+        "caption": "IT BELONGED TO MAL",
+        "scene_type": "alien_silhouette",
+        "hud_label": "MEMORY ARTIFACT",
+        "accent": "#C77DFF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "OWNER: MAL",
+            100
+          ],
+          [
+            "OWNER: COBB",
+            0
+          ]
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Toh Cobb ko kaise pata chalta tha ki wo dream mein hai ya real world mein?",
+        "spoken": "तो कॉब को कैसे पता चलता था कि वो ड्रीम में है या रियल वर्ल्ड में?",
+        "caption": "HOW DID COBB KNOW?",
+        "scene_type": "omnitrix_core",
+        "hud_label": "SCANNING LEFT HAND",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "DREAM CHECK",
+            100
+          ],
+          [
+            "CLUE FOUND",
+            100
+          ]
+        ],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Dhyan se poore film mein Cobb ke left hand ki wedding ring notice karo.",
+        "spoken": "ध्यान से पूरी फिल्म में कॉब के लेफ्ट हैंड की वेडिंग रिंग नोटिस करो।",
+        "caption": "CHECK HIS RING!",
+        "scene_type": "solar_burst",
+        "hud_label": "HIDDEN PROOF",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "RING IN DREAM",
+            100
+          ],
+          [
+            "RING IN REAL",
+            0
+          ]
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Har ek dream scene mein Cobb ke haath mein wedding ring hoti hai, kyunki dreams mein Mal zinda hai.",
+        "spoken": "हर एक ड्रीम सीन में कॉब के हाथ में वेडिंग रिंग होती है, क्योंकि ड्रीम्स में माल जिंदा है।",
+        "caption": "RING = DREAM WORLD",
+        "scene_type": "dna_helix",
+        "hud_label": "DREAM LAYER MATCH",
+        "accent": "#C77DFF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "DREAM RING",
+            100
+          ],
+          [
+            "REALITY",
+            0
+          ]
+        ],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Par har real-world scene mein, aur last airport landing scene mein bhi, uske haath mein koi ring nahi thi.",
+        "spoken": "पर हर रियल-वर्ल्ड सीन में, और लास्ट एयरपोर्ट लैंडिंग सीन में भी, उसके हाथ में कोई रिंग नहीं थी।",
+        "caption": "NO RING AT ENDING!",
+        "scene_type": "power_comparison",
+        "hud_label": "FINALE VERDICT",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "DREAM",
+            5
+          ],
+          [
+            "REALITY",
+            99
+          ]
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Isliye finale mein Cobb spinning top rukne ka wait hi nahi karta — wo seedha apne bachchon ke paas chala jata hai,",
+        "spoken": "इसलिए फिनाले में कॉब स्पिनिंग टॉप रुकने का वेट ही नहीं करता, वो सीधा अपने बच्चों के पास चला जाता है,",
+        "caption": "HE WAS HOME!",
+        "scene_type": "solar_burst",
+        "hud_label": "CASE SOLVED",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "REALITY PROOF",
+            100
+          ],
+          [
+            "PEACE",
+            100
+          ]
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "aur yahi secret detail prove karti hai ki",
+        "spoken": "और यही सीक्रेट डिटेल प्रूव करती है कि",
+        "caption": "SECRET SOLVED",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "SPIN TOP",
+            12
+          ],
+          [
+            "REAL TOTEM",
+            100
+          ]
+        ],
+        "sfx": "omnitrix_charge"
+      }
+    ]
+  },
+  {
+    "id": "ep09_thanos_snap_math_flaw",
+    "slug": "ep09_thanos_snap_math_flaw",
+    "title": "Thanos Ka 50% Snap Plan Science Ke Hisaab Se Total Fail Tha",
+    "hook_banner": "THANOS FAILED MATH! 💀",
+    "cta_keyword": "MARVEL",
+    "theme": "movie_superhero",
+    "sources": [
+      "Avengers: Infinity War (2018) — Thanos's 50% population reduction premise",
+      "UN Population Division historical growth data — Earth population doubled from ~4B (1974) to ~8B (2022) in ~48 years"
+    ],
+    "youtube_tags": [
+      "thanos snap explained hindi",
+      "avengers infinity war logic",
+      "marvel facts hindi",
+      "movie science hindi",
+      "shorts"
+    ],
+    "ig_caption": "Thanos ko lagta tha 50% population khatam karne se universe bach jayega — par real math mein uska plan 50 saal bhi nahi tikta! 💀⚡\n\nComment \"MARVEL\" — Infinity Stones ke 5 Hidden Logic Flaws DM mein mil jayenge!\n\n#marvelhindi #thanos #avengershindi #movieexplained #reelsindia",
+    "pinned_comment": "Comment \"MARVEL\" — Avengers Infinity War ke 5 science flaws DM mein bhej dunga! Thanos sahi tha ya galat?",
+    "dm_reply": "Thanos Math Flaw: Earth went from 4 billion people in 1974 to 8 billion in 2022 — just 48 years! Halving life only resets population back ~50 years AND halves food animals/plants too!",
+    "beats": [
+      {
+        "voice": "Thanos ne 6 Infinity Stones lekar 50% universe khatam kiya, par uska plan 50 saal bhi nahi tikta —",
+        "spoken": "थैनोस ने छह इनफिनिटी स्टोन्स लेकर पचास परसेंट यूनिवर्स खत्म किया, पर उसका प्लान पचास साल भी नहीं टिकता,",
+        "caption": "PLAN FAILS IN 50 YRS",
+        "scene_type": "power_comparison",
+        "hud_label": "SNAP AUDIT",
+        "accent": "#C77DFF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "THANOS HOPE",
+            100
+          ],
+          [
+            "REAL RESULT",
+            8
+          ]
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "kyunki population growth linear nahi, exponential hoti hai.",
+        "spoken": "क्योंकि पॉपुलेशन ग्रोथ लीनियर नहीं, एक्सपोनेंशियल होती है।",
+        "caption": "EXPONENTIAL GROWTH",
+        "scene_type": "dna_helix",
+        "hud_label": "BIOLOGY MATH",
+        "accent": "#00E5FF",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "DOUBLING",
+            99
+          ],
+          [
+            "RESET TIME",
+            48
+          ]
+        ],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Earth ki real history dekho: 1974 mein hum 4 billion the, aur 2022 mein 8 billion ho gaye.",
+        "spoken": "अर्थ की रियल हिस्ट्री देखो: उन्नीस सौ चौहत्तर में हम चार बिलियन थे, और दो हज़ार बाईस में आठ बिलियन हो गए।",
+        "caption": "4B TO 8B IN 48 YEARS",
+        "scene_type": "power_comparison",
+        "hud_label": "UN REAL DATA",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "1974 (4B)",
+            50
+          ],
+          [
+            "2022 (8B)",
+            100
+          ]
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Matlab Earth ki aadhi population gayab karne se universe sirf 48 saal peeche jata — forever nahi.",
+        "spoken": "मतलब अर्थ की आधी पॉपुलेशन गायब करने से यूनिवर्स सिर्फ अड़तालीस साल पीछे जाता, फॉरएवर नहीं।",
+        "caption": "ONLY 48 YEARS RESET!",
+        "scene_type": "breach_shatter",
+        "hud_label": "PLAN COLLAPSE",
+        "accent": "#FF3B5C",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "PERMANENT FIX",
+            0
+          ],
+          [
+            "TEMP DELAY",
+            100
+          ]
+        ],
+        "sfx": "glitch_hit"
+      },
+      {
+        "voice": "Aur isse bhi badi galti: Endgame directors ne confirm kiya ki snap ne 50% animals aur ecosystem ko bhi mita diya.",
+        "spoken": "और इससे भी बड़ी गलती: एंडगेम डायरेक्टर्स ने कन्फर्म किया कि स्नैप ने पचास परसेंट एनिमल्स और इकोसिस्टम को भी मिटा दिया।",
+        "caption": "FOOD ALSO HALVED!",
+        "scene_type": "alien_silhouette",
+        "hud_label": "ECOSYSTEM CRASH",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "CONSUMERS",
+            50
+          ],
+          [
+            "FOOD SUPPLY",
+            50
+          ]
+        ],
+        "sfx": "alarm"
+      },
+      {
+        "voice": "Jab khane wale aadhe hue aur food bhi aadha ho gaya, toh ratio bilkul zero change hua.",
+        "spoken": "जब खाने वाले आधे हुए और फूड भी आधा हो गया, तो रेशियो बिल्कुल ज़ीरो चेंज हुआ।",
+        "caption": "ZERO RATIO CHANGE!",
+        "scene_type": "power_comparison",
+        "hud_label": "NET GAIN = 0%",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "BEFORE SNAP",
+            50
+          ],
+          [
+            "AFTER SNAP",
+            50
+          ]
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Infinite power wale Gauntlet se Thanos resources double kar sakta tha, par usne destruction chuna.",
+        "spoken": "इनफिनाइट पावर वाले गॉन्टलेट से थैनोस रिसोर्सेज़ डबल कर सकता था, पर उसने डिस्ट्रक्शन चुना।",
+        "caption": "MAD TITAN EGO",
+        "scene_type": "solar_burst",
+        "hud_label": "REAL MOTIVE",
+        "accent": "#C77DFF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "LOGIC",
+            10
+          ],
+          [
+            "EGO",
+            100
+          ]
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Isi liye comics aur real science dono prove karte hain ki",
+        "spoken": "इसी लिए कॉमिक्स और रियल साइंस दोनों प्रूव करते हैं कि",
+        "caption": "SCIENCE VERDICT",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#C77DFF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "THANOS HOPE",
+            100
+          ],
+          [
+            "REAL RESULT",
+            8
+          ]
+        ],
+        "sfx": "omnitrix_charge"
+      }
+    ]
+  },
+  {
+    "id": "ep10_dark_knight_joker_secret",
+    "slug": "ep10_dark_knight_joker_secret",
+    "title": "The Dark Knight Mein Joker Actually Jeet Gaya Tha",
+    "hook_banner": "BATMAN LOST?! 🃏",
+    "cta_keyword": "JOKER",
+    "theme": "movie_thriller",
+    "sources": [
+      "The Dark Knight (2008, dir. Christopher Nolan) — Joker's final speech: Harvey Dent ('Gotham's White Knight') was corrupted, forcing Batman to break his moral image and go into hiding for 8 years"
+    ],
+    "youtube_tags": [
+      "the dark knight explained hindi",
+      "joker won theory",
+      "batman vs joker hindi",
+      "movie breakdown hindi",
+      "shorts"
+    ],
+    "ig_caption": "Sabko lagta hai The Dark Knight ke end mein Batman jeet gaya — par Joker ka asli masterplan 100% succeed ho gaya tha! 🃏🔥\n\nComment \"JOKER\" — Joker ke 4 Psychological Mind-Games ka breakdown DM mein le lo!\n\n#thedarkknight #joker #batmanhindi #movieexplainedhindi #reelsindia",
+    "pinned_comment": "Comment \"JOKER\" — The Dark Knight ke 4 hidden psychological traps DM mein bhej dunga! Aapke hisaab se winner kaun tha?",
+    "dm_reply": "Why Joker Won The Dark Knight: 1) Corrupted Gotham's purest hero Harvey Dent; 2) Forced Batman to kill Dent and hide the truth with a lie; 3) Made Batman disappear for 8 years while chaos exposed Gotham's system!",
+    "beats": [
+      {
+        "voice": "The Dark Knight ke end mein Joker jail gaya, par asli jeet Batman ki nahi — Joker ki hui thi.",
+        "spoken": "द डार्क नाइट के एंड में जोकर जेल गया, पर असली जीत बैटमैन की नहीं, जोकर की हुई थी।",
+        "caption": "JOKER ACTUALLY WON!",
+        "scene_type": "power_comparison",
+        "hud_label": "GOTHAM ENDGAME",
+        "accent": "#C77DFF",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "BATMAN PLAN",
+            25
+          ],
+          [
+            "JOKER PLAN",
+            100
+          ]
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Joker ko kabhi paisa ya power nahi chahiye tha — usne khud billions ka cash pile jala diya.",
+        "spoken": "जोकर को कभी पैसा या पावर नहीं चाहिए था, उसने खुद बिलियंस का कैश पाइल जला दिया।",
+        "caption": "NOT ABOUT MONEY",
+        "scene_type": "solar_burst",
+        "hud_label": "CHAOS STRATEGY",
+        "accent": "#FFD166",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "GREED",
+            0
+          ],
+          [
+            "MESSAGE",
+            100
+          ]
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Uska sirf ek goal tha: prove karna ki Gotham ka sabse honest insaan bhi break ho sakta hai.",
+        "spoken": "उसका सिर्फ एक गोल था: प्रूव करना कि गोथम का सबसे ऑनेस्ट इंसान भी ब्रेक हो सकता है।",
+        "caption": "BREAK THE BEST MAN",
+        "scene_type": "alien_silhouette",
+        "hud_label": "TARGET: HARVEY DENT",
+        "accent": "#C77DFF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "MIND GAME",
+            100
+          ],
+          [
+            "MERCY",
+            0
+          ]
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Aur usne Gotham ke White Knight, Harvey Dent ko Two-Face mein badal diya.",
+        "spoken": "और उसने गोथम के व्हाइट नाइट, हार्वे डेंट को टू-फेस में बदल दिया।",
+        "caption": "HARVEY DENT BROKEN",
+        "scene_type": "breach_shatter",
+        "hud_label": "WHITE KNIGHT FALL",
+        "accent": "#FF3B5C",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "HOPE",
+            0
+          ],
+          [
+            "CORRUPTION",
+            100
+          ]
+        ],
+        "sfx": "glitch_hit"
+      },
+      {
+        "voice": "Ferry scene fail hone par bhi Joker hans raha tha kyunki uska asli ace card already chal chuka tha.",
+        "spoken": "फेरी सीन फेल होने पर भी जोकर हंस रहा था क्योंकि उसका असली एस कार्ड ऑलरेडी चल चुका था।",
+        "caption": "THE ACE IN THE HOLE",
+        "scene_type": "omnitrix_core",
+        "hud_label": "CHECKMATE MOVE",
+        "accent": "#39FF14",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "BACKUP PLAN",
+            100
+          ],
+          [
+            "BATMAN TRAP",
+            96
+          ]
+        ],
+        "sfx": "alarm"
+      },
+      {
+        "voice": "Dent ko rokne ke liye Batman ko apna no-kill rule todna pada aur Gotham se 8 saal ke liye gayab hona pada.",
+        "spoken": "डेंट को रोकने के लिए बैटमैन को अपना नो-किल रूल तोड़ना पड़ा और गोथम से आठ साल के लिए गायब होना पड़ा।",
+        "caption": "BATMAN FORCED TO LIE",
+        "scene_type": "power_comparison",
+        "hud_label": "THE COST",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "TRUTH",
+            0
+          ],
+          [
+            "COVER-UP",
+            100
+          ]
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Batman ko hero se fugitive banna pada — aur ek jhoot par Gotham ka peace tika raha.",
+        "spoken": "बैटमैन को हीरो से फ्यूजिटिव बनना पड़ा, और एक झूठ पर गोथम का पीस टिका रहा।",
+        "caption": "PEACE BUILT ON A LIE",
+        "scene_type": "dna_helix",
+        "hud_label": "MORAL DEFEAT",
+        "accent": "#C77DFF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "SYSTEM LIE",
+            100
+          ],
+          [
+            "HONOR",
+            15
+          ]
+        ],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Isliye cinema historians maante hain ki",
+        "spoken": "इसलिए सिनेमा हिस्टोरियंस मानते हैं कि",
+        "caption": "TRUE MASTERMIND",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#C77DFF",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "BATMAN PLAN",
+            25
+          ],
+          [
+            "JOKER PLAN",
+            100
+          ]
+        ],
+        "sfx": "omnitrix_charge"
+      }
+    ]
+  },
+  {
+    "id": "ep11_doraemon_4d_pocket_science",
+    "slug": "ep11_doraemon_4d_pocket_science",
+    "title": "Doraemon Ki 4D Pocket Mein Unlimited Gadgets Kaise Fit Hote Hain?",
+    "hook_banner": "4D POCKET SCIENCE! 🔵",
+    "cta_keyword": "GADGET",
+    "theme": "cartoon_scifi",
+    "sources": [
+      "Doraemon Official Manga & Encyclopedia (Fujiko F. Fujio) — 4D Pocket creates a pocket wormhole into a fourth-dimensional storage subspace; Doraemon carries 4,500+ future gadgets"
+    ],
+    "youtube_tags": [
+      "doraemon 4d pocket science",
+      "doraemon secrets hindi",
+      "cartoon science explained",
+      "nobita doraemon facts",
+      "shorts"
+    ],
+    "ig_caption": "Doraemon ki chhoti si pocket se poora spaceship aur Anywhere Door kaise nikal aata hai? Real 4th-Dimension Physics sunke dimaag hil jayega! 🔵⚡\n\nComment \"GADGET\" — Doraemon ke Top 5 Most Dangerous Universe-Level Gadgets ki list DM mein bhej dunga!\n\n#doraemonhindi #cartoonexplained #scifihindi #nostalgia #reelsindia",
+    "pinned_comment": "Comment \"GADGET\" — Doraemon ke Top 5 overpowered gadgets (What-If Phone Booth se Dictator Switch tak) DM mein bhej dunga!",
+    "dm_reply": "Doraemon Top 5 God-Tier Gadgets: 1) What-If Phone Booth (rewrites reality), 2) Dictator Switch (erases anyone from existence), 3) Time Machine, 4) Anywhere Door (wormhole portal), 5) Spare 4D Pocket!",
+    "beats": [
+      {
+        "voice": "Doraemon ki chhoti si pocket mein 4,500 se zyada giant gadgets bina weight ke kaise fit hote hain?",
+        "spoken": "डोरेमोन की छोटी सी पॉकेट में साढ़े चार हज़ार से ज़्यादा जायंट गैजेट्स बिना वेट के कैसे फिट होते हैं?",
+        "caption": "4,500+ GADGETS INSIDE!",
+        "scene_type": "omnitrix_core",
+        "hud_label": "4D SUBSPACE SCAN",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "POCKET SIZE",
+            8
+          ],
+          [
+            "CAPACITY",
+            100
+          ]
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Official Doraemon lore ke hisaab se ye koi normal bag nahi — ek mini 4th-dimension wormhole hai.",
+        "spoken": "ऑफिशियल डोरेमोन लोर के हिसाब से ये कोई नॉर्मल बैग नहीं, एक मिनी फोर्थ-डाइमेंशन वर्महोल है।",
+        "caption": "MINI WORMHOLE PORTAL",
+        "scene_type": "dna_helix",
+        "hud_label": "4TH DIMENSION LINK",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "3D SPACE",
+            20
+          ],
+          [
+            "4D VAULT",
+            100
+          ]
+        ],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Hum 3D world mein length, width aur height dekhte hain — par 4D space mein extra hidden volume hota hai.",
+        "spoken": "हम थ्री डी वर्ल्ड में लेंथ, विड्थ और हाइट देखते हैं, पर फोर डी स्पेस में एक्स्ट्रा हिडन वॉल्यूम होता है।",
+        "caption": "HIDDEN 4D VOLUME",
+        "scene_type": "power_comparison",
+        "hud_label": "SPATIAL PHYSICS",
+        "accent": "#00E5FF",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "3D LIMIT",
+            30
+          ],
+          [
+            "4D INFINITE",
+            100
+          ]
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Jab Doraemon haath daalta hai, pocket uski thought frequency scan karke wahi gadget teleport karti hai.",
+        "spoken": "जब डोरेमोन हाथ डालता है, पॉकेट उसकी थॉट फ्रीक्वेंसी स्कैन करके वही गैजेट टेलीपोर्ट करती है।",
+        "caption": "THOUGHT-SYNCED AI",
+        "scene_type": "omnitrix_core",
+        "hud_label": "NEURAL RETRIEVAL",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "SEARCH MS",
+            99
+          ],
+          [
+            "WEIGHT",
+            0
+          ]
+        ],
+        "sfx": "omnitrix_charge"
+      },
+      {
+        "voice": "Isi liye jab Doraemon panic karta hai, uske haath mein galat junk items aa jate hain.",
+        "spoken": "इसी लिए जब डोरेमोन पैनिक करता है, उसके हाथ में गलत जंक आइटम्स आ जाते हैं।",
+        "caption": "PANIC = WRONG GADGET!",
+        "scene_type": "breach_shatter",
+        "hud_label": "SIGNAL NOISE",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "CALM SYNC",
+            100
+          ],
+          [
+            "PANIC SYNC",
+            12
+          ]
+        ],
+        "sfx": "glitch_hit"
+      },
+      {
+        "voice": "Aur sabse crazy baat: Doraemon ke paas ek Spare 4D Pocket bhi hai jo exact same subspace se linked hai.",
+        "spoken": "और सबसे क्रेज़ी बात: डोरेमोन के पास एक स्पेयर फोर डी पॉकेट भी है जो एग्जैक्ट सेम सबस्पेस से लिंक्ड है।",
+        "caption": "CLOUD-SYNCED POCKET!",
+        "scene_type": "solar_burst",
+        "hud_label": "DUAL PORTAL SYNC",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "CLOUD LINK",
+            100
+          ],
+          [
+            "BACKUP",
+            100
+          ]
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Matlab 1969 mein hi Fujiko F. Fujio ne cloud storage aur wormhole physics ko ek cartoon mein imagine kar liya tha —",
+        "spoken": "मतलब उन्नीस सौ उनहत्तर में ही फुजिको एफ फुजियो ने क्लाउड स्टोरेज और वर्महोल फिजिक्स को एक कार्टून में इमेजिन कर लिया था,",
+        "caption": "AHEAD OF ITS TIME",
+        "scene_type": "alien_silhouette",
+        "hud_label": "1969 SCI-FI GENIUS",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "VISION",
+            100
+          ],
+          [
+            "SCI-FI IQ",
+            99
+          ]
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "jisse aaj bhi log hairaan hote hain ki",
+        "spoken": "जिससे आज भी लोग हैरान होते हैं कि",
+        "caption": "MIND BLOWN",
+        "scene_type": "omnitrix_core",
+        "hud_label": "LOOP REVEAL",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "POCKET SIZE",
+            8
+          ],
+          [
+            "CAPACITY",
+            100
+          ]
+        ],
+        "sfx": "omnitrix_charge"
+      }
+    ]
+  },
+  {
+    "id": "ep12_alien_x_real_weakness",
+    "slug": "ep12_alien_x_real_weakness",
+    "title": "Alien X Universe Bana Sakta Hai — Phir Bhi Ben Use Use Kyun Nahi Karta?",
+    "hook_banner": "ALIEN X TRAP! 🌌",
+    "cta_keyword": "ALIENX",
+    "theme": "ben10_cosmic",
+    "sources": [
+      "Ben 10: Alien Force — Season 1 Episode 13: 'X = Ben + 2' (Bellicus & Serena debate lock; Celestialsapien motionless trap)",
+      "Ben 10: Omniverse — Season 1 Episode 4: 'So Long, and Thanks for All the Smoothies' (Alien X recreates the entire universe)"
+    ],
+    "youtube_tags": [
+      "alien x explained hindi",
+      "ben 10 strongest alien weakness",
+      "bellicus and serena",
+      "ben 10 hindi shorts",
+      "shorts"
+    ],
+    "ig_caption": "Alien X ek soch se poora universe recreate kar sakta hai — phir bhi Ben use emergency mein kyun nahi chunta? 🌌👁️\n\nComment \"ALIENX\" — Celestialsapiens ke 5 Cosmic Rules PDF DM mein bhej dunga!\n\n#ben10hindi #alienx #omnitrix #cartoonexplained #reelsindia",
+    "pinned_comment": "Comment \"ALIENX\" — Alien X ke 5 hidden cosmic rules + Omniverse trial breakdown DM mein bhej dunga!",
+    "dm_reply": "Alien X Canon Rules: Inside Alien X live 3 minds — Bellicus (Rage), Serena (Compassion), and Ben (Reason). Until 2 out of 3 agree on a motion, Alien X stays frozen like a statue forever!",
+    "beats": [
+      {
+        "voice": "Alien X ek second mein poora universe recreate kar sakta hai, par Ben usse sabse zyada darta tha —",
+        "spoken": "एलियन एक्स एक सेकंड में पूरा यूनिवर्स रीक्रिएट कर सकता है, पर बेन उससे सबसे ज़्यादा डरता था,",
+        "caption": "BEN FEARED ALIEN X!",
+        "scene_type": "solar_burst",
+        "hud_label": "CELESTIALSAPIEN",
+        "accent": "#C77DFF",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "COSMIC POWER",
+            100
+          ],
+          [
+            "CONTROL",
+            10
+          ]
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "kyunki Alien X ki power unlimited hai, par uska control ek deadly mental prison hai.",
+        "spoken": "क्योंकि एलियन एक्स की पावर अनलिमिटेड है, पर उसका कंट्रोल एक डेडली मेंटल प्रिज़न है।",
+        "caption": "DEADLY MENTAL PRISON",
+        "scene_type": "breach_shatter",
+        "hud_label": "3-MIND LOCK",
+        "accent": "#FF3B5C",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "POWER",
+            100
+          ],
+          [
+            "FREEDOM",
+            5
+          ]
+        ],
+        "sfx": "glitch_hit"
+      },
+      {
+        "voice": "Alien X ke andar teen alag minds rehte hain: Bellicus jo anger hai, Serena jo compassion hai, aur Ben.",
+        "spoken": "एलियन एक्स के अंदर तीन अलग माइंड्स रहते हैं: बेलिकस जो एंगर है, सेरेना जो कम्पैशन है, और बेन।",
+        "caption": "3 MINDS INSIDE ONE",
+        "scene_type": "power_comparison",
+        "hud_label": "INTERNAL COUNCIL",
+        "accent": "#00E5FF",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "BELLICUS",
+            50
+          ],
+          [
+            "SERENA",
+            50
+          ],
+          [
+            "BEN VOTE",
+            33
+          ]
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Ek single kadam chalne ke liye bhi kam se kam do minds ka unanimous vote zaroori hota hai.",
+        "spoken": "एक सिंगल कदम चलने के लिए भी कम से कम दो माइंड्स का यूनानिमस वोट ज़रूरी होता है।",
+        "caption": "2 OF 3 VOTE REQUIRED",
+        "scene_type": "omnitrix_core",
+        "hud_label": "MOTION PENDING",
+        "accent": "#C77DFF",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "AGREEMENT",
+            0
+          ],
+          [
+            "STATUE MODE",
+            100
+          ]
+        ],
+        "sfx": "dna_scan"
+      },
+      {
+        "voice": "Jab tak wo teeno agree nahi karte, Alien X ek stone statue ki tarah hamesha ke liye freeze rehta hai.",
+        "spoken": "जब तक वो तीनों एग्री नहीं करते, एलियन एक्स एक स्टोन स्टैच्यू की तरह हमेशा के लिए फ्रीज़ रहता है।",
+        "caption": "FROZEN FOREVER!",
+        "scene_type": "alien_silhouette",
+        "hud_label": "MOTIONLESS TRAP",
+        "accent": "#00E5FF",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "MOVEMENT",
+            0
+          ],
+          [
+            "TIME STUCK",
+            100
+          ]
+        ],
+        "sfx": "alarm"
+      },
+      {
+        "voice": "Professor Paradox ne warning di thi ki bina agreement Ben saalon tak usi form mein phans sakta hai.",
+        "spoken": "प्रोफेसर पैराडॉक्स ने वार्निंग दी थी कि बिना एग्रीमेंट बेन सालों तक उसी फॉर्म में फंस सकता है।",
+        "caption": "TRAPPED FOR ETERNITY",
+        "scene_type": "dna_helix",
+        "hud_label": "PARADOX WARNING",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "RISK LEVEL",
+            100
+          ],
+          [
+            "TIMEOUT",
+            0
+          ]
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Omniverse mein jab Ben ne unhe hamesha debate karne ka deal diya, tab jaakar use full control mila.",
+        "spoken": "ओम्निवर्स में जब बेन ने उन्हें हमेशा डिबेट करने का डील दिया, तब जाकर उसे फुल कंट्रोल मिला।",
+        "caption": "BEN OUTSMARTED GODS",
+        "scene_type": "solar_burst",
+        "hud_label": "FULL CONTROL UNLOCK",
+        "accent": "#39FF14",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "BEN IQ",
+            100
+          ],
+          [
+            "CONTROL",
+            100
+          ]
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Varna is terrifying trap ki wajah se",
+        "spoken": "वरना इस टेरिफाइंग ट्रैप की वजह से",
+        "caption": "COSMIC TRAP",
+        "scene_type": "solar_burst",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#C77DFF",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "COSMIC POWER",
+            100
+          ],
+          [
+            "CONTROL",
+            10
+          ]
+        ],
         "sfx": "omnitrix_charge"
       }
     ]

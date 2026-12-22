@@ -1,21 +1,25 @@
-name: Ben 10 Explainer Daily Factory (YouTube Shorts + Instagram Reels)
+name: Remote Movie & Cartoon Explainer Daily Uploader (Zero Laptop)
 
 on:
   schedule:
-    # Daily 1:00 PM IST (07:30 UTC) — Zero VPN, official YouTube & Instagram APIs
+    # Daily 1:00 PM IST (07:30 UTC) — 100% remote cloud render + YouTube Shorts + IG Reels
     - cron: "30 7 * * *"
   workflow_dispatch:
     inputs:
       episode_id:
-        description: "Optional specific episode ID (leave blank for next queued daily episode)"
+        description: "Optional specific episode ID (leave blank for next queued episode)"
+        required: false
+        default: ""
+      yt_slot:
+        description: "Optional preferred YouTube token slot (e.g. IN6, IN3, IN4, IN2 — blank = auto healthiest)"
         required: false
         default: ""
       publish_yt:
-        description: "Publish directly to YouTube Shorts (requires YT_TOKEN_BEN10_LORE_HI secret)"
+        description: "Upload directly to YouTube Shorts"
         required: false
         default: "true"
       publish_ig:
-        description: "Publish directly to Instagram Reels (requires IG_BEN10_USER_ID & IG_BEN10_ACCESS_TOKEN)"
+        description: "Upload directly to Instagram Reels (when session/token works)"
         required: false
         default: "true"
       privacy:
@@ -27,7 +31,7 @@ permissions:
   contents: write
 
 jobs:
-  daily-ben10-explainer:
+  remote-explainer-upload:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -40,31 +44,55 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
-      - name: Install FFmpeg, bold fonts & Python media dependencies
+      - name: Install FFmpeg, bold fonts & Python media/upload dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libsndfile1 libglib2.0-0 fonts-noto-core fonts-dejavu-core
-          pip install -q numpy scipy soundfile opencv-python-headless Pillow edge-tts requests google-api-python-client google-auth-oauthlib
+          pip install -q numpy scipy soundfile opencv-python-headless Pillow edge-tts requests google-api-python-client google-auth-oauthlib instagrapi
 
-      - name: Restore isolated Ben 10 YouTube OAuth token (if configured)
+      - name: Restore ALL live YouTube & Instagram tokens from GitHub Secrets (Zero Laptop)
         env:
           YT_TOKEN_BEN10_LORE_HI: ${{ secrets.YT_TOKEN_BEN10_LORE_HI }}
+          YT_TOKEN_IN6: ${{ secrets.YT_TOKEN_IN6 }}
+          YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
+          YT_TOKEN_LIVECUT: ${{ secrets.YT_TOKEN_LIVECUT }}
+          YT_TOKEN_US6: ${{ secrets.YT_TOKEN_US6 }}
+          YT_TOKEN_IN4: ${{ secrets.YT_TOKEN_IN4 }}
+          YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
+          YT_TOKEN_IN1: ${{ secrets.YT_TOKEN_IN1 }}
+          YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
+          YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          IG_SESSION_JSON: ${{ secrets.IG_SESSION_JSON }}
         run: |
           mkdir -p secrets
-          if [ -n "$YT_TOKEN_BEN10_LORE_HI" ]; then
-            printf '%s' "$YT_TOKEN_BEN10_LORE_HI" > secrets/yt_ben10_lore_hi.json
-          fi
+          [ -n "$YT_TOKEN_BEN10_LORE_HI" ] && printf '%s' "$YT_TOKEN_BEN10_LORE_HI" > secrets/yt_ben10_lore_hi.json || true
+          [ -n "$YT_TOKEN_IN6" ] && printf '%s' "$YT_TOKEN_IN6" > secrets/yt_darkpsych_hi.json || true
+          [ -n "$YT_TOKEN_IN3" ] && printf '%s' "$YT_TOKEN_IN3" > secrets/yt_in3_paisa_blueprint.json || true
+          [ -n "$YT_TOKEN_LIVECUT" ] && printf '%s' "$YT_TOKEN_LIVECUT" > secrets/yt_livecut.json || true
+          [ -n "$YT_TOKEN_US6" ] && printf '%s' "$YT_TOKEN_US6" > secrets/yt_darkpsych_en.json || true
+          [ -n "$YT_TOKEN_IN4" ] && printf '%s' "$YT_TOKEN_IN4" > secrets/yt_in4_bharat_itihas.json || true
+          [ -n "$YT_TOKEN_IN2" ] && printf '%s' "$YT_TOKEN_IN2" > secrets/yt_in2_cyber_shield.json || true
+          [ -n "$YT_TOKEN_IN1" ] && printf '%s' "$YT_TOKEN_IN1" > secrets/yt_in1_neuralvortex_ai.json || true
+          [ -n "$YT_TOKEN_US1" ] && printf '%s' "$YT_TOKEN_US1" > secrets/yt_ch1_ancient_body.json || true
+          [ -n "$YT_TOKEN_US5" ] && printf '%s' "$YT_TOKEN_US5" > secrets/yt_ch5_ai_saas_lab.json || true
+          [ -n "$YOUTUBE_TOKEN_JSON" ] && printf '%s' "$YOUTUBE_TOKEN_JSON" > secrets/youtube_token.json || true
+          [ -n "$IG_SESSION_JSON" ] && printf '%s' "$IG_SESSION_JSON" > secrets/ig_session_primary.json || true
 
-      - name: Produce Daily Ben 10 Explainer (Visuals + 3-Layer Sound) & Publish
+      - name: Render Explainer (Visuals + 3-Layer Sound) & Auto-Upload Remotely
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_CLIENT_ID_IN: ${{ secrets.YOUTUBE_CLIENT_ID_IN }}
-          YOUTUBE_CLIENT_SECRET_IN: ${{ secrets.YOUTUBE_CLIENT_SECRET_IN }}
           IG_BEN10_USER_ID: ${{ secrets.IG_BEN10_USER_ID }}
           IG_BEN10_ACCESS_TOKEN: ${{ secrets.IG_BEN10_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python -u -m harmis.ben10_explainer.publisher refresh-yt || true
+          SLOT_ARG=""
+          if [ -n "${{ github.event.inputs.yt_slot }}" ]; then
+            SLOT_ARG="--yt-slot ${{ github.event.inputs.yt_slot }}"
+          fi
+          python -u -m harmis.ben10_explainer.publisher refresh-yt $SLOT_ARG || true
           EP_ARG=""
           if [ -n "${{ github.event.inputs.episode_id }}" ]; then
             EP_ARG="--episode ${{ github.event.inputs.episode_id }}"
@@ -74,7 +102,7 @@ jobs:
           IG_FLAG=""
           if [ "${{ github.event.inputs.publish_ig || 'true' }}" = "true" ]; then IG_FLAG="--publish-ig"; fi
           python -u -m harmis.ben10_explainer.factory \
-            $EP_ARG $YT_FLAG $IG_FLAG \
+            $EP_ARG $SLOT_ARG $YT_FLAG $IG_FLAG \
             --privacy "${{ github.event.inputs.privacy || 'public' }}" \
             --mark-completed
 
@@ -82,7 +110,7 @@ jobs:
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ben10-explainer-daily-${{ github.run_number }}
+          name: remote-explainer-daily-${{ github.run_number }}
           path: |
             output/ben10_lore_hi/**/*.mp4
             output/ben10_lore_hi/**/*_thumb.jpg
@@ -91,10 +119,10 @@ jobs:
 
       - name: Commit Daily Queue Progress Back to Repo
         run: |
-          git config user.name "Harmis Ben10 Factory"
+          git config user.name "Harmis Remote Explainer"
           git config user.email "harmis-core@users.noreply.github.com"
           if [ -n "$(git status --porcelain channels/ben10_lore_hi/published_state.json)" ]; then
             git add channels/ben10_lore_hi/published_state.json
-            git commit -m "Ben10 Explainer daily queue sync [skip ci]"
+            git commit -m "Remote explainer daily queue sync [skip ci]"
             git push
           fi
