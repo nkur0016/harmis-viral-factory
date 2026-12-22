@@ -42,7 +42,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: "pip"
 
       - name: Install FFmpeg, bold fonts & Python media/upload dependencies
         run: |
@@ -88,11 +87,13 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          SLOT_ARG=""
+          PUB_SLOT_ARG=""
+          FAC_SLOT_ARG=""
           if [ -n "${{ github.event.inputs.yt_slot }}" ]; then
-            SLOT_ARG="--yt-slot ${{ github.event.inputs.yt_slot }}"
+            PUB_SLOT_ARG="--slot ${{ github.event.inputs.yt_slot }}"
+            FAC_SLOT_ARG="--yt-slot ${{ github.event.inputs.yt_slot }}"
           fi
-          python -u -m harmis.ben10_explainer.publisher refresh-yt $SLOT_ARG || true
+          python -u -m harmis.ben10_explainer.publisher refresh-yt $PUB_SLOT_ARG || true
           EP_ARG=""
           if [ -n "${{ github.event.inputs.episode_id }}" ]; then
             EP_ARG="--episode ${{ github.event.inputs.episode_id }}"
@@ -102,7 +103,7 @@ jobs:
           IG_FLAG=""
           if [ "${{ github.event.inputs.publish_ig || 'true' }}" = "true" ]; then IG_FLAG="--publish-ig"; fi
           python -u -m harmis.ben10_explainer.factory \
-            $EP_ARG $SLOT_ARG $YT_FLAG $IG_FLAG \
+            $EP_ARG $FAC_SLOT_ARG $YT_FLAG $IG_FLAG \
             --privacy "${{ github.event.inputs.privacy || 'public' }}" \
             --mark-completed
 
