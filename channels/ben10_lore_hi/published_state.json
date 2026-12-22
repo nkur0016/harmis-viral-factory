@@ -1,0 +1,52 @@
+{
+  "completed_ids": [
+    "ep01_ghostfreak_dna_breach"
+  ],
+  "history": [
+    {
+      "episode_id": "ep01_ghostfreak_dna_breach",
+      "built_at": "2026-12-22T05:42:12.050512+00:00",
+      "publish_results": {
+        "youtube": {
+          "status": "PUBLISHED",
+          "video_id": "rI2OmNsrwl8",
+          "url": "https://youtube.com/shorts/rI2OmNsrwl8",
+          "channel_title": "Bharat Itihas Lab",
+          "channel_handle": "@bharatitihaslab",
+          "channel_id": "UCiQ6RK9uI5G5elayucSsC4A",
+          "token_slot": "YT_TOKEN_IN4",
+          "privacy": "public",
+          "thumb_set": false,
+          "comment_posted": true,
+          "checked": [
+            {
+              "slot": "YT_TOKEN_IN6",
+              "status": "ERR: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token h"
+            },
+            {
+              "slot": "YT_TOKEN_IN3",
+              "status": "ERR: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token h"
+            },
+            {
+              "slot": "YT_TOKEN_LIVECUT",
+              "status": "ERR: ('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})"
+            },
+            {
+              "slot": "YT_TOKEN_US6",
+              "status": "ERR: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token h"
+            },
+            {
+              "slot": "YT_TOKEN_IN4",
+              "status": "OK (Bharat Itihas Lab / @bharatitihaslab)"
+            }
+          ]
+        },
+        "instagram": {
+          "status": "SKIPPED_SESSION_ERR",
+          "method": "instagrapi_session",
+          "reason": "Could not generate video thumbnail. Pass thumbnail=... or install MoviePy 2.2.1. Install video dependencies with pip install \"instagrapi[video]\" and then install MoviePy with pip install --no-deps \"moviepy==2.2.1\". Make "
+        }
+      }
+    }
+  ]
+}
