@@ -40,6 +40,7 @@ PRIORITY_FOCUS_CHANNELS = [
     "UCxrDLzcim9lzFuFF_F3Bjbw",  # 1. Ancient Human Lab (@AncientHumanLab-d6r - US High RPM)
     "UC1KiVEq_2by7V091FpUNBbA",  # 2. NeuralVortex AI (@neuralvortex_ai - India Tech Hinglish)
 ]
+FOCUS_ONLY_MODE = os.getenv("HARMIS_FOCUS_2_ONLY", "1").strip().lower() not in ("0", "false", "no")
 RETIRE_V1_SLIDESHOW_DRAFT_IDS = {
     "GeQNbWsifkg",
     "mMNrzK5-o0o",
@@ -843,6 +844,8 @@ def main() -> int:
 
     # WAVE 0: refresh_token deduplicated discovery + 50-video listing per channel
     channels_by_id, token_inventory, token_errors = _discover_unique_channels()
+    if FOCUS_ONLY_MODE:
+        channels_by_id = {cid: b for cid, b in channels_by_id.items() if cid in PRIORITY_FOCUS_CHANNELS}
     ch_state: dict[str, dict[str, Any]] = {}
     global_quota_hit = False
 
@@ -1106,7 +1109,7 @@ def main() -> int:
                     global_quota_hit = True
 
     # WAVE 5: Secondary Channel Flagship Wave + Secondary Metadata Repairs (only if quota remains)
-    for item in wave_items:
+    for item in ([] if FOCUS_ONLY_MODE else wave_items):
         cid = item["target_channel_id"]
         if cid in focus_cids or cid not in ch_state or "yt" not in ch_state[cid] or ch_state[cid]["is_archive"]:
             continue
@@ -1165,7 +1168,7 @@ def main() -> int:
             res_c["comment_posted"] = False
 
     # Secondary Channels Round-Robin Metadata Repairs if quota remains
-    if not global_quota_hit and secondary_cids:
+    if not FOCUS_ONLY_MODE and not global_quota_hit and secondary_cids:
         max_len = max((len(ch_state[cid]["update_jobs"]) for cid in secondary_cids), default=0)
         for idx in range(max_len):
             if global_quota_hit:
