@@ -1,7 +1,8 @@
 {
   "completed_ids": [
     "ep01_ghostfreak_dna_breach",
-    "ep07_interstellar_millers_planet_tick"
+    "ep07_interstellar_millers_planet_tick",
+    "ep13_oppenheimer_real_budget_secret"
   ],
   "history": [
     {
@@ -57,6 +58,51 @@
           "status": "PUBLISHED",
           "video_id": "MFh9PK71d58",
           "url": "https://youtube.com/shorts/MFh9PK71d58",
+          "channel_title": "Bharat Itihas Lab",
+          "channel_handle": "@bharatitihaslab",
+          "channel_id": "UCiQ6RK9uI5G5elayucSsC4A",
+          "token_slot": "YT_TOKEN_IN4",
+          "privacy": "public",
+          "thumb_set": false,
+          "comment_posted": true,
+          "checked": [
+            {
+              "slot": "YT_TOKEN_IN6",
+              "status": "ERR: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token h"
+            },
+            {
+              "slot": "YT_TOKEN_IN3",
+              "status": "ERR: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token h"
+            },
+            {
+              "slot": "YT_TOKEN_LIVECUT",
+              "status": "ERR: ('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})"
+            },
+            {
+              "slot": "YT_TOKEN_US6",
+              "status": "ERR: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token h"
+            },
+            {
+              "slot": "YT_TOKEN_IN4",
+              "status": "OK (Bharat Itihas Lab / @bharatitihaslab)"
+            }
+          ]
+        },
+        "instagram": {
+          "status": "SKIPPED_SESSION_ERR",
+          "method": "instagrapi_session",
+          "reason": "Clip upload failed during upload_settings: HTTP 403: {\"message\":\"login_required\",\"status\":\"fail\"}"
+        }
+      }
+    },
+    {
+      "episode_id": "ep13_oppenheimer_real_budget_secret",
+      "built_at": "2026-12-23T15:06:00.304238+00:00",
+      "publish_results": {
+        "youtube": {
+          "status": "PUBLISHED",
+          "video_id": "6w9ALwKHPtM",
+          "url": "https://youtube.com/shorts/6w9ALwKHPtM",
           "channel_title": "Bharat Itihas Lab",
           "channel_handle": "@bharatitihaslab",
           "channel_id": "UCiQ6RK9uI5G5elayucSsC4A",
