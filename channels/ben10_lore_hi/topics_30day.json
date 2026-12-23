@@ -930,6 +930,390 @@
     ]
   },
   {
+    "id": "ep16_big_short_2008_crash_math",
+    "slug": "ep16_big_short_2008_crash_math",
+    "title": "The Big Short Mein 1 Doctor Ne 2008 Market Crash Kaise Predict Kiya?",
+    "hook_banner": "PREDICTED 2008 CRASH!",
+    "cta_keyword": "CRASH",
+    "theme": "movie_thriller",
+    "wiki_images": [
+      "The_Big_Short_(film)",
+      "Christian_Bale",
+      "Michael_Burry",
+      "Wall_Street",
+      "Lehman_Brothers"
+    ],
+    "sources": [
+      "The Big Short (2015, based on Michael Lewis's book) — Dr. Michael Burry audited raw subprime mortgage pools in 2005 and bought Credit Default Swaps earning ~$700M for Scion Capital investors in 2008"
+    ],
+    "youtube_tags": [
+      "the big short explained hindi",
+      "2008 market crash explained",
+      "michael burry story hindi",
+      "finance movie breakdown",
+      "shorts"
+    ],
+    "ig_caption": "Poori Wall Street so rahi thi, par ek doctor ne 2005 mein hi 2008 ka global housing crash calculate kar liya tha! 📉🎬\n\nComment \"CRASH\" — 2008 Subprime Bubble ka simple 5-point visual guide DM mein bhej dunga! (Educational only)\n\n#thebigshort #financemovies #businesshindi #movieexplainedhindi #reelsindia",
+    "pinned_comment": "Comment \"CRASH\" — The Big Short ke real housing bubble math ka simple educational summary DM mein mil jayega!",
+    "dm_reply": "The Big Short Educational Summary: Banks bundled risky subprime loans into AAA-rated CDOs. Michael Burry actually read the underlying loan spreadsheets, spotted exploding default rates, and hedged against them via Credit Default Swaps!",
+    "beats": [
+      {
+        "voice": "2005 mein jab poori Wall Street real estate ko unbreakable maan rahi thi, ek doctor ne crash dekh liya tha,",
+        "spoken": "दो हज़ार पांच में जब पूरी वॉल स्ट्रीट रियल एस्टेट को अनब्रेकेबल मान रही थी, एक डॉक्टर ने क्रैश देख लिया था,",
+        "caption": "HE SAW THE CRASH!",
+        "scene_type": "power_comparison",
+        "hud_label": "2008 HOUSING BUBBLE",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "city-night",
+          "money"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "The Big Short ki real story mein Michael Burry ne woh kaam kiya jo koi banker nahi kar raha tha.",
+        "spoken": "द बिग शॉर्ट की रियल स्टोरी में माइकल बरी ने वो काम किया जो कोई बैंकर नहीं कर रहा था।",
+        "caption": "MICHAEL BURRY'S AUDIT",
+        "scene_type": "omnitrix_core",
+        "hud_label": "DATA VS HYPE",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "office",
+          "finance"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Unhone hazaaron pages ke raw mortgage bond spreadsheets khud padhe aur shock reh gaye.",
+        "spoken": "उन्होंने हज़ारों पेजेस के रॉ मॉर्गेज बॉन्ड स्प्रेडशीट्स खुद पढ़े और शॉक रह गए।",
+        "caption": "READ THE RAW DATA",
+        "scene_type": "dna_helix",
+        "hud_label": "SUBPRIME LOANS",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "typing",
+          "office"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Banks bina income proof ke risky home loans de rahe the aur unhe AAA safe rating mein pack kar rahe the.",
+        "spoken": "बैंक्स बिना इनकम प्रूफ के रिस्की होम लोन्स दे रहे थे और उन्हें ट्रिपल ए सेफ रेटिंग में पैक कर रहे थे।",
+        "caption": "FAKE AAA RATINGS!",
+        "scene_type": "breach_shatter",
+        "hud_label": "HIDDEN RISK",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "rain",
+          "city-night"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Burry ko pata tha jaise hi teaser interest rates reset honge, millions log EMI default kar denge.",
+        "spoken": "बरी को पता था जैसे ही टीज़र इंटरेस्ट रेट्स रीसेट होंगे, मिलियंस लोग ईएमआई डिफॉल्ट कर देंगे।",
+        "caption": "EMI DEFAULT WAVE",
+        "scene_type": "power_comparison",
+        "hud_label": "2007-2008 RESET",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "storm",
+          "city-night"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Do saal tak investors un par hasse, par 2008 mein Lehman Brothers gira aur unke fund ne 489% return banaya,",
+        "spoken": "दो साल तक इन्वेस्टर्स उन पर हंसे, पर दो हज़ार आठ में लेहमन ब्रदर्स गिरा और उनके फंड ने चार सौ नवासी परसेंट रिटर्न बनाया,",
+        "caption": "+489% FUND RETURN!",
+        "scene_type": "solar_burst",
+        "hud_label": "HISTORY MADE",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "gold",
+          "money"
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "aur aaj bhi ye film har investor ko yaad dilati hai ki",
+        "spoken": "और आज भी ये फिल्म हर इन्वेस्टर को याद दिलाती है कि",
+        "caption": "READ THE NUMBERS",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "city-night",
+          "money"
+        ],
+        "sfx": "whoosh"
+      }
+    ]
+  },
+  {
+    "id": "ep22_iron_man_cave_startup_lesson",
+    "slug": "ep22_iron_man_cave_startup_lesson",
+    "title": "Iron Man 2008 Ne Bankrupt Marvel Ko 30 Billion Dollar Empire Kaise Banaya?",
+    "hook_banner": "1 MOVIE SAVED MARVEL!",
+    "cta_keyword": "MARVEL",
+    "theme": "movie_superhero",
+    "wiki_images": [
+      "Iron_Man_(2008_film)",
+      "Robert_Downey_Jr.",
+      "Jon_Favreau",
+      "Kevin_Feige",
+      "Marvel_Studios"
+    ],
+    "sources": [
+      "Iron Man (2008, Marvel Studios) — Marvel took a $525M Merrill Lynch loan putting Captain America & Thor film rights as collateral; Iron Man grossed $585M, leading to Disney's $4B acquisition in 2009"
+    ],
+    "youtube_tags": [
+      "iron man marvel business story",
+      "how marvel escaped bankruptcy",
+      "robert downey jr marvel",
+      "business case study hindi",
+      "shorts"
+    ],
+    "ig_caption": "2008 mein agar Iron Man flop ho jati, toh Marvel ke saare Avengers rights bank ke paas chale jate! $525M ke sabse bade business gamble ki kahani suno! 🔥💼\n\nComment \"MARVEL\" — Marvel ke Bankruptcy se $30B Empire banne ka case-study summary DM mein bhej dunga!\n\n#marvelhindi #ironman #businesscasestudy #movieexplainedhindi #reelsindia",
+    "pinned_comment": "Comment \"MARVEL\" — Marvel Studios ke $525M loan gamble aur Disney $4B deal ka breakdown DM mein mil jayega!",
+    "dm_reply": "Marvel Business Comeback: After filing bankruptcy in 1996 and selling Spider-Man & X-Men rights, Marvel mortgaged 10 remaining character rights for a $525M Merrill Lynch loan to self-fund Iron Man (2008). It made $585M, Disney bought Marvel for $4B in 2009, and the MCU passed $30B at the box office!",
+    "beats": [
+      {
+        "voice": "2008 mein agar Iron Man flop ho jati, toh aaj Marvel Studios ka naam bhi exist nahi karta,",
+        "spoken": "दो हज़ार आठ में अगर आयरन मैन फ्लॉप हो जाती, तो आज मार्वल स्टूडियोज़ का नाम भी एग्ज़िस्ट नहीं करता,",
+        "caption": "MARVEL'S FINAL GAMBLE!",
+        "scene_type": "breach_shatter",
+        "hud_label": "1996 BANKRUPTCY",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "fire",
+          "sparks"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "1996 mein bankrupt hone ke baad Marvel apna Spider-Man aur X-Men already doosre studios ko bech chuka tha.",
+        "spoken": "उन्नीस सौ छियानवे में बैंकरप्ट होने के बाद मार्वल अपना स्पाइडर-मैन और एक्स-मेन ऑलरेडी दूसरे स्टूडियोज़ को बेच चुका था।",
+        "caption": "SOLD BIGGEST HEROES",
+        "scene_type": "power_comparison",
+        "hud_label": "ZERO TOP RIGHTS",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "city-night",
+          "rain"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Unhone Merrill Lynch se 525 million dollar ka loan liya aur Avengers ke rights girvi rakh diye.",
+        "spoken": "उन्होंने मेरिल लिंच से पांच सौ पच्चीस मिलियन डॉलर का लोन लिया और एवेंजर्स के राइट्स गिरवी रख दिए।",
+        "caption": "$525M LOAN GAMBLE!",
+        "scene_type": "omnitrix_core",
+        "hud_label": "ALL-IN BET",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "money",
+          "office"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Koi bada actor Iron Man nahi karna chahta tha — tab director Jon Favreau ne Robert Downey Jr. par bet lagayi.",
+        "spoken": "कोई बड़ा एक्टर आयरन मैन नहीं करना चाहता था, तब डायरेक्टर जॉन फैवरो ने रॉबर्ट डाउनी जूनियर पर बेट लगाई।",
+        "caption": "RDJ WAS A RISK!",
+        "scene_type": "alien_silhouette",
+        "hud_label": "CASTING MASTERSTROKE",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "sparks",
+          "lights"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Iron Man ne 585 million dollars kamaye aur post-credits Nick Fury scene ne poora Cinematic Universe start kar diya.",
+        "spoken": "आयरन मैन ने पांच सौ पचासी मिलियन डॉलर कमाए और पोस्ट-क्रेडिट्स निक फ्यूरी सीन ने पूरा सिनेमैटिक यूनिवर्स स्टार्ट कर दिया।",
+        "caption": "$585M + MCU BORN!",
+        "scene_type": "solar_burst",
+        "hud_label": "POST-CREDITS MAGIC",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "fire",
+          "gold"
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Agle hi saal Disney ne Marvel ko 4 billion dollars mein khareed liya aur MCU ne 30 billion cross kar liye,",
+        "spoken": "अगले ही साल डिज़नी ने मार्वल को चार बिलियन डॉलर में खरीद लिया और एमसीयू ने तीस बिलियन क्रॉस कर लिए,",
+        "caption": "$4B DEAL -> $30B EMPIRE",
+        "scene_type": "power_comparison",
+        "hud_label": "GREATEST COMEBACK",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "city-night",
+          "gold"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "aur yahi comeback sabit karta hai ki",
+        "spoken": "और यही कमबैक साबित करता है कि",
+        "caption": "1 BET CHANGED HISTORY",
+        "scene_type": "breach_shatter",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "fire",
+          "sparks"
+        ],
+        "sfx": "whoosh"
+      }
+    ]
+  },
+  {
+    "id": "ep18_moneyball_data_business_secret",
+    "slug": "ep18_moneyball_data_business_secret",
+    "title": "Moneyball Mein 3X Kam Budget Se Team Ne 20 Continuous Matches Kaise Jeete?",
+    "hook_banner": "3X LESS BUDGET, #1!",
+    "cta_keyword": "DATA",
+    "theme": "movie_thriller",
+    "wiki_images": [
+      "Moneyball_(film)",
+      "Brad_Pitt",
+      "Jonah_Hill",
+      "Billy_Beane",
+      "Oakland_Athletics"
+    ],
+    "sources": [
+      "Moneyball (2011, true story of 2002 Oakland A's) — With ~$41M payroll vs New York Yankees ~$125M, GM Billy Beane & Paul DePodesta used On-Base Percentage (OBP) analytics to win 20 consecutive games"
+    ],
+    "youtube_tags": [
+      "moneyball explained hindi",
+      "business strategy movie hindi",
+      "data analytics story",
+      "brad pitt moneyball",
+      "shorts"
+    ],
+    "ig_caption": "Jab aapka budget competitors se 3 guna kam ho, tab game kaise jeetein? Moneyball ki real 2002 data strategy har business owner ko dekhni chahiye! 📊🏆\n\nComment \"DATA\" — Moneyball ke 3 Real Business Underdog Rules DM mein bhej dunga!\n\n#moneyball #businessstrategy #movieexplainedhindi #startuplessons #reelsindia",
+    "pinned_comment": "Comment \"DATA\" — Moneyball ke 3 real undervalued-talent rules DM mein mil jayenge!",
+    "dm_reply": "Moneyball Business Rules: 1) Never buy hype, buy undervalued metrics (On-Base Percentage); 2) Replace gut feelings with real numbers; 3) When competitors have 3x your budget, change the game rules!",
+    "beats": [
+      {
+        "voice": "2002 mein New York Yankees ka budget 125 million dollars tha aur Oakland team ka sirf 41 million,",
+        "spoken": "दो हज़ार दो में न्यूयॉर्क यांकीज़ का बजट एक सौ पच्चीस मिलियन डॉलर था और ओकलैंड टीम का सिर्फ इकतालीस मिलियन,",
+        "caption": "$41M VS $125M BUDGET!",
+        "scene_type": "power_comparison",
+        "hud_label": "UNDERDOG MATH",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "stadium",
+          "city-night"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "phir bhi Moneyball ki is true story mein chhoti team ne lagatar 20 matches jeet kar history bana di.",
+        "spoken": "फिर भी मनीबॉल की इस ट्रू स्टोरी में छोटी टीम ने लगातार बीस मैचेस जीत कर हिस्ट्री बना दी।",
+        "caption": "20 WINS IN A ROW!",
+        "scene_type": "solar_burst",
+        "hud_label": "HISTORIC STREAK",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "gold",
+          "lights"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "General Manager Billy Beane ne dekha ki purane scouts players ko looks aur fame ke basis par choose karte the.",
+        "spoken": "जनरल मैनेजर बिली बीन ने देखा कि पुराने स्काउट्स प्लेयर्स को लुक्स और फेम के बेसिस पर चूज़ करते थे।",
+        "caption": "HYPE OVER NUMBERS",
+        "scene_type": "breach_shatter",
+        "hud_label": "OLD SYSTEM FLAW",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "office",
+          "crowd"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Unhone economics graduate ke saath sirf ek undervalued metric par focus kiya: On-Base Percentage.",
+        "spoken": "उन्होंने इकोनॉमिक्स ग्रेजुएट के साथ सिर्फ एक अंडरवैल्यूड मेट्रिक पर फोकस किया: ऑन-बेस परसेंटेज।",
+        "caption": "1 HIDDEN METRIC!",
+        "scene_type": "dna_helix",
+        "hud_label": "OBP ANALYTICS",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "technology",
+          "office"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Unhone aise saste rejected players khareede jinhe baaki teams ignore karti thin par unka data solid tha.",
+        "spoken": "उन्होंने ऐसे सस्ते रिजेक्टेड प्लेयर्स खरीदे जिन्हें बाकी टीम्स इग्नोर करती थीं पर उनका डेटा सॉलिड था।",
+        "caption": "UNDERVALUED TALENT",
+        "scene_type": "omnitrix_core",
+        "hud_label": "SMART RECRUITING",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "neon",
+          "office"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Aaj duniya ke har pro sports aur billion-dollar startup mein yahi data playbook use hota hai,",
+        "spoken": "आज दुनिया के हर प्रो स्पोर्ट्स और बिलियन-डॉलर स्टार्टअप में यही डेटा प्लेबुक यूज़ होता है,",
+        "caption": "CHANGED SPORTS FOREVER",
+        "scene_type": "solar_burst",
+        "hud_label": "DATA REVOLUTION",
+        "accent": "#FFD166",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "city-night",
+          "technology"
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "kyunki Billy Beane ne prove kar diya ki",
+        "spoken": "क्योंकि बिली बीन ने प्रूव कर दिया कि",
+        "caption": "MATH BEATS BUDGET",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "stadium",
+          "city-night"
+        ],
+        "sfx": "whoosh"
+      }
+    ]
+  },
+  {
     "id": "ep08_inception_totem_real_truth",
     "slug": "ep08_inception_totem_real_truth",
     "title": "Inception Mein Cobb Ka Asli Totem Spinning Top Nahi Tha",
@@ -1395,6 +1779,895 @@
       "Christian_Bale",
       "Christopher_Nolan",
       "Aaron_Eckhart"
+    ]
+  },
+  {
+    "id": "ep17_prestige_tesla_clone_secret",
+    "slug": "ep17_prestige_tesla_clone_secret",
+    "title": "The Prestige Ke Opening Scene Mein Hi Poora Plot Twist Chhupa Tha",
+    "hook_banner": "TWIST AT MINUTE 1!",
+    "cta_keyword": "MAGIC",
+    "theme": "movie_thriller",
+    "wiki_images": [
+      "The_Prestige_(film)",
+      "Hugh_Jackman",
+      "Christian_Bale",
+      "Christopher_Nolan",
+      "Nikola_Tesla"
+    ],
+    "sources": [
+      "The Prestige (2006, dir. Christopher Nolan) — Opening montage of identical black top hats in the woods and Cutter's 'Pledge, Turn, Prestige' speech foreshadows both Borden's twin secret and Angier's cloning machine"
+    ],
+    "youtube_tags": [
+      "the prestige ending explained hindi",
+      "christopher nolan hidden clues",
+      "movie plot twist hindi",
+      "the prestige breakdown",
+      "shorts"
+    ],
+    "ig_caption": "Christopher Nolan ki The Prestige ka sabse bada plot twist movie ke pehle 60 seconds mein hi aapke saamne tha! 🎩⚡\n\nComment \"MAGIC\" — The Prestige ke 5 Hidden Clues jo second watch mein dikhte hain DM mein bhej dunga!\n\n#theprestige #christophernolan #movieexplainedhindi #plottwist #reelsindia",
+    "pinned_comment": "Comment \"MAGIC\" — The Prestige ke 5 hidden clues DM mein mil jayenge! Aapne first watch mein twin twist guess kiya tha?",
+    "dm_reply": "The Prestige Hidden Clues: 1) Dozens of identical hats in the opening frame hint at Tesla's machine; 2) Borden's wife says 'Some days you mean I love you, some days you don't' (two twins!); 3) Even the bird trick foreshadows sacrificing a duplicate!",
+    "beats": [
+      {
+        "voice": "The Prestige ka mind-blowing ending movie ke aakhri minute mein nahi, pehle 60 seconds mein hi dikha diya gaya tha,",
+        "spoken": "द प्रेस्टीज का माइंड-ब्लोइंग एंडिंग मूवी के आखिरी मिनट में नहीं, पहले साठ सेकंड्स में ही दिखा दिया गया था,",
+        "caption": "SHOWN IN MINUTE 1!",
+        "scene_type": "omnitrix_core",
+        "hud_label": "NOLAN CLUE #1",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "dark",
+          "forest"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "opening frame mein jungle mein pade hazaaron identical black hats sirf decoration nahi the.",
+        "spoken": "ओपनिंग फ्रेम में जंगल में पड़े हज़ारों आइडेंटिकल ब्लैक हैट्स सिर्फ डेकोरेशन नहीं थे।",
+        "caption": "IDENTICAL HATS CLUE",
+        "scene_type": "alien_silhouette",
+        "hud_label": "FORESHADOWING",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "smoke",
+          "dark"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Aur jab chhoti bachchi bird trick dekh kar poochti hai ki doosra bird kahan gaya, tab poori kahani reveal ho jati hai.",
+        "spoken": "और जब छोटी बच्ची बर्ड ट्रिक देख कर पूछती है कि दूसरा बर्ड कहां गया, तब पूरी कहानी रिवील हो जाती है।",
+        "caption": "THE BIRD TRICK CLUE",
+        "scene_type": "breach_shatter",
+        "hud_label": "THE SACRIFICE",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "sparks",
+          "dark"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Borden ka Transported Man trick koi sci-fi machine nahi, balki uske secret twin brother ki sacrifice thi.",
+        "spoken": "बोर्डन का ट्रांसपोर्टेड मैन ट्रिक कोई साइंस-फिक्शन मशीन नहीं, बल्कि उसके सीक्रेट ट्विन ब्रदर की सैक्रिफाइस थी।",
+        "caption": "BORDEN'S TWIN SECRET",
+        "scene_type": "power_comparison",
+        "hud_label": "2 MEN = 1 LIFE",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "shadow",
+          "city-night"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Isliye uski wife kehti thi ki kuch din wo sach mein pyaar karta hai aur kuch din bilkul nahi.",
+        "spoken": "इसलिए उसकी वाइफ कहती थी कि कुछ दिन वो सच में प्यार करता है और कुछ दिन बिल्कुल नहीं।",
+        "caption": "THE WIFE'S DIALOGUE",
+        "scene_type": "dna_helix",
+        "hud_label": "HIDDEN DIALOGUE",
+        "accent": "#C77DFF",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "rain",
+          "street"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Jabki Angier ne Nikola Tesla ki real cloning machine se har raat khud ko duplicate kiya,",
+        "spoken": "जबकि एंजियर ने निकोला टेस्ला की रियल क्लोनिंग मशीन से हर रात खुद को डुप्लीकेट किया,",
+        "caption": "TESLA'S MACHINE",
+        "scene_type": "solar_burst",
+        "hud_label": "100 CLONES COST",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "lightning",
+          "sparks"
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "aur Nolan ne sach kaha tha ki audience dekhna nahi chahti, warna unhe pehle hi pata chal jata ki",
+        "spoken": "और नोलन ने सच कहा था कि ऑडियंस देखना नहीं चाहती, वरना उन्हें पहले ही पता चल जाता कि",
+        "caption": "LOOK CLOSER!",
+        "scene_type": "omnitrix_core",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "dark",
+          "forest"
+        ],
+        "sfx": "whoosh"
+      }
+    ]
+  },
+  {
+    "id": "ep19_parasite_staircase_symbolism",
+    "slug": "ep19_parasite_staircase_symbolism",
+    "title": "Parasite Movie Mein Har Staircase Scene Ka Hidden Class Secret",
+    "hook_banner": "STAIRS = CLASS GAP!",
+    "cta_keyword": "OSCAR",
+    "theme": "movie_thriller",
+    "wiki_images": [
+      "Parasite_(2019_film)",
+      "Bong_Joon-ho",
+      "Song_Kang-ho",
+      "Seoul"
+    ],
+    "sources": [
+      "Parasite (2019, dir. Bong Joon-ho, 4 Academy Awards including Best Picture) — Vertical architecture & staircase blocking visually encodes wealth inequality from hillside mansion to flooded semi-basement"
+    ],
+    "youtube_tags": [
+      "parasite movie explained hindi",
+      "bong joon ho symbolism",
+      "oscar movie breakdown hindi",
+      "cinema analysis hindi",
+      "shorts"
+    ],
+    "ig_caption": "Parasite ne Best Picture Oscar sirf story se nahi, apni genius staircase cinematography se jeeta tha! 🎬🏆\n\nComment \"OSCAR\" — Parasite ke 4 Hidden Visual Metaphors DM mein bhej dunga!\n\n#parasitemovie #movieexplainedhindi #cinemaanalysis #oscarwinner #reelsindia",
+    "pinned_comment": "Comment \"OSCAR\" — Parasite ke 4 hidden visual clues (Stairs, Smell, Rain, Scholar's Rock) DM mein bhej dunga!",
+    "dm_reply": "Parasite 4 Hidden Metaphors: 1) Stairs = upward/downward class mobility; 2) The Rain = blessing for the rich hilltop family, flood disaster for the basement family; 3) The Smell = invisible line the rich refuse to cross; 4) Framing lines physically divide rich & poor on screen!",
+    "beats": [
+      {
+        "voice": "Oscar winner Parasite movie mein har staircase scene sirf location nahi, ek hidden class message tha,",
+        "spoken": "ऑस्कर विनर पैरासाइट मूवी में हर स्टेयरकेस सीन सिर्फ लोकेशन नहीं, एक हिडन क्लास मैसेज था,",
+        "caption": "STAIRS = HIDDEN CODE!",
+        "scene_type": "omnitrix_core",
+        "hud_label": "OSCAR CINEMATOGRAPHY",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "city-night",
+          "rain"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Director Bong Joon-ho ne poori film ko vertical architecture ke around design kiya tha.",
+        "spoken": "डायरेक्टर बॉन्ग जून-हो ने पूरी फिल्म को वर्टिकल आर्किटेक्चर के अराउंड डिज़ाइन किया था।",
+        "caption": "VERTICAL DESIGN",
+        "scene_type": "dna_helix",
+        "hud_label": "BONG JOON-HO",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "architecture",
+          "city-night"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Jab bhi gareeb Kim family ameer Park mansion ki taraf jati hai, camera unhe upar chadhte dikhata hai.",
+        "spoken": "जब भी गरीब किम फैमिली अमीर पार्क मैंशन की तरफ जाती है, कैमरा उन्हें ऊपर चढ़ते दिखाता है।",
+        "caption": "CLIMBING UP = WEALTH",
+        "scene_type": "power_comparison",
+        "hud_label": "HILLTOP MANSION",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "clouds",
+          "sun"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Par baarish wali raat jab unhe bhagna padta hai, wo lagatar neeche, aur neeche stairs utarte jate hain,",
+        "spoken": "पर बारिश वाली रात जब उन्हें भागना पड़ता है, वो लगातार नीचे, और नीचे स्टेयर्स उतरते जाते हैं,",
+        "caption": "FALLING DOWNWARD",
+        "scene_type": "breach_shatter",
+        "hud_label": "FLOODED BASEMENT",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "rain",
+          "storm"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "wahi baarish jisse ameer family ka garden saaf hota hai, gareeb family ka poora basement dooba deti hai.",
+        "spoken": "वही बारिश जिससे अमीर फैमिली का गार्डन साफ होता है, गरीब फैमिली का पूरा बेसमेंट डूबा देती है।",
+        "caption": "SAME RAIN, 2 WORLDS",
+        "scene_type": "power_comparison",
+        "hud_label": "CLASS CONTRAST",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "rain",
+          "ocean"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Yahan tak ki frames mein walls aur pillars hamesha rich aur poor characters ke beech ek line kheench dete hain,",
+        "spoken": "यहां तक कि फ्रेम्स में वॉल्स और पिलर्स हमेशा रिच और पुअर कैरेक्टर्स के बीच एक लाइन खींच देते हैं,",
+        "caption": "THE INVISIBLE LINE",
+        "scene_type": "alien_silhouette",
+        "hud_label": "GENIUS FRAMING",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "shadow",
+          "street"
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "aur isi brilliant storytelling ki wajah se aaj bhi film schools sikhaate hain ki",
+        "spoken": "और इसी ब्रिलियंट स्टोरीटेलिंग की वजह से आज भी फिल्म स्कूल्स सिखाते हैं कि",
+        "caption": "MASTERCLASS FILM",
+        "scene_type": "omnitrix_core",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "city-night",
+          "rain"
+        ],
+        "sfx": "whoosh"
+      }
+    ]
+  },
+  {
+    "id": "ep20_matrix_green_tint_secret",
+    "slug": "ep20_matrix_green_tint_secret",
+    "title": "The Matrix Mein Har Scene Green Aur Blue Kyun Dikhta Hai?",
+    "hook_banner": "COLOR = REALITY CODE!",
+    "cta_keyword": "MATRIX",
+    "theme": "movie_scifi",
+    "wiki_images": [
+      "The_Matrix",
+      "Keanu_Reeves",
+      "Laurence_Fishburne",
+      "Carrie-Anne_Moss"
+    ],
+    "sources": [
+      "The Matrix (1999, dirs. Lana & Lilly Wachowski) — Cinematographer Bill Pope color-graded every Matrix simulation scene with a green phosphor CRT tint and every real-world Nebuchadnezzar scene with cold steel blue"
+    ],
+    "youtube_tags": [
+      "the matrix explained hindi",
+      "matrix color secret",
+      "keanu reeves matrix facts",
+      "movie details hindi",
+      "shorts"
+    ],
+    "ig_caption": "The Matrix dekhte hi bina dialogue sune aapko kaise pata chal sakta hai ki Neo real world mein hai ya simulation mein? Color code dekho! 🟢🔵\n\nComment \"MATRIX\" — The Matrix ke 5 Mind-Bending Hidden Details DM mein mil jayenge!\n\n#thematrix #movieexplainedhindi #scifimovies #hiddendetails #reelsindia",
+    "pinned_comment": "Comment \"MATRIX\" — The Matrix ke 5 hidden production secrets (including Sushi recipe falling code!) DM mein bhej dunga!",
+    "dm_reply": "The Matrix Hidden Details: 1) Green tint = inside the Matrix; Blue tint = real world; 2) The iconic falling green code was actually scanned from a Japanese sushi cookbook; 3) Only the Construct training room has pure white light!",
+    "beats": [
+      {
+        "voice": "The Matrix movie mein har scene ka color sirf style nahi, ek secret reality detector hai,",
+        "spoken": "द मैट्रिक्स मूवी में हर सीन का कलर सिर्फ स्टाइल नहीं, एक सीक्रेट रियलिटी डिटेक्टर है,",
+        "caption": "SECRET COLOR CODE!",
+        "scene_type": "omnitrix_core",
+        "hud_label": "GREEN VS BLUE",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "neon",
+          "technology"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "jab bhi Neo simulation ke andar hota hai, poora frame purane green CRT computer monitor ki tarah green-tinted hota hai.",
+        "spoken": "जब भी नियो सिमुलेशन के अंदर होता है, पूरा फ्रेम पुराने ग्रीन सीआरटी कंप्यूटर मॉनिटर की तरह ग्रीन-टिंटेड होता है।",
+        "caption": "GREEN = SIMULATION",
+        "scene_type": "dna_helix",
+        "hud_label": "CRT PHOSPHOR TINT",
+        "accent": "#39FF14",
+        "secondary": "#00FFAA",
+        "broll_queries": [
+          "laser",
+          "neon"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Par jaise hi wo real world mein Nebuchadnezzar ship par jaagta hai, poora color palette cold steel blue ho jata hai.",
+        "spoken": "पर जैसे ही वो रियल वर्ल्ड में नेबुकदनेज़र शिप पर जागता है, पूरा कलर पैलेट कोल्ड स्टील ब्लू हो जाता है।",
+        "caption": "BLUE = REAL WORLD",
+        "scene_type": "power_comparison",
+        "hud_label": "COLOR SHIFT",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "ocean",
+          "clouds"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Aur jo famous falling green Matrix code screen par chalta hai, wo koi alien language nahi thi.",
+        "spoken": "और जो फेमस फॉलिंग ग्रीन मैट्रिक्स कोड स्क्रीन पर चलता है, वो कोई एलियन लैंग्वेज नहीं थी।",
+        "caption": "NOT ALIEN CODE!",
+        "scene_type": "breach_shatter",
+        "hud_label": "PRODUCTION SECRET",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "technology",
+          "abstract"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Production designer Simon Whiteley ne apni wife ki Japanese sushi cookbook ke symbols ulta scan karke wo code banaya tha.",
+        "spoken": "प्रोडक्शन डिज़ाइनर साइमन व्हाइटली ने अपनी वाइफ की जापानी सुशी कुकबुक के सिंबल्स उल्टा स्कैन करके वो कोड बनाया था।",
+        "caption": "SUSHI RECIPE CODE!",
+        "scene_type": "solar_burst",
+        "hud_label": "TRUE FACT 1999",
+        "accent": "#FFD166",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "neon",
+          "city-night"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Sirf ek hi jagah pure white aur warm tones dikhte hain: training Construct room jahan dono worlds nahi hote,",
+        "spoken": "सिर्फ एक ही जगह प्योर व्हाइट और वॉर्म टोन्स दिखते हैं: ट्रेनिंग कंस्ट्रक्ट रूम जहां दोनों वर्ल्ड्स नहीं होते,",
+        "caption": "WHITE = NEUTRAL ZONE",
+        "scene_type": "omnitrix_core",
+        "hud_label": "CINEMA GENIUS",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "space",
+          "lights"
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "aur isi visual coding ne 1999 mein prove kiya ki",
+        "spoken": "और इसी विज़ुअल कोडिंग ने उन्नीस सौ निन्यानवे में प्रूव किया कि",
+        "caption": "VISUAL GENIUS",
+        "scene_type": "omnitrix_core",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "neon",
+          "technology"
+        ],
+        "sfx": "whoosh"
+      }
+    ]
+  },
+  {
+    "id": "ep21_avatar_box_office_business_math",
+    "slug": "ep21_avatar_box_office_business_math",
+    "title": "Avatar Ne 2.9 Billion Dollars Kaise Kamaye Jab Sabko Laga Flop Hogi?",
+    "hook_banner": "$2.9B BOX OFFICE MATH!",
+    "cta_keyword": "AVATAR",
+    "theme": "movie_scifi",
+    "wiki_images": [
+      "Avatar_(2009_film)",
+      "James_Cameron",
+      "Zoe_Saldaña",
+      "Sam_Worthington"
+    ],
+    "sources": [
+      "Avatar (2009, dir. James Cameron, ~$237M budget, $2.92B worldwide gross) — Cameron waited 10+ years for 3D Fusion Camera tech and pushed global IMAX/3D theater upgrades, earning $2B+ internationally"
+    ],
+    "youtube_tags": [
+      "avatar box office secret hindi",
+      "james cameron business strategy",
+      "highest grossing movie math",
+      "movie business hindi",
+      "shorts"
+    ],
+    "ig_caption": "2009 mein sab analysts bol rahe the Avatar flop hogi — par James Cameron ne $2.92 Billion ka all-time record kaise tod diya? 💰🎬\n\nComment \"AVATAR\" — James Cameron ke 3 Billion-Dollar Film Business Rules DM mein bhej dunga!\n\n#avatar #jamescameron #moviebusiness #explainedhindi #reelsindia",
+    "pinned_comment": "Comment \"AVATAR\" — James Cameron ki $2.9B 3D-ticket pricing aur global box-office strategy DM mein mil jayegi!",
+    "dm_reply": "Avatar $2.92B Business Breakdown: 1) Cameron invented the 3D Fusion Camera so viewers HAD to watch in premium 3D/IMAX (30-40% higher ticket prices!); 2) Simple universal story worked in 100+ countries (over $2.1B came outside the US!); 3) Theatrical re-releases kept it #1!",
+    "beats": [
+      {
+        "voice": "2009 mein Hollywood analysts ne predict kiya tha ki 237 million dollar ki Avatar flop ho jayegi,",
+        "spoken": "दो हज़ार नौ में हॉलीवुड एनालिस्ट्स ने प्रेडिक्ट किया था कि दो सौ सैंतीस मिलियन डॉलर की अवतार फ्लॉप हो जाएगी,",
+        "caption": "PREDICTED TO FLOP!",
+        "scene_type": "power_comparison",
+        "hud_label": "BUDGET: $237M",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "galaxy",
+          "ocean"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "par James Cameron ne aisi smart business strategy kheli ki film ne 2.92 billion dollars kama liye.",
+        "spoken": "पर जेम्स कैमरून ने ऐसी स्मार्ट बिज़नेस स्ट्रैटेजी खेली कि फिल्म ने दो पॉइंट नौ दो बिलियन डॉलर कमा लिए।",
+        "caption": "$2.92 BILLION GROSS!",
+        "scene_type": "solar_burst",
+        "hud_label": "#1 ALL TIME",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "gold",
+          "space"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Cameron ne Avatar ki script 1994 mein likhi thi, par 15 saal wait kiya jab tak 3D camera tech ready na ho.",
+        "spoken": "कैमरून ने अवतार की स्क्रिप्ट उन्नीस सौ चौरानवे में लिखी थी, पर पंद्रह साल वेट किया जब तक थ्री डी कैमरा टेक रेडी न हो।",
+        "caption": "WAITED 15 YEARS!",
+        "scene_type": "omnitrix_core",
+        "hud_label": "FUSION 3D TECH",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "camera",
+          "technology"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Unhone sirf film nahi banayi, duniya bhar ke theaters ko 3D aur IMAX screens upgrade karne par majboor kar diya.",
+        "spoken": "उन्होंने सिर्फ फिल्म नहीं बनाई, दुनिया भर के थिएटर्स को थ्री डी और आईमैक्स स्क्रीन्स अपग्रेड करने पर मजबूर कर दिया।",
+        "caption": "PREMIUM 3D TICKETS!",
+        "scene_type": "power_comparison",
+        "hud_label": "+40% TICKET PRICE",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "lights",
+          "city-night"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "3D tickets 40% mehnge the, isliye har viewer se normal movies ke muqable kaafi zyada revenue aaya.",
+        "spoken": "थ्री डी टिकट्स चालीस परसेंट महंगे थे, इसलिए हर व्यूअर से नॉर्मल मूवीज़ के मुकाबले काफी ज़्यादा रेवेन्यू आया।",
+        "caption": "HIGHER REVENUE PER SEAT",
+        "scene_type": "dna_helix",
+        "hud_label": "PRICING POWER",
+        "accent": "#FFD166",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "money",
+          "city-night"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Aur simple visual storytelling ki wajah se 70% se zyada kamai America ke bahar global markets se aayi,",
+        "spoken": "और सिंपल विज़ुअल स्टोरीटेलिंग की वजह से सत्तर परसेंट से ज़्यादा कमाई अमेरिका के बाहर ग्लोबल मार्केट्स से आई,",
+        "caption": "$2.1B GLOBAL HIT!",
+        "scene_type": "solar_burst",
+        "hud_label": "WORLDWIDE PHENOMENON",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "earth",
+          "space"
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "jo aaj bhi studio executives ko sikhaata hai ki",
+        "spoken": "जो आज भी स्टूडियो एग्जीक्यूटिव्स को सिखाता है कि",
+        "caption": "NEVER BET AGAINST CAMERON",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "galaxy",
+          "ocean"
+        ],
+        "sfx": "whoosh"
+      }
+    ]
+  },
+  {
+    "id": "ep25_3_idiots_real_engineer_story",
+    "slug": "ep25_3_idiots_real_engineer_story",
+    "title": "3 Idiots Ka Rancho Real Life Mein Kaun Tha? Ladakh Ki True Story",
+    "hook_banner": "REAL LIFE RANCHO! 🇮🇳",
+    "cta_keyword": "RANCHO",
+    "theme": "movie_scifi",
+    "wiki_images": [
+      "3_Idiots",
+      "Sonam_Wangchuk_(engineer)",
+      "Aamir_Khan",
+      "Ladakh"
+    ],
+    "sources": [
+      "3 Idiots (2009, dir. Rajkumar Hirani) — Character Phunsukh Wangdu was inspired by Ladakhi engineer & education reformer Sonam Wangchuk, founder of SECMOL and Ice Stupa inventor"
+    ],
+    "youtube_tags": [
+      "3 idiots real story hindi",
+      "sonam wangchuk rancho",
+      "phunsukh wangdu true story",
+      "indian cinema facts",
+      "shorts"
+    ],
+    "ig_caption": "3 Idiots ka Phunsukh Wangdu sirf ek filmy character nahi — Ladakh ke real-life engineer Sonam Wangchuk se inspired tha! 🇮🇳🏔️\n\nComment \"RANCHO\" — Real-life SECMOL school aur Ice Stupa invention ke 5 amazing facts DM mein bhej dunga!\n\n#3idiots #sonamwangchuk #indianmovies #truestoryhindi #reelsindia",
+    "pinned_comment": "Comment \"RANCHO\" — Real-life Sonam Wangchuk ke Ice Stupa aur solar-heated mud school ke amazing facts DM mein mil jayenge!",
+    "dm_reply": "Real-Life Rancho (Sonam Wangchuk): 1) Founded SECMOL school in Ladakh where students run a solar-powered campus and learn by building; 2) Invented Ice Stupas — artificial glaciers storing winter water for desert farming; 3) Built passive solar heated shelters for Indian soldiers in freezing Ladakh!",
+    "beats": [
+      {
+        "voice": "3 Idiots ka famous scientist Phunsukh Wangdu koi fictional idea nahi, ek real Indian innovator se inspired tha,",
+        "spoken": "थ्री इडियट्स का फेमस साइंटिस्ट फुंसुख वांगड़ू कोई फिक्शनल आइडिया नहीं, एक रियल इंडियन इनोवेटर से इंस्पायर्ड था,",
+        "caption": "REAL LIFE RANCHO!",
+        "scene_type": "solar_burst",
+        "hud_label": "LADAKH TRUE STORY",
+        "accent": "#FFD166",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "mountains",
+          "sun"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Ladakh ke engineer Sonam Wangchuk ne 1988 mein SECMOL naam ka aisa school banaya jahan ratta nahi lagta.",
+        "spoken": "लद्दाख के इंजीनियर सोनम वांगचुक ने उन्नीस सौ अठासी में सेकमोल नाम का ऐसा स्कूल बनाया जहां रट्टा नहीं लगता।",
+        "caption": "SECMOL SOLAR SCHOOL",
+        "scene_type": "omnitrix_core",
+        "hud_label": "HANDS-ON LEARNING",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "sun",
+          "clouds"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Is campus mein admission un bachchon ko milta tha jo traditional board exams mein fail ho chuke the.",
+        "spoken": "इस कैंपस में एडमिशन उन बच्चों को मिलता था जो ट्रेडिशनल बोर्ड एग्जाम्स में फेल हो चुके थे।",
+        "caption": "BUILT FOR 'FAILURES'",
+        "scene_type": "power_comparison",
+        "hud_label": "REAL EDUCATION",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "mountains",
+          "clouds"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Wahan ke students ne khud solar-heated mud buildings banayin jo minus 25 degree mein bhi garam rehti hain.",
+        "spoken": "वहां के स्टूडेंट्स ने खुद सोलर-हीटेड मड बिल्डिंग्स बनाईं जो माइनस पच्चीस डिग्री में भी गर्म रहती हैं।",
+        "caption": "WARM AT -25 DEGREES!",
+        "scene_type": "dna_helix",
+        "hud_label": "PASSIVE SOLAR TECH",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "snow",
+          "sun"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Sonam Wangchuk ne Ice Stupa invent kiya — artificial glaciers jo garmiyon mein dry villages ko paani dete hain.",
+        "spoken": "सोनम वांगचुक ने आइस स्तूपा इन्वेंट किया, आर्टिफिशियल ग्लेशियर्स जो गर्मियों में ड्राई विलेजेस को पानी देते हैं।",
+        "caption": "ICE STUPA GLACIERS",
+        "scene_type": "solar_burst",
+        "hud_label": "ROLEX AWARD WINNER",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "ocean",
+          "mountains"
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Aur unhone Indian Army ke liye zero-carbon solar tents bhi design kiye jo border par soldiers ko garam rakhte hain,",
+        "spoken": "और उन्होंने इंडियन आर्मी के लिए ज़ीरो-कार्बन सोलर टेंट्स भी डिज़ाइन किए जो बॉर्डर पर सोल्जर्स को गर्म रखते हैं,",
+        "caption": "SOLAR ARMY SHELTERS",
+        "scene_type": "power_comparison",
+        "hud_label": "REAL INNOVATION",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "mountains",
+          "sun"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "jisse aaj poora India garv se jaanta hai ki",
+        "spoken": "जिससे आज पूरा इंडिया गर्व से जानता है कि",
+        "caption": "EXCELLENCE OVER MARKS",
+        "scene_type": "solar_burst",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#FFD166",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "mountains",
+          "sun"
+        ],
+        "sfx": "whoosh"
+      }
+    ]
+  },
+  {
+    "id": "ep23_spiderverse_animation_secret",
+    "slug": "ep23_spiderverse_animation_secret",
+    "title": "Spider-Verse Ki Animation Har Doosri Film Se Alag Kyun Dikhti Hai?",
+    "hook_banner": "12 FPS VS 24 FPS TRICK!",
+    "cta_keyword": "SPIDER",
+    "theme": "cartoon_scifi",
+    "wiki_images": [
+      "Spider-Man:_Into_the_Spider-Verse",
+      "Spider-Man:_Across_the_Spider-Verse",
+      "Sony_Pictures_Imageworks"
+    ],
+    "sources": [
+      "Spider-Man: Into the Spider-Verse (2018, Academy Award for Best Animated Feature) — Animators animated Miles Morales on 'twos' (12 fps) while unskilled, switching to 'ones' (24 fps) once he masters his powers"
+    ],
+    "youtube_tags": [
+      "spiderverse animation explained hindi",
+      "miles morales 12 fps secret",
+      "animation cinema details",
+      "movie facts hindi",
+      "shorts"
+    ],
+    "ig_caption": "Spider-Verse mein jab Miles Morales novice hota hai toh wo 12 FPS par chalta hai, aur Leap of Faith ke baad seedha 24 FPS! Genius animation trick samjho! 🕷️🎨\n\nComment \"SPIDER\" — Spider-Verse ke 4 Oscar-Winning Animation Tricks DM mein bhej dunga!\n\n#spiderverse #animationexplained #movieexplainedhindi #cinema #reelsindia",
+    "pinned_comment": "Comment \"SPIDER\" — Spider-Verse ki 12fps vs 24fps storytelling aur zero-motion-blur comic tech DM mein mil jayegi!",
+    "dm_reply": "Spider-Verse Animation Secrets: 1) Miles starts animated on 'twos' (12 fps) looking clumsy while Peter B. Parker moves smoothly on 'ones' (24 fps); 2) After Miles's Leap of Faith, he switches to 24 fps; 3) Zero traditional motion blur — replaced with comic halftone dots & ink lines!",
+    "beats": [
+      {
+        "voice": "Spider-Man Into the Spider-Verse mein Miles Morales aur Peter Parker alag-alag frame rates par animate hue the,",
+        "spoken": "स्पाइडर-मैन इनटू द स्पाइडर-वर्स में माइल्स मोरालेस और पीटर पार्कर अलग-अलग फ्रेम रेट्स पर एनिमेट हुए थे,",
+        "caption": "DIFFERENT FRAME RATES!",
+        "scene_type": "power_comparison",
+        "hud_label": "12 FPS VS 24 FPS",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "neon",
+          "city-night"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "normal Hollywood animated movies har character ko smooth 24 frames per second par animate karti hain.",
+        "spoken": "नॉर्मल हॉलीवुड एनिमेटेड मूवीज़ हर कैरेक्टर को स्मूद चौबीस फ्रेम्स पर सेकंड पर एनिमेट करती हैं।",
+        "caption": "STANDARD = 24 FPS",
+        "scene_type": "omnitrix_core",
+        "hud_label": "INDUSTRY NORM",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "technology",
+          "lights"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Par jab Miles naya Spider-Man tha, animators ne use jaan-boojh kar sirf 12 FPS par animate kiya.",
+        "spoken": "पर जब माइल्स नया स्पाइडर-मैन था, एनिमेटर्स ने उसे जान-बूझ कर सिर्फ बारह एफपीएस पर एनिमेट किया।",
+        "caption": "MILES = 12 FPS CLUMSY",
+        "scene_type": "breach_shatter",
+        "hud_label": "ANIMATING ON TWOS",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "city-night",
+          "neon"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Jabki experienced Peter B. Parker usi same screen par smooth 24 FPS par swing kar raha tha.",
+        "spoken": "जबकि एक्सपीरियंस्ड पीटर बी पार्कर उसी सेम स्क्रीन पर स्मूद चौबीस एफपीएस पर स्विंग कर रहा था।",
+        "caption": "PETER = 24 FPS PRO",
+        "scene_type": "power_comparison",
+        "hud_label": "VISUAL STORYTELLING",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "street",
+          "city-night"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Jaise hi Miles apna iconic Leap of Faith leta hai, uski animation turant smooth 24 FPS par shift ho jati hai.",
+        "spoken": "जैसे ही माइल्स अपना आइकॉनिक लीप ऑफ फेथ लेता है, उसकी एनिमेशन तुरंत स्मूद चौबीस एफपीएस पर शिफ्ट हो जाती है।",
+        "caption": "LEAP OF FAITH = 24 FPS!",
+        "scene_type": "solar_burst",
+        "hud_label": "MASTERY UNLOCKED",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "lights",
+          "neon"
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Upar se traditional motion blur hata kar real comic book halftone dots aur ink lines use ki gayin,",
+        "spoken": "ऊपर से ट्रेडिशनल मोशन ब्लर हटा कर रियल कॉमिक बुक हाफटोन डॉट्स और इंक लाइंस यूज़ की गईं,",
+        "caption": "LIVING COMIC BOOK!",
+        "scene_type": "dna_helix",
+        "hud_label": "OSCAR WINNER",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "abstract",
+          "neon"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "aur isi fearless craft ki wajah se sab kehte hain ki",
+        "spoken": "और इसी फियरलेस क्राफ्ट की वजह से सब कहते हैं कि",
+        "caption": "REVOLUTIONIZED CINEMA",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "neon",
+          "city-night"
+        ],
+        "sfx": "whoosh"
+      }
+    ]
+  },
+  {
+    "id": "ep24_fight_club_single_frame_clue",
+    "slug": "ep24_fight_club_single_frame_clue",
+    "title": "Fight Club Mein Tyler Durden 4 Baar 1-Frame Flash Mein Kaise Dikha?",
+    "hook_banner": "4 HIDDEN 1-FRAME FLASHES!",
+    "cta_keyword": "TYLER",
+    "theme": "movie_thriller",
+    "wiki_images": [
+      "Fight_Club",
+      "Brad_Pitt",
+      "Edward_Norton",
+      "David_Fincher"
+    ],
+    "sources": [
+      "Fight Club (1999, dir. David Fincher) — Tyler Durden appears in four brief single-frame subliminal flashes before formally meeting the Narrator on the airplane"
+    ],
+    "youtube_tags": [
+      "fight club hidden details hindi",
+      "david fincher clues",
+      "tyler durden secret",
+      "movie breakdown hindi",
+      "shorts"
+    ],
+    "ig_caption": "Fight Club mein Tyler Durden ke entry scene se pehle hi director David Fincher ne use 4 baar 1-frame ke liye screen par flash kiya tha! 🤯🎬\n\nComment \"TYLER\" — Fight Club ke 5 Insane Hidden Clues DM mein bhej dunga!\n\n#fightclub #davidfincher #movieexplainedhindi #plottwist #reelsindia",
+    "pinned_comment": "Comment \"TYLER\" — Fight Club ke 5 hidden psychological clues (1-frame flashes se Starbucks cup tak) DM mein mil jayenge!",
+    "dm_reply": "Fight Club Hidden Clues: 1) Tyler flashes for 1/24th of a second 4 times before the plane scene; 2) The Narrator gets the exact same phone booth call back that says 'No incoming calls allowed'; 3) Every single scene contains a hidden coffee cup symbolizing consumerism!",
+    "beats": [
+      {
+        "voice": "Fight Club mein Tyler Durden ki entry plane scene mein nahi, usse pehle hi 4 baar ho chuki thi,",
+        "spoken": "फाइट क्लब में टायलर डर्डन की एंट्री प्लेन सीन में नहीं, उससे पहले ही चार बार हो चुकी थी,",
+        "caption": "APPEARED 4 TIMES EARLY!",
+        "scene_type": "breach_shatter",
+        "hud_label": "1/24 SECOND FLASH",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "city-night",
+          "office"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Director David Fincher ne Tyler ko sirf 1 single frame, yani ek second ke 24th hisse ke liye flash kiya tha.",
+        "spoken": "डायरेक्टर डेविड फिंचर ने टायलर को सिर्फ एक सिंगल फ्रेम, यानी एक सेकंड के चौबीसवें हिस्से के लिए फ्लैश किया था।",
+        "caption": "SUBLIMINAL EDITING",
+        "scene_type": "omnitrix_core",
+        "hud_label": "DAVID FINCHER",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "dark",
+          "lights"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Copy machine ke paas, doctor ke office mein, aur support group mein Tyler blink-and-miss cameo deta hai.",
+        "spoken": "कॉपी मशीन के पास, डॉक्टर के ऑफिस में, और सपोर्ट ग्रुप में टायलर ब्लिंक-एंड-मिस कैमियो देता है।",
+        "caption": "BLINK AND YOU MISS IT",
+        "scene_type": "alien_silhouette",
+        "hud_label": "4 HIDDEN FRAMES",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "office",
+          "shadow"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Aur jab Narrator payphone par Tyler ko call karta hai, phone par likha hota hai: no incoming calls allowed.",
+        "spoken": "और जब नैरेटर पेफोन पर टायलर को कॉल करता है, फोन पर लिखा होता है: नो इनकमिंग कॉल्स अलाउड।",
+        "caption": "IMPOSSIBLE PHONE CALL",
+        "scene_type": "power_comparison",
+        "hud_label": "MIND SPLIT CLUE",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "phone",
+          "rain"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Phir bhi Tyler use usi payphone par wapas call kar leta hai — kyunki wo dono ek hi insaan the.",
+        "spoken": "फिर भी टायलर उसे उसी पेफोन पर वापस कॉल कर लेता है, क्योंकि वो दोनों एक ही इंसान थे।",
+        "caption": "SAME PERSON ALL ALONG!",
+        "scene_type": "dna_helix",
+        "hud_label": "PSYCHOLOGICAL TWIST",
+        "accent": "#C77DFF",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "street",
+          "city-night"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Jab aap movie dobara dekhte ho, har dialogue ka matlab bilkul ulta aur genius lagne lagta hai,",
+        "spoken": "जब आप मूवी दोबारा देखते हो, हर डायलॉग का मतलब बिल्कुल उल्टा और जीनियस लगने लगता है,",
+        "caption": "BEST REWATCH FILM",
+        "scene_type": "solar_burst",
+        "hud_label": "CULT CLASSIC",
+        "accent": "#FFD166",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "city-night",
+          "lights"
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "kyunki pehli baar dekhne par koi notice nahi karta ki",
+        "spoken": "क्योंकि पहली बार देखने पर कोई नोटिस नहीं करता कि",
+        "caption": "HIDDEN IN PLAIN SIGHT",
+        "scene_type": "breach_shatter",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "city-night",
+          "office"
+        ],
+        "sfx": "whoosh"
+      }
     ]
   },
   {

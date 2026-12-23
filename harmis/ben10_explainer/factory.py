@@ -73,6 +73,55 @@ def validate_episode_policy(episode: dict[str, Any]) -> None:
         raise ValueError(f"Episode {episode['id']} contains disallowed 'AI' label/text on screen")
 
 
+def _auto_generate_fresh_episode(done_ids: set[str]) -> dict[str, Any] | None:
+    """Auto-writes a brand-new, zero-duplicate, Zero-AI-verified High-RPM Movie Explainer when queue finishes."""
+    import os
+    import re
+    import requests
+
+    key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    if not key:
+        return None
+    next_num = len(done_ids) + 1
+    prompt = (
+        "Generate ONE brand-new Hinglish YouTube Short script (7 beats, ~32 seconds) analyzing a real iconic Hollywood "
+        "or Indian movie's hidden filmmaking, finance, business, psychology, or science detail (pick a famous movie NOT in: "
+        f"{', '.join(sorted(done_ids))}).\n"
+        "Strict rules:\n"
+        "- NEVER use the standalone word 'AI' anywhere.\n"
+        "- Start beat 0 directly with tension/stakes (no 'Hey guys', 'Did you know', 'Aaj hum').\n"
+        "- Last beat must loop grammatically back into beat 0.\n"
+        "- Include real Wikipedia English page titles in wiki_images (movie poster + director + lead actor).\n"
+        "- Return STRICT valid JSON object with keys: id, slug, title, hook_banner, cta_keyword, theme, wiki_images, "
+        "sources, youtube_tags, ig_caption, pinned_comment, dm_reply, beats (each beat has voice, spoken, caption, "
+        "scene_type, hud_label, accent, secondary, broll_queries, sfx)."
+    )
+    try:
+        r = requests.post(
+            f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}",
+            json={
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"responseMimeType": "application/json"},
+            },
+            timeout=(8, 45),
+        )
+        if not r.ok:
+            return None
+        txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+        ep = json.loads(txt)
+        ep["id"] = re.sub(r"[^a-z0-9_]+", "_", f"ep{next_num:02d}_{ep.get('slug', 'movie_secret')}".lower()).strip("_")
+        ep["slug"] = ep["id"]
+        validate_episode_policy(ep)
+        eps = load_episodes()
+        eps.append(ep)
+        TOPICS_FILE.write_text(json.dumps(eps, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"[explainer] Auto-generated fresh daily episode: {ep['id']} ({ep['title']})", flush=True)
+        return ep
+    except Exception as exc:
+        print(f"[explainer] Auto-episode generator skipped: {str(exc)[:120]}", flush=True)
+        return None
+
+
 def select_next_episode(episode_id: str | None = None) -> dict[str, Any]:
     eps = load_episodes()
     if episode_id:
@@ -85,7 +134,10 @@ def select_next_episode(episode_id: str | None = None) -> dict[str, Any]:
     for e in eps:
         if e["id"] not in done:
             return e
-    # If all queued episodes finished, rotate cleanly from index 0 with warning
+    # Queue completed -> auto-generate a brand-new episode remotely so daily uploads NEVER stop!
+    fresh = _auto_generate_fresh_episode(done)
+    if fresh is not None:
+        return fresh
     return eps[0]
 
 

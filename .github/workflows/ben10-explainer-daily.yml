@@ -2,8 +2,9 @@ name: Remote Movie & Cartoon Explainer Daily Uploader (Zero Laptop)
 
 on:
   schedule:
-    # Daily 1:00 PM IST (07:30 UTC) — 100% remote cloud render + YouTube Shorts + IG Reels
-    - cron: "30 7 * * *"
+    # 2 Prime Daily IST Slots (7 hours apart -> safely obeys 6-hour anti-spam spacing guard!)
+    - cron: "30 7 * * *"    # 1:00 PM IST (07:30 UTC) — Lunch peak
+    - cron: "30 14 * * *"   # 8:00 PM IST (14:30 UTC) — Evening prime peak
   workflow_dispatch:
     inputs:
       episode_id:
@@ -11,7 +12,7 @@ on:
         required: false
         default: ""
       yt_slot:
-        description: "Optional preferred YouTube token slot (e.g. IN6, IN3, IN4, IN2 — blank = auto healthiest)"
+        description: "Optional preferred YouTube token slot (e.g. IN4, IN2, US1, US5 — blank = auto healthiest)"
         required: false
         default: ""
       publish_yt:
@@ -29,6 +30,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: remote-explainer-daily-uploader
+  cancel-in-progress: false
 
 jobs:
   remote-explainer-upload:
@@ -121,12 +126,13 @@ jobs:
             output/ben10_lore_hi/**/metadata.json
           retention-days: 14
 
-      - name: Commit Daily Queue Progress Back to Repo
+      - name: Commit Daily Queue Progress & Auto-Generated Episodes Back to Repo
         run: |
           git config user.name "Harmis Remote Explainer"
           git config user.email "harmis-core@users.noreply.github.com"
-          if [ -n "$(git status --porcelain channels/ben10_lore_hi/published_state.json)" ]; then
-            git add channels/ben10_lore_hi/published_state.json
+          if [ -n "$(git status --porcelain channels/ben10_lore_hi/published_state.json channels/ben10_lore_hi/topics_30day.json)" ]; then
+            git add channels/ben10_lore_hi/published_state.json channels/ben10_lore_hi/topics_30day.json
             git commit -m "Remote explainer daily queue sync [skip ci]"
+            git pull --rebase origin main || true
             git push
           fi
