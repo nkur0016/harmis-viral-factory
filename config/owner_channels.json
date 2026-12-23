@@ -124,7 +124,7 @@
       "language_mode": "hinglish_in",
       "video_language": "hi",
       "title_description_language": "hi",
-      "contains_synthetic_media": true,
+      "contains_synthetic_media": false,
       "business_contact_alias": "contact.bharatitihas@proton.me",
       "preferred_voices": [
         "en-IN-PrabhatNeural",

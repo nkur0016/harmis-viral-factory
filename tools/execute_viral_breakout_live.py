@@ -38,7 +38,7 @@ REPORT_PATH = ROOT / "output" / "viral_breakout_live_report.json"
 
 PRIORITY_FOCUS_CHANNELS = [
     "UCxrDLzcim9lzFuFF_F3Bjbw",  # 1. Ancient Human Lab (@AncientHumanLab-d6r - US High RPM)
-    "UC1KiVEq_2by7V091FpUNBbA",  # 2. NeuralVortex AI (@neuralvortex_ai - India Tech Hinglish)
+    "UCiQ6RK9uI5G5elayucSsC4A",  # 2. Bharat Itihas Lab (@BharatItihasLab - Active India Hinglish via YT_TOKEN_IN4)
 ]
 FOCUS_ONLY_MODE = os.getenv("HARMIS_FOCUS_2_ONLY", "1").strip().lower() not in ("0", "false", "no")
 RETIRE_V1_SLIDESHOW_DRAFT_IDS = {
@@ -589,20 +589,23 @@ def _plan_video_repairs(
             skipped_clean += 1
             continue
 
+        is_focus_ch = cid in PRIORITY_FOCUS_CHANNELS
+        synth_dirty = bool(is_focus_ch and st.get("containsSyntheticMedia", False))
+
         if fp_item and fp_item.get("action") == "UPDATE_METADATA_AND_PIN_COMMENT":
             tgt_title = fp_item["fixed_title"][:95]
             tgt_desc = _redact(fp_item["fixed_description"])[:4900]
             tgt_tags = [t.strip() for t in fp_item.get("fixed_tags", "").split(",") if t.strip()][:20]
         elif dyn_defects or len(cur_tags) < 3:
             tgt_title, tgt_desc, tgt_tags = _fallback_clean_metadata(cur_title, cur_desc, bp)
+        elif synth_dirty:
+            tgt_title, tgt_desc, tgt_tags = cur_title, cur_desc, cur_tags
         else:
             skipped_clean += 1
             continue
 
         is_hi_bp = bp.get("language_mode", "hinglish_in") == "hinglish_in"
         target_vid_lang = str(bp.get("video_language") or ("hi" if is_hi_bp else "en-US"))
-        is_focus_ch = cid in PRIORITY_FOCUS_CHANNELS
-        synth_dirty = bool(is_focus_ch and st.get("containsSyntheticMedia", False))
         already_synced = (
             cur_title.strip() == tgt_title.strip()
             and cur_desc.strip() == tgt_desc.strip()
