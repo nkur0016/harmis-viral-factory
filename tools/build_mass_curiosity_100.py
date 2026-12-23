@@ -1104,10 +1104,10 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
         "Phone ka chip sirf chaar atomic clocks ke delay se coordinate nikaalta hai kyunki",
         "https://www.gps.gov/",
     ),
-    # Bucket 3: Everyday AI You Use Daily Without Realizing (71-80)
+    # Bucket 3: Everyday Smart Tech You Use Daily (71-80)
     (
         "nv_71_maps_traffic_ai",
-        "Bucket 3: Everyday AI You Use Daily Without Realizing",
+        "Bucket 3: Everyday Smart Tech You Use Daily",
         "Bina Sadak Camera Google Maps Traffic Jam Kaise Dikhata?",
         "glowing road highway dotted with moving smartphone dots",
         ["google maps red traffic lines", "highway cars evening lights", "gps speed telemetry"],
@@ -1115,14 +1115,14 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
         "Why bina sadak par lage ek bhi camera ke Maps aapko laal traffic line dikhata?",
         "Aapke jaise hazaron drivers ki jeb me rakhe phones anonymous GPS speed telemetry bhej rahe",
         "Jab ek hi road segment par bees phones ki average speed zero par gir jati hai",
-        "Graph Neural Network AI models real-time speed ko pichhle ten saal ke traffic patterns se",
+        "Graph Neural Network algorithms real-time speed ko pichhle ten saal ke traffic patterns se",
         "Isi se map bina road sensor ke forty minute pehle jam ki exact red line dikhata",
         "Aage khade logon ke mobile sensors hi sadak ka asli traffic sensor bante hain kyunki",
         "https://research.google/",
     ),
     (
         "nv_72_anc_sound_cancel",
-        "Bucket 3: Everyday AI You Use Daily Without Realizing",
+        "Bucket 3: Everyday Smart Tech You Use Daily",
         "ANC Earbuds Ulta Sound Bhej Kar Shor Kaise Mita Dete?",
         "wireless earbud wave canceling airplane engine roar",
         ["active noise cancelling wave phase", "earbud teardown microphone pcb", "acoustic wave inversion"],
@@ -1137,7 +1137,7 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_73_shazam_audio_hash",
-        "Bucket 3: Everyday AI You Use Daily Without Realizing",
+        "Bucket 3: Everyday Smart Tech You Use Daily",
         "Shazam 3 Second Sun Kar Croron Gaanon Me Kaise Pakadta?",
         "audio spectrogram constellation peak dots matching track",
         ["audio spectrogram peaks fingerprint", "music equalizer frequency dots", "acoustic fingerprint"],
@@ -1152,7 +1152,7 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_74_face_unlock_dark",
-        "Bucket 3: Everyday AI You Use Daily Without Realizing",
+        "Bucket 3: Everyday Smart Tech You Use Daily",
         "Ghup Andhere Me Face Unlock Chehra Kaise Pechanta Hai?",
         "phone projecting 30,000 invisible infrared dots onto face",
         ["structured light 3d face mesh", "infrared flood illuminator phone", "3d facial geometry"],
@@ -1167,22 +1167,22 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_75_night_mode_stack",
-        "Bucket 3: Everyday AI You Use Daily Without Realizing",
+        "Bucket 3: Everyday Smart Tech You Use Daily",
         "Andhere Me Phone Night Mode Roshni Kaise Bana Deta Hai?",
         "12 dark noisy raw camera frames aligning pixel by pixel",
         ["computational photography burst align", "low light camera sensor noise", "smartphone night shot"],
-        "Stack of 12 blurry black frames aligned cleanly by AI removing grain into crisp night street",
+        "Stack of 12 blurry black frames aligned cleanly by software removing grain into crisp night street",
         "Why pitch-dark sadak par button dabate hi Night Mode din jaisi saaf photo bana deta?",
         "Chhota phone lens night light bahut kam pakadta hai jisse single photo kaali aur daane-daar aati",
         "Button dabate hi phone zero-point-eight second me nine se fifteen alag bracketed exposures kheenchta hai",
-        "AI motion engine aapke hilte haath ke bawajood har frame ke edges pixel-by-pixel match",
+        "Smart motion engine aapke hilte haath ke bawajood har frame ke edges pixel-by-pixel match",
         "Random electronic sensor grain delete karke genuine faint photon signal fifteen guna bright nikal aata",
         "Alag light exposures ko merge karke software fake flash ke bina brightness laata kyunki",
         "https://research.google/",
     ),
     (
         "nv_76_voice_call_ai_noise",
-        "Bucket 3: Everyday AI You Use Daily Without Realizing",
+        "Bucket 3: Everyday Smart Tech You Use Daily",
         "Call Par Piche Ka Traffic Shor Phone Kaise Kaat Deta?",
         "beamforming dual mic plus neural voice isolation filter",
         ["smartphone dual microphone beamforming", "voice waveform denoising neural", "audio frequency spectrum"],
@@ -1190,14 +1190,14 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
         "Why bheed waali sadak par khade rehne par bhi call par aapki awaaz clear aati?",
         "Aaj ke phones me neeche aur upar kam se kam two ya three directional microphones lage rehte",
         "Upar waala mic traffic horn naapta aur muh ke paas waala mic throat frequency delay measure karta",
-        "Edge AI chip sirf one-hundred-fifty millisecond window me voice harmonics rakh kar background erase karta",
+        "Dedicated neural chip sirf one-hundred-fifty millisecond window me voice harmonics rakh kar background erase karta",
         "Two-hundred hertz se neeche hawa ki awaaz digital high-pass filter me wahin zero ho jati",
-        "Dual mics ke phase distance se AI shor aur gale ki awaaz alag karta kyunki",
+        "Dual mics ke phase distance se chip shor aur gale ki awaaz alag karta kyunki",
         "https://research.google/",
     ),
     (
         "nv_77_keyboard_next_word",
-        "Bucket 3: Everyday AI You Use Daily Without Realizing",
+        "Bucket 3: Everyday Smart Tech You Use Daily",
         "Keyboard Agla Word Type Karne Se Pehle Kaise Guess Karta?",
         "on-device transformer model predicting next Hinglish word",
         ["smartphone keyboard autocomplete bar", "neural language model layers", "mobile typing ui"],
@@ -1212,14 +1212,14 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_78_upi_fraud_score",
-        "Bucket 3: Everyday AI You Use Daily Without Realizing",
+        "Bucket 3: Everyday Smart Tech You Use Daily",
         "UPI Payment Me 0.2 Sec Me Fraud Warning Kaise Aati?",
         "payment banking neural anomaly risk engine flow",
         ["upi digital payment smartphone", "anomaly detection graph clustering", "bank server rack"],
         "Real-time fraud radar checking device velocity, unknown merchant graph & GPS jump in 200ms",
         "Why kisi unknown QR par paise bhejne se pehle turant laal fraud warning kaise aa jati?",
         "Har UPI transaction bank server tak pahunchte hi two-hundred milliseconds me risk graph se guzarta",
-        "AI models check karte ki is receiver account par pichhle ek ghante me achanak kitne strangers",
+        "Smart algorithms check karte ki is receiver account par pichhle ek ghante me achanak kitne strangers",
         "Agar koi account naya ho ya pichhle dus victims ne report kiya ho toh score spike",
         "Risk limit cross hote hi payment gateway turant five-minute cooling warning screen par rok deta",
         "Live network graphs fraud receiver accounts ko real time me cluster pakadte hain kyunki",
@@ -1227,7 +1227,7 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_79_reels_2sec_swipe",
-        "Bucket 3: Everyday AI You Use Daily Without Realizing",
+        "Bucket 3: Everyday Smart Tech You Use Daily",
         "YouTube Aur Reels 2 Sec Ke Swipe Se Mood Kaise Samajhta?",
         "short video engagement retention curve telemetry",
         ["smartphone short video feed", "recommendation matrix neural net", "retention watch graph"],
@@ -1242,13 +1242,13 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_80_spam_call_alert",
-        "Bucket 3: Everyday AI You Use Daily Without Realizing",
+        "Bucket 3: Everyday Smart Tech You Use Daily",
         "Ring Hone Se Pehle Screen Par Red Spam Warning Kaise?",
         "incoming unknown phone number flashing red spam banner",
         ["smartphone incoming call screen alert", "telecom call graph network", "caller id telemetry"],
         "Cluster call pattern detecting one SIM dialing 1,000 random unknown users inside 10 minutes",
         "Why unknown number par ghanti bajne se pehle hi laal Fraud warning screen par kaise aati?",
-        "Telecom aur caller AI databases ek SIM ke ek ghante ke burst call patterns padhte hain",
+        "Telecom aur caller pattern databases ek SIM ke ek ghante ke burst call patterns padhte hain",
         "Agar ek naya number lagatar hazaron anjaan logon ko sirf fifteen seconds call karta hai",
         "Aur eighty percent log call do ring me reject ya spam mark karein toh flag",
         "Agle user ke paas ring jaane se four-hundred milliseconds pehle red crowd-sourced alert screen par flash",
@@ -1406,16 +1406,16 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
         "Display physical ink dots ko glass ke niche settle karke kagaz jaisa dikhata kyunki",
         "https://www.eink.com/",
     ),
-    # Bucket 5: Everyday Free AI & Smartphone Superpowers (91-100)
+    # Bucket 5: Everyday Smartphone & Software Superpowers (91-100)
     (
         "nv_91_live_camera_translate",
-        "Bucket 5: Everyday Free AI & Smartphone Superpowers",
+        "Bucket 5: Everyday Smartphone & Software Superpowers",
         "Phone Camera Se Board Padh Kar Live Hindi Overlay Kaise?",
         "smartphone live camera AR translating sign text seamlessly",
         ["augmented reality text translation", "ocr neural network bounding box", "smartphone viewfinder"],
         "Live camera viewfinder detecting text box, erasing original ink pigment & painting translated text",
         "Why phone camera board ke saamne rakhne par purana text gayab hokar live Hindi dikhta?",
-        "Free camera translation three tiny local AI models ek saath twenty-four FPS par chalata hai",
+        "Free camera translation three tiny local neural engines ek saath twenty-four FPS par chalata hai",
         "Pehla detector tilted letters ka 3D box nikaalta fir background color match karke words mitata",
         "Fir lightweight neural transformer offline grammar badal kar same font size wapas chipka deta hai",
         "Sab kuch hundred milliseconds se kam latency me chalta hai chahe internet weak ya slow ho",
@@ -1424,14 +1424,14 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_92_ai_blur_upscale",
-        "Bucket 5: Everyday Free AI & Smartphone Superpowers",
-        "Purani Blurry Photo Ko AI Pixel Math Se Saaf Kaise?",
-        "blurry pixelated vintage face next to AI upscaled edges",
+        "Bucket 5: Everyday Smartphone & Software Superpowers",
+        "Purani Blurry Photo Ko Pixel Math Se Saaf Kaise?",
+        "blurry pixelated vintage face next to sharpened edges",
         ["super resolution neural network", "blurry photo image restoration", "pixel matrix"],
         "Split compare showing blurry 64px eye transforming via learned priors cleanly into sharp 512px",
-        "Why purani phati aur blurry photo ko AI ek click me crisp HD bana deta?",
+        "Why purani phati aur blurry photo ko software ek click me crisp HD bana deta?",
         "Normal zoom sirf existing square pixels ko bada karta hai jisse blur aur zyada dikhta",
-        "Super-resolution AI ne laakhon sharp-vs-blurry pairs dekh kar real facial hair aur eyelid priors seekhe",
+        "Super-resolution math ne laakhon sharp-vs-blurry pairs dekh kar real facial hair aur eyelid priors seekhe",
         "Wo missing frequencies guess nahi karta balki local skin edge patterns ke sabse likely pixels reconstruct",
         "Par dhyan rahe ki yeh math genuine lost text digits ko accurate padhne ki guarantee nahi",
         "Neural networks laakhon training photos se khoyi edges ke patterns seekh chuke hain kyunki",
@@ -1439,7 +1439,7 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_93_offline_voice_typing",
-        "Bucket 5: Everyday Free AI & Smartphone Superpowers",
+        "Bucket 5: Everyday Smartphone & Software Superpowers",
         "Bina Internet Offline Phone Me Fast Voice Typing Kaise?",
         "smartphone microphone feeding offline quantized acoustic chip",
         ["speech recognition acoustic spectrogram", "mobile npu neural chip", "microphone waveform"],
@@ -1450,11 +1450,11 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
         "On-device transducer model cloud server ghoome bina turant Hindi aur English shabd screen par type",
         "Server round-trip band hone se latency gir jati aur aapka private audio phone me hi rehta",
         "Compact neural speech decoders aapke khud ke mobile processor par tezi se chalte kyunki",
-        "https://ai.google.dev/",
+        "https://research.google/",
     ),
     (
         "nv_94_magic_eraser_inpaint",
-        "Bucket 5: Everyday Free AI & Smartphone Superpowers",
+        "Bucket 5: Everyday Smartphone & Software Superpowers",
         "Photo Se Anjaan Logon Ko Magic Eraser Kaise Mitata?",
         "diffusion inpainting replacing tourist crowd cleanly with sand",
         ["image inpainting neural mask", "diffusion generative fill", "beach camera photo"],
@@ -1469,7 +1469,7 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_95_240fps_led_flicker",
-        "Bucket 5: Everyday Free AI & Smartphone Superpowers",
+        "Bucket 5: Everyday Smartphone & Software Superpowers",
         "Slow Motion 240fps Video Me Bulb Flicker Kyon Dikhate?",
         "fluorescent tube flashing black bands in 240fps phone camera",
         ["high speed camera rolling shutter", "ac waveform 50hz light", "led flicker smartphone"],
@@ -1484,7 +1484,7 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_96_photo_ocr_copypaste",
-        "Bucket 5: Everyday Free AI & Smartphone Superpowers",
+        "Bucket 5: Everyday Smartphone & Software Superpowers",
         "Kitab Ki Photo Se Phone Seedha Text Copy Kaise Karta?",
         "smartphone scanning book page highlighting copyable text",
         ["optical character recognition bounding box", "printed book page mobile camera", "ocr recognition"],
@@ -1499,7 +1499,7 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_97_periscope_zoom_prism",
-        "Bucket 5: Everyday Free AI & Smartphone Superpowers",
+        "Bucket 5: Everyday Smartphone & Software Superpowers",
         "Periscope Lens Patle Phone Me Bhi Dur Tak Kaise Dekhta?",
         "90-degree folded mirror glass prism inside smartphone lens",
         ["periscope telephoto smartphone lens", "optical glass prism reflection", "camera optical zoom"],
@@ -1514,7 +1514,7 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_98_watch_green_led_pulse",
-        "Bucket 5: Everyday Free AI & Smartphone Superpowers",
+        "Bucket 5: Everyday Smartphone & Software Superpowers",
         "Smart Watch Hari LED Light Se Dhadkan Kaise Ginti Hai?",
         "wristband shining bright green 525nm light onto veins",
         ["smartwatch green led ppg sensor", "red blood cells absorption light", "photoplethysmography wrist"],
@@ -1529,7 +1529,7 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_99_drop_accelerometer_park",
-        "Bucket 5: Everyday Free AI & Smartphone Superpowers",
+        "Bucket 5: Everyday Smartphone & Software Superpowers",
         "Phone Girne Se Pehle Camera Sensor Kaise Lock Karta?",
         "tiny MEMS spring chip sensing 0G freefall acceleration",
         ["mems accelerometer silicon microscope", "camera optical image stabilization", "freefall physics 0g"],
@@ -1544,7 +1544,7 @@ IN_TOPICS_RAW: list[tuple[str, str, str, str, list[str], str, str, str, str, str
     ),
     (
         "nv_100_usbc_all_in_one_pin",
-        "Bucket 5: Everyday Free AI & Smartphone Superpowers",
+        "Bucket 5: Everyday Smartphone & Software Superpowers",
         "Ek Chhoti USB-C Pin 100W Power Aur 4K Video Kaise?",
         "reversible symmetrical 24-pin USB-C connector cutaway",
         ["usb type-c 24 pinout diagram", "usb power delivery controller chip", "usb-c connector macro"],
@@ -1634,12 +1634,12 @@ def _make_record(
 
     if is_hi:
         cid = "UC1KiVEq_2by7V091FpUNBbA"
-        cname = "NeuralVortex AI"
+        cname = "NeuralVortex Tech"
         handle = "@neuralvortex_ai"
         niche = "ch03_fast_tech_ai"
         lang = "hi"
         cat_id = "28"
-        email = "contact.neuralvortexai@proton.me"
+        email = "contact.neuralvortex.tech@proton.me"
         voice_cand = (
             ["hi-IN-MadhurNeural", "en-IN-PrabhatNeural", "en-US-AndrewMultilingualNeural"]
             if has_devanagari
@@ -1648,12 +1648,13 @@ def _make_record(
         desc = (
             f"{title} — rozmarra tech aur pocket gadgets ka real hardware aur physics breakdown.\n\n"
             f"Official Documentation: {src}\n"
-            f"Channel: {cname} ({handle})\n"
+            f"Channel: {cname}\n"
             f"Business & Tool Inquiries: {email}\n\n"
             f"#EverydayTech #TechExplained #ScienceHindi"
         )
         pinned = f"Kya aapko is {obj_name.split()[0]} mechanism ka ye secret pehle se pata tha? Comment karein!"
-        tags = ["tech explained hindi", "neuralvortex ai", "everyday physics", slug.replace("_", " ")]
+        slug_tag = re.sub(r"\bai\b", "smart", slug.replace("_", " "), flags=re.I).strip()
+        tags = ["tech explained hindi", "neuralvortex tech", "everyday physics", re.sub(r"\s+", " ", slug_tag)]
     else:
         cid = "UCxrDLzcim9lzFuFF_F3Bjbw"
         cname = "Ancient Human Lab"
@@ -1746,6 +1747,11 @@ def main() -> int:
         seen_titles.add(tk)
         if not rec["physical_visual_object"]["wikimedia_queries"]:
             fails.append(f"{rec['item_id']}: empty wikimedia_queries")
+        blob_no_ai = " ".join([t, *rec["lines"], rec["description"], *rec["tags"]])
+        if re.search(r"\bAI\b", blob_no_ai, re.I):
+            fails.append(f"{rec['item_id']}: forbidden standalone 'AI' text detected")
+        if rec.get("contains_synthetic_media") is not False:
+            fails.append(f"{rec['item_id']}: contains_synthetic_media must be False")
 
         res = pg.check_script(
             lines=rec["lines"],

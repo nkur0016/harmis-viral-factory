@@ -601,6 +601,8 @@ def _plan_video_repairs(
 
         is_hi_bp = bp.get("language_mode", "hinglish_in") == "hinglish_in"
         target_vid_lang = str(bp.get("video_language") or ("hi" if is_hi_bp else "en-US"))
+        is_focus_ch = cid in PRIORITY_FOCUS_CHANNELS
+        synth_dirty = bool(is_focus_ch and st.get("containsSyntheticMedia", False))
         already_synced = (
             cur_title.strip() == tgt_title.strip()
             and cur_desc.strip() == tgt_desc.strip()
@@ -608,6 +610,7 @@ def _plan_video_repairs(
             and str(sn.get("defaultLanguage") or "").strip() == target_vid_lang
             and str(sn.get("defaultAudioLanguage") or "").strip() == target_vid_lang
             and not dyn_defects
+            and not synth_dirty
         )
         if already_synced:
             skipped_clean += 1
@@ -622,6 +625,8 @@ def _plan_video_repairs(
             "defaultAudioLanguage": target_vid_lang,
         }
         new_st = {"privacyStatus": cur_priv, "selfDeclaredMadeForKids": False}
+        if is_focus_ch:
+            new_st["containsSyntheticMedia"] = False
         if st.get("publishAt") and cur_priv == "private":
             new_st["publishAt"] = st["publishAt"]
 
@@ -706,7 +711,10 @@ def _upload_flagship_item(
     publish_at_iso = pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     lang_code = str(item.get("default_language") or bp.get("video_language") or ("hi" if is_hi else "en-US"))
-    synth_flag = bool(item.get("contains_synthetic_media", bp.get("contains_synthetic_media", False)))
+    if FOCUS_ONLY_MODE or cid in PRIORITY_FOCUS_CHANNELS:
+        synth_flag = False
+    else:
+        synth_flag = bool(item.get("contains_synthetic_media", bp.get("contains_synthetic_media", False)))
     snippet = {
         "title": tgt_title,
         "description": _redact(item["youtube_description"])[:4900],
