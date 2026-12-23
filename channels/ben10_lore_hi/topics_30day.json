@@ -291,6 +291,1332 @@
           "lightning"
         ]
       }
+    ],
+    "wiki_images": [
+      "Ben_10_(2005_TV_series)",
+      "DNA",
+      "Cartoon_Network"
+    ]
+  },
+  {
+    "id": "ep07_interstellar_millers_planet_tick",
+    "slug": "ep07_interstellar_millers_planet_tick",
+    "title": "Interstellar Ke Har 1.25 Second Tick Ka Dark Secret",
+    "hook_banner": "1 TICK = 1 DAY! ⏳",
+    "cta_keyword": "SPACE",
+    "theme": "movie_scifi",
+    "sources": [
+      "Interstellar (2014, dir. Christopher Nolan, score by Hans Zimmer) — Miller's Planet 1 hour = 7 Earth years time dilation; soundtrack 'Mountains' ticks every 1.25 seconds = 1 Earth day"
+    ],
+    "youtube_tags": [
+      "interstellar explained hindi",
+      "movie hidden details hindi",
+      "hans zimmer secret",
+      "christopher nolan details",
+      "shorts"
+    ],
+    "ig_caption": "Interstellar movie dekhte time aapne ye chilling audio detail miss kar di hogi! Har 1.25 second ka tick = Earth par 1 poora din khatam! ⏳🌌\n\nComment \"SPACE\" — Interstellar ke 5 Mind-Blowing Hidden Science Facts DM mein bhej dunga!\n\n#interstellar #movieexplainedhindi #hiddendetails #scifimovies #reelsindia",
+    "pinned_comment": "Comment \"SPACE\" — Interstellar ke 5 hidden physics secrets bhej dunga! Kya aapko ye 1.25s tick detail pehle pata thi?",
+    "dm_reply": "Interstellar Hidden Science: 1) On Miller's Planet, 1 hour = 7 Earth years, so 1.25 seconds = 1 full Earth day (exact Hans Zimmer tick interval!). 2) Gargantua's black hole visual was simulated using Kip Thorne's real relativistic equations!",
+    "beats": [
+      {
+        "voice": "Interstellar ke water planet scene mein background ka tick sirf music nahi tha —",
+        "spoken": "इंटरस्टेलर के वॉटर प्लैनेट सीन में बैकग्राउंड का टिक सिर्फ म्यूज़िक नहीं था,",
+        "caption": "NOT JUST MUSIC!",
+        "scene_type": "omnitrix_core",
+        "hud_label": "TIME DILATION: 1H = 7Y",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "PLANET TIME",
+            1
+          ],
+          [
+            "EARTH YEARS",
+            7
+          ]
+        ],
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "neon",
+          "galaxy"
+        ]
+      },
+      {
+        "voice": "us har ek tick ke saath Earth par ek poora din khatam ho raha tha.",
+        "spoken": "उस हर एक टिक के साथ अर्थ पर एक पूरा दिन खत्म हो रहा था।",
+        "caption": "1 TICK = 1 EARTH DAY",
+        "scene_type": "power_comparison",
+        "hud_label": "HANS ZIMMER MATH",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "1.25 SEC",
+            15
+          ],
+          [
+            "24 HOURS",
+            100
+          ]
+        ],
+        "sfx": "alarm",
+        "broll_queries": [
+          "fire",
+          "ocean"
+        ]
+      },
+      {
+        "voice": "Miller's Planet supermassive black hole Gargantua ke itna paas orbit kar raha tha —",
+        "spoken": "मिलर्स प्लैनेट सुपरमैसिव ब्लैक होल गार्गैंटुआ के इतना पास ऑर्बिट कर रहा था,",
+        "caption": "NEXT TO BLACK HOLE",
+        "scene_type": "solar_burst",
+        "hud_label": "GARGANTUA GRAVITY",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "GRAVITY PULL",
+            100
+          ],
+          [
+            "LIGHT ESCAPE",
+            2
+          ]
+        ],
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "galaxy",
+          "clock"
+        ]
+      },
+      {
+        "voice": "ki Einstein ki General Relativity ke hisaab se wahan time 61,000 guna slow chalta tha.",
+        "spoken": "कि आइंस्टीन की जनरल रिलेटिविटी के हिसाब से वहां टाइम इकसठ हज़ार गुना स्लो चलता था।",
+        "caption": "61,000X SLOWER TIME",
+        "scene_type": "dna_helix",
+        "hud_label": "RELATIVITY FACTOR",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "TIME DRAG",
+            99
+          ],
+          [
+            "SYNC",
+            1
+          ]
+        ],
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "abstract",
+          "space"
+        ]
+      },
+      {
+        "voice": "Matlab wahan ka 1 ghanta Earth ke 7 saal ke barabar tha.",
+        "spoken": "मतलब वहां का एक घंटा अर्थ के सात साल के बराबर था।",
+        "caption": "1 HOUR = 7 YEARS",
+        "scene_type": "power_comparison",
+        "hud_label": "TIME GAP",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "COOPER",
+            14
+          ],
+          [
+            "MURPH AGE",
+            98
+          ]
+        ],
+        "sfx": "whoosh",
+        "broll_queries": [
+          "lightning",
+          "galaxy"
+        ]
+      },
+      {
+        "voice": "Composer Hans Zimmer ne exact math calculate karke har 1.25 second par ek loud tick lagaya.",
+        "spoken": "कंपोज़र हांस ज़िमर ने एग्जैक्ट मैथ कैलकुलेट करके हर एक पॉइंट दो पांच सेकंड पर एक लाउड टिक लगाया।",
+        "caption": "EXACT 1.25s INTERVAL",
+        "scene_type": "omnitrix_core",
+        "hud_label": "SOUNDTRACK CODE",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "PRECISION",
+            100
+          ],
+          [
+            "EMOTION",
+            100
+          ]
+        ],
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "futuristic",
+          "ocean"
+        ]
+      },
+      {
+        "voice": "Jab crew sirf 3 ghante planet par phansa raha, Earth par 23 saal guzar gaye.",
+        "spoken": "जब क्रू सिर्फ तीन घंटे प्लैनेट पर फंसा रहा, अर्थ पर तेईस साल गुज़र गए।",
+        "caption": "23 YEARS LOST!",
+        "scene_type": "breach_shatter",
+        "hud_label": "MISSION COST",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "HOURS SPENT",
+            12
+          ],
+          [
+            "YEARS GONE",
+            100
+          ]
+        ],
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "sparks",
+          "clock"
+        ]
+      },
+      {
+        "voice": "Isliye Christopher Nolan ki is film ka sound design aaj bhi cinema history ka masterpiece hai —",
+        "spoken": "इसलिए क्रिस्टोफर नोलन की इस फिल्म का साउंड डिज़ाइन आज भी सिनेमा हिस्ट्री का मास्टरपीस है,",
+        "caption": "CINEMA MASTERPIECE",
+        "scene_type": "solar_burst",
+        "hud_label": "NOLAN X ZIMMER",
+        "accent": "#FFD166",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "DETAIL LEVEL",
+            100
+          ],
+          [
+            "GENIUS",
+            100
+          ]
+        ],
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "clouds",
+          "space"
+        ]
+      },
+      {
+        "voice": "kyunki har viewer ko tab samajh aata hai ki",
+        "spoken": "क्योंकि हर व्यूअर को तब समझ आता है कि",
+        "caption": "MIND BLOWN",
+        "scene_type": "omnitrix_core",
+        "hud_label": "LOOP REVEAL",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "PLANET TIME",
+            1
+          ],
+          [
+            "EARTH YEARS",
+            7
+          ]
+        ],
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "neon",
+          "galaxy"
+        ]
+      }
+    ],
+    "wiki_images": [
+      "Interstellar_(film)",
+      "Matthew_McConaughey",
+      "Black_hole",
+      "Albert_Einstein",
+      "Hans_Zimmer",
+      "Christopher_Nolan"
+    ]
+  },
+  {
+    "id": "ep13_oppenheimer_real_budget_secret",
+    "slug": "ep13_oppenheimer_real_budget_secret",
+    "title": "Oppenheimer Mein Bina CGI Ke Nuclear Blast Kaise Shoot Hua?",
+    "hook_banner": "ZERO CGI BLAST!",
+    "cta_keyword": "NOLAN",
+    "theme": "movie_scifi",
+    "wiki_images": [
+      "Oppenheimer_(film)",
+      "Cillian_Murphy",
+      "Christopher_Nolan",
+      "Trinity_(nuclear_test)",
+      "J._Robert_Oppenheimer"
+    ],
+    "sources": [
+      "Oppenheimer (2023, dir. Christopher Nolan, $100M budget, $975M box office) — Practical Trinity test explosion shot using gasoline, propane, aluminum powder & magnesium forced-perspective cameras with zero CGI"
+    ],
+    "youtube_tags": [
+      "oppenheimer behind the scenes hindi",
+      "christopher nolan zero cgi",
+      "movie filmmaking secrets hindi",
+      "oppenheimer explained",
+      "shorts"
+    ],
+    "ig_caption": "Oppenheimer ka iconic Trinity nuclear blast 100% REAL camera par shoot hua tha — ek bhi CGI frame use nahi hua! 🎬🔥\n\nComment \"NOLAN\" — Oppenheimer ke 5 Real Filmmaking & Budget Secrets DM mein bhej dunga!\n\n#oppenheimer #christophernolan #movieexplainedhindi #filmmaking #reelsindia",
+    "pinned_comment": "Comment \"NOLAN\" — Oppenheimer ke $100M budget se $975M box-office strategy aur zero-CGI tricks ka breakdown mil jayega!",
+    "dm_reply": "Oppenheimer Zero-CGI Breakdown: Nolan's team combined gasoline, propane, aluminum powder, and magnesium flares filmed with high-speed forced-perspective macro lenses — saving massive VFX costs while grossing $975M globally!",
+    "beats": [
+      {
+        "voice": "Oppenheimer ke Trinity nuclear blast scene mein ek bhi percent CGI use nahi hua tha,",
+        "spoken": "ओपनहाइमर के ट्रिनिटी न्यूक्लियर ब्लास्ट सीन में एक भी परसेंट सीजीआई यूज़ नहीं हुआ था,",
+        "caption": "ZERO CGI USED!",
+        "scene_type": "solar_burst",
+        "hud_label": "BUDGET: $100M",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "fire",
+          "explosion"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Christopher Nolan ne real desert mein practical chemicals se wo poora explosion create kiya.",
+        "spoken": "क्रिस्टोफर नोलन ने रियल डेज़र्ट में प्रैक्टिकल केमिकल्स से वो पूरा एक्सप्लोजन क्रिएट किया।",
+        "caption": "REAL DESERT BLAST",
+        "scene_type": "solar_burst",
+        "hud_label": "PRACTICAL EFFECTS",
+        "accent": "#FF9F1C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "fire",
+          "desert"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Unki team ne gasoline, propane, aluminum powder aur magnesium ko ek saath ignite kiya,",
+        "spoken": "उनकी टीम ने गैसोलीन, प्रोपेन, एल्युमिनियम पाउडर और मैग्नीशियम को एक साथ इग्नाइट किया,",
+        "caption": "REAL FUEL FORMULA",
+        "scene_type": "breach_shatter",
+        "hud_label": "CHEMISTRY MIX",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "sparks",
+          "fire"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "aur us chhote real dhamake ko forced-perspective macro IMAX cameras se bilkul paas shoot kiya.",
+        "spoken": "और उस छोटे रियल धमाके को फोर्स्ड-पर्सपेक्टिव मैक्रो आईमैक्स कैमरा से बिल्कुल पास शूट किया।",
+        "caption": "MACRO IMAX TRICK",
+        "scene_type": "omnitrix_core",
+        "hud_label": "70MM IMAX FILM",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "camera",
+          "lens"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Jab slow-motion mein un frames ko screen par play kiya gaya, wo real atomic mushroom cloud jaisa laga.",
+        "spoken": "जब स्लो-मोशन में उन फ्रेम्स को स्क्रीन पर प्ले किया गया, वो रियल एटॉमिक मशरूम क्लाउड जैसा लगा।",
+        "caption": "SLOW-MO ILLUSION",
+        "scene_type": "solar_burst",
+        "hud_label": "HIGH-SPEED FRAMES",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "clouds",
+          "fire"
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "Is smart practical strategy se film sirf 100 million dollars mein bani aur 975 million kama gayi,",
+        "spoken": "इस स्मार्ट प्रैक्टिकल स्ट्रैटेजी से फिल्म सिर्फ सौ मिलियन डॉलर में बनी और नौ सौ पचहत्तर मिलियन कमा गई,",
+        "caption": "$100M TO $975M ROI!",
+        "scene_type": "power_comparison",
+        "hud_label": "9.7X BOX OFFICE",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "city-night",
+          "gold"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "jo aaj bhi Hollywood ke heavy VFX budgets ko prove karta hai ki",
+        "spoken": "जो आज भी हॉलीवुड के हेवी वीएफएक्स बजट्स को प्रूव करता है कि",
+        "caption": "PURE CINEMA CRAFT",
+        "scene_type": "solar_burst",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "fire",
+          "cinema"
+        ],
+        "sfx": "whoosh"
+      }
+    ]
+  },
+  {
+    "id": "ep14_wolf_of_wall_street_scam_math",
+    "slug": "ep14_wolf_of_wall_street_scam_math",
+    "title": "Wolf of Wall Street Ka 50% Commission Penny Stock Business Math",
+    "hook_banner": "50% COMMISSION MATH!",
+    "cta_keyword": "FINANCE",
+    "theme": "movie_thriller",
+    "wiki_images": [
+      "The_Wolf_of_Wall_Street_(2013_film)",
+      "Leonardo_DiCaprio",
+      "Wall_Street",
+      "New_York_Stock_Exchange",
+      "Martin_Scorsese"
+    ],
+    "sources": [
+      "The Wolf of Wall Street (2013, based on Jordan Belfort's Stratton Oakmont) — Blue-chip stocks paid ~1% brokerage vs Pink Sheet penny stocks paying up to 50% gross commission via pump-and-dump fraud (SEC/FBI case, 1998)"
+    ],
+    "youtube_tags": [
+      "wolf of wall street business math",
+      "penny stock scam explained hindi",
+      "finance movie breakdown hindi",
+      "stock market education hindi",
+      "shorts"
+    ],
+    "ig_caption": "Wolf of Wall Street mein Jordan Belfort ne normal shares chhod kar penny stocks kyun beche? Asli 1% vs 50% commission math samjho (strictly educational)! 📈🎬\n\nComment \"FINANCE\" — Top 5 Real Business & Finance Movies Breakdown Guide DM mein milega!\n\n#wolfofwallstreet #financemovies #businesshindi #movieexplainedhindi #reelsindia",
+    "pinned_comment": "Comment \"FINANCE\" — Top 5 Business & Finance Movies ke real case-study breakdowns DM mein mil jayenge! (Strictly educational analysis)",
+    "dm_reply": "Wolf of Wall Street Educational Breakdown: Blue-chip stocks only gave brokers ~1% commission. Pink-sheet penny stocks had almost zero regulation and paid brokers up to 50% — which turned into illegal pump-and-dump fraud shut down by the FBI!",
+    "beats": [
+      {
+        "voice": "Wolf of Wall Street mein Jordan Belfort ne blue-chip stocks chhod kar penny stocks kyun chune?",
+        "spoken": "वुल्फ ऑफ वॉल स्ट्रीट में जॉर्डन बेलफोर्ट ने ब्लू-चिप स्टॉक्स छोड़ कर पेनी स्टॉक्स क्यों चुने?",
+        "caption": "WHY PENNY STOCKS?",
+        "scene_type": "power_comparison",
+        "hud_label": "1% VS 50% MATH",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "city-night",
+          "money"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Asli reason tha brokerage commission ka massive gap jo movie ke pehle hi half mein dikhaya gaya.",
+        "spoken": "असली रीज़न था ब्रोकरेज कमीशन का मैसिव गैप जो मूवी के पहले ही हाफ में दिखाया गया।",
+        "caption": "THE COMMISSION GAP",
+        "scene_type": "omnitrix_core",
+        "hud_label": "WALL STREET 1989",
+        "accent": "#FFD166",
+        "secondary": "#39FF14",
+        "broll_queries": [
+          "finance",
+          "office"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Normal blue-chip companies ke shares bechne par broker ko sirf ek percent commission milta tha,",
+        "spoken": "नॉर्मल ब्लू-चिप कंपनीज़ के शेयर्स बेचने पर ब्रोकर को सिर्फ एक परसेंट कमीशन मिलता था,",
+        "caption": "BLUE CHIP = ONLY 1%",
+        "scene_type": "power_comparison",
+        "hud_label": "REGULATED MARKET",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "stock",
+          "city-night"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "par unregulated pink-sheet penny stocks par commission seedha pachaas percent tak chala jata tha.",
+        "spoken": "पर अनरेगुलेटेड पिंक-शीट पेनी स्टॉक्स पर कमीशन सीधा पचास परसेंट तक चला जाता था।",
+        "caption": "PENNY STOCK = 50%!",
+        "scene_type": "breach_shatter",
+        "hud_label": "50X HIGHER CUT",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "money",
+          "fire"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Unki firm pehle saste shares khud hold karti, phir aggressive cold calls se price pump karti thi,",
+        "spoken": "उनकी फर्म पहले सस्ते शेयर्स खुद होल्ड करती, फिर अग्रेसिव कोल्ड कॉल्स से प्राइस पंप करती थी,",
+        "caption": "PUMP AND DUMP TRAP",
+        "scene_type": "dna_helix",
+        "hud_label": "SEC CASE STUDY",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "office",
+          "phone"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "aur jaise hi retail investors paisa lagate, insiders high price par apne shares dump kar dete.",
+        "spoken": "और जैसे ही रिटेल इन्वेस्टर्स पैसा लगाते, इनसाइडर्स हाई प्राइस पर अपने शेयर्स डंप कर देते।",
+        "caption": "RETAIL INVESTORS LOST",
+        "scene_type": "breach_shatter",
+        "hud_label": "FBI INVESTIGATION",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "rain",
+          "city-night"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Aakhirkar FBI ne poora fraud pakad liya, par aaj bhi ye film sikhati hai ki",
+        "spoken": "आखिरकार एफबीआई ने पूरा फ्रॉड पकड़ लिया, पर आज भी ये फिल्म सिखाती है कि",
+        "caption": "FINANCIAL LESSON",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "city-night",
+          "money"
+        ],
+        "sfx": "whoosh"
+      }
+    ]
+  },
+  {
+    "id": "ep15_social_network_equity_dilution",
+    "slug": "ep15_social_network_equity_dilution",
+    "title": "The Social Network Mein Co-Founder Ka 34% Stake 0.03% Kaise Hua?",
+    "hook_banner": "34% TO 0.03% EQUITY!",
+    "cta_keyword": "STARTUP",
+    "theme": "movie_thriller",
+    "wiki_images": [
+      "The_Social_Network",
+      "Mark_Zuckerberg",
+      "Eduardo_Saverin",
+      "Andrew_Garfield",
+      "Silicon_Valley"
+    ],
+    "sources": [
+      "The Social Network (2010, dir. David Fincher) & historical Facebook incorporation records — Eduardo Saverin's ~34% stake was diluted to ~0.03% after signing new share issuance documents without independent legal counsel"
+    ],
+    "youtube_tags": [
+      "the social network explained hindi",
+      "startup equity dilution hindi",
+      "eduardo saverin facebook",
+      "business movie breakdown",
+      "shorts"
+    ],
+    "ig_caption": "Startup founders ke liye sabse bada legal lesson The Social Network ke ek single contract scene mein chhupa hai — 34% stake ek sign se 0.03% ban gaya! 💼⚖️\n\nComment \"STARTUP\" — Founders ke liye Top 5 Equity Protection Rules DM mein bhej dunga!\n\n#thesocialnetwork #startupindia #businesshindi #movieexplainedhindi #reelsindia",
+    "pinned_comment": "Comment \"STARTUP\" — Startup equity dilution aur cap-table protection ke 5 real rules DM mein mil jayenge!",
+    "dm_reply": "Startup Equity Lesson from The Social Network: Never sign a corporate restructuring or new share issuance contract without your own independent lawyer checking anti-dilution clauses and voting control!",
+    "beats": [
+      {
+        "voice": "The Social Network mein Facebook ke co-founder Eduardo Saverin ka 34% stake achanak 0.03% kaise reh gaya?",
+        "spoken": "द सोशल नेटवर्क में फेसबुक के को-फाउंडर एडुआर्डो सेवरिन का चौंतीस परसेंट स्टेक अचानक ज़ीरो पॉइंट ज़ीरो तीन परसेंट कैसे रह गया?",
+        "caption": "34% DROPPED TO 0.03%!",
+        "scene_type": "power_comparison",
+        "hud_label": "EQUITY DILUTION",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "office",
+          "technology"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Unka koi share chori nahi hua tha — unhone khud bina apna lawyer rakhe naye contract par sign kar diya.",
+        "spoken": "उनका कोई शेयर चोरी नहीं हुआ था, उन्होंने खुद बिना अपना लॉयर रखे नए कॉन्ट्रैक्ट पर साइन कर दिया।",
+        "caption": "SIGNED WITHOUT LAWYER",
+        "scene_type": "breach_shatter",
+        "hud_label": "LEGAL TRAP",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "typing",
+          "office"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Company ko Florida se Delaware shift karte time millions of naye shares issue karne ka clause daala gaya,",
+        "spoken": "कंपनी को फ्लोरिडा से डेलावेयर शिफ्ट करते टाइम मिलियंस ऑफ नए शेयर्स इश्यू करने का क्लॉज़ डाला गया,",
+        "caption": "NEW SHARES ISSUED",
+        "scene_type": "dna_helix",
+        "hud_label": "CAP TABLE SHIFT",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "broll_queries": [
+          "city-night",
+          "technology"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "jisme baaki founders aur investors ko naye shares mile, par Eduardo ka hissa freeze rakha gaya.",
+        "spoken": "जिसमें बाकी फाउंडर्स और इन्वेस्टर्स को नए शेयर्स मिले, पर एडुआर्डो का हिस्सा फ्रीज़ रखा गया।",
+        "caption": "ONLY HIS STAKE DILUTED",
+        "scene_type": "power_comparison",
+        "hud_label": "99.9% DILUTION",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "office",
+          "rain"
+        ],
+        "sfx": "impact_boom"
+      },
+      {
+        "voice": "Jab total shares ki sankhya kai guna badh gayi, toh unka purana 34% slice paper par 0.03% ban gaya.",
+        "spoken": "जब टोटल शेयर्स की संख्या कई गुना बढ़ गई, तो उनका पुराना चौंतीस परसेंट स्लाइस पेपर पर ज़ीरो पॉइंट ज़ीरो तीन परसेंट बन गया।",
+        "caption": "MATH OF DILUTION",
+        "scene_type": "omnitrix_core",
+        "hud_label": "BILLION DOLLAR COST",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "money",
+          "city-night"
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "voice": "Baad mein unhe court case karke multi-billion dollar settlement lena pada,",
+        "spoken": "बाद में उन्हें कोर्ट केस करके मल्टी-बिलियन डॉलर सेटलमेंट लेना पड़ा,",
+        "caption": "BILLION DOLLAR LAWSUIT",
+        "scene_type": "solar_burst",
+        "hud_label": "COURT SETTLEMENT",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "broll_queries": [
+          "city-night",
+          "office"
+        ],
+        "sfx": "solar_flare"
+      },
+      {
+        "voice": "aur aaj bhi har startup founder ye kahani padh kar samajhta hai ki",
+        "spoken": "और आज भी हर स्टार्टअप फाउंडर ये कहानी पढ़ कर समझता है कि",
+        "caption": "FOUNDER LESSON",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "broll_queries": [
+          "office",
+          "technology"
+        ],
+        "sfx": "whoosh"
+      }
+    ]
+  },
+  {
+    "id": "ep08_inception_totem_real_truth",
+    "slug": "ep08_inception_totem_real_truth",
+    "title": "Inception Mein Cobb Ka Asli Totem Spinning Top Nahi Tha",
+    "hook_banner": "SPINNING TOP FAKE? 🌀",
+    "cta_keyword": "DREAM",
+    "theme": "movie_thriller",
+    "sources": [
+      "Inception (2010, dir. Christopher Nolan) — Cobb's spinning top originally belonged to Mal; Cobb only wears his wedding ring inside dream sequences and never in reality"
+    ],
+    "youtube_tags": [
+      "inception ending explained hindi",
+      "cobb real totem",
+      "christopher nolan secret",
+      "movie explained hindi",
+      "shorts"
+    ],
+    "ig_caption": "16 saal se log Inception ka spinning top dekh rahe the — par Cobb ka asli totem kuch aur hi tha! 🌀🤯\n\nComment \"DREAM\" — Inception ending ka 100% proof breakdown DM mein bhej dunga!\n\n#inception #movieexplainedhindi #endingexplained #hollywoodhindi #reelsindia",
+    "pinned_comment": "Comment \"DREAM\" — Inception ke 3 hidden clues ka proof sheet bhej dunga! Ending dream thi ya reality?",
+    "dm_reply": "Inception Real Totem Proof: The spinning top belonged to Mal (breaking the rule that nobody else can touch your totem). Cobb's real totem is his wedding ring — visible in every dream scene and absent in every real-world scene, including the airport finale!",
+    "beats": [
+      {
+        "voice": "Inception ke ending mein log aaj bhi spinning top dekhte hain, par wo Cobb ka totem tha hi nahi —",
+        "spoken": "इंसेप्शन के एंडिंग में लोग आज भी स्पिनिंग टॉप देखते हैं, पर वो कॉब का टोटेम था ही नहीं,",
+        "caption": "SPINNING TOP WAS FAKE!",
+        "scene_type": "power_comparison",
+        "hud_label": "INCEPTION CLUE #1",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "SPIN TOP",
+            12
+          ],
+          [
+            "REAL TOTEM",
+            100
+          ]
+        ],
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "lightning",
+          "city-night"
+        ]
+      },
+      {
+        "voice": "movie ka sabse strict rule tha: aapka totem koi aur insaan kabhi touch nahi kar sakta.",
+        "spoken": "मूवी का सबसे स्ट्रिक्ट रूल था: आपका टोटेम कोई और इंसान कभी टच नहीं कर सकता।",
+        "caption": "RULE #1 BROKEN",
+        "scene_type": "breach_shatter",
+        "hud_label": "TOTEM PROTOCOL",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "SECURITY",
+            0
+          ],
+          [
+            "COMPROMISED",
+            100
+          ]
+        ],
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "glitch",
+          "rain"
+        ]
+      },
+      {
+        "voice": "Aur spinning top originally Cobb ka nahi, uski wife Mal ka totem tha.",
+        "spoken": "और स्पिनिंग टॉप ओरिजिनली कॉब का नहीं, उसकी वाइफ माल का टोटेम था।",
+        "caption": "IT BELONGED TO MAL",
+        "scene_type": "alien_silhouette",
+        "hud_label": "MEMORY ARTIFACT",
+        "accent": "#C77DFF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "OWNER: MAL",
+            100
+          ],
+          [
+            "OWNER: COBB",
+            0
+          ]
+        ],
+        "sfx": "whoosh",
+        "broll_queries": [
+          "shadow",
+          "clock"
+        ]
+      },
+      {
+        "voice": "Toh Cobb ko kaise pata chalta tha ki wo dream mein hai ya real world mein?",
+        "spoken": "तो कॉब को कैसे पता चलता था कि वो ड्रीम में है या रियल वर्ल्ड में?",
+        "caption": "HOW DID COBB KNOW?",
+        "scene_type": "omnitrix_core",
+        "hud_label": "SCANNING LEFT HAND",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "DREAM CHECK",
+            100
+          ],
+          [
+            "CLUE FOUND",
+            100
+          ]
+        ],
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laser",
+          "street"
+        ]
+      },
+      {
+        "voice": "Dhyan se poore film mein Cobb ke left hand ki wedding ring notice karo.",
+        "spoken": "ध्यान से पूरी फिल्म में कॉब के लेफ्ट हैंड की वेडिंग रिंग नोटिस करो।",
+        "caption": "CHECK HIS RING!",
+        "scene_type": "solar_burst",
+        "hud_label": "HIDDEN PROOF",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "RING IN DREAM",
+            100
+          ],
+          [
+            "RING IN REAL",
+            0
+          ]
+        ],
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "sun",
+          "city-night"
+        ]
+      },
+      {
+        "voice": "Har ek dream scene mein Cobb ke haath mein wedding ring hoti hai, kyunki dreams mein Mal zinda hai.",
+        "spoken": "हर एक ड्रीम सीन में कॉब के हाथ में वेडिंग रिंग होती है, क्योंकि ड्रीम्स में माल जिंदा है।",
+        "caption": "RING = DREAM WORLD",
+        "scene_type": "dna_helix",
+        "hud_label": "DREAM LAYER MATCH",
+        "accent": "#C77DFF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "DREAM RING",
+            100
+          ],
+          [
+            "REALITY",
+            0
+          ]
+        ],
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laboratory",
+          "rain"
+        ]
+      },
+      {
+        "voice": "Par har real-world scene mein, aur last airport landing scene mein bhi, uske haath mein koi ring nahi thi.",
+        "spoken": "पर हर रियल-वर्ल्ड सीन में, और लास्ट एयरपोर्ट लैंडिंग सीन में भी, उसके हाथ में कोई रिंग नहीं थी।",
+        "caption": "NO RING AT ENDING!",
+        "scene_type": "power_comparison",
+        "hud_label": "FINALE VERDICT",
+        "accent": "#39FF14",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "DREAM",
+            5
+          ],
+          [
+            "REALITY",
+            99
+          ]
+        ],
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "explosion",
+          "clock"
+        ]
+      },
+      {
+        "voice": "Isliye finale mein Cobb spinning top rukne ka wait hi nahi karta — wo seedha apne bachchon ke paas chala jata hai,",
+        "spoken": "इसलिए फिनाले में कॉब स्पिनिंग टॉप रुकने का वेट ही नहीं करता, वो सीधा अपने बच्चों के पास चला जाता है,",
+        "caption": "HE WAS HOME!",
+        "scene_type": "solar_burst",
+        "hud_label": "CASE SOLVED",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "REALITY PROOF",
+            100
+          ],
+          [
+            "PEACE",
+            100
+          ]
+        ],
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "clouds",
+          "street"
+        ]
+      },
+      {
+        "voice": "aur yahi secret detail prove karti hai ki",
+        "spoken": "और यही सीक्रेट डिटेल प्रूव करती है कि",
+        "caption": "SECRET SOLVED",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#00E5FF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "SPIN TOP",
+            12
+          ],
+          [
+            "REAL TOTEM",
+            100
+          ]
+        ],
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "lightning",
+          "city-night"
+        ]
+      }
+    ],
+    "wiki_images": [
+      "Inception",
+      "Leonardo_DiCaprio",
+      "Christopher_Nolan",
+      "Marion_Cotillard",
+      "Spinning_top"
+    ]
+  },
+  {
+    "id": "ep10_dark_knight_joker_secret",
+    "slug": "ep10_dark_knight_joker_secret",
+    "title": "The Dark Knight Mein Joker Actually Jeet Gaya Tha",
+    "hook_banner": "BATMAN LOST?! 🃏",
+    "cta_keyword": "JOKER",
+    "theme": "movie_thriller",
+    "sources": [
+      "The Dark Knight (2008, dir. Christopher Nolan) — Joker's final speech: Harvey Dent ('Gotham's White Knight') was corrupted, forcing Batman to break his moral image and go into hiding for 8 years"
+    ],
+    "youtube_tags": [
+      "the dark knight explained hindi",
+      "joker won theory",
+      "batman vs joker hindi",
+      "movie breakdown hindi",
+      "shorts"
+    ],
+    "ig_caption": "Sabko lagta hai The Dark Knight ke end mein Batman jeet gaya — par Joker ka asli masterplan 100% succeed ho gaya tha! 🃏🔥\n\nComment \"JOKER\" — Joker ke 4 Psychological Mind-Games ka breakdown DM mein le lo!\n\n#thedarkknight #joker #batmanhindi #movieexplainedhindi #reelsindia",
+    "pinned_comment": "Comment \"JOKER\" — The Dark Knight ke 4 hidden psychological traps DM mein bhej dunga! Aapke hisaab se winner kaun tha?",
+    "dm_reply": "Why Joker Won The Dark Knight: 1) Corrupted Gotham's purest hero Harvey Dent; 2) Forced Batman to kill Dent and hide the truth with a lie; 3) Made Batman disappear for 8 years while chaos exposed Gotham's system!",
+    "beats": [
+      {
+        "voice": "The Dark Knight ke end mein Joker jail gaya, par asli jeet Batman ki nahi — Joker ki hui thi.",
+        "spoken": "द डार्क नाइट के एंड में जोकर जेल गया, पर असली जीत बैटमैन की नहीं, जोकर की हुई थी।",
+        "caption": "JOKER ACTUALLY WON!",
+        "scene_type": "power_comparison",
+        "hud_label": "GOTHAM ENDGAME",
+        "accent": "#C77DFF",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "BATMAN PLAN",
+            25
+          ],
+          [
+            "JOKER PLAN",
+            100
+          ]
+        ],
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "lightning",
+          "city-night"
+        ]
+      },
+      {
+        "voice": "Joker ko kabhi paisa ya power nahi chahiye tha — usne khud billions ka cash pile jala diya.",
+        "spoken": "जोकर को कभी पैसा या पावर नहीं चाहिए था, उसने खुद बिलियंस का कैश पाइल जला दिया।",
+        "caption": "NOT ABOUT MONEY",
+        "scene_type": "solar_burst",
+        "hud_label": "CHAOS STRATEGY",
+        "accent": "#FFD166",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "GREED",
+            0
+          ],
+          [
+            "MESSAGE",
+            100
+          ]
+        ],
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "space",
+          "rain"
+        ]
+      },
+      {
+        "voice": "Uska sirf ek goal tha: prove karna ki Gotham ka sabse honest insaan bhi break ho sakta hai.",
+        "spoken": "उसका सिर्फ एक गोल था: प्रूव करना कि गोथम का सबसे ऑनेस्ट इंसान भी ब्रेक हो सकता है।",
+        "caption": "BREAK THE BEST MAN",
+        "scene_type": "alien_silhouette",
+        "hud_label": "TARGET: HARVEY DENT",
+        "accent": "#C77DFF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "MIND GAME",
+            100
+          ],
+          [
+            "MERCY",
+            0
+          ]
+        ],
+        "sfx": "whoosh",
+        "broll_queries": [
+          "shadow",
+          "clock"
+        ]
+      },
+      {
+        "voice": "Aur usne Gotham ke White Knight, Harvey Dent ko Two-Face mein badal diya.",
+        "spoken": "और उसने गोथम के व्हाइट नाइट, हार्वे डेंट को टू-फेस में बदल दिया।",
+        "caption": "HARVEY DENT BROKEN",
+        "scene_type": "breach_shatter",
+        "hud_label": "WHITE KNIGHT FALL",
+        "accent": "#FF3B5C",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "HOPE",
+            0
+          ],
+          [
+            "CORRUPTION",
+            100
+          ]
+        ],
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "rain",
+          "street"
+        ]
+      },
+      {
+        "voice": "Ferry scene fail hone par bhi Joker hans raha tha kyunki uska asli ace card already chal chuka tha.",
+        "spoken": "फेरी सीन फेल होने पर भी जोकर हंस रहा था क्योंकि उसका असली एस कार्ड ऑलरेडी चल चुका था।",
+        "caption": "THE ACE IN THE HOLE",
+        "scene_type": "omnitrix_core",
+        "hud_label": "CHECKMATE MOVE",
+        "accent": "#39FF14",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "BACKUP PLAN",
+            100
+          ],
+          [
+            "BATMAN TRAP",
+            96
+          ]
+        ],
+        "sfx": "alarm",
+        "broll_queries": [
+          "neon",
+          "city-night"
+        ]
+      },
+      {
+        "voice": "Dent ko rokne ke liye Batman ko apna no-kill rule todna pada aur Gotham se 8 saal ke liye gayab hona pada.",
+        "spoken": "डेंट को रोकने के लिए बैटमैन को अपना नो-किल रूल तोड़ना पड़ा और गोथम से आठ साल के लिए गायब होना पड़ा।",
+        "caption": "BATMAN FORCED TO LIE",
+        "scene_type": "power_comparison",
+        "hud_label": "THE COST",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "TRUTH",
+            0
+          ],
+          [
+            "COVER-UP",
+            100
+          ]
+        ],
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "fire",
+          "rain"
+        ]
+      },
+      {
+        "voice": "Batman ko hero se fugitive banna pada — aur ek jhoot par Gotham ka peace tika raha.",
+        "spoken": "बैटमैन को हीरो से फ्यूजिटिव बनना पड़ा, और एक झूठ पर गोथम का पीस टिका रहा।",
+        "caption": "PEACE BUILT ON A LIE",
+        "scene_type": "dna_helix",
+        "hud_label": "MORAL DEFEAT",
+        "accent": "#C77DFF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "SYSTEM LIE",
+            100
+          ],
+          [
+            "HONOR",
+            15
+          ]
+        ],
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "microscope",
+          "clock"
+        ]
+      },
+      {
+        "voice": "Isliye cinema historians maante hain ki",
+        "spoken": "इसलिए सिनेमा हिस्टोरियंस मानते हैं कि",
+        "caption": "TRUE MASTERMIND",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#C77DFF",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "BATMAN PLAN",
+            25
+          ],
+          [
+            "JOKER PLAN",
+            100
+          ]
+        ],
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "energy",
+          "street"
+        ]
+      }
+    ],
+    "wiki_images": [
+      "The_Dark_Knight",
+      "Heath_Ledger",
+      "Christian_Bale",
+      "Christopher_Nolan",
+      "Aaron_Eckhart"
+    ]
+  },
+  {
+    "id": "ep09_thanos_snap_math_flaw",
+    "slug": "ep09_thanos_snap_math_flaw",
+    "title": "Thanos Ka 50% Snap Plan Science Ke Hisaab Se Total Fail Tha",
+    "hook_banner": "THANOS FAILED MATH! 💀",
+    "cta_keyword": "MARVEL",
+    "theme": "movie_superhero",
+    "sources": [
+      "Avengers: Infinity War (2018) — Thanos's 50% population reduction premise",
+      "UN Population Division historical growth data — Earth population doubled from ~4B (1974) to ~8B (2022) in ~48 years"
+    ],
+    "youtube_tags": [
+      "thanos snap explained hindi",
+      "avengers infinity war logic",
+      "marvel facts hindi",
+      "movie science hindi",
+      "shorts"
+    ],
+    "ig_caption": "Thanos ko lagta tha 50% population khatam karne se universe bach jayega — par real math mein uska plan 50 saal bhi nahi tikta! 💀⚡\n\nComment \"MARVEL\" — Infinity Stones ke 5 Hidden Logic Flaws DM mein mil jayenge!\n\n#marvelhindi #thanos #avengershindi #movieexplained #reelsindia",
+    "pinned_comment": "Comment \"MARVEL\" — Avengers Infinity War ke 5 science flaws DM mein bhej dunga! Thanos sahi tha ya galat?",
+    "dm_reply": "Thanos Math Flaw: Earth went from 4 billion people in 1974 to 8 billion in 2022 — just 48 years! Halving life only resets population back ~50 years AND halves food animals/plants too!",
+    "beats": [
+      {
+        "voice": "Thanos ne 6 Infinity Stones lekar 50% universe khatam kiya, par uska plan 50 saal bhi nahi tikta —",
+        "spoken": "थैनोस ने छह इनफिनिटी स्टोन्स लेकर पचास परसेंट यूनिवर्स खत्म किया, पर उसका प्लान पचास साल भी नहीं टिकता,",
+        "caption": "PLAN FAILS IN 50 YRS",
+        "scene_type": "power_comparison",
+        "hud_label": "SNAP AUDIT",
+        "accent": "#C77DFF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "THANOS HOPE",
+            100
+          ],
+          [
+            "REAL RESULT",
+            8
+          ]
+        ],
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "lightning",
+          "galaxy"
+        ]
+      },
+      {
+        "voice": "kyunki population growth linear nahi, exponential hoti hai.",
+        "spoken": "क्योंकि पॉपुलेशन ग्रोथ लीनियर नहीं, एक्सपोनेंशियल होती है।",
+        "caption": "EXPONENTIAL GROWTH",
+        "scene_type": "dna_helix",
+        "hud_label": "BIOLOGY MATH",
+        "accent": "#00E5FF",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "DOUBLING",
+            99
+          ],
+          [
+            "RESET TIME",
+            48
+          ]
+        ],
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laboratory",
+          "lightning"
+        ]
+      },
+      {
+        "voice": "Earth ki real history dekho: 1974 mein hum 4 billion the, aur 2022 mein 8 billion ho gaye.",
+        "spoken": "अर्थ की रियल हिस्ट्री देखो: उन्नीस सौ चौहत्तर में हम चार बिलियन थे, और दो हज़ार बाईस में आठ बिलियन हो गए।",
+        "caption": "4B TO 8B IN 48 YEARS",
+        "scene_type": "power_comparison",
+        "hud_label": "UN REAL DATA",
+        "accent": "#39FF14",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "1974 (4B)",
+            50
+          ],
+          [
+            "2022 (8B)",
+            100
+          ]
+        ],
+        "sfx": "whoosh",
+        "broll_queries": [
+          "explosion",
+          "fire"
+        ]
+      },
+      {
+        "voice": "Matlab Earth ki aadhi population gayab karne se universe sirf 48 saal peeche jata — forever nahi.",
+        "spoken": "मतलब अर्थ की आधी पॉपुलेशन गायब करने से यूनिवर्स सिर्फ अड़तालीस साल पीछे जाता, फॉरएवर नहीं।",
+        "caption": "ONLY 48 YEARS RESET!",
+        "scene_type": "breach_shatter",
+        "hud_label": "PLAN COLLAPSE",
+        "accent": "#FF3B5C",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "PERMANENT FIX",
+            0
+          ],
+          [
+            "TEMP DELAY",
+            100
+          ]
+        ],
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "rain",
+          "city-night"
+        ]
+      },
+      {
+        "voice": "Aur isse bhi badi galti: Endgame directors ne confirm kiya ki snap ne 50% animals aur ecosystem ko bhi mita diya.",
+        "spoken": "और इससे भी बड़ी गलती: एंडगेम डायरेक्टर्स ने कन्फर्म किया कि स्नैप ने पचास परसेंट एनिमल्स और इकोसिस्टम को भी मिटा दिया।",
+        "caption": "FOOD ALSO HALVED!",
+        "scene_type": "alien_silhouette",
+        "hud_label": "ECOSYSTEM CRASH",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "CONSUMERS",
+            50
+          ],
+          [
+            "FOOD SUPPLY",
+            50
+          ]
+        ],
+        "sfx": "alarm",
+        "broll_queries": [
+          "dark",
+          "galaxy"
+        ]
+      },
+      {
+        "voice": "Jab khane wale aadhe hue aur food bhi aadha ho gaya, toh ratio bilkul zero change hua.",
+        "spoken": "जब खाने वाले आधे हुए और फूड भी आधा हो गया, तो रेशियो बिल्कुल ज़ीरो चेंज हुआ।",
+        "caption": "ZERO RATIO CHANGE!",
+        "scene_type": "power_comparison",
+        "hud_label": "NET GAIN = 0%",
+        "accent": "#FFD166",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "BEFORE SNAP",
+            50
+          ],
+          [
+            "AFTER SNAP",
+            50
+          ]
+        ],
+        "sfx": "whoosh",
+        "broll_queries": [
+          "fire",
+          "lightning"
+        ]
+      },
+      {
+        "voice": "Infinite power wale Gauntlet se Thanos resources double kar sakta tha, par usne destruction chuna.",
+        "spoken": "इनफिनाइट पावर वाले गॉन्टलेट से थैनोस रिसोर्सेज़ डबल कर सकता था, पर उसने डिस्ट्रक्शन चुना।",
+        "caption": "MAD TITAN EGO",
+        "scene_type": "solar_burst",
+        "hud_label": "REAL MOTIVE",
+        "accent": "#C77DFF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "LOGIC",
+            10
+          ],
+          [
+            "EGO",
+            100
+          ]
+        ],
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "galaxy",
+          "fire"
+        ]
+      },
+      {
+        "voice": "Isi liye comics aur real science dono prove karte hain ki",
+        "spoken": "इसी लिए कॉमिक्स और रियल साइंस दोनों प्रूव करते हैं कि",
+        "caption": "SCIENCE VERDICT",
+        "scene_type": "power_comparison",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#C77DFF",
+        "secondary": "#FF3B5C",
+        "stats": [
+          [
+            "THANOS HOPE",
+            100
+          ],
+          [
+            "REAL RESULT",
+            8
+          ]
+        ],
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "energy",
+          "city-night"
+        ]
+      }
+    ],
+    "wiki_images": [
+      "Avengers:_Infinity_War",
+      "Josh_Brolin",
+      "Robert_Downey_Jr.",
+      "World_population"
     ]
   },
   {
@@ -555,6 +1881,231 @@
           "neon"
         ]
       }
+    ],
+    "wiki_images": [
+      "Ben_10_(2005_TV_series)",
+      "Big_Bang",
+      "Ben_10:_Omniverse"
+    ]
+  },
+  {
+    "id": "ep11_doraemon_4d_pocket_science",
+    "slug": "ep11_doraemon_4d_pocket_science",
+    "title": "Doraemon Ki 4D Pocket Mein Unlimited Gadgets Kaise Fit Hote Hain?",
+    "hook_banner": "4D POCKET SCIENCE! 🔵",
+    "cta_keyword": "GADGET",
+    "theme": "cartoon_scifi",
+    "sources": [
+      "Doraemon Official Manga & Encyclopedia (Fujiko F. Fujio) — 4D Pocket creates a pocket wormhole into a fourth-dimensional storage subspace; Doraemon carries 4,500+ future gadgets"
+    ],
+    "youtube_tags": [
+      "doraemon 4d pocket science",
+      "doraemon secrets hindi",
+      "cartoon science explained",
+      "nobita doraemon facts",
+      "shorts"
+    ],
+    "ig_caption": "Doraemon ki chhoti si pocket se poora spaceship aur Anywhere Door kaise nikal aata hai? Real 4th-Dimension Physics sunke dimaag hil jayega! 🔵⚡\n\nComment \"GADGET\" — Doraemon ke Top 5 Most Dangerous Universe-Level Gadgets ki list DM mein bhej dunga!\n\n#doraemonhindi #cartoonexplained #scifihindi #nostalgia #reelsindia",
+    "pinned_comment": "Comment \"GADGET\" — Doraemon ke Top 5 overpowered gadgets (What-If Phone Booth se Dictator Switch tak) DM mein bhej dunga!",
+    "dm_reply": "Doraemon Top 5 God-Tier Gadgets: 1) What-If Phone Booth (rewrites reality), 2) Dictator Switch (erases anyone from existence), 3) Time Machine, 4) Anywhere Door (wormhole portal), 5) Spare 4D Pocket!",
+    "beats": [
+      {
+        "voice": "Doraemon ki chhoti si pocket mein 4,500 se zyada giant gadgets bina weight ke kaise fit hote hain?",
+        "spoken": "डोरेमोन की छोटी सी पॉकेट में साढ़े चार हज़ार से ज़्यादा जायंट गैजेट्स बिना वेट के कैसे फिट होते हैं?",
+        "caption": "4,500+ GADGETS INSIDE!",
+        "scene_type": "omnitrix_core",
+        "hud_label": "4D SUBSPACE SCAN",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "POCKET SIZE",
+            8
+          ],
+          [
+            "CAPACITY",
+            100
+          ]
+        ],
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "neon",
+          "space"
+        ]
+      },
+      {
+        "voice": "Official Doraemon lore ke hisaab se ye koi normal bag nahi — ek mini 4th-dimension wormhole hai.",
+        "spoken": "ऑफिशियल डोरेमोन लोर के हिसाब से ये कोई नॉर्मल बैग नहीं, एक मिनी फोर्थ-डाइमेंशन वर्महोल है।",
+        "caption": "MINI WORMHOLE PORTAL",
+        "scene_type": "dna_helix",
+        "hud_label": "4TH DIMENSION LINK",
+        "accent": "#00E5FF",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "3D SPACE",
+            20
+          ],
+          [
+            "4D VAULT",
+            100
+          ]
+        ],
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laboratory",
+          "neon"
+        ]
+      },
+      {
+        "voice": "Hum 3D world mein length, width aur height dekhte hain — par 4D space mein extra hidden volume hota hai.",
+        "spoken": "हम थ्री डी वर्ल्ड में लेंथ, विड्थ और हाइट देखते हैं, पर फोर डी स्पेस में एक्स्ट्रा हिडन वॉल्यूम होता है।",
+        "caption": "HIDDEN 4D VOLUME",
+        "scene_type": "power_comparison",
+        "hud_label": "SPATIAL PHYSICS",
+        "accent": "#00E5FF",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "3D LIMIT",
+            30
+          ],
+          [
+            "4D INFINITE",
+            100
+          ]
+        ],
+        "sfx": "whoosh",
+        "broll_queries": [
+          "explosion",
+          "futuristic"
+        ]
+      },
+      {
+        "voice": "Jab Doraemon haath daalta hai, pocket uski thought frequency scan karke wahi gadget teleport karti hai.",
+        "spoken": "जब डोरेमोन हाथ डालता है, पॉकेट उसकी थॉट फ्रीक्वेंसी स्कैन करके वही गैजेट टेलीपोर्ट करती है।",
+        "caption": "THOUGHT-SYNCED TECH",
+        "scene_type": "omnitrix_core",
+        "hud_label": "NEURAL RETRIEVAL",
+        "accent": "#39FF14",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "SEARCH MS",
+            99
+          ],
+          [
+            "WEIGHT",
+            0
+          ]
+        ],
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "laser",
+          "technology"
+        ]
+      },
+      {
+        "voice": "Isi liye jab Doraemon panic karta hai, uske haath mein galat junk items aa jate hain.",
+        "spoken": "इसी लिए जब डोरेमोन पैनिक करता है, उसके हाथ में गलत जंक आइटम्स आ जाते हैं।",
+        "caption": "PANIC = WRONG GADGET!",
+        "scene_type": "breach_shatter",
+        "hud_label": "SIGNAL NOISE",
+        "accent": "#FF3B5C",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "CALM SYNC",
+            100
+          ],
+          [
+            "PANIC SYNC",
+            12
+          ]
+        ],
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "storm",
+          "space"
+        ]
+      },
+      {
+        "voice": "Aur sabse crazy baat: Doraemon ke paas ek Spare 4D Pocket bhi hai jo exact same subspace se linked hai.",
+        "spoken": "और सबसे क्रेज़ी बात: डोरेमोन के पास एक स्पेयर फोर डी पॉकेट भी है जो एग्जैक्ट सेम सबस्पेस से लिंक्ड है।",
+        "caption": "CLOUD-SYNCED POCKET!",
+        "scene_type": "solar_burst",
+        "hud_label": "DUAL PORTAL SYNC",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "CLOUD LINK",
+            100
+          ],
+          [
+            "BACKUP",
+            100
+          ]
+        ],
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "space",
+          "neon"
+        ]
+      },
+      {
+        "voice": "Matlab 1969 mein hi Fujiko F. Fujio ne cloud storage aur wormhole physics ko ek cartoon mein imagine kar liya tha —",
+        "spoken": "मतलब उन्नीस सौ उनहत्तर में ही फुजिको एफ फुजियो ने क्लाउड स्टोरेज और वर्महोल फिजिक्स को एक कार्टून में इमेजिन कर लिया था,",
+        "caption": "AHEAD OF ITS TIME",
+        "scene_type": "alien_silhouette",
+        "hud_label": "1969 SCI-FI GENIUS",
+        "accent": "#FFD166",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "VISION",
+            100
+          ],
+          [
+            "SCI-FI IQ",
+            99
+          ]
+        ],
+        "sfx": "whoosh",
+        "broll_queries": [
+          "shadow",
+          "futuristic"
+        ]
+      },
+      {
+        "voice": "jisse aaj bhi log hairaan hote hain ki",
+        "spoken": "जिससे आज भी लोग हैरान होते हैं कि",
+        "caption": "MIND BLOWN",
+        "scene_type": "omnitrix_core",
+        "hud_label": "LOOP REVEAL",
+        "accent": "#00E5FF",
+        "secondary": "#FFD166",
+        "stats": [
+          [
+            "POCKET SIZE",
+            8
+          ],
+          [
+            "CAPACITY",
+            100
+          ]
+        ],
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "laser",
+          "technology"
+        ]
+      }
+    ],
+    "wiki_images": [
+      "Doraemon",
+      "Wormhole",
+      "Four-dimensional_space"
     ]
   },
   {
@@ -819,6 +2370,235 @@
           "neon"
         ]
       }
+    ],
+    "wiki_images": [
+      "Ben_10:_Omniverse",
+      "Ben_10_(2005_TV_series)"
+    ]
+  },
+  {
+    "id": "ep12_alien_x_real_weakness",
+    "slug": "ep12_alien_x_real_weakness",
+    "title": "Alien X Universe Bana Sakta Hai — Phir Bhi Ben Use Use Kyun Nahi Karta?",
+    "hook_banner": "ALIEN X TRAP! 🌌",
+    "cta_keyword": "ALIENX",
+    "theme": "ben10_cosmic",
+    "sources": [
+      "Ben 10: Alien Force — Season 1 Episode 13: 'X = Ben + 2' (Bellicus & Serena debate lock; Celestialsapien motionless trap)",
+      "Ben 10: Omniverse — Season 1 Episode 4: 'So Long, and Thanks for All the Smoothies' (Alien X recreates the entire universe)"
+    ],
+    "youtube_tags": [
+      "alien x explained hindi",
+      "ben 10 strongest alien weakness",
+      "bellicus and serena",
+      "ben 10 hindi shorts",
+      "shorts"
+    ],
+    "ig_caption": "Alien X ek soch se poora universe recreate kar sakta hai — phir bhi Ben use emergency mein kyun nahi chunta? 🌌👁️\n\nComment \"ALIENX\" — Celestialsapiens ke 5 Cosmic Rules PDF DM mein bhej dunga!\n\n#ben10hindi #alienx #omnitrix #cartoonexplained #reelsindia",
+    "pinned_comment": "Comment \"ALIENX\" — Alien X ke 5 hidden cosmic rules + Omniverse trial breakdown DM mein bhej dunga!",
+    "dm_reply": "Alien X Canon Rules: Inside Alien X live 3 minds — Bellicus (Rage), Serena (Compassion), and Ben (Reason). Until 2 out of 3 agree on a motion, Alien X stays frozen like a statue forever!",
+    "beats": [
+      {
+        "voice": "Alien X ek second mein poora universe recreate kar sakta hai, par Ben usse sabse zyada darta tha —",
+        "spoken": "एलियन एक्स एक सेकंड में पूरा यूनिवर्स रीक्रिएट कर सकता है, पर बेन उससे सबसे ज़्यादा डरता था,",
+        "caption": "BEN FEARED ALIEN X!",
+        "scene_type": "solar_burst",
+        "hud_label": "CELESTIALSAPIEN",
+        "accent": "#C77DFF",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "COSMIC POWER",
+            100
+          ],
+          [
+            "CONTROL",
+            10
+          ]
+        ],
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "sun",
+          "galaxy"
+        ]
+      },
+      {
+        "voice": "kyunki Alien X ki power unlimited hai, par uska control ek deadly mental prison hai.",
+        "spoken": "क्योंकि एलियन एक्स की पावर अनलिमिटेड है, पर उसका कंट्रोल एक डेडली मेंटल प्रिज़न है।",
+        "caption": "DEADLY MENTAL PRISON",
+        "scene_type": "breach_shatter",
+        "hud_label": "3-MIND LOCK",
+        "accent": "#FF3B5C",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "POWER",
+            100
+          ],
+          [
+            "FREEDOM",
+            5
+          ]
+        ],
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "glitch",
+          "space"
+        ]
+      },
+      {
+        "voice": "Alien X ke andar teen alag minds rehte hain: Bellicus jo anger hai, Serena jo compassion hai, aur Ben.",
+        "spoken": "एलियन एक्स के अंदर तीन अलग माइंड्स रहते हैं: बेलिकस जो एंगर है, सेरेना जो कम्पैशन है, और बेन।",
+        "caption": "3 MINDS INSIDE ONE",
+        "scene_type": "power_comparison",
+        "hud_label": "INTERNAL COUNCIL",
+        "accent": "#00E5FF",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "BELLICUS",
+            50
+          ],
+          [
+            "SERENA",
+            50
+          ],
+          [
+            "BEN VOTE",
+            33
+          ]
+        ],
+        "sfx": "whoosh",
+        "broll_queries": [
+          "explosion",
+          "stars"
+        ]
+      },
+      {
+        "voice": "Ek single kadam chalne ke liye bhi kam se kam do minds ka unanimous vote zaroori hota hai.",
+        "spoken": "एक सिंगल कदम चलने के लिए भी कम से कम दो माइंड्स का यूनानिमस वोट ज़रूरी होता है।",
+        "caption": "2 OF 3 VOTE REQUIRED",
+        "scene_type": "omnitrix_core",
+        "hud_label": "MOTION PENDING",
+        "accent": "#C77DFF",
+        "secondary": "#39FF14",
+        "stats": [
+          [
+            "AGREEMENT",
+            0
+          ],
+          [
+            "STATUE MODE",
+            100
+          ]
+        ],
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laser",
+          "nebula"
+        ]
+      },
+      {
+        "voice": "Jab tak wo teeno agree nahi karte, Alien X ek stone statue ki tarah hamesha ke liye freeze rehta hai.",
+        "spoken": "जब तक वो तीनों एग्री नहीं करते, एलियन एक्स एक स्टोन स्टैच्यू की तरह हमेशा के लिए फ्रीज़ रहता है।",
+        "caption": "FROZEN FOREVER!",
+        "scene_type": "alien_silhouette",
+        "hud_label": "MOTIONLESS TRAP",
+        "accent": "#00E5FF",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "MOVEMENT",
+            0
+          ],
+          [
+            "TIME STUCK",
+            100
+          ]
+        ],
+        "sfx": "alarm",
+        "broll_queries": [
+          "dark",
+          "galaxy"
+        ]
+      },
+      {
+        "voice": "Professor Paradox ne warning di thi ki bina agreement Ben saalon tak usi form mein phans sakta hai.",
+        "spoken": "प्रोफेसर पैराडॉक्स ने वार्निंग दी थी कि बिना एग्रीमेंट बेन सालों तक उसी फॉर्म में फंस सकता है।",
+        "caption": "TRAPPED FOR ETERNITY",
+        "scene_type": "dna_helix",
+        "hud_label": "PARADOX WARNING",
+        "accent": "#FF3B5C",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "RISK LEVEL",
+            100
+          ],
+          [
+            "TIMEOUT",
+            0
+          ]
+        ],
+        "sfx": "whoosh",
+        "broll_queries": [
+          "laboratory",
+          "space"
+        ]
+      },
+      {
+        "voice": "Omniverse mein jab Ben ne unhe hamesha debate karne ka deal diya, tab jaakar use full control mila.",
+        "spoken": "ओम्निवर्स में जब बेन ने उन्हें हमेशा डिबेट करने का डील दिया, तब जाकर उसे फुल कंट्रोल मिला।",
+        "caption": "BEN OUTSMARTED GODS",
+        "scene_type": "solar_burst",
+        "hud_label": "FULL CONTROL UNLOCK",
+        "accent": "#39FF14",
+        "secondary": "#C77DFF",
+        "stats": [
+          [
+            "BEN IQ",
+            100
+          ],
+          [
+            "CONTROL",
+            100
+          ]
+        ],
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "galaxy",
+          "stars"
+        ]
+      },
+      {
+        "voice": "Varna is terrifying trap ki wajah se",
+        "spoken": "वरना इस टेरिफाइंग ट्रैप की वजह से",
+        "caption": "COSMIC TRAP",
+        "scene_type": "solar_burst",
+        "hud_label": "LOOP VERDICT",
+        "accent": "#C77DFF",
+        "secondary": "#00E5FF",
+        "stats": [
+          [
+            "COSMIC POWER",
+            100
+          ],
+          [
+            "CONTROL",
+            10
+          ]
+        ],
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "clouds",
+          "nebula"
+        ]
+      }
+    ],
+    "wiki_images": [
+      "Ben_10:_Alien_Force",
+      "Ben_10:_Omniverse",
+      "Observable_universe"
     ]
   },
   {
@@ -1082,6 +2862,10 @@
           "neon"
         ]
       }
+    ],
+    "wiki_images": [
+      "Ben_10_(2005_TV_series)",
+      "DNA"
     ]
   },
   {
@@ -1321,6 +3105,10 @@
           "galaxy"
         ]
       }
+    ],
+    "wiki_images": [
+      "Ben_10_(2005_TV_series)",
+      "Nanotechnology"
     ]
   },
   {
@@ -1559,1350 +3347,11 @@
           "galaxy"
         ]
       }
-    ]
-  },
-  {
-    "id": "ep07_interstellar_millers_planet_tick",
-    "slug": "ep07_interstellar_millers_planet_tick",
-    "title": "Interstellar Ke Har 1.25 Second Tick Ka Dark Secret",
-    "hook_banner": "1 TICK = 1 DAY! ⏳",
-    "cta_keyword": "SPACE",
-    "theme": "movie_scifi",
-    "sources": [
-      "Interstellar (2014, dir. Christopher Nolan, score by Hans Zimmer) — Miller's Planet 1 hour = 7 Earth years time dilation; soundtrack 'Mountains' ticks every 1.25 seconds = 1 Earth day"
     ],
-    "youtube_tags": [
-      "interstellar explained hindi",
-      "movie hidden details hindi",
-      "hans zimmer secret",
-      "christopher nolan details",
-      "shorts"
-    ],
-    "ig_caption": "Interstellar movie dekhte time aapne ye chilling audio detail miss kar di hogi! Har 1.25 second ka tick = Earth par 1 poora din khatam! ⏳🌌\n\nComment \"SPACE\" — Interstellar ke 5 Mind-Blowing Hidden Science Facts DM mein bhej dunga!\n\n#interstellar #movieexplainedhindi #hiddendetails #scifimovies #reelsindia",
-    "pinned_comment": "Comment \"SPACE\" — Interstellar ke 5 hidden physics secrets bhej dunga! Kya aapko ye 1.25s tick detail pehle pata thi?",
-    "dm_reply": "Interstellar Hidden Science: 1) On Miller's Planet, 1 hour = 7 Earth years, so 1.25 seconds = 1 full Earth day (exact Hans Zimmer tick interval!). 2) Gargantua's black hole visual was simulated using Kip Thorne's real relativistic equations!",
-    "beats": [
-      {
-        "voice": "Interstellar ke water planet scene mein background ka tick sirf music nahi tha —",
-        "spoken": "इंटरस्टेलर के वॉटर प्लैनेट सीन में बैकग्राउंड का टिक सिर्फ म्यूज़िक नहीं था,",
-        "caption": "NOT JUST MUSIC!",
-        "scene_type": "omnitrix_core",
-        "hud_label": "TIME DILATION: 1H = 7Y",
-        "accent": "#00E5FF",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "PLANET TIME",
-            1
-          ],
-          [
-            "EARTH YEARS",
-            7
-          ]
-        ],
-        "sfx": "impact_boom",
-        "broll_queries": [
-          "neon",
-          "galaxy"
-        ]
-      },
-      {
-        "voice": "us har ek tick ke saath Earth par ek poora din khatam ho raha tha.",
-        "spoken": "उस हर एक टिक के साथ अर्थ पर एक पूरा दिन खत्म हो रहा था।",
-        "caption": "1 TICK = 1 EARTH DAY",
-        "scene_type": "power_comparison",
-        "hud_label": "HANS ZIMMER MATH",
-        "accent": "#FFD166",
-        "secondary": "#00E5FF",
-        "stats": [
-          [
-            "1.25 SEC",
-            15
-          ],
-          [
-            "24 HOURS",
-            100
-          ]
-        ],
-        "sfx": "alarm",
-        "broll_queries": [
-          "fire",
-          "ocean"
-        ]
-      },
-      {
-        "voice": "Miller's Planet supermassive black hole Gargantua ke itna paas orbit kar raha tha —",
-        "spoken": "मिलर्स प्लैनेट सुपरमैसिव ब्लैक होल गार्गैंटुआ के इतना पास ऑर्बिट कर रहा था,",
-        "caption": "NEXT TO BLACK HOLE",
-        "scene_type": "solar_burst",
-        "hud_label": "GARGANTUA GRAVITY",
-        "accent": "#FFD166",
-        "secondary": "#FF3B5C",
-        "stats": [
-          [
-            "GRAVITY PULL",
-            100
-          ],
-          [
-            "LIGHT ESCAPE",
-            2
-          ]
-        ],
-        "sfx": "solar_flare",
-        "broll_queries": [
-          "galaxy",
-          "clock"
-        ]
-      },
-      {
-        "voice": "ki Einstein ki General Relativity ke hisaab se wahan time 61,000 guna slow chalta tha.",
-        "spoken": "कि आइंस्टीन की जनरल रिलेटिविटी के हिसाब से वहां टाइम इकसठ हज़ार गुना स्लो चलता था।",
-        "caption": "61,000X SLOWER TIME",
-        "scene_type": "dna_helix",
-        "hud_label": "RELATIVITY FACTOR",
-        "accent": "#00E5FF",
-        "secondary": "#39FF14",
-        "stats": [
-          [
-            "TIME DRAG",
-            99
-          ],
-          [
-            "SYNC",
-            1
-          ]
-        ],
-        "sfx": "dna_scan",
-        "broll_queries": [
-          "abstract",
-          "space"
-        ]
-      },
-      {
-        "voice": "Matlab wahan ka 1 ghanta Earth ke 7 saal ke barabar tha.",
-        "spoken": "मतलब वहां का एक घंटा अर्थ के सात साल के बराबर था।",
-        "caption": "1 HOUR = 7 YEARS",
-        "scene_type": "power_comparison",
-        "hud_label": "TIME GAP",
-        "accent": "#00E5FF",
-        "secondary": "#FF3B5C",
-        "stats": [
-          [
-            "COOPER",
-            14
-          ],
-          [
-            "MURPH AGE",
-            98
-          ]
-        ],
-        "sfx": "whoosh",
-        "broll_queries": [
-          "lightning",
-          "galaxy"
-        ]
-      },
-      {
-        "voice": "Composer Hans Zimmer ne exact math calculate karke har 1.25 second par ek loud tick lagaya.",
-        "spoken": "कंपोज़र हांस ज़िमर ने एग्जैक्ट मैथ कैलकुलेट करके हर एक पॉइंट दो पांच सेकंड पर एक लाउड टिक लगाया।",
-        "caption": "EXACT 1.25s INTERVAL",
-        "scene_type": "omnitrix_core",
-        "hud_label": "SOUNDTRACK CODE",
-        "accent": "#FFD166",
-        "secondary": "#00E5FF",
-        "stats": [
-          [
-            "PRECISION",
-            100
-          ],
-          [
-            "EMOTION",
-            100
-          ]
-        ],
-        "sfx": "glitch_hit",
-        "broll_queries": [
-          "futuristic",
-          "ocean"
-        ]
-      },
-      {
-        "voice": "Jab crew sirf 3 ghante planet par phansa raha, Earth par 23 saal guzar gaye.",
-        "spoken": "जब क्रू सिर्फ तीन घंटे प्लैनेट पर फंसा रहा, अर्थ पर तेईस साल गुज़र गए।",
-        "caption": "23 YEARS LOST!",
-        "scene_type": "breach_shatter",
-        "hud_label": "MISSION COST",
-        "accent": "#FF3B5C",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "HOURS SPENT",
-            12
-          ],
-          [
-            "YEARS GONE",
-            100
-          ]
-        ],
-        "sfx": "impact_boom",
-        "broll_queries": [
-          "sparks",
-          "clock"
-        ]
-      },
-      {
-        "voice": "Isliye Christopher Nolan ki is film ka sound design aaj bhi cinema history ka masterpiece hai —",
-        "spoken": "इसलिए क्रिस्टोफर नोलन की इस फिल्म का साउंड डिज़ाइन आज भी सिनेमा हिस्ट्री का मास्टरपीस है,",
-        "caption": "CINEMA MASTERPIECE",
-        "scene_type": "solar_burst",
-        "hud_label": "NOLAN X ZIMMER",
-        "accent": "#FFD166",
-        "secondary": "#39FF14",
-        "stats": [
-          [
-            "DETAIL LEVEL",
-            100
-          ],
-          [
-            "GENIUS",
-            100
-          ]
-        ],
-        "sfx": "solar_flare",
-        "broll_queries": [
-          "clouds",
-          "space"
-        ]
-      },
-      {
-        "voice": "kyunki har viewer ko tab samajh aata hai ki",
-        "spoken": "क्योंकि हर व्यूअर को तब समझ आता है कि",
-        "caption": "MIND BLOWN",
-        "scene_type": "omnitrix_core",
-        "hud_label": "LOOP REVEAL",
-        "accent": "#00E5FF",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "PLANET TIME",
-            1
-          ],
-          [
-            "EARTH YEARS",
-            7
-          ]
-        ],
-        "sfx": "omnitrix_charge",
-        "broll_queries": [
-          "neon",
-          "galaxy"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ep08_inception_totem_real_truth",
-    "slug": "ep08_inception_totem_real_truth",
-    "title": "Inception Mein Cobb Ka Asli Totem Spinning Top Nahi Tha",
-    "hook_banner": "SPINNING TOP FAKE? 🌀",
-    "cta_keyword": "DREAM",
-    "theme": "movie_thriller",
-    "sources": [
-      "Inception (2010, dir. Christopher Nolan) — Cobb's spinning top originally belonged to Mal; Cobb only wears his wedding ring inside dream sequences and never in reality"
-    ],
-    "youtube_tags": [
-      "inception ending explained hindi",
-      "cobb real totem",
-      "christopher nolan secret",
-      "movie explained hindi",
-      "shorts"
-    ],
-    "ig_caption": "16 saal se log Inception ka spinning top dekh rahe the — par Cobb ka asli totem kuch aur hi tha! 🌀🤯\n\nComment \"DREAM\" — Inception ending ka 100% proof breakdown DM mein bhej dunga!\n\n#inception #movieexplainedhindi #endingexplained #hollywoodhindi #reelsindia",
-    "pinned_comment": "Comment \"DREAM\" — Inception ke 3 hidden clues ka proof sheet bhej dunga! Ending dream thi ya reality?",
-    "dm_reply": "Inception Real Totem Proof: The spinning top belonged to Mal (breaking the rule that nobody else can touch your totem). Cobb's real totem is his wedding ring — visible in every dream scene and absent in every real-world scene, including the airport finale!",
-    "beats": [
-      {
-        "voice": "Inception ke ending mein log aaj bhi spinning top dekhte hain, par wo Cobb ka totem tha hi nahi —",
-        "spoken": "इंसेप्शन के एंडिंग में लोग आज भी स्पिनिंग टॉप देखते हैं, पर वो कॉब का टोटेम था ही नहीं,",
-        "caption": "SPINNING TOP WAS FAKE!",
-        "scene_type": "power_comparison",
-        "hud_label": "INCEPTION CLUE #1",
-        "accent": "#00E5FF",
-        "secondary": "#FF3B5C",
-        "stats": [
-          [
-            "SPIN TOP",
-            12
-          ],
-          [
-            "REAL TOTEM",
-            100
-          ]
-        ],
-        "sfx": "impact_boom",
-        "broll_queries": [
-          "lightning",
-          "city-night"
-        ]
-      },
-      {
-        "voice": "movie ka sabse strict rule tha: aapka totem koi aur insaan kabhi touch nahi kar sakta.",
-        "spoken": "मूवी का सबसे स्ट्रिक्ट रूल था: आपका टोटेम कोई और इंसान कभी टच नहीं कर सकता।",
-        "caption": "RULE #1 BROKEN",
-        "scene_type": "breach_shatter",
-        "hud_label": "TOTEM PROTOCOL",
-        "accent": "#FF3B5C",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "SECURITY",
-            0
-          ],
-          [
-            "COMPROMISED",
-            100
-          ]
-        ],
-        "sfx": "glitch_hit",
-        "broll_queries": [
-          "glitch",
-          "rain"
-        ]
-      },
-      {
-        "voice": "Aur spinning top originally Cobb ka nahi, uski wife Mal ka totem tha.",
-        "spoken": "और स्पिनिंग टॉप ओरिजिनली कॉब का नहीं, उसकी वाइफ माल का टोटेम था।",
-        "caption": "IT BELONGED TO MAL",
-        "scene_type": "alien_silhouette",
-        "hud_label": "MEMORY ARTIFACT",
-        "accent": "#C77DFF",
-        "secondary": "#FF3B5C",
-        "stats": [
-          [
-            "OWNER: MAL",
-            100
-          ],
-          [
-            "OWNER: COBB",
-            0
-          ]
-        ],
-        "sfx": "whoosh",
-        "broll_queries": [
-          "shadow",
-          "clock"
-        ]
-      },
-      {
-        "voice": "Toh Cobb ko kaise pata chalta tha ki wo dream mein hai ya real world mein?",
-        "spoken": "तो कॉब को कैसे पता चलता था कि वो ड्रीम में है या रियल वर्ल्ड में?",
-        "caption": "HOW DID COBB KNOW?",
-        "scene_type": "omnitrix_core",
-        "hud_label": "SCANNING LEFT HAND",
-        "accent": "#00E5FF",
-        "secondary": "#39FF14",
-        "stats": [
-          [
-            "DREAM CHECK",
-            100
-          ],
-          [
-            "CLUE FOUND",
-            100
-          ]
-        ],
-        "sfx": "dna_scan",
-        "broll_queries": [
-          "laser",
-          "street"
-        ]
-      },
-      {
-        "voice": "Dhyan se poore film mein Cobb ke left hand ki wedding ring notice karo.",
-        "spoken": "ध्यान से पूरी फिल्म में कॉब के लेफ्ट हैंड की वेडिंग रिंग नोटिस करो।",
-        "caption": "CHECK HIS RING!",
-        "scene_type": "solar_burst",
-        "hud_label": "HIDDEN PROOF",
-        "accent": "#FFD166",
-        "secondary": "#00E5FF",
-        "stats": [
-          [
-            "RING IN DREAM",
-            100
-          ],
-          [
-            "RING IN REAL",
-            0
-          ]
-        ],
-        "sfx": "solar_flare",
-        "broll_queries": [
-          "sun",
-          "city-night"
-        ]
-      },
-      {
-        "voice": "Har ek dream scene mein Cobb ke haath mein wedding ring hoti hai, kyunki dreams mein Mal zinda hai.",
-        "spoken": "हर एक ड्रीम सीन में कॉब के हाथ में वेडिंग रिंग होती है, क्योंकि ड्रीम्स में माल जिंदा है।",
-        "caption": "RING = DREAM WORLD",
-        "scene_type": "dna_helix",
-        "hud_label": "DREAM LAYER MATCH",
-        "accent": "#C77DFF",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "DREAM RING",
-            100
-          ],
-          [
-            "REALITY",
-            0
-          ]
-        ],
-        "sfx": "dna_scan",
-        "broll_queries": [
-          "laboratory",
-          "rain"
-        ]
-      },
-      {
-        "voice": "Par har real-world scene mein, aur last airport landing scene mein bhi, uske haath mein koi ring nahi thi.",
-        "spoken": "पर हर रियल-वर्ल्ड सीन में, और लास्ट एयरपोर्ट लैंडिंग सीन में भी, उसके हाथ में कोई रिंग नहीं थी।",
-        "caption": "NO RING AT ENDING!",
-        "scene_type": "power_comparison",
-        "hud_label": "FINALE VERDICT",
-        "accent": "#39FF14",
-        "secondary": "#FF3B5C",
-        "stats": [
-          [
-            "DREAM",
-            5
-          ],
-          [
-            "REALITY",
-            99
-          ]
-        ],
-        "sfx": "impact_boom",
-        "broll_queries": [
-          "explosion",
-          "clock"
-        ]
-      },
-      {
-        "voice": "Isliye finale mein Cobb spinning top rukne ka wait hi nahi karta — wo seedha apne bachchon ke paas chala jata hai,",
-        "spoken": "इसलिए फिनाले में कॉब स्पिनिंग टॉप रुकने का वेट ही नहीं करता, वो सीधा अपने बच्चों के पास चला जाता है,",
-        "caption": "HE WAS HOME!",
-        "scene_type": "solar_burst",
-        "hud_label": "CASE SOLVED",
-        "accent": "#39FF14",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "REALITY PROOF",
-            100
-          ],
-          [
-            "PEACE",
-            100
-          ]
-        ],
-        "sfx": "solar_flare",
-        "broll_queries": [
-          "clouds",
-          "street"
-        ]
-      },
-      {
-        "voice": "aur yahi secret detail prove karti hai ki",
-        "spoken": "और यही सीक्रेट डिटेल प्रूव करती है कि",
-        "caption": "SECRET SOLVED",
-        "scene_type": "power_comparison",
-        "hud_label": "LOOP VERDICT",
-        "accent": "#00E5FF",
-        "secondary": "#FF3B5C",
-        "stats": [
-          [
-            "SPIN TOP",
-            12
-          ],
-          [
-            "REAL TOTEM",
-            100
-          ]
-        ],
-        "sfx": "omnitrix_charge",
-        "broll_queries": [
-          "lightning",
-          "city-night"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ep09_thanos_snap_math_flaw",
-    "slug": "ep09_thanos_snap_math_flaw",
-    "title": "Thanos Ka 50% Snap Plan Science Ke Hisaab Se Total Fail Tha",
-    "hook_banner": "THANOS FAILED MATH! 💀",
-    "cta_keyword": "MARVEL",
-    "theme": "movie_superhero",
-    "sources": [
-      "Avengers: Infinity War (2018) — Thanos's 50% population reduction premise",
-      "UN Population Division historical growth data — Earth population doubled from ~4B (1974) to ~8B (2022) in ~48 years"
-    ],
-    "youtube_tags": [
-      "thanos snap explained hindi",
-      "avengers infinity war logic",
-      "marvel facts hindi",
-      "movie science hindi",
-      "shorts"
-    ],
-    "ig_caption": "Thanos ko lagta tha 50% population khatam karne se universe bach jayega — par real math mein uska plan 50 saal bhi nahi tikta! 💀⚡\n\nComment \"MARVEL\" — Infinity Stones ke 5 Hidden Logic Flaws DM mein mil jayenge!\n\n#marvelhindi #thanos #avengershindi #movieexplained #reelsindia",
-    "pinned_comment": "Comment \"MARVEL\" — Avengers Infinity War ke 5 science flaws DM mein bhej dunga! Thanos sahi tha ya galat?",
-    "dm_reply": "Thanos Math Flaw: Earth went from 4 billion people in 1974 to 8 billion in 2022 — just 48 years! Halving life only resets population back ~50 years AND halves food animals/plants too!",
-    "beats": [
-      {
-        "voice": "Thanos ne 6 Infinity Stones lekar 50% universe khatam kiya, par uska plan 50 saal bhi nahi tikta —",
-        "spoken": "थैनोस ने छह इनफिनिटी स्टोन्स लेकर पचास परसेंट यूनिवर्स खत्म किया, पर उसका प्लान पचास साल भी नहीं टिकता,",
-        "caption": "PLAN FAILS IN 50 YRS",
-        "scene_type": "power_comparison",
-        "hud_label": "SNAP AUDIT",
-        "accent": "#C77DFF",
-        "secondary": "#FF3B5C",
-        "stats": [
-          [
-            "THANOS HOPE",
-            100
-          ],
-          [
-            "REAL RESULT",
-            8
-          ]
-        ],
-        "sfx": "impact_boom",
-        "broll_queries": [
-          "lightning",
-          "galaxy"
-        ]
-      },
-      {
-        "voice": "kyunki population growth linear nahi, exponential hoti hai.",
-        "spoken": "क्योंकि पॉपुलेशन ग्रोथ लीनियर नहीं, एक्सपोनेंशियल होती है।",
-        "caption": "EXPONENTIAL GROWTH",
-        "scene_type": "dna_helix",
-        "hud_label": "BIOLOGY MATH",
-        "accent": "#00E5FF",
-        "secondary": "#C77DFF",
-        "stats": [
-          [
-            "DOUBLING",
-            99
-          ],
-          [
-            "RESET TIME",
-            48
-          ]
-        ],
-        "sfx": "dna_scan",
-        "broll_queries": [
-          "laboratory",
-          "lightning"
-        ]
-      },
-      {
-        "voice": "Earth ki real history dekho: 1974 mein hum 4 billion the, aur 2022 mein 8 billion ho gaye.",
-        "spoken": "अर्थ की रियल हिस्ट्री देखो: उन्नीस सौ चौहत्तर में हम चार बिलियन थे, और दो हज़ार बाईस में आठ बिलियन हो गए।",
-        "caption": "4B TO 8B IN 48 YEARS",
-        "scene_type": "power_comparison",
-        "hud_label": "UN REAL DATA",
-        "accent": "#39FF14",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "1974 (4B)",
-            50
-          ],
-          [
-            "2022 (8B)",
-            100
-          ]
-        ],
-        "sfx": "whoosh",
-        "broll_queries": [
-          "explosion",
-          "fire"
-        ]
-      },
-      {
-        "voice": "Matlab Earth ki aadhi population gayab karne se universe sirf 48 saal peeche jata — forever nahi.",
-        "spoken": "मतलब अर्थ की आधी पॉपुलेशन गायब करने से यूनिवर्स सिर्फ अड़तालीस साल पीछे जाता, फॉरएवर नहीं।",
-        "caption": "ONLY 48 YEARS RESET!",
-        "scene_type": "breach_shatter",
-        "hud_label": "PLAN COLLAPSE",
-        "accent": "#FF3B5C",
-        "secondary": "#C77DFF",
-        "stats": [
-          [
-            "PERMANENT FIX",
-            0
-          ],
-          [
-            "TEMP DELAY",
-            100
-          ]
-        ],
-        "sfx": "glitch_hit",
-        "broll_queries": [
-          "rain",
-          "city-night"
-        ]
-      },
-      {
-        "voice": "Aur isse bhi badi galti: Endgame directors ne confirm kiya ki snap ne 50% animals aur ecosystem ko bhi mita diya.",
-        "spoken": "और इससे भी बड़ी गलती: एंडगेम डायरेक्टर्स ने कन्फर्म किया कि स्नैप ने पचास परसेंट एनिमल्स और इकोसिस्टम को भी मिटा दिया।",
-        "caption": "FOOD ALSO HALVED!",
-        "scene_type": "alien_silhouette",
-        "hud_label": "ECOSYSTEM CRASH",
-        "accent": "#FF3B5C",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "CONSUMERS",
-            50
-          ],
-          [
-            "FOOD SUPPLY",
-            50
-          ]
-        ],
-        "sfx": "alarm",
-        "broll_queries": [
-          "dark",
-          "galaxy"
-        ]
-      },
-      {
-        "voice": "Jab khane wale aadhe hue aur food bhi aadha ho gaya, toh ratio bilkul zero change hua.",
-        "spoken": "जब खाने वाले आधे हुए और फूड भी आधा हो गया, तो रेशियो बिल्कुल ज़ीरो चेंज हुआ।",
-        "caption": "ZERO RATIO CHANGE!",
-        "scene_type": "power_comparison",
-        "hud_label": "NET GAIN = 0%",
-        "accent": "#FFD166",
-        "secondary": "#FF3B5C",
-        "stats": [
-          [
-            "BEFORE SNAP",
-            50
-          ],
-          [
-            "AFTER SNAP",
-            50
-          ]
-        ],
-        "sfx": "whoosh",
-        "broll_queries": [
-          "fire",
-          "lightning"
-        ]
-      },
-      {
-        "voice": "Infinite power wale Gauntlet se Thanos resources double kar sakta tha, par usne destruction chuna.",
-        "spoken": "इनफिनाइट पावर वाले गॉन्टलेट से थैनोस रिसोर्सेज़ डबल कर सकता था, पर उसने डिस्ट्रक्शन चुना।",
-        "caption": "MAD TITAN EGO",
-        "scene_type": "solar_burst",
-        "hud_label": "REAL MOTIVE",
-        "accent": "#C77DFF",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "LOGIC",
-            10
-          ],
-          [
-            "EGO",
-            100
-          ]
-        ],
-        "sfx": "solar_flare",
-        "broll_queries": [
-          "galaxy",
-          "fire"
-        ]
-      },
-      {
-        "voice": "Isi liye comics aur real science dono prove karte hain ki",
-        "spoken": "इसी लिए कॉमिक्स और रियल साइंस दोनों प्रूव करते हैं कि",
-        "caption": "SCIENCE VERDICT",
-        "scene_type": "power_comparison",
-        "hud_label": "LOOP VERDICT",
-        "accent": "#C77DFF",
-        "secondary": "#FF3B5C",
-        "stats": [
-          [
-            "THANOS HOPE",
-            100
-          ],
-          [
-            "REAL RESULT",
-            8
-          ]
-        ],
-        "sfx": "omnitrix_charge",
-        "broll_queries": [
-          "energy",
-          "city-night"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ep10_dark_knight_joker_secret",
-    "slug": "ep10_dark_knight_joker_secret",
-    "title": "The Dark Knight Mein Joker Actually Jeet Gaya Tha",
-    "hook_banner": "BATMAN LOST?! 🃏",
-    "cta_keyword": "JOKER",
-    "theme": "movie_thriller",
-    "sources": [
-      "The Dark Knight (2008, dir. Christopher Nolan) — Joker's final speech: Harvey Dent ('Gotham's White Knight') was corrupted, forcing Batman to break his moral image and go into hiding for 8 years"
-    ],
-    "youtube_tags": [
-      "the dark knight explained hindi",
-      "joker won theory",
-      "batman vs joker hindi",
-      "movie breakdown hindi",
-      "shorts"
-    ],
-    "ig_caption": "Sabko lagta hai The Dark Knight ke end mein Batman jeet gaya — par Joker ka asli masterplan 100% succeed ho gaya tha! 🃏🔥\n\nComment \"JOKER\" — Joker ke 4 Psychological Mind-Games ka breakdown DM mein le lo!\n\n#thedarkknight #joker #batmanhindi #movieexplainedhindi #reelsindia",
-    "pinned_comment": "Comment \"JOKER\" — The Dark Knight ke 4 hidden psychological traps DM mein bhej dunga! Aapke hisaab se winner kaun tha?",
-    "dm_reply": "Why Joker Won The Dark Knight: 1) Corrupted Gotham's purest hero Harvey Dent; 2) Forced Batman to kill Dent and hide the truth with a lie; 3) Made Batman disappear for 8 years while chaos exposed Gotham's system!",
-    "beats": [
-      {
-        "voice": "The Dark Knight ke end mein Joker jail gaya, par asli jeet Batman ki nahi — Joker ki hui thi.",
-        "spoken": "द डार्क नाइट के एंड में जोकर जेल गया, पर असली जीत बैटमैन की नहीं, जोकर की हुई थी।",
-        "caption": "JOKER ACTUALLY WON!",
-        "scene_type": "power_comparison",
-        "hud_label": "GOTHAM ENDGAME",
-        "accent": "#C77DFF",
-        "secondary": "#39FF14",
-        "stats": [
-          [
-            "BATMAN PLAN",
-            25
-          ],
-          [
-            "JOKER PLAN",
-            100
-          ]
-        ],
-        "sfx": "impact_boom",
-        "broll_queries": [
-          "lightning",
-          "city-night"
-        ]
-      },
-      {
-        "voice": "Joker ko kabhi paisa ya power nahi chahiye tha — usne khud billions ka cash pile jala diya.",
-        "spoken": "जोकर को कभी पैसा या पावर नहीं चाहिए था, उसने खुद बिलियंस का कैश पाइल जला दिया।",
-        "caption": "NOT ABOUT MONEY",
-        "scene_type": "solar_burst",
-        "hud_label": "CHAOS STRATEGY",
-        "accent": "#FFD166",
-        "secondary": "#C77DFF",
-        "stats": [
-          [
-            "GREED",
-            0
-          ],
-          [
-            "MESSAGE",
-            100
-          ]
-        ],
-        "sfx": "solar_flare",
-        "broll_queries": [
-          "space",
-          "rain"
-        ]
-      },
-      {
-        "voice": "Uska sirf ek goal tha: prove karna ki Gotham ka sabse honest insaan bhi break ho sakta hai.",
-        "spoken": "उसका सिर्फ एक गोल था: प्रूव करना कि गोथम का सबसे ऑनेस्ट इंसान भी ब्रेक हो सकता है।",
-        "caption": "BREAK THE BEST MAN",
-        "scene_type": "alien_silhouette",
-        "hud_label": "TARGET: HARVEY DENT",
-        "accent": "#C77DFF",
-        "secondary": "#FF3B5C",
-        "stats": [
-          [
-            "MIND GAME",
-            100
-          ],
-          [
-            "MERCY",
-            0
-          ]
-        ],
-        "sfx": "whoosh",
-        "broll_queries": [
-          "shadow",
-          "clock"
-        ]
-      },
-      {
-        "voice": "Aur usne Gotham ke White Knight, Harvey Dent ko Two-Face mein badal diya.",
-        "spoken": "और उसने गोथम के व्हाइट नाइट, हार्वे डेंट को टू-फेस में बदल दिया।",
-        "caption": "HARVEY DENT BROKEN",
-        "scene_type": "breach_shatter",
-        "hud_label": "WHITE KNIGHT FALL",
-        "accent": "#FF3B5C",
-        "secondary": "#C77DFF",
-        "stats": [
-          [
-            "HOPE",
-            0
-          ],
-          [
-            "CORRUPTION",
-            100
-          ]
-        ],
-        "sfx": "glitch_hit",
-        "broll_queries": [
-          "rain",
-          "street"
-        ]
-      },
-      {
-        "voice": "Ferry scene fail hone par bhi Joker hans raha tha kyunki uska asli ace card already chal chuka tha.",
-        "spoken": "फेरी सीन फेल होने पर भी जोकर हंस रहा था क्योंकि उसका असली एस कार्ड ऑलरेडी चल चुका था।",
-        "caption": "THE ACE IN THE HOLE",
-        "scene_type": "omnitrix_core",
-        "hud_label": "CHECKMATE MOVE",
-        "accent": "#39FF14",
-        "secondary": "#C77DFF",
-        "stats": [
-          [
-            "BACKUP PLAN",
-            100
-          ],
-          [
-            "BATMAN TRAP",
-            96
-          ]
-        ],
-        "sfx": "alarm",
-        "broll_queries": [
-          "neon",
-          "city-night"
-        ]
-      },
-      {
-        "voice": "Dent ko rokne ke liye Batman ko apna no-kill rule todna pada aur Gotham se 8 saal ke liye gayab hona pada.",
-        "spoken": "डेंट को रोकने के लिए बैटमैन को अपना नो-किल रूल तोड़ना पड़ा और गोथम से आठ साल के लिए गायब होना पड़ा।",
-        "caption": "BATMAN FORCED TO LIE",
-        "scene_type": "power_comparison",
-        "hud_label": "THE COST",
-        "accent": "#FF3B5C",
-        "secondary": "#00E5FF",
-        "stats": [
-          [
-            "TRUTH",
-            0
-          ],
-          [
-            "COVER-UP",
-            100
-          ]
-        ],
-        "sfx": "impact_boom",
-        "broll_queries": [
-          "fire",
-          "rain"
-        ]
-      },
-      {
-        "voice": "Batman ko hero se fugitive banna pada — aur ek jhoot par Gotham ka peace tika raha.",
-        "spoken": "बैटमैन को हीरो से फ्यूजिटिव बनना पड़ा, और एक झूठ पर गोथम का पीस टिका रहा।",
-        "caption": "PEACE BUILT ON A LIE",
-        "scene_type": "dna_helix",
-        "hud_label": "MORAL DEFEAT",
-        "accent": "#C77DFF",
-        "secondary": "#FF3B5C",
-        "stats": [
-          [
-            "SYSTEM LIE",
-            100
-          ],
-          [
-            "HONOR",
-            15
-          ]
-        ],
-        "sfx": "dna_scan",
-        "broll_queries": [
-          "microscope",
-          "clock"
-        ]
-      },
-      {
-        "voice": "Isliye cinema historians maante hain ki",
-        "spoken": "इसलिए सिनेमा हिस्टोरियंस मानते हैं कि",
-        "caption": "TRUE MASTERMIND",
-        "scene_type": "power_comparison",
-        "hud_label": "LOOP VERDICT",
-        "accent": "#C77DFF",
-        "secondary": "#39FF14",
-        "stats": [
-          [
-            "BATMAN PLAN",
-            25
-          ],
-          [
-            "JOKER PLAN",
-            100
-          ]
-        ],
-        "sfx": "omnitrix_charge",
-        "broll_queries": [
-          "energy",
-          "street"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ep11_doraemon_4d_pocket_science",
-    "slug": "ep11_doraemon_4d_pocket_science",
-    "title": "Doraemon Ki 4D Pocket Mein Unlimited Gadgets Kaise Fit Hote Hain?",
-    "hook_banner": "4D POCKET SCIENCE! 🔵",
-    "cta_keyword": "GADGET",
-    "theme": "cartoon_scifi",
-    "sources": [
-      "Doraemon Official Manga & Encyclopedia (Fujiko F. Fujio) — 4D Pocket creates a pocket wormhole into a fourth-dimensional storage subspace; Doraemon carries 4,500+ future gadgets"
-    ],
-    "youtube_tags": [
-      "doraemon 4d pocket science",
-      "doraemon secrets hindi",
-      "cartoon science explained",
-      "nobita doraemon facts",
-      "shorts"
-    ],
-    "ig_caption": "Doraemon ki chhoti si pocket se poora spaceship aur Anywhere Door kaise nikal aata hai? Real 4th-Dimension Physics sunke dimaag hil jayega! 🔵⚡\n\nComment \"GADGET\" — Doraemon ke Top 5 Most Dangerous Universe-Level Gadgets ki list DM mein bhej dunga!\n\n#doraemonhindi #cartoonexplained #scifihindi #nostalgia #reelsindia",
-    "pinned_comment": "Comment \"GADGET\" — Doraemon ke Top 5 overpowered gadgets (What-If Phone Booth se Dictator Switch tak) DM mein bhej dunga!",
-    "dm_reply": "Doraemon Top 5 God-Tier Gadgets: 1) What-If Phone Booth (rewrites reality), 2) Dictator Switch (erases anyone from existence), 3) Time Machine, 4) Anywhere Door (wormhole portal), 5) Spare 4D Pocket!",
-    "beats": [
-      {
-        "voice": "Doraemon ki chhoti si pocket mein 4,500 se zyada giant gadgets bina weight ke kaise fit hote hain?",
-        "spoken": "डोरेमोन की छोटी सी पॉकेट में साढ़े चार हज़ार से ज़्यादा जायंट गैजेट्स बिना वेट के कैसे फिट होते हैं?",
-        "caption": "4,500+ GADGETS INSIDE!",
-        "scene_type": "omnitrix_core",
-        "hud_label": "4D SUBSPACE SCAN",
-        "accent": "#00E5FF",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "POCKET SIZE",
-            8
-          ],
-          [
-            "CAPACITY",
-            100
-          ]
-        ],
-        "sfx": "impact_boom",
-        "broll_queries": [
-          "neon",
-          "space"
-        ]
-      },
-      {
-        "voice": "Official Doraemon lore ke hisaab se ye koi normal bag nahi — ek mini 4th-dimension wormhole hai.",
-        "spoken": "ऑफिशियल डोरेमोन लोर के हिसाब से ये कोई नॉर्मल बैग नहीं, एक मिनी फोर्थ-डाइमेंशन वर्महोल है।",
-        "caption": "MINI WORMHOLE PORTAL",
-        "scene_type": "dna_helix",
-        "hud_label": "4TH DIMENSION LINK",
-        "accent": "#00E5FF",
-        "secondary": "#39FF14",
-        "stats": [
-          [
-            "3D SPACE",
-            20
-          ],
-          [
-            "4D VAULT",
-            100
-          ]
-        ],
-        "sfx": "dna_scan",
-        "broll_queries": [
-          "laboratory",
-          "neon"
-        ]
-      },
-      {
-        "voice": "Hum 3D world mein length, width aur height dekhte hain — par 4D space mein extra hidden volume hota hai.",
-        "spoken": "हम थ्री डी वर्ल्ड में लेंथ, विड्थ और हाइट देखते हैं, पर फोर डी स्पेस में एक्स्ट्रा हिडन वॉल्यूम होता है।",
-        "caption": "HIDDEN 4D VOLUME",
-        "scene_type": "power_comparison",
-        "hud_label": "SPATIAL PHYSICS",
-        "accent": "#00E5FF",
-        "secondary": "#C77DFF",
-        "stats": [
-          [
-            "3D LIMIT",
-            30
-          ],
-          [
-            "4D INFINITE",
-            100
-          ]
-        ],
-        "sfx": "whoosh",
-        "broll_queries": [
-          "explosion",
-          "futuristic"
-        ]
-      },
-      {
-        "voice": "Jab Doraemon haath daalta hai, pocket uski thought frequency scan karke wahi gadget teleport karti hai.",
-        "spoken": "जब डोरेमोन हाथ डालता है, पॉकेट उसकी थॉट फ्रीक्वेंसी स्कैन करके वही गैजेट टेलीपोर्ट करती है।",
-        "caption": "THOUGHT-SYNCED TECH",
-        "scene_type": "omnitrix_core",
-        "hud_label": "NEURAL RETRIEVAL",
-        "accent": "#39FF14",
-        "secondary": "#00E5FF",
-        "stats": [
-          [
-            "SEARCH MS",
-            99
-          ],
-          [
-            "WEIGHT",
-            0
-          ]
-        ],
-        "sfx": "omnitrix_charge",
-        "broll_queries": [
-          "laser",
-          "technology"
-        ]
-      },
-      {
-        "voice": "Isi liye jab Doraemon panic karta hai, uske haath mein galat junk items aa jate hain.",
-        "spoken": "इसी लिए जब डोरेमोन पैनिक करता है, उसके हाथ में गलत जंक आइटम्स आ जाते हैं।",
-        "caption": "PANIC = WRONG GADGET!",
-        "scene_type": "breach_shatter",
-        "hud_label": "SIGNAL NOISE",
-        "accent": "#FF3B5C",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "CALM SYNC",
-            100
-          ],
-          [
-            "PANIC SYNC",
-            12
-          ]
-        ],
-        "sfx": "glitch_hit",
-        "broll_queries": [
-          "storm",
-          "space"
-        ]
-      },
-      {
-        "voice": "Aur sabse crazy baat: Doraemon ke paas ek Spare 4D Pocket bhi hai jo exact same subspace se linked hai.",
-        "spoken": "और सबसे क्रेज़ी बात: डोरेमोन के पास एक स्पेयर फोर डी पॉकेट भी है जो एग्जैक्ट सेम सबस्पेस से लिंक्ड है।",
-        "caption": "CLOUD-SYNCED POCKET!",
-        "scene_type": "solar_burst",
-        "hud_label": "DUAL PORTAL SYNC",
-        "accent": "#00E5FF",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "CLOUD LINK",
-            100
-          ],
-          [
-            "BACKUP",
-            100
-          ]
-        ],
-        "sfx": "solar_flare",
-        "broll_queries": [
-          "space",
-          "neon"
-        ]
-      },
-      {
-        "voice": "Matlab 1969 mein hi Fujiko F. Fujio ne cloud storage aur wormhole physics ko ek cartoon mein imagine kar liya tha —",
-        "spoken": "मतलब उन्नीस सौ उनहत्तर में ही फुजिको एफ फुजियो ने क्लाउड स्टोरेज और वर्महोल फिजिक्स को एक कार्टून में इमेजिन कर लिया था,",
-        "caption": "AHEAD OF ITS TIME",
-        "scene_type": "alien_silhouette",
-        "hud_label": "1969 SCI-FI GENIUS",
-        "accent": "#FFD166",
-        "secondary": "#00E5FF",
-        "stats": [
-          [
-            "VISION",
-            100
-          ],
-          [
-            "SCI-FI IQ",
-            99
-          ]
-        ],
-        "sfx": "whoosh",
-        "broll_queries": [
-          "shadow",
-          "futuristic"
-        ]
-      },
-      {
-        "voice": "jisse aaj bhi log hairaan hote hain ki",
-        "spoken": "जिससे आज भी लोग हैरान होते हैं कि",
-        "caption": "MIND BLOWN",
-        "scene_type": "omnitrix_core",
-        "hud_label": "LOOP REVEAL",
-        "accent": "#00E5FF",
-        "secondary": "#FFD166",
-        "stats": [
-          [
-            "POCKET SIZE",
-            8
-          ],
-          [
-            "CAPACITY",
-            100
-          ]
-        ],
-        "sfx": "omnitrix_charge",
-        "broll_queries": [
-          "laser",
-          "technology"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ep12_alien_x_real_weakness",
-    "slug": "ep12_alien_x_real_weakness",
-    "title": "Alien X Universe Bana Sakta Hai — Phir Bhi Ben Use Use Kyun Nahi Karta?",
-    "hook_banner": "ALIEN X TRAP! 🌌",
-    "cta_keyword": "ALIENX",
-    "theme": "ben10_cosmic",
-    "sources": [
-      "Ben 10: Alien Force — Season 1 Episode 13: 'X = Ben + 2' (Bellicus & Serena debate lock; Celestialsapien motionless trap)",
-      "Ben 10: Omniverse — Season 1 Episode 4: 'So Long, and Thanks for All the Smoothies' (Alien X recreates the entire universe)"
-    ],
-    "youtube_tags": [
-      "alien x explained hindi",
-      "ben 10 strongest alien weakness",
-      "bellicus and serena",
-      "ben 10 hindi shorts",
-      "shorts"
-    ],
-    "ig_caption": "Alien X ek soch se poora universe recreate kar sakta hai — phir bhi Ben use emergency mein kyun nahi chunta? 🌌👁️\n\nComment \"ALIENX\" — Celestialsapiens ke 5 Cosmic Rules PDF DM mein bhej dunga!\n\n#ben10hindi #alienx #omnitrix #cartoonexplained #reelsindia",
-    "pinned_comment": "Comment \"ALIENX\" — Alien X ke 5 hidden cosmic rules + Omniverse trial breakdown DM mein bhej dunga!",
-    "dm_reply": "Alien X Canon Rules: Inside Alien X live 3 minds — Bellicus (Rage), Serena (Compassion), and Ben (Reason). Until 2 out of 3 agree on a motion, Alien X stays frozen like a statue forever!",
-    "beats": [
-      {
-        "voice": "Alien X ek second mein poora universe recreate kar sakta hai, par Ben usse sabse zyada darta tha —",
-        "spoken": "एलियन एक्स एक सेकंड में पूरा यूनिवर्स रीक्रिएट कर सकता है, पर बेन उससे सबसे ज़्यादा डरता था,",
-        "caption": "BEN FEARED ALIEN X!",
-        "scene_type": "solar_burst",
-        "hud_label": "CELESTIALSAPIEN",
-        "accent": "#C77DFF",
-        "secondary": "#00E5FF",
-        "stats": [
-          [
-            "COSMIC POWER",
-            100
-          ],
-          [
-            "CONTROL",
-            10
-          ]
-        ],
-        "sfx": "impact_boom",
-        "broll_queries": [
-          "sun",
-          "galaxy"
-        ]
-      },
-      {
-        "voice": "kyunki Alien X ki power unlimited hai, par uska control ek deadly mental prison hai.",
-        "spoken": "क्योंकि एलियन एक्स की पावर अनलिमिटेड है, पर उसका कंट्रोल एक डेडली मेंटल प्रिज़न है।",
-        "caption": "DEADLY MENTAL PRISON",
-        "scene_type": "breach_shatter",
-        "hud_label": "3-MIND LOCK",
-        "accent": "#FF3B5C",
-        "secondary": "#C77DFF",
-        "stats": [
-          [
-            "POWER",
-            100
-          ],
-          [
-            "FREEDOM",
-            5
-          ]
-        ],
-        "sfx": "glitch_hit",
-        "broll_queries": [
-          "glitch",
-          "space"
-        ]
-      },
-      {
-        "voice": "Alien X ke andar teen alag minds rehte hain: Bellicus jo anger hai, Serena jo compassion hai, aur Ben.",
-        "spoken": "एलियन एक्स के अंदर तीन अलग माइंड्स रहते हैं: बेलिकस जो एंगर है, सेरेना जो कम्पैशन है, और बेन।",
-        "caption": "3 MINDS INSIDE ONE",
-        "scene_type": "power_comparison",
-        "hud_label": "INTERNAL COUNCIL",
-        "accent": "#00E5FF",
-        "secondary": "#C77DFF",
-        "stats": [
-          [
-            "BELLICUS",
-            50
-          ],
-          [
-            "SERENA",
-            50
-          ],
-          [
-            "BEN VOTE",
-            33
-          ]
-        ],
-        "sfx": "whoosh",
-        "broll_queries": [
-          "explosion",
-          "stars"
-        ]
-      },
-      {
-        "voice": "Ek single kadam chalne ke liye bhi kam se kam do minds ka unanimous vote zaroori hota hai.",
-        "spoken": "एक सिंगल कदम चलने के लिए भी कम से कम दो माइंड्स का यूनानिमस वोट ज़रूरी होता है।",
-        "caption": "2 OF 3 VOTE REQUIRED",
-        "scene_type": "omnitrix_core",
-        "hud_label": "MOTION PENDING",
-        "accent": "#C77DFF",
-        "secondary": "#39FF14",
-        "stats": [
-          [
-            "AGREEMENT",
-            0
-          ],
-          [
-            "STATUE MODE",
-            100
-          ]
-        ],
-        "sfx": "dna_scan",
-        "broll_queries": [
-          "laser",
-          "nebula"
-        ]
-      },
-      {
-        "voice": "Jab tak wo teeno agree nahi karte, Alien X ek stone statue ki tarah hamesha ke liye freeze rehta hai.",
-        "spoken": "जब तक वो तीनों एग्री नहीं करते, एलियन एक्स एक स्टोन स्टैच्यू की तरह हमेशा के लिए फ्रीज़ रहता है।",
-        "caption": "FROZEN FOREVER!",
-        "scene_type": "alien_silhouette",
-        "hud_label": "MOTIONLESS TRAP",
-        "accent": "#00E5FF",
-        "secondary": "#C77DFF",
-        "stats": [
-          [
-            "MOVEMENT",
-            0
-          ],
-          [
-            "TIME STUCK",
-            100
-          ]
-        ],
-        "sfx": "alarm",
-        "broll_queries": [
-          "dark",
-          "galaxy"
-        ]
-      },
-      {
-        "voice": "Professor Paradox ne warning di thi ki bina agreement Ben saalon tak usi form mein phans sakta hai.",
-        "spoken": "प्रोफेसर पैराडॉक्स ने वार्निंग दी थी कि बिना एग्रीमेंट बेन सालों तक उसी फॉर्म में फंस सकता है।",
-        "caption": "TRAPPED FOR ETERNITY",
-        "scene_type": "dna_helix",
-        "hud_label": "PARADOX WARNING",
-        "accent": "#FF3B5C",
-        "secondary": "#00E5FF",
-        "stats": [
-          [
-            "RISK LEVEL",
-            100
-          ],
-          [
-            "TIMEOUT",
-            0
-          ]
-        ],
-        "sfx": "whoosh",
-        "broll_queries": [
-          "laboratory",
-          "space"
-        ]
-      },
-      {
-        "voice": "Omniverse mein jab Ben ne unhe hamesha debate karne ka deal diya, tab jaakar use full control mila.",
-        "spoken": "ओम्निवर्स में जब बेन ने उन्हें हमेशा डिबेट करने का डील दिया, तब जाकर उसे फुल कंट्रोल मिला।",
-        "caption": "BEN OUTSMARTED GODS",
-        "scene_type": "solar_burst",
-        "hud_label": "FULL CONTROL UNLOCK",
-        "accent": "#39FF14",
-        "secondary": "#C77DFF",
-        "stats": [
-          [
-            "BEN IQ",
-            100
-          ],
-          [
-            "CONTROL",
-            100
-          ]
-        ],
-        "sfx": "solar_flare",
-        "broll_queries": [
-          "galaxy",
-          "stars"
-        ]
-      },
-      {
-        "voice": "Varna is terrifying trap ki wajah se",
-        "spoken": "वरना इस टेरिफाइंग ट्रैप की वजह से",
-        "caption": "COSMIC TRAP",
-        "scene_type": "solar_burst",
-        "hud_label": "LOOP VERDICT",
-        "accent": "#C77DFF",
-        "secondary": "#00E5FF",
-        "stats": [
-          [
-            "COSMIC POWER",
-            100
-          ],
-          [
-            "CONTROL",
-            10
-          ]
-        ],
-        "sfx": "omnitrix_charge",
-        "broll_queries": [
-          "clouds",
-          "nebula"
-        ]
-      }
+    "wiki_images": [
+      "Ben_10:_Secret_of_the_Omnitrix",
+      "Ben_10_(2005_TV_series)",
+      "Supernova"
     ]
   }
 ]

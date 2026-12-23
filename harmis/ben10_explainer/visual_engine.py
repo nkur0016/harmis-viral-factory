@@ -584,8 +584,13 @@ def render_episode_video(
     out_mp4: Path,
     out_thumb: Path,
 ) -> Path:
-    """Renders 1080x1920 @ 30fps Real HD Cinema B-Roll Explainer (<=1.6s fast cuts, zero AI slop)."""
+    """Renders 1080x1920 @ 30fps Documentary Cinema Explainer:
+    - Shot 0 & alternating key beats: EXACT official movie/show poster, director, actor, & subject stills (Ken Burns documentary frame).
+    - Connecting 1.6s shots: Real 1080p/720p HD live-action cinema B-roll (zero watermarks, zero AI slop).
+    - Sleek retention progress bar + crisp WordBoundary-synced Hinglish captions.
+    """
     from .broll_fetcher import fetch_episode_broll_clips, load_vertical_clip_frames
+    from .subject_media import fetch_episode_subject_stills, render_editorial_still_frames
 
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     beats = episode["beats"]
@@ -601,18 +606,24 @@ def render_episode_video(
         "cta": _load_font(28),
     }
 
-    # Cut a fresh real HD cinema shot every 1.60s (strictly <= 1.8s viral Shorts pacing!)
+    # Cut a fresh visual every 1.60s (strictly <= 1.8s viral Shorts pacing!)
     shot_sec = 1.60
     shot_frames = max(24, int(round(shot_sec * FPS)))
     num_shots = max(1, int(math.ceil(total_frames / float(shot_frames))))
 
     broll_cache = out_mp4.parent.parent / "_broll_cache"
-    real_clips = fetch_episode_broll_clips(episode, broll_cache, target_clips=min(num_shots, 18))
-    use_real_broll = len(real_clips) >= 4
-    print(f"[explainer]     Real HD cinema B-roll clips ready: {len(real_clips)} (mode={'REAL_CINEMA_1.6S' if use_real_broll else 'PROCEDURAL_FALLBACK'})", flush=True)
+    stills_cache = out_mp4.parent.parent / "_stills_cache"
 
-    # Precompute procedural fallback bases only if needed
-    glow_bases = [] if use_real_broll else [
+    subject_stills = fetch_episode_subject_stills(episode, stills_cache)
+    real_clips = fetch_episode_broll_clips(episode, broll_cache, target_clips=min(num_shots, 14))
+    use_cinema_hybrid = (len(subject_stills) >= 1) or (len(real_clips) >= 4)
+    print(
+        f"[explainer]     Visual assets ready: {len(subject_stills)} exact movie/subject stills + "
+        f"{len(real_clips)} HD cinema B-roll clips (mode={'CINEMA_EXACT_HYBRID' if use_cinema_hybrid else 'PROCEDURAL_FALLBACK'})",
+        flush=True,
+    )
+
+    glow_bases = [] if use_cinema_hybrid else [
         _make_radial_glow_base(_hex_to_bgr(b.get("accent", "#39FF14")), _hex_to_bgr(b.get("secondary", "#FF3B5C")))
         for b in beats
     ]
@@ -637,6 +648,8 @@ def render_episode_video(
     frame0_cache: np.ndarray | None = None
     cur_shot_idx = -1
     cur_shot_buf: list[np.ndarray] = []
+    still_cursor = 0
+    broll_cursor = 0
 
     for fidx in range(total_frames):
         t = fidx / float(FPS)
@@ -649,39 +662,61 @@ def render_episode_video(
         beat = beats[b_idx]
         bs, be = beat_ranges[b_idx]
         local_p = max(0.0, min(1.0, (t - bs) / max(0.2, be - bs)))
-        accent_bgr = _hex_to_bgr(beat.get("accent", "#39FF14"))
-        sec_bgr = _hex_to_bgr(beat.get("secondary", "#FF3B5C"))
+        accent_bgr = _hex_to_bgr(beat.get("accent", "#FFD166"))
+        sec_bgr = _hex_to_bgr(beat.get("secondary", "#00E5FF"))
 
-        if use_real_broll:
+        if use_cinema_hybrid:
             s_idx = fidx // shot_frames
             in_shot_f = fidx % shot_frames
             if s_idx != cur_shot_idx:
                 cur_shot_idx = s_idx
-                clip_p = real_clips[s_idx % len(real_clips)]
-                cur_shot_buf = load_vertical_clip_frames(clip_p, shot_frames, width=W, height=H, fps=FPS)
+                # Always open Shot 0 with the EXACT movie/show poster, then alternate movie stills & HD cinema B-roll!
+                use_still_here = bool(subject_stills) and (
+                    (not real_clips) or (s_idx == 0) or (s_idx % 2 == 0)
+                )
+                if use_still_here:
+                    st_path = subject_stills[still_cursor % len(subject_stills)]
+                    still_cursor += 1
+                    direction = 1 if (still_cursor % 2 == 0) else -1
+                    cur_shot_buf = render_editorial_still_frames(
+                        st_path, shot_frames, accent_bgr=accent_bgr, width=W, height=H, direction=direction
+                    )
+                else:
+                    clip_p = real_clips[broll_cursor % len(real_clips)]
+                    broll_cursor += 1
+                    cur_shot_buf = load_vertical_clip_frames(clip_p, shot_frames, width=W, height=H, fps=FPS)
+                    # Add gentle Ken-Burns push-in to raw B-roll frames
+                    if cur_shot_buf:
+                        graded: list[np.ndarray] = []
+                        n_b = len(cur_shot_buf)
+                        for bi, bf in enumerate(cur_shot_buf):
+                            sp = bi / float(max(1, n_b - 1))
+                            z = 1.0 + 0.06 * sp
+                            zw, zh = int(W / z), int(H / z)
+                            zx = max(0, min(W - zw, (W - zw) // 2))
+                            zy = max(0, min(H - zh, (H - zh) // 2))
+                            graded.append(cv2.resize(bf[zy : zy + zh, zx : zx + zw], (W, H), interpolation=cv2.INTER_LINEAR))
+                        cur_shot_buf = graded
+
             if cur_shot_buf:
                 frame = cur_shot_buf[in_shot_f % len(cur_shot_buf)].copy()
             else:
                 frame = _make_radial_glow_base(accent_bgr, sec_bgr)
 
-            # Dynamic Ken-Burns punch-in per 1.6s shot so every frame pops with cinema energy
-            shot_p = in_shot_f / float(max(1, shot_frames - 1))
-            zoom = 1.0 + 0.065 * shot_p
-            if zoom > 1.001:
-                zw, zh = int(W / zoom), int(H / zoom)
-                zx = (W - zw) // 2 + int(8 * math.sin(t * 2.4))
-                zy = (H - zh) // 2 + int(6 * math.cos(t * 1.9))
-                zx = max(0, min(W - zw, zx))
-                zy = max(0, min(H - zh, zy))
-                frame = cv2.resize(frame[zy : zy + zh, zx : zx + zw], (W, H), interpolation=cv2.INTER_LINEAR)
-
             frame = _apply_cinema_vignette(frame, accent_bgr)
+
+            # Subtle sleek top retention progress bar (y=12..18)
+            bar_w = int((W - 80) * min(1.0, t / max(1.0, duration_sec)))
+            cv2.rectangle(frame, (40, 12), (W - 40, 18), (45, 50, 58), -1)
+            if bar_w > 2:
+                cv2.rectangle(frame, (40, 12), (40 + bar_w, 18), accent_bgr, -1)
+
             if fidx == 0:
                 frame0_cache = frame.copy()
             elif frame0_cache is not None and (duration_sec - t) < 0.30:
                 blend = max(0.0, min(0.75, (0.30 - (duration_sec - t)) / 0.30 * 0.75))
                 frame = cv2.addWeighted(frame, 1.0 - blend, frame0_cache, blend, 0.0)
-            # Clean documentary overlays only (drawn AFTER loop background blend so text stays razor sharp!)
+
             clean_beat = dict(beat)
             clean_beat["scene_type"] = "cinema_broll"
             frame = _draw_text_overlays(frame, clean_beat, episode, t, duration_sec, word_captions, fonts)
