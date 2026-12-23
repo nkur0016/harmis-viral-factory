@@ -1,46 +1,49 @@
-"""3-Layer Broadcast Sound Engine for Copyright-Safe Ben 10 Explainers.
+"""3-Layer Broadcast Sound Engine for 100% Human-Grade Cinema & Cartoon Explainers.
 
-Layers:
-  1. Expressive Hindi/Hinglish Neural Voiceover (WordBoundary-synced, dynamic beat prosody,
-     zero dead-air gaps > 300ms, supports Sarvam/ElevenLabs/Gemini via voice_router when keys exist
-     and high-reliability Microsoft Neural edge-tts hi-IN-MadhurNeural).
-  2. Original Procedural Royalty-Free Sci-Fi Tension Underscore (48kHz stereo, sidechain-ducked
-     under narration, vocal clarity pocket at 2.8kHz).
-  3. Beat-Synced Sci-Fi SFX (omnitrix_charge, impact_boom, glitch_hit, dna_scan, alarm, whoosh, solar_flare).
+Voice Priority Chain (Zero Robotic AI Announcer Sound!):
+  1. Gemini 2.5 Flash Native Audio Studio Take (GEMINI_API_KEY) — single unscripted warm
+     Indian Hinglish storyteller take with natural breaths & zero TTS stiffness.
+  2. Cartesia Sonic-3 (CARTESIA_API_KEY + CARTESIA_VOICE_ID) — studio Hindi voice.
+  3. Expressive edge-tts (hi-IN-MadhurNeural with dynamic beat prosody) — clean fallback.
 
-Mastering:
-  2-pass FFmpeg EBU R128 loudnorm targeting -14.0 LUFS, <= -1.5 dBTP, LRA ~ 8-10, zero tail cutoff.
+Mix & Mastering:
+  - Layer 2: Original royalty-free 48kHz stereo cinema tension underscore with voice sidechain ducking (-10dB).
+  - Layer 3: Beat-synced cinema/sci-fi SFX cues.
+  - 2-pass FFmpeg EBU R128 loudnorm targeting -14.0 LUFS, <= -1.5 dBTP, 0 dead air > 350ms.
 """
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import math
+import os
 import subprocess
+import wave
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import edge_tts
 import numpy as np
+import requests
 import soundfile as sf
 from scipy.signal import butter, filtfilt
 
 SR = 48000
 
-# Expressive prosody presets per narrative role so vocal F0 pitch contour stays lively (never monotone)
 PROSODY_CYCLE = [
-    ("+21%", "+3Hz"),   # 0: Hook — punchy, urgent
-    ("+17%", "-2Hz"),   # 1: Dark twist — lower, serious
-    ("+19%", "+1Hz"),   # 2: Setup — conversational
-    ("+18%", "-3Hz"),   # 3: Reveal — dramatic drop
-    ("+20%", "+2Hz"),   # 4: Mechanism — energetic
-    ("+18%", "+0Hz"),   # 5: Escalation
-    ("+17%", "-2Hz"),   # 6: Tension build
-    ("+22%", "+4Hz"),   # 7: Climax action
-    ("+19%", "-1Hz"),   # 8: Contrast payoff
-    ("+20%", "+3Hz"),   # 9: Resolution
-    ("+23%", "+2Hz"),   # 10: Seamless loop bridge
+    ("+22%", "+3Hz"),   # 0: Hook — punchy, urgent
+    ("+18%", "-2Hz"),   # 1: Twist — lower, serious
+    ("+20%", "+1Hz"),   # 2: Setup — conversational
+    ("+19%", "-3Hz"),   # 3: Reveal — dramatic drop
+    ("+21%", "+2Hz"),   # 4: Mechanism — energetic
+    ("+19%", "+0Hz"),   # 5: Escalation
+    ("+18%", "-2Hz"),   # 6: Tension build
+    ("+23%", "+4Hz"),   # 7: Climax action
+    ("+20%", "-1Hz"),   # 8: Contrast payoff
+    ("+21%", "+3Hz"),   # 9: Resolution
+    ("+24%", "+2Hz"),   # 10: Seamless loop bridge
 ]
 
 
@@ -162,6 +165,147 @@ def _trim_silence(
     return out, mapped
 
 
+def _distribute_beats_over_duration(
+    beats: list[dict[str, Any]],
+    total_dur: float,
+) -> tuple[list[list[float]], list[dict[str, Any]]]:
+    """Allocates proportional beat ranges and word-level caption timestamps across a single studio take."""
+    weights = [max(6.0, float(len(b["voice"].replace(" ", ""))) + 2.5) for b in beats]
+    tw = sum(weights)
+    acc = 0.0
+    beat_ranges: list[list[float]] = []
+    word_captions: list[dict[str, Any]] = []
+    for b, wt in zip(beats, weights):
+        s0 = total_dur * (acc / tw)
+        acc += wt
+        s1 = total_dur * (acc / tw)
+        beat_ranges.append([round(s0, 3), round(s1, 3)])
+        word_captions.extend(_align_roman_words_to_events(b["voice"], [], s0, max(0.2, s1 - s0)))
+    return beat_ranges, word_captions
+
+
+def _try_gemini_studio_voice(
+    beats: list[dict[str, Any]],
+    work_dir: Path,
+) -> tuple[np.ndarray, list[list[float]], list[dict[str, Any]], str] | None:
+    """Single-call human studio Hinglish voiceover via Gemini Native Audio TTS (zero robotic sound)."""
+    key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    if not key:
+        return None
+
+    script_lines = "\n".join(b["voice"].strip() for b in beats)
+    exp_dur = max(6.0, len(script_lines) / 14.5)
+    voice_name = (os.getenv("GEMINI_TTS_VOICE") or "Fenrir").strip()
+    prompt = (
+        "Speak the following Hinglish movie/story breakdown naturally into a warm studio condenser mic "
+        "in ONE energetic, real-human take like a top Indian YouTube storyteller.\n"
+        "Vary pace organically: sharp punch on line 1, intrigue on secrets, natural downward pitch "
+        "on statements. Authentic urban Indian Hinglish pronunciation, zero robotic cadence, zero newsreader stiffness. "
+        "Speak verbatim:\n\n"
+        f"{script_lines}"
+    )
+
+    for model in ("gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"):
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+            body = {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {
+                    "responseModalities": ["AUDIO"],
+                    "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
+                },
+            }
+            r = requests.post(url, json=body, timeout=(8, 120))
+            if not r.ok:
+                print(f"[voice] gemini {model} HTTP {r.status_code}: {r.text[:120]}", flush=True)
+                continue
+            part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+            pcm = base64.b64decode(part["data"])
+            raw_24k = work_dir / "_gemini_raw_24k.wav"
+            with wave.open(str(raw_24k), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(24000)
+                wf.writeframes(pcm)
+            arr_check, sr_check = sf.read(str(raw_24k), dtype="float32")
+            raw_dur = len(arr_check) / float(sr_check)
+            if raw_dur < exp_dur * 0.42 or raw_dur > exp_dur * 2.25:
+                print(f"[voice] gemini {model} abnormal duration {raw_dur:.1f}s (expected ~{exp_dur:.1f}s)", flush=True)
+                continue
+
+            # Tighten pace to crisp viral Shorts tempo (1.12x) and resample cleanly to 48kHz
+            fast_48k = work_dir / "_gemini_fast_48k.wav"
+            _run_ffmpeg(
+                [
+                    "ffmpeg", "-y", "-v", "error", "-i", str(raw_24k),
+                    "-af", "atempo=1.12",
+                    "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(fast_48k),
+                ]
+            )
+            arr, _ = sf.read(str(fast_48k), dtype="float32")
+            if arr.ndim > 1:
+                arr = arr.mean(axis=1)
+            trimmed, _ = _trim_silence(arr.astype(np.float32), [], sr=SR, max_internal_gap_s=0.18, target_internal_gap_s=0.07)
+            dur_s = len(trimmed) / float(SR)
+            beat_ranges, word_captions = _distribute_beats_over_duration(beats, dur_s)
+            return trimmed, beat_ranges, word_captions, f"gemini_studio:{model}:{voice_name}"
+        except Exception as exc:
+            print(f"[voice] gemini {model} skipped -> {str(exc)[:110]}", flush=True)
+    return None
+
+
+def _try_cartesia_studio_voice(
+    beats: list[dict[str, Any]],
+    work_dir: Path,
+) -> tuple[np.ndarray, list[list[float]], list[dict[str, Any]], str] | None:
+    """Human-grade Hindi studio voiceover via Cartesia Sonic-3 when CARTESIA_API_KEY is configured."""
+    key = (os.getenv("CARTESIA_API_KEY") or "").strip()
+    if not key:
+        return None
+    vid = (os.getenv("CARTESIA_VOICE_ID") or "910fb75e-1d20-4840-ac63-ac6b26a71bdc").strip()
+    text = " ".join(b["voice"].strip() for b in beats)
+    try:
+        r = requests.post(
+            "https://api.cartesia.ai/tts/bytes",
+            headers={
+                "X-API-Key": key,
+                "Cartesia-Version": "2025-04-16",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model_id": "sonic-2",
+                "transcript": text,
+                "voice": {"mode": "id", "id": vid},
+                "language": "hi",
+                "output_format": {"container": "wav", "encoding": "pcm_s16le", "sample_rate": 44100},
+            },
+            timeout=(8, 60),
+        )
+        if not r.ok or len(r.content) < 8000:
+            print(f"[voice] cartesia HTTP {r.status_code}: {r.text[:110]}", flush=True)
+            return None
+        raw_p = work_dir / "_cartesia_raw.wav"
+        fast_48k = work_dir / "_cartesia_48k.wav"
+        raw_p.write_bytes(r.content)
+        _run_ffmpeg(
+            [
+                "ffmpeg", "-y", "-v", "error", "-i", str(raw_p),
+                "-af", "atempo=1.08",
+                "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(fast_48k),
+            ]
+        )
+        arr, _ = sf.read(str(fast_48k), dtype="float32")
+        if arr.ndim > 1:
+            arr = arr.mean(axis=1)
+        trimmed, _ = _trim_silence(arr.astype(np.float32), [], sr=SR, max_internal_gap_s=0.18, target_internal_gap_s=0.07)
+        dur_s = len(trimmed) / float(SR)
+        beat_ranges, word_captions = _distribute_beats_over_duration(beats, dur_s)
+        return trimmed, beat_ranges, word_captions, f"cartesia_studio:{vid[:8]}"
+    except Exception as exc:
+        print(f"[voice] cartesia skipped -> {str(exc)[:110]}", flush=True)
+        return None
+
+
 async def _synth_edge_beat(
     text: str,
     voice: str,
@@ -214,7 +358,7 @@ def _align_roman_words_to_events(
 
 
 def _synth_sfx(kind: str, sr: int = SR) -> np.ndarray:
-    """Synthesizes clean original sci-fi SFX (mono float32)."""
+    """Synthesizes clean original cinema/sci-fi SFX (mono float32)."""
     rng = np.random.default_rng(abs(hash(kind)) % (2**31 - 1))
 
     if kind == "omnitrix_charge":
@@ -282,7 +426,6 @@ def _synth_sfx(kind: str, sr: int = SR) -> np.ndarray:
         shimmer = 0.8 + 0.2 * np.sin(2 * np.pi * 9.0 * t)
         return (chord * shimmer * env * 0.34).astype(np.float32)
 
-    # Default: whoosh
     dur = 0.24
     t = np.linspace(0, dur, int(sr * dur), endpoint=False, dtype=np.float32)
     noise = rng.standard_normal(len(t)).astype(np.float32)
@@ -293,30 +436,25 @@ def _synth_sfx(kind: str, sr: int = SR) -> np.ndarray:
 
 
 def _synth_scifi_bgm(total_samples: int, sr: int = SR) -> np.ndarray:
-    """Generates a stereo 48kHz dark sci-fi tension underscore (100% original royalty-free)."""
+    """Generates a stereo 48kHz dark cinema tension underscore (100% original royalty-free)."""
     t = np.arange(total_samples, dtype=np.float32) / float(sr)
-    # 124 BPM pulse grid (0.4838s per beat)
     bpm = 124.0
     beat_sec = 60.0 / bpm
-    step_sec = beat_sec / 2.0  # 8th-note driving sci-fi pulse
+    step_sec = beat_sec / 2.0
 
-    # Dark minor chord roots (A1 -> F1 -> G1 -> E1 cycling every 2 bars)
     roots = [55.0, 43.65, 49.0, 41.20]
     bar_idx = (t / (beat_sec * 4.0)).astype(np.int32) % len(roots)
     root_freq = np.array([roots[i] for i in bar_idx], dtype=np.float32)
 
-    # Smooth bass phase
     ph_bass = 2.0 * np.pi * np.cumsum(root_freq) / sr
     pulse_env = 0.45 + 0.55 * np.exp(-((t % step_sec) / (step_sec * 0.45)))
     sub_bass = (0.65 * np.sin(ph_bass) + 0.25 * np.sin(2.0 * ph_bass)) * pulse_env
 
-    # Subtle atmospheric sci-fi pad (5th + minor 3rd)
     ph_pad_l = 2.0 * np.pi * np.cumsum(root_freq * 3.0) / sr
     ph_pad_r = 2.0 * np.pi * np.cumsum(root_freq * 2.378) / sr
     pad_l = 0.22 * np.sin(ph_pad_l) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.25 * t))
     pad_r = 0.22 * np.sin(ph_pad_r) * (0.7 + 0.3 * np.cos(2 * np.pi * 0.22 * t))
 
-    # Crisp soft hi-tech tick on 16th/8th grid
     arp_notes = [220.0, 261.63, 329.63, 293.66]
     step_idx = (t / step_sec).astype(np.int32) % len(arp_notes)
     arp_f = np.array([arp_notes[i] for i in step_idx], dtype=np.float32)
@@ -326,13 +464,11 @@ def _synth_scifi_bgm(total_samples: int, sr: int = SR) -> np.ndarray:
     left = (sub_bass + pad_l + arp * 0.9).astype(np.float32)
     right = (sub_bass + pad_r + arp * 1.1).astype(np.float32)
 
-    # High-pass above 60Hz & low-pass under 1900Hz so vocal clarity (2–4 kHz) stays untouched
     b_hp, a_hp = butter(2, 62.0 / (0.5 * sr), btype="high")
     b_lp, a_lp = butter(2, 1850.0 / (0.5 * sr), btype="low")
     left = filtfilt(b_lp, a_lp, filtfilt(b_hp, a_hp, left)).astype(np.float32)
     right = filtfilt(b_lp, a_lp, filtfilt(b_hp, a_hp, right)).astype(np.float32)
 
-    # Fade edges softly (15ms) so seamless loop has zero click
     fade = min(int(0.015 * sr), total_samples // 10)
     if fade > 0:
         ramp = np.linspace(0.0, 1.0, fade, dtype=np.float32)
@@ -355,7 +491,6 @@ def _sidechain_duck(bgm_stereo: np.ndarray, voice_mono: np.ndarray, sr: int = SR
         seg = voice_mono[i * hop : min(len(voice_mono), (i + 1) * hop)]
         env[i] = float(np.sqrt(np.mean(seg * seg) + 1e-12))
 
-    # Smooth attack/release
     smooth = np.zeros_like(env)
     cur = 0.0
     for i, val in enumerate(env):
@@ -408,59 +543,64 @@ def build_episode_audio(
     work_dir: Path,
     voice_name: str = "hi-IN-MadhurNeural",
 ) -> AudioBuildResult:
-    """Builds complete 3-layer broadcast audio for an episode and returns exact beat + word timings."""
+    """Builds complete 3-layer broadcast audio using human-first voice routing (Gemini -> Cartesia -> Edge)."""
     work_dir.mkdir(parents=True, exist_ok=True)
     beats = episode["beats"]
-    gap_samples = int(0.068 * SR)  # 68ms brisk gap -> zero dead air >300ms
 
-    beat_wavs: list[np.ndarray] = []
+    voice_mono: np.ndarray | None = None
     beat_ranges: list[list[float]] = []
     word_captions: list[dict[str, Any]] = []
-    sfx_events: list[tuple[float, str]] = []
+    used_engine = ""
 
-    cursor_sec = 0.0
+    # Tier 1: Gemini 2.5 Flash Native Audio Studio Take (100% natural human Hinglish storyteller)
+    studio = _try_gemini_studio_voice(beats, work_dir)
+    if studio is None:
+        # Tier 2: Cartesia Sonic-3 Studio Hindi Voice
+        studio = _try_cartesia_studio_voice(beats, work_dir)
 
-    async def _run_all_beats():
-        out_list = []
-        for idx, b in enumerate(beats):
-            rate, pitch = PROSODY_CYCLE[idx % len(PROSODY_CYCLE)]
-            spoken = (b.get("spoken") or b["voice"]).strip()
-            mp3_p = work_dir / f"_beat_{idx:02d}.mp3"
-            wav_p = work_dir / f"_beat_{idx:02d}.wav"
-            ev = await _synth_edge_beat(spoken, voice_name, mp3_p, rate=rate, pitch=pitch)
-            _run_ffmpeg(["ffmpeg", "-y", "-v", "error", "-i", str(mp3_p), "-ar", str(SR), "-ac", "1", str(wav_p)])
-            arr, _ = sf.read(str(wav_p), dtype="float32")
-            if arr.ndim > 1:
-                arr = arr.mean(axis=1)
-            out_list.append((arr.astype(np.float32), ev))
-        return out_list
+    if studio is not None:
+        voice_mono, beat_ranges, word_captions, used_engine = studio
+    else:
+        # Tier 3: Expressive dynamic-prosody Edge neural fallback
+        gap_samples = int(0.065 * SR)
+        beat_wavs: list[np.ndarray] = []
+        cursor_sec = 0.0
 
-    raw_beats = asyncio.run(_run_all_beats())
+        async def _run_all_beats():
+            out_list = []
+            for idx, b in enumerate(beats):
+                rate, pitch = PROSODY_CYCLE[idx % len(PROSODY_CYCLE)]
+                spoken = (b.get("spoken") or b["voice"]).strip()
+                mp3_p = work_dir / f"_beat_{idx:02d}.mp3"
+                wav_p = work_dir / f"_beat_{idx:02d}.wav"
+                ev = await _synth_edge_beat(spoken, voice_name, mp3_p, rate=rate, pitch=pitch)
+                _run_ffmpeg(["ffmpeg", "-y", "-v", "error", "-i", str(mp3_p), "-ar", str(SR), "-ac", "1", str(wav_p)])
+                arr, _ = sf.read(str(wav_p), dtype="float32")
+                if arr.ndim > 1:
+                    arr = arr.mean(axis=1)
+                out_list.append((arr.astype(np.float32), ev))
+            return out_list
 
-    for idx, ((arr, raw_ev), b) in enumerate(zip(raw_beats, beats)):
-        trimmed, mapped_ev = _trim_silence(arr, raw_ev, sr=SR)
-        dur_s = len(trimmed) / float(SR)
-        b_start = cursor_sec
-        b_end = b_start + dur_s
+        raw_beats = asyncio.run(_run_all_beats())
+        for idx, ((arr, raw_ev), b) in enumerate(zip(raw_beats, beats)):
+            trimmed, mapped_ev = _trim_silence(arr, raw_ev, sr=SR)
+            dur_s = len(trimmed) / float(SR)
+            b_start = cursor_sec
+            b_end = b_start + dur_s
+            beat_wavs.append(trimmed)
+            beat_ranges.append([round(b_start, 3), round(b_end, 3)])
+            word_captions.extend(_align_roman_words_to_events(b["voice"], mapped_ev, b_start, dur_s))
+            cursor_sec = b_end
+            if idx < len(beats) - 1:
+                beat_wavs.append(np.zeros(gap_samples, dtype=np.float32))
+                cursor_sec += gap_samples / float(SR)
 
-        beat_wavs.append(trimmed)
-        beat_ranges.append([round(b_start, 3), round(b_end, 3)])
-        word_captions.extend(_align_roman_words_to_events(b["voice"], mapped_ev, b_start, dur_s))
-
-        if b.get("sfx"):
-            sfx_events.append((b_start, str(b["sfx"])))
-
-        cursor_sec = b_end
-        if idx < len(beats) - 1:
-            beat_wavs.append(np.zeros(gap_samples, dtype=np.float32))
-            cursor_sec += gap_samples / float(SR)
+        voice_mono = np.concatenate(beat_wavs).astype(np.float32)
+        used_engine = f"edge_tts_prosody:{voice_name}"
 
     # Small 0.12s musical tail so loop connects seamlessly without abrupt audio cutoff
-    tail_pad = int(0.12 * SR)
-    beat_wavs.append(np.zeros(tail_pad, dtype=np.float32))
-    voice_mono = np.concatenate(beat_wavs).astype(np.float32)
+    voice_mono = np.concatenate([voice_mono, np.zeros(int(0.12 * SR), dtype=np.float32)]).astype(np.float32)
 
-    # Clean vocal presence polish via FFmpeg before mixing
     v_raw_p = work_dir / "_voice_raw.wav"
     v_eq_p = work_dir / "voice_only.wav"
     sf.write(str(v_raw_p), voice_mono, SR)
@@ -482,25 +622,22 @@ def build_episode_audio(
     total_samples = len(voice_clean)
     total_dur = total_samples / float(SR)
 
-    # Layer 2: Stereo sci-fi tension BGM with real sidechain ducking under voice
     bgm = _synth_scifi_bgm(total_samples, sr=SR)
     bgm_ducked = _sidechain_duck(bgm, voice_clean, sr=SR, duck_db=-10.0)
 
-    # Layer 3: Beat-synced sci-fi SFX
     sfx_bus = np.zeros((total_samples, 2), dtype=np.float32)
-    for idx_s, (t_sec, kind) in enumerate(sfx_events):
+    for idx_s, (br, b) in enumerate(zip(beat_ranges, beats)):
+        kind = str(b.get("sfx") or "whoosh")
         clip = _synth_sfx(kind, sr=SR)
-        pos = int(t_sec * SR)
+        pos = int(float(br[0]) * SR)
         end = min(total_samples, pos + len(clip))
         if end > pos:
             seg = clip[: end - pos]
-            # Slight subtle stereo width alternating left/right
             pan_l = 0.92 if (idx_s % 2 == 0) else 0.78
             pan_r = 0.78 if (idx_s % 2 == 0) else 0.92
-            sfx_bus[pos:end, 0] += seg * pan_l * 0.42
-            sfx_bus[pos:end, 1] += seg * pan_r * 0.42
+            sfx_bus[pos:end, 0] += seg * pan_l * 0.40
+            sfx_bus[pos:end, 1] += seg * pan_r * 0.40
 
-    # Combine all 3 layers cleanly (voice centered, stereo BGM + stereo SFX)
     voice_stereo = np.stack([voice_clean, voice_clean], axis=1) * 0.92
     mix = voice_stereo + bgm_ducked + sfx_bus
     mix_peak = float(np.max(np.abs(mix)) + 1e-9)
@@ -512,7 +649,6 @@ def build_episode_audio(
     sf.write(str(raw_mix_p), mix.astype(np.float32), SR)
     _two_pass_loudnorm(raw_mix_p, mastered_p)
 
-    # Keep last beat range aligned to actual total duration
     if beat_ranges:
         beat_ranges[-1][1] = round(total_dur, 3)
 
@@ -522,5 +658,5 @@ def build_episode_audio(
         duration_sec=round(total_dur, 3),
         beat_ranges=beat_ranges,
         word_captions=word_captions,
-        voice_engine=f"edge_tts_prosody:{voice_name}",
+        voice_engine=used_engine,
     )

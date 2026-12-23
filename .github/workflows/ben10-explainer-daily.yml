@@ -78,8 +78,11 @@ jobs:
           [ -n "$YOUTUBE_TOKEN_JSON" ] && printf '%s' "$YOUTUBE_TOKEN_JSON" > secrets/youtube_token.json || true
           [ -n "$IG_SESSION_JSON" ] && printf '%s' "$IG_SESSION_JSON" > secrets/ig_session_primary.json || true
 
-      - name: Render Explainer (Visuals + 3-Layer Sound) & Auto-Upload Remotely
+      - name: Render Explainer (Real HD Cinema B-Roll + Human Studio Voice) & Auto-Upload Remotely
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          CARTESIA_VOICE_ID: ${{ secrets.CARTESIA_VOICE_ID }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           IG_BEN10_USER_ID: ${{ secrets.IG_BEN10_USER_ID }}

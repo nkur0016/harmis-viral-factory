@@ -50,6 +50,15 @@ def test_policy_rejects_missing_sources_and_banned_hooks():
     with pytest.raises(ValueError, match="hook opener"):
         validate_episode_policy(bad_hook)
 
+    bad_ai = {
+        "id": "bad3",
+        "title": "Ben 10 AI Secret",
+        "sources": ["Ben 10 Classic S1E1"],
+        "beats": [{"voice": "Omnitrix ka secret test", "hud_label": "AI MODE"}] * 8,
+    }
+    with pytest.raises(ValueError, match="disallowed 'AI'"):
+        validate_episode_policy(bad_ai)
+
 
 def test_sound_primitives_no_nan_and_sidechain_ducks():
     for kind in ("omnitrix_charge", "impact_boom", "glitch_hit", "dna_scan", "alarm", "whoosh", "solar_flare"):

@@ -458,10 +458,10 @@ def _draw_text_overlays(
     )
     draw.text(((W - hw) // 2 - hb[0], y0 + pad_y - hb[1]), hud_text, font=f_hud, fill=accent_rgb)
 
-    # 2. Bold Punchy Beat Banner (replace emoji BEFORE ASCII filter so '❌' -> 'X' cleanly!)
+    # 2. Bold Punchy Beat Banner (strict ASCII filter after '❌' -> 'X' so ZERO emoji tofu boxes ever appear!)
     raw_banner = (episode["hook_banner"] if t < 2.0 else beat.get("caption", "")).upper()
-    raw_banner = raw_banner.replace("❌", "X").replace("⚡", "").replace("🤯", "").replace("😱", "").replace("🤖", "")
-    clean_banner = " ".join("".join(ch for ch in raw_banner if ord(ch) < 0x2600).split())
+    raw_banner = raw_banner.replace("❌", "X")
+    clean_banner = " ".join("".join(ch for ch in raw_banner if 32 <= ord(ch) < 127).split())
     if clean_banner:
         f_ban = fonts["banner"]
         bb = draw.textbbox((0, 0), clean_banner, font=f_ban)
@@ -564,6 +564,17 @@ def _draw_text_overlays(
     return cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2BGR)
 
 
+def _apply_cinema_vignette(frame: np.ndarray, accent_bgr: tuple[int, int, int]) -> np.ndarray:
+    """Applies subtle top/bottom dark cinema legibility gradient while keeping center footage bright and vivid."""
+    out = frame.astype(np.float32)
+    # Darken top band (0..360) and lower caption band (1260..1920) smoothly so text reads cleanly over bright B-roll
+    out[:360] *= np.linspace(0.46, 0.92, 360, dtype=np.float32)[:, None, None]
+    out[1260:] *= np.linspace(0.92, 0.42, H - 1260, dtype=np.float32)[:, None, None]
+    # Subtle 10% accent tint along outer top/bottom edge for cohesive cinema color grade
+    out[:160] += np.array(accent_bgr, dtype=np.float32) * 0.08
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
 def render_episode_video(
     episode: dict[str, Any],
     audio_wav: Path,
@@ -573,7 +584,9 @@ def render_episode_video(
     out_mp4: Path,
     out_thumb: Path,
 ) -> Path:
-    """Renders 1080x1920 @ 30fps procedural motion-graphics MP4 piped directly to FFmpeg + audio mux."""
+    """Renders 1080x1920 @ 30fps Real HD Cinema B-Roll Explainer (<=1.6s fast cuts, zero AI slop)."""
+    from .broll_fetcher import fetch_episode_broll_clips, load_vertical_clip_frames
+
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     beats = episode["beats"]
     total_frames = max(1, int(round(duration_sec * FPS)))
@@ -588,12 +601,22 @@ def render_episode_video(
         "cta": _load_font(28),
     }
 
-    # Precompute radial glow bases per beat so rendering stays blazing fast
-    glow_bases = [
+    # Cut a fresh real HD cinema shot every 1.60s (strictly <= 1.8s viral Shorts pacing!)
+    shot_sec = 1.60
+    shot_frames = max(24, int(round(shot_sec * FPS)))
+    num_shots = max(1, int(math.ceil(total_frames / float(shot_frames))))
+
+    broll_cache = out_mp4.parent.parent / "_broll_cache"
+    real_clips = fetch_episode_broll_clips(episode, broll_cache, target_clips=min(num_shots, 18))
+    use_real_broll = len(real_clips) >= 4
+    print(f"[explainer]     Real HD cinema B-roll clips ready: {len(real_clips)} (mode={'REAL_CINEMA_1.6S' if use_real_broll else 'PROCEDURAL_FALLBACK'})", flush=True)
+
+    # Precompute procedural fallback bases only if needed
+    glow_bases = [] if use_real_broll else [
         _make_radial_glow_base(_hex_to_bgr(b.get("accent", "#39FF14")), _hex_to_bgr(b.get("secondary", "#FF3B5C")))
         for b in beats
     ]
-    particles = ParticleField(count=46, seed=42)
+    particles = ParticleField(count=36, seed=42)
 
     cmd = [
         "ffmpeg", "-y", "-v", "error",
@@ -612,11 +635,12 @@ def render_episode_video(
     assert proc.stdin is not None
 
     frame0_cache: np.ndarray | None = None
+    cur_shot_idx = -1
+    cur_shot_buf: list[np.ndarray] = []
 
     for fidx in range(total_frames):
         t = fidx / float(FPS)
 
-        # Find current beat
         b_idx = len(beats) - 1
         for i, (bs, be) in enumerate(beat_ranges):
             if bs <= t <= be:
@@ -625,51 +649,70 @@ def render_episode_video(
         beat = beats[b_idx]
         bs, be = beat_ranges[b_idx]
         local_p = max(0.0, min(1.0, (t - bs) / max(0.2, be - bs)))
-
         accent_bgr = _hex_to_bgr(beat.get("accent", "#39FF14"))
         sec_bgr = _hex_to_bgr(beat.get("secondary", "#FF3B5C"))
 
-        frame = glow_bases[b_idx].copy()
-        _draw_perspective_grid(frame, t, accent_bgr)
-        particles.draw(frame, t, accent_bgr, sec_bgr)
+        if use_real_broll:
+            s_idx = fidx // shot_frames
+            in_shot_f = fidx % shot_frames
+            if s_idx != cur_shot_idx:
+                cur_shot_idx = s_idx
+                clip_p = real_clips[s_idx % len(real_clips)]
+                cur_shot_buf = load_vertical_clip_frames(clip_p, shot_frames, width=W, height=H, fps=FPS)
+            if cur_shot_buf:
+                frame = cur_shot_buf[in_shot_f % len(cur_shot_buf)].copy()
+            else:
+                frame = _make_radial_glow_base(accent_bgr, sec_bgr)
 
-        st = beat.get("scene_type", "omnitrix_core")
-        if st == "omnitrix_core":
-            _draw_omnitrix_core(frame, t, local_p, accent_bgr, sec_bgr)
-        elif st == "dna_helix":
-            _draw_dna_helix(frame, t, local_p, accent_bgr, sec_bgr)
-        elif st == "alien_silhouette":
-            _draw_alien_silhouette(frame, t, local_p, accent_bgr, sec_bgr)
-        elif st == "power_comparison":
-            _draw_power_comparison(frame, t, local_p, beat.get("stats", []), accent_bgr, sec_bgr)
-        elif st == "breach_shatter":
-            _draw_breach_shatter(frame, t, local_p, accent_bgr, sec_bgr)
-        elif st == "solar_burst":
-            _draw_solar_burst(frame, t, local_p, accent_bgr, sec_bgr)
+            # Dynamic Ken-Burns punch-in per 1.6s shot so every frame pops with cinema energy
+            shot_p = in_shot_f / float(max(1, shot_frames - 1))
+            zoom = 1.0 + 0.065 * shot_p
+            if zoom > 1.001:
+                zw, zh = int(W / zoom), int(H / zoom)
+                zx = (W - zw) // 2 + int(8 * math.sin(t * 2.4))
+                zy = (H - zh) // 2 + int(6 * math.cos(t * 1.9))
+                zx = max(0, min(W - zw, zx))
+                zy = max(0, min(H - zh, zy))
+                frame = cv2.resize(frame[zy : zy + zh, zx : zx + zw], (W, H), interpolation=cv2.INTER_LINEAR)
+
+            frame = _apply_cinema_vignette(frame, accent_bgr)
+            if fidx == 0:
+                frame0_cache = frame.copy()
+            elif frame0_cache is not None and (duration_sec - t) < 0.30:
+                blend = max(0.0, min(0.75, (0.30 - (duration_sec - t)) / 0.30 * 0.75))
+                frame = cv2.addWeighted(frame, 1.0 - blend, frame0_cache, blend, 0.0)
+            # Clean documentary overlays only (drawn AFTER loop background blend so text stays razor sharp!)
+            clean_beat = dict(beat)
+            clean_beat["scene_type"] = "cinema_broll"
+            frame = _draw_text_overlays(frame, clean_beat, episode, t, duration_sec, word_captions, fonts)
         else:
-            _draw_omnitrix_core(frame, t, local_p, accent_bgr, sec_bgr)
-
-        # Subtle micro punch-in zoom per beat so every pixel stays alive (zero static holds)
-        zoom = 1.0 + 0.045 * local_p
-        if zoom > 1.001:
-            zw, zh = int(W / zoom), int(H / zoom)
-            zx = (W - zw) // 2 + int(6 * math.sin(t * 2.1))
-            zy = (H - zh) // 2 + int(6 * math.cos(t * 1.7))
-            zx = max(0, min(W - zw, zx))
-            zy = max(0, min(H - zh, zy))
-            frame = cv2.resize(frame[zy : zy + zh, zx : zx + zw], (W, H), interpolation=cv2.INTER_LINEAR)
-
-        # Overlay crisp safe-zone HUD, Hook Banner, and WordBoundary Captions
-        frame = _draw_text_overlays(frame, beat, episode, t, duration_sec, word_captions, fonts)
+            frame = glow_bases[b_idx].copy()
+            _draw_perspective_grid(frame, t, accent_bgr)
+            particles.draw(frame, t, accent_bgr, sec_bgr)
+            st = beat.get("scene_type", "omnitrix_core")
+            if st == "omnitrix_core":
+                _draw_omnitrix_core(frame, t, local_p, accent_bgr, sec_bgr)
+            elif st == "dna_helix":
+                _draw_dna_helix(frame, t, local_p, accent_bgr, sec_bgr)
+            elif st == "alien_silhouette":
+                _draw_alien_silhouette(frame, t, local_p, accent_bgr, sec_bgr)
+            elif st == "power_comparison":
+                _draw_power_comparison(frame, t, local_p, beat.get("stats", []), accent_bgr, sec_bgr)
+            elif st == "breach_shatter":
+                _draw_breach_shatter(frame, t, local_p, accent_bgr, sec_bgr)
+            elif st == "solar_burst":
+                _draw_solar_burst(frame, t, local_p, accent_bgr, sec_bgr)
+            else:
+                _draw_omnitrix_core(frame, t, local_p, accent_bgr, sec_bgr)
+            if fidx == 0:
+                frame0_cache = frame.copy()
+            elif frame0_cache is not None and (duration_sec - t) < 0.30:
+                blend = max(0.0, min(0.75, (0.30 - (duration_sec - t)) / 0.30 * 0.75))
+                frame = cv2.addWeighted(frame, 1.0 - blend, frame0_cache, blend, 0.0)
+            frame = _draw_text_overlays(frame, beat, episode, t, duration_sec, word_captions, fonts)
 
         if fidx == 0:
-            frame0_cache = frame.copy()
             cv2.imwrite(str(out_thumb), frame, [cv2.IMWRITE_JPEG_QUALITY, 94])
-
-        # Seamless loop mirror: gently cross-blend final 0.35s back to Frame 0.00s
-        if frame0_cache is not None and (duration_sec - t) < 0.35:
-            blend = max(0.0, min(0.75, (0.35 - (duration_sec - t)) / 0.35 * 0.75))
-            frame = cv2.addWeighted(frame, 1.0 - blend, frame0_cache, blend, 0.0)
 
         proc.stdin.write(frame.tobytes())
 

@@ -45,7 +45,11 @@
             99
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "lightning",
+          "galaxy"
+        ]
       },
       {
         "voice": "kyunki ek alien ne khud Omnitrix ka control andar se tod diya tha.",
@@ -65,7 +69,11 @@
             96
           ]
         ],
-        "sfx": "glitch_hit"
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "futuristic",
+          "neon"
+        ]
       },
       {
         "voice": "Starting mein sabko laga Ghostfreak sirf invisibility wala normal alien hai.",
@@ -85,7 +93,11 @@
             32
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "shadow",
+          "lightning"
+        ]
       },
       {
         "voice": "Par uske andar villain Zs'Skayr ki asli consciousness zinda thi —",
@@ -105,7 +117,11 @@
             98
           ]
         ],
-        "sfx": "alarm"
+        "sfx": "alarm",
+        "broll_queries": [
+          "mystery",
+          "fire"
+        ]
       },
       {
         "voice": "kyunki Ectonurite species ka dimaag ek single DNA strand mein bhi survive karta hai.",
@@ -125,7 +141,11 @@
             100
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "science",
+          "galaxy"
+        ]
       },
       {
         "voice": "Jab Omnitrix ne uska DNA scan kiya, villain khud watch ke andar trap ho gaya.",
@@ -145,7 +165,11 @@
             88
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "futuristic",
+          "neon"
+        ]
       },
       {
         "voice": "Isliye jab bhi Ben Ghostfreak banta, use ajeeb darkness aur control loss feel hota.",
@@ -165,7 +189,11 @@
             94
           ]
         ],
-        "sfx": "glitch_hit"
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "explosion",
+          "lightning"
+        ]
       },
       {
         "voice": "Aur Ghostfreaked Out episode mein usne watch tod kar Ben ki body possess karni chahi.",
@@ -185,7 +213,11 @@
             0
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "rain",
+          "fire"
+        ]
       },
       {
         "voice": "Baaki 9 aliens sirf weapons the, par ye akela Ben ke liye death trap tha.",
@@ -205,7 +237,11 @@
             100
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "lightning",
+          "galaxy"
+        ]
       },
       {
         "voice": "Sirf direct sunlight ki wajah se Ben us din zinda bacha —",
@@ -225,7 +261,11 @@
             5
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "space",
+          "neon"
+        ]
       },
       {
         "voice": "aur isi dark secret ne prove kar diya ki",
@@ -245,7 +285,11 @@
             99
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "explosion",
+          "lightning"
+        ]
       }
     ]
   },
@@ -289,7 +333,11 @@
             1
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "neon",
+          "galaxy"
+        ]
       },
       {
         "voice": "kyunki Azmuth ne Omnitrix mein ek secret failsafe program lock kiya tha.",
@@ -301,7 +349,7 @@
         "secondary": "#39FF14",
         "stats": [
           [
-            "AI SPEED",
+            "CORE SPEED",
             99
           ],
           [
@@ -309,7 +357,11 @@
             100
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laboratory",
+          "neon"
+        ]
       },
       {
         "voice": "Jaise hi Ben ki jaan par fatal attack aata hai, watch human brain se fast react karti hai.",
@@ -325,11 +377,15 @@
             15
           ],
           [
-            "OMNITRIX AI",
+            "OMNITRIX CORE",
             100
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "explosion",
+          "lightning"
+        ]
       },
       {
         "voice": "Omniverse finale mein jab Big Bang explosion Ben ke haath mein hua —",
@@ -349,7 +405,11 @@
             2
           ]
         ],
-        "sfx": "alarm"
+        "sfx": "alarm",
+        "broll_queries": [
+          "clouds",
+          "fire"
+        ]
       },
       {
         "voice": "tab Omnitrix ne millisecond mein Ben ke saare aliens cycle kar diye.",
@@ -369,7 +429,11 @@
             95
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "neon",
+          "galaxy"
+        ]
       },
       {
         "voice": "Aur exact wahi alien select kiya jo pure universe ki energy absorb kar sake — Feedback.",
@@ -389,7 +453,11 @@
             100
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "smoke",
+          "neon"
+        ]
       },
       {
         "voice": "Matlab Ben ko dial press karne ki bhi zaroorat nahi hoti —",
@@ -409,7 +477,11 @@
             100
           ]
         ],
-        "sfx": "glitch_hit"
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "sparks",
+          "lightning"
+        ]
       },
       {
         "voice": "watch khud usko exact survival form mein badal deti hai.",
@@ -429,7 +501,11 @@
             0
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "abstract",
+          "fire"
+        ]
       },
       {
         "voice": "Yahi reason hai ki Vilgax jaisa galaxy warlord bhi Ben ko khatam nahi kar paya —",
@@ -449,7 +525,11 @@
             100
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "lightning",
+          "galaxy"
+        ]
       },
       {
         "voice": "aur isi hidden technology ki wajah se",
@@ -469,7 +549,11 @@
             100
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "futuristic",
+          "neon"
+        ]
       }
     ]
   },
@@ -493,7 +577,7 @@
     ],
     "ig_caption": "Bachpan mein hume lagta tha Omnitrix kharab hai, par Azmuth ne asli reason khud reveal kiya tha! 🤯⚡\n\nComment \"WATCH\" — Omnitrix ke 5 mind-blowing Canon Facts DM mein le lo!\n\n#ben10hindi #omnitrix #ben10facts #cartoonexplained #reelsindia",
     "pinned_comment": "Comment \"WATCH\" — Omnitrix ke 5 canon secrets bhej dunga jo 90% fans miss kar dete hain!",
-    "dm_reply": "Omnitrix Wrong Alien Canon Truth: 1) Ben slams the dial too hard -> randomizes the timer/dial; 2) The Omnitrix AI overrides Ben's impulsive picks to give him the exact alien needed to survive!",
+    "dm_reply": "Omnitrix Wrong Alien Canon Truth: 1) Ben slams the dial too hard -> randomizes the timer/dial; 2) The Omnitrix Tech overrides Ben's impulsive picks to give him the exact alien needed to survive!",
     "beats": [
       {
         "voice": "Omnitrix Ben ko galat alien kisi glitch ki wajah se nahi deta tha —",
@@ -509,11 +593,15 @@
             0
           ],
           [
-            "AI OVERRIDE",
+            "SMART OVERRIDE",
             100
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "neon",
+          "galaxy"
+        ]
       },
       {
         "voice": "iska asli reason khud creator Azmuth ne reveal kiya tha.",
@@ -533,7 +621,11 @@
             99
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laboratory",
+          "neon"
+        ]
       },
       {
         "voice": "Pehla reason: Ben hamesha Omnitrix ke dial ko zor se thappad maarta tha.",
@@ -553,7 +645,11 @@
             88
           ]
         ],
-        "sfx": "glitch_hit"
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "sparks",
+          "lightning"
+        ]
       },
       {
         "voice": "Azmuth ne seedha bola ki dial par zor se maarne se timeout aur selection randomize ho jata hai.",
@@ -573,19 +669,23 @@
             18
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "energy",
+          "fire"
+        ]
       },
       {
         "voice": "Par doosra reason aur zyada genius hai —",
         "spoken": "पर दूसरा रीज़न और ज़्यादा जीनियस है,",
         "caption": "REASON #2 IS GENIUS",
         "scene_type": "omnitrix_core",
-        "hud_label": "AI MODE: ENABLED",
+        "hud_label": "SMART MODE: ENABLED",
         "accent": "#39FF14",
         "secondary": "#00E5FF",
         "stats": [
           [
-            "TACTICAL AI",
+            "TACTICAL CORE",
             99
           ],
           [
@@ -593,7 +693,11 @@
             100
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "neon",
+          "galaxy"
+        ]
       },
       {
         "voice": "Ben har fight mein sirf Humungousaur ya Four Arms jaisa brute power chahta tha.",
@@ -613,12 +717,16 @@
             22
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "fire",
+          "neon"
+        ]
       },
       {
-        "voice": "Par Omnitrix ka smart AI situation scan karke wahi alien deta jo us moment mein zaroori tha.",
-        "spoken": "पर ओम्निट्रिक्स का स्मार्ट एआई सिचुएशन स्कैन करके वही एलियन देता जो उस मोमेंट में ज़रूरी था।",
-        "caption": "AI PICKED THE BEST",
+        "voice": "Par Omnitrix ka smart system situation scan karke wahi alien deta jo us moment mein zaroori tha.",
+        "spoken": "पर ओम्निट्रिक्स का स्मार्ट सिस्टम सिचुएशन स्कैन करके वही एलियन देता जो उस मोमेंट में ज़रूरी था।",
+        "caption": "WATCH PICKED THE BEST",
         "scene_type": "dna_helix",
         "hud_label": "THREAT MATCH: 100%",
         "accent": "#39FF14",
@@ -633,7 +741,11 @@
             97
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "microscope",
+          "lightning"
+        ]
       },
       {
         "voice": "Jaise Grey Matter jab brain chahiye, ya Ripjaws jab underwater rescue karna ho.",
@@ -653,7 +765,11 @@
             96
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "mystery",
+          "fire"
+        ]
       },
       {
         "voice": "Finale mein Ben ne khud accept kiya ki watch hamesha use wahi deti thi jo uske liye best tha —",
@@ -673,7 +789,11 @@
             100
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "sun",
+          "galaxy"
+        ]
       },
       {
         "voice": "aur isi smart design ki wajah se",
@@ -689,11 +809,15 @@
             0
           ],
           [
-            "AI OVERRIDE",
+            "SMART OVERRIDE",
             100
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "futuristic",
+          "neon"
+        ]
       }
     ]
   },
@@ -736,7 +860,11 @@
             100
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "neon",
+          "galaxy"
+        ]
       },
       {
         "voice": "Episode 1 mein pod ka asli target the legendary Plumber — Grandpa Max.",
@@ -756,7 +884,11 @@
             96
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "smoke",
+          "neon"
+        ]
       },
       {
         "voice": "Jab Vilgax ne space mein ship par attack kiya, Xylene ne Omnitrix Earth par launch ki.",
@@ -776,7 +908,11 @@
             12
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "galaxy",
+          "lightning"
+        ]
       },
       {
         "voice": "Usne pod ko specifically Max Tennyson ke DNA signature par lock kiya tha.",
@@ -796,7 +932,11 @@
             98
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "abstract",
+          "fire"
+        ]
       },
       {
         "voice": "Par forest mein pod ke paas Max nahi, unka grandson Ben pehle pahunch gaya.",
@@ -816,7 +956,11 @@
             100
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "neon",
+          "galaxy"
+        ]
       },
       {
         "voice": "Aur kyunki Ben aur Max ka Tennyson DNA closely match karta tha —",
@@ -836,7 +980,11 @@
             100
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laboratory",
+          "neon"
+        ]
       },
       {
         "voice": "Omnitrix ne Ben ko hi rightful wearer samajh kar uski kalai par lock kar liya.",
@@ -856,7 +1004,11 @@
             0
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "sparks",
+          "lightning"
+        ]
       },
       {
         "voice": "Isliye Season 1 mein Max ko har alien tech aur Vilgax ki history pehle se pata thi.",
@@ -876,7 +1028,11 @@
             98
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "energy",
+          "fire"
+        ]
       },
       {
         "voice": "Ek random forest walk ne poori galaxy ka hero badal diya —",
@@ -896,7 +1052,11 @@
             100
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "sun",
+          "galaxy"
+        ]
       },
       {
         "voice": "jabki sach ye tha ki",
@@ -916,14 +1076,18 @@
             100
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "futuristic",
+          "neon"
+        ]
       }
     ]
   },
   {
     "id": "ep05_upgrade_strongest_modern_alien",
     "slug": "ep05_upgrade_strongest_modern_alien",
-    "title": "Aaj Ke AI World Mein Ben 10 Ka Sabse Powerful Alien Kaun Hota?",
+    "title": "2026 Ke Smart Tech World Mein Ben 10 Ka Sabse Powerful Alien Kaun Hota?",
     "hook_banner": "UPGRADE = GOD MODE? 🤖",
     "cta_keyword": "UPGRADE",
     "theme": "upgrade",
@@ -933,17 +1097,17 @@
     "youtube_tags": [
       "ben 10 upgrade explained",
       "galvanic mechamorph lore",
-      "ben 10 ai world",
+      "ben 10 smart world",
       "ben 10 hindi shorts",
       "shorts"
     ],
-    "ig_caption": "2026 ke AI aur smart-tech world mein Ben 10 ka sabse OP alien Alien X nahi — Upgrade hota! 🤖💚\n\nComment \"UPGRADE\" — Galvanic Mechamorph origin + top feats guide DM mein milega!\n\n#ben10hindi #upgrade #ben10lore #scifiexplained #reelsindia",
+    "ig_caption": "2026 ke Tech aur smart-tech world mein Ben 10 ka sabse OP alien Alien X nahi — Upgrade hota! 🤖💚\n\nComment \"UPGRADE\" — Galvanic Mechamorph origin + top feats guide DM mein milega!\n\n#ben10hindi #upgrade #ben10lore #scifiexplained #reelsindia",
     "pinned_comment": "Comment \"UPGRADE\" — Upgrade ke 5 insane sci-fi abilities ka sheet DM mein bhej dunga! Kya Upgrade Iron Man ka suit hack kar sakta hai?",
     "dm_reply": "Upgrade (Galvanic Mechamorph) Breakdown: Born from Azmuth's nanotechnology experiment on moon Galvan B. Can merge with satellites, servers, weapons & vehicles — turning normal tech into futuristic plasma machines!",
     "beats": [
       {
-        "voice": "2026 ke AI aur smart world mein Ben 10 ka sabse खतरनाक alien Four Arms nahi — Upgrade hota.",
-        "spoken": "दो हज़ार छब्बीस के एआई और स्मार्ट वर्ल्ड में बेन टेन का सबसे खतरनाक एलियन फोर आर्म्स नहीं, अपग्रेड होता।",
+        "voice": "2026 ke smart tech world mein Ben 10 ka sabse खतरनाक alien Four Arms nahi — Upgrade hota.",
+        "spoken": "दो हज़ार छब्बीस के स्मार्ट टेक वर्ल्ड में बेन टेन का सबसे खतरनाक एलियन फोर आर्म्स नहीं, अपग्रेड होता।",
         "caption": "UPGRADE = GOD MODE?",
         "scene_type": "power_comparison",
         "hud_label": "2026 TECH ERA SCAN",
@@ -959,7 +1123,11 @@
             99
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "lightning",
+          "galaxy"
+        ]
       },
       {
         "voice": "Upgrade ek natural alien nahi, balki Azmuth ke nanotechnology experiment se bana Galvanic Mechamorph hai.",
@@ -979,7 +1147,11 @@
             100
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laboratory",
+          "neon"
+        ]
       },
       {
         "voice": "Uski poori body billions of liquid nanites se bani hai jo kisi bhi machine mein merge ho jati hai.",
@@ -999,7 +1171,11 @@
             97
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "technology",
+          "lightning"
+        ]
       },
       {
         "voice": "Socho agar Upgrade aaj ke cloud data center ya satellite network ko touch kar le —",
@@ -1015,11 +1191,15 @@
             100
           ],
           [
-            "AI SERVERS",
+            "CLOUD SERVERS",
             100
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "mystery",
+          "fire"
+        ]
       },
       {
         "voice": "wo sirf machines ko control nahi karta, unhe 100 saal aage ki sci-fi tech mein upgrade kar deta hai.",
@@ -1039,7 +1219,11 @@
             96
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "sun",
+          "galaxy"
+        ]
       },
       {
         "voice": "Ek normal bike plasma jet ban jati hai, aur ek phone laser cannon mein badal sakta hai.",
@@ -1059,7 +1243,11 @@
             98
           ]
         ],
-        "sfx": "glitch_hit"
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "fire",
+          "neon"
+        ]
       },
       {
         "voice": "Par uski ek badi weakness hai: Ben ka human DNA mix hone se wo machines ki blueprints yaad nahi rakh pata.",
@@ -1079,7 +1267,11 @@
             10
           ]
         ],
-        "sfx": "alarm"
+        "sfx": "alarm",
+        "broll_queries": [
+          "sparks",
+          "lightning"
+        ]
       },
       {
         "voice": "Phir bhi har smartphone, car aur drone se bhari duniya mein koi usse bach nahi pata —",
@@ -1099,7 +1291,11 @@
             8
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "mystery",
+          "fire"
+        ]
       },
       {
         "voice": "aur isi unlimited tech control ki wajah se",
@@ -1119,7 +1315,11 @@
             99
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "lightning",
+          "galaxy"
+        ]
       }
     ]
   },
@@ -1161,7 +1361,11 @@
             100
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "lightning",
+          "galaxy"
+        ]
       },
       {
         "voice": "aur wo alien kisi planet par nahi, balki space ke cosmic storms mein paida hota hai.",
@@ -1181,7 +1385,11 @@
             0
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "space",
+          "neon"
+        ]
       },
       {
         "voice": "Secret of the Omnitrix mein jab Vilgax ki army ne Ben ko gher liya —",
@@ -1201,7 +1409,11 @@
             5
           ]
         ],
-        "sfx": "alarm"
+        "sfx": "alarm",
+        "broll_queries": [
+          "sparks",
+          "lightning"
+        ]
       },
       {
         "voice": "tab Azmuth ne khud Omnitrix ke locked vault se ek giant form unlock kiya: Way Big.",
@@ -1221,7 +1433,11 @@
             100
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "laser",
+          "fire"
+        ]
       },
       {
         "voice": "100 feet se zyada tall aur cosmic ray beams fire karne ki power ke saath —",
@@ -1241,7 +1457,11 @@
             99
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "dark",
+          "galaxy"
+        ]
       },
       {
         "voice": "Way Big ne Vilgax ke giant bioid robots ko khilaune ki tarah kuchal diya.",
@@ -1261,7 +1481,11 @@
             100
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "glitch",
+          "neon"
+        ]
       },
       {
         "voice": "Aur jab Vilgax khud ladne aaya, Way Big ne use ek haath se uthakar seedha deep space mein fenk diya.",
@@ -1281,7 +1505,11 @@
             0
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "galaxy",
+          "lightning"
+        ]
       },
       {
         "voice": "Us din pehli baar galaxy ke sabse bade conqueror ko apni asli aukaat dikh gayi —",
@@ -1301,7 +1529,11 @@
             100
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "energy",
+          "fire"
+        ]
       },
       {
         "voice": "aur isi brutal defeat ne sabit kiya ki",
@@ -1321,7 +1553,11 @@
             100
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "lightning",
+          "galaxy"
+        ]
       }
     ]
   },
@@ -1364,7 +1600,11 @@
             7
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "neon",
+          "galaxy"
+        ]
       },
       {
         "voice": "us har ek tick ke saath Earth par ek poora din khatam ho raha tha.",
@@ -1384,7 +1624,11 @@
             100
           ]
         ],
-        "sfx": "alarm"
+        "sfx": "alarm",
+        "broll_queries": [
+          "fire",
+          "ocean"
+        ]
       },
       {
         "voice": "Miller's Planet supermassive black hole Gargantua ke itna paas orbit kar raha tha —",
@@ -1404,7 +1648,11 @@
             2
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "galaxy",
+          "clock"
+        ]
       },
       {
         "voice": "ki Einstein ki General Relativity ke hisaab se wahan time 61,000 guna slow chalta tha.",
@@ -1424,7 +1672,11 @@
             1
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "abstract",
+          "space"
+        ]
       },
       {
         "voice": "Matlab wahan ka 1 ghanta Earth ke 7 saal ke barabar tha.",
@@ -1444,7 +1696,11 @@
             98
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "lightning",
+          "galaxy"
+        ]
       },
       {
         "voice": "Composer Hans Zimmer ne exact math calculate karke har 1.25 second par ek loud tick lagaya.",
@@ -1464,7 +1720,11 @@
             100
           ]
         ],
-        "sfx": "glitch_hit"
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "futuristic",
+          "ocean"
+        ]
       },
       {
         "voice": "Jab crew sirf 3 ghante planet par phansa raha, Earth par 23 saal guzar gaye.",
@@ -1484,7 +1744,11 @@
             100
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "sparks",
+          "clock"
+        ]
       },
       {
         "voice": "Isliye Christopher Nolan ki is film ka sound design aaj bhi cinema history ka masterpiece hai —",
@@ -1504,7 +1768,11 @@
             100
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "clouds",
+          "space"
+        ]
       },
       {
         "voice": "kyunki har viewer ko tab samajh aata hai ki",
@@ -1524,7 +1792,11 @@
             7
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "neon",
+          "galaxy"
+        ]
       }
     ]
   },
@@ -1567,7 +1839,11 @@
             100
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "lightning",
+          "city-night"
+        ]
       },
       {
         "voice": "movie ka sabse strict rule tha: aapka totem koi aur insaan kabhi touch nahi kar sakta.",
@@ -1587,7 +1863,11 @@
             100
           ]
         ],
-        "sfx": "glitch_hit"
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "glitch",
+          "rain"
+        ]
       },
       {
         "voice": "Aur spinning top originally Cobb ka nahi, uski wife Mal ka totem tha.",
@@ -1607,7 +1887,11 @@
             0
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "shadow",
+          "clock"
+        ]
       },
       {
         "voice": "Toh Cobb ko kaise pata chalta tha ki wo dream mein hai ya real world mein?",
@@ -1627,7 +1911,11 @@
             100
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laser",
+          "street"
+        ]
       },
       {
         "voice": "Dhyan se poore film mein Cobb ke left hand ki wedding ring notice karo.",
@@ -1647,7 +1935,11 @@
             0
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "sun",
+          "city-night"
+        ]
       },
       {
         "voice": "Har ek dream scene mein Cobb ke haath mein wedding ring hoti hai, kyunki dreams mein Mal zinda hai.",
@@ -1667,7 +1959,11 @@
             0
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laboratory",
+          "rain"
+        ]
       },
       {
         "voice": "Par har real-world scene mein, aur last airport landing scene mein bhi, uske haath mein koi ring nahi thi.",
@@ -1687,7 +1983,11 @@
             99
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "explosion",
+          "clock"
+        ]
       },
       {
         "voice": "Isliye finale mein Cobb spinning top rukne ka wait hi nahi karta — wo seedha apne bachchon ke paas chala jata hai,",
@@ -1707,7 +2007,11 @@
             100
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "clouds",
+          "street"
+        ]
       },
       {
         "voice": "aur yahi secret detail prove karti hai ki",
@@ -1727,7 +2031,11 @@
             100
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "lightning",
+          "city-night"
+        ]
       }
     ]
   },
@@ -1771,7 +2079,11 @@
             8
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "lightning",
+          "galaxy"
+        ]
       },
       {
         "voice": "kyunki population growth linear nahi, exponential hoti hai.",
@@ -1791,7 +2103,11 @@
             48
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laboratory",
+          "lightning"
+        ]
       },
       {
         "voice": "Earth ki real history dekho: 1974 mein hum 4 billion the, aur 2022 mein 8 billion ho gaye.",
@@ -1811,7 +2127,11 @@
             100
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "explosion",
+          "fire"
+        ]
       },
       {
         "voice": "Matlab Earth ki aadhi population gayab karne se universe sirf 48 saal peeche jata — forever nahi.",
@@ -1831,7 +2151,11 @@
             100
           ]
         ],
-        "sfx": "glitch_hit"
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "rain",
+          "city-night"
+        ]
       },
       {
         "voice": "Aur isse bhi badi galti: Endgame directors ne confirm kiya ki snap ne 50% animals aur ecosystem ko bhi mita diya.",
@@ -1851,7 +2175,11 @@
             50
           ]
         ],
-        "sfx": "alarm"
+        "sfx": "alarm",
+        "broll_queries": [
+          "dark",
+          "galaxy"
+        ]
       },
       {
         "voice": "Jab khane wale aadhe hue aur food bhi aadha ho gaya, toh ratio bilkul zero change hua.",
@@ -1871,7 +2199,11 @@
             50
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "fire",
+          "lightning"
+        ]
       },
       {
         "voice": "Infinite power wale Gauntlet se Thanos resources double kar sakta tha, par usne destruction chuna.",
@@ -1891,7 +2223,11 @@
             100
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "galaxy",
+          "fire"
+        ]
       },
       {
         "voice": "Isi liye comics aur real science dono prove karte hain ki",
@@ -1911,7 +2247,11 @@
             8
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "energy",
+          "city-night"
+        ]
       }
     ]
   },
@@ -1954,7 +2294,11 @@
             100
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "lightning",
+          "city-night"
+        ]
       },
       {
         "voice": "Joker ko kabhi paisa ya power nahi chahiye tha — usne khud billions ka cash pile jala diya.",
@@ -1974,7 +2318,11 @@
             100
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "space",
+          "rain"
+        ]
       },
       {
         "voice": "Uska sirf ek goal tha: prove karna ki Gotham ka sabse honest insaan bhi break ho sakta hai.",
@@ -1994,7 +2342,11 @@
             0
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "shadow",
+          "clock"
+        ]
       },
       {
         "voice": "Aur usne Gotham ke White Knight, Harvey Dent ko Two-Face mein badal diya.",
@@ -2014,7 +2366,11 @@
             100
           ]
         ],
-        "sfx": "glitch_hit"
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "rain",
+          "street"
+        ]
       },
       {
         "voice": "Ferry scene fail hone par bhi Joker hans raha tha kyunki uska asli ace card already chal chuka tha.",
@@ -2034,7 +2390,11 @@
             96
           ]
         ],
-        "sfx": "alarm"
+        "sfx": "alarm",
+        "broll_queries": [
+          "neon",
+          "city-night"
+        ]
       },
       {
         "voice": "Dent ko rokne ke liye Batman ko apna no-kill rule todna pada aur Gotham se 8 saal ke liye gayab hona pada.",
@@ -2054,7 +2414,11 @@
             100
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "fire",
+          "rain"
+        ]
       },
       {
         "voice": "Batman ko hero se fugitive banna pada — aur ek jhoot par Gotham ka peace tika raha.",
@@ -2074,7 +2438,11 @@
             15
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "microscope",
+          "clock"
+        ]
       },
       {
         "voice": "Isliye cinema historians maante hain ki",
@@ -2094,7 +2462,11 @@
             100
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "energy",
+          "street"
+        ]
       }
     ]
   },
@@ -2137,7 +2509,11 @@
             100
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "neon",
+          "space"
+        ]
       },
       {
         "voice": "Official Doraemon lore ke hisaab se ye koi normal bag nahi — ek mini 4th-dimension wormhole hai.",
@@ -2157,7 +2533,11 @@
             100
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laboratory",
+          "neon"
+        ]
       },
       {
         "voice": "Hum 3D world mein length, width aur height dekhte hain — par 4D space mein extra hidden volume hota hai.",
@@ -2177,12 +2557,16 @@
             100
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "explosion",
+          "futuristic"
+        ]
       },
       {
         "voice": "Jab Doraemon haath daalta hai, pocket uski thought frequency scan karke wahi gadget teleport karti hai.",
         "spoken": "जब डोरेमोन हाथ डालता है, पॉकेट उसकी थॉट फ्रीक्वेंसी स्कैन करके वही गैजेट टेलीपोर्ट करती है।",
-        "caption": "THOUGHT-SYNCED AI",
+        "caption": "THOUGHT-SYNCED TECH",
         "scene_type": "omnitrix_core",
         "hud_label": "NEURAL RETRIEVAL",
         "accent": "#39FF14",
@@ -2197,7 +2581,11 @@
             0
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "laser",
+          "technology"
+        ]
       },
       {
         "voice": "Isi liye jab Doraemon panic karta hai, uske haath mein galat junk items aa jate hain.",
@@ -2217,7 +2605,11 @@
             12
           ]
         ],
-        "sfx": "glitch_hit"
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "storm",
+          "space"
+        ]
       },
       {
         "voice": "Aur sabse crazy baat: Doraemon ke paas ek Spare 4D Pocket bhi hai jo exact same subspace se linked hai.",
@@ -2237,7 +2629,11 @@
             100
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "space",
+          "neon"
+        ]
       },
       {
         "voice": "Matlab 1969 mein hi Fujiko F. Fujio ne cloud storage aur wormhole physics ko ek cartoon mein imagine kar liya tha —",
@@ -2257,7 +2653,11 @@
             99
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "shadow",
+          "futuristic"
+        ]
       },
       {
         "voice": "jisse aaj bhi log hairaan hote hain ki",
@@ -2277,7 +2677,11 @@
             100
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "laser",
+          "technology"
+        ]
       }
     ]
   },
@@ -2321,7 +2725,11 @@
             10
           ]
         ],
-        "sfx": "impact_boom"
+        "sfx": "impact_boom",
+        "broll_queries": [
+          "sun",
+          "galaxy"
+        ]
       },
       {
         "voice": "kyunki Alien X ki power unlimited hai, par uska control ek deadly mental prison hai.",
@@ -2341,7 +2749,11 @@
             5
           ]
         ],
-        "sfx": "glitch_hit"
+        "sfx": "glitch_hit",
+        "broll_queries": [
+          "glitch",
+          "space"
+        ]
       },
       {
         "voice": "Alien X ke andar teen alag minds rehte hain: Bellicus jo anger hai, Serena jo compassion hai, aur Ben.",
@@ -2365,7 +2777,11 @@
             33
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "explosion",
+          "stars"
+        ]
       },
       {
         "voice": "Ek single kadam chalne ke liye bhi kam se kam do minds ka unanimous vote zaroori hota hai.",
@@ -2385,7 +2801,11 @@
             100
           ]
         ],
-        "sfx": "dna_scan"
+        "sfx": "dna_scan",
+        "broll_queries": [
+          "laser",
+          "nebula"
+        ]
       },
       {
         "voice": "Jab tak wo teeno agree nahi karte, Alien X ek stone statue ki tarah hamesha ke liye freeze rehta hai.",
@@ -2405,7 +2825,11 @@
             100
           ]
         ],
-        "sfx": "alarm"
+        "sfx": "alarm",
+        "broll_queries": [
+          "dark",
+          "galaxy"
+        ]
       },
       {
         "voice": "Professor Paradox ne warning di thi ki bina agreement Ben saalon tak usi form mein phans sakta hai.",
@@ -2425,7 +2849,11 @@
             0
           ]
         ],
-        "sfx": "whoosh"
+        "sfx": "whoosh",
+        "broll_queries": [
+          "laboratory",
+          "space"
+        ]
       },
       {
         "voice": "Omniverse mein jab Ben ne unhe hamesha debate karne ka deal diya, tab jaakar use full control mila.",
@@ -2445,7 +2873,11 @@
             100
           ]
         ],
-        "sfx": "solar_flare"
+        "sfx": "solar_flare",
+        "broll_queries": [
+          "galaxy",
+          "stars"
+        ]
       },
       {
         "voice": "Varna is terrifying trap ki wajah se",
@@ -2465,7 +2897,11 @@
             10
           ]
         ],
-        "sfx": "omnitrix_charge"
+        "sfx": "omnitrix_charge",
+        "broll_queries": [
+          "clouds",
+          "nebula"
+        ]
       }
     ]
   }

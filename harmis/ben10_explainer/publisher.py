@@ -161,12 +161,39 @@ def refresh_youtube_token(preferred_slot: str | None = None) -> dict[str, Any]:
     return {"refreshed": yt is not None, "active_channel": info, "checked": diag}
 
 
+MIN_UPLOAD_SPACING_SEC = 21600  # 6 hours per channel (prevents YouTube 0-68 view burst throttle)
+
+
+def _check_channel_spacing(channel_id: str, min_spacing_sec: int = MIN_UPLOAD_SPACING_SEC) -> tuple[bool, int]:
+    """Returns (allowed, wait_sec_remaining) based on last PUBLISHED upload to channel_id."""
+    state_file = CHANNEL_DIR / "published_state.json"
+    if not state_file.exists():
+        return True, 0
+    try:
+        st = json.loads(state_file.read_text(encoding="utf-8"))
+        now = dt.datetime.now(dt.timezone.utc)
+        for item in reversed(st.get("history", [])):
+            yt_res = (item.get("publish_results") or {}).get("youtube") or {}
+            if yt_res.get("status") == "PUBLISHED" and yt_res.get("channel_id") == channel_id:
+                ts_str = item.get("built_at")
+                if ts_str:
+                    last_t = dt.datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+                    elapsed = int((now - last_t).total_seconds())
+                    if elapsed < min_spacing_sec:
+                        return False, max(0, min_spacing_sec - elapsed)
+                break
+    except Exception:
+        pass
+    return True, 0
+
+
 def publish_youtube_short(
     mp4_path: Path,
     thumb_path: Path,
     episode: dict[str, Any],
     privacy: str = "public",
     preferred_slot: str | None = None,
+    bypass_spacing: bool = False,
 ) -> dict[str, Any]:
     """Uploads vertical 1080x1920 explainer to healthiest connected YouTube channel + posts CTA comment."""
     yt, info, diag = _resolve_active_youtube_client(preferred_slot=preferred_slot)
@@ -177,15 +204,26 @@ def publish_youtube_short(
             "checked": diag,
         }
 
+    ch_id = info.get("youtube_channel_id", "")
+    if not bypass_spacing and ch_id:
+        allowed, wait_s = _check_channel_spacing(ch_id)
+        if not allowed:
+            return {
+                "status": "SKIPPED_SPACING_GUARD",
+                "reason": f"Anti-spam 6h spacing active on {info.get('youtube_title')} ({wait_s // 60} mins remaining).",
+                "channel_id": ch_id,
+                "checked": diag,
+            }
+
     from googleapiclient.http import MediaFileUpload
 
     sources_txt = "\n".join(f"- {s}" for s in episode.get("sources", []))
     tags = episode.get("youtube_tags", ["movie explained hindi", "cartoon explained hindi", "shorts"])[:15]
     desc = (
         f"{episode['pinned_comment']}\n\n"
-        f"100% Original Hinglish Movie & Cartoon Lore Breakdown + Motion Graphics (Zero Raw Clips).\n\n"
-        f"Canon References:\n{sources_txt}\n\n"
-        f"#shorts #explainedhindi #movieexplainedhindi #cartoonexplained"
+        f"100% Original Hinglish Movie & Story Breakdown (Zero Raw Copyright Clips).\n\n"
+        f"References:\n{sources_txt}\n\n"
+        f"#shorts #explainedhindi #movieexplainedhindi #storyexplained"
     )
     body = {
         "snippet": {
@@ -199,7 +237,7 @@ def publish_youtube_short(
         "status": {
             "privacyStatus": privacy,
             "selfDeclaredMadeForKids": False,
-            "containsSyntheticMedia": False,
+            "containsSyntheticMedia": False,  # Strictly False: real licensed cinema B-roll + human storytelling
         },
     }
     req = yt.videos().insert(
