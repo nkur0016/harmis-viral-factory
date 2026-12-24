@@ -1,0 +1,767 @@
+{
+  "episode_id": "ep01_v2_dadi_ki_payal",
+  "packaging": {
+    "titles": [
+      "रात 2 बजे दादी ने दरवाज़ा खोलने से क्यों रोका?",
+      "माँ के पैरों में मरी हुई दादी की पायल क्यों थी?",
+      "दरवाज़े के बाहर दादी थी… तो मेरे पीछे कौन था?"
+    ],
+    "thumbnail_concept": {
+      "headline_hi": "माँ कौन थी?",
+      "visual_prompt": "High-contrast Indian cinematic horror thumbnail: terrified 12-year-old Indian girl Riya in crimson kurti on left with a tear rolling down her cheek, looking back in horror as a shadowy woman's ankle in emerald saree on right wears a glowing blood-lit silver ghungroo payal."
+    },
+    "description": "रात 2 बजे दरवाज़े के बाहर मरी हुई दादी खड़ी थीं… और कमरे के अंदर पीछे माँ।\nमाँ या दादी — आप किसकी बात मानते? कमेंट में लिखो 👇\n\nपूरी 10 मिनट की कहानी (Full Episode) चैनल के Related Video में देखें।\n\nनोट: यह एक काल्पनिक हॉरर कहानी है, केवल मनोरंजन के उद्देश्य से बनाई गई है।\n\n#hindihorror #horrorstory #bhootkikahani",
+    "tags": [
+      "hindi horror story",
+      "dadi ki payal horror",
+      "bhoot ki kahani",
+      "indian horror short",
+      "darawani kahani",
+      "raat 2 baje horror"
+    ]
+  },
+  "longform_universe_blueprint": {
+    "id": "ep01_long_dadi_ki_payal_full",
+    "universe": "dadi_ki_payal",
+    "format": "long",
+    "aspect": "16:9",
+    "target_duration_min": 9.5,
+    "visual_cut_cadence_sec": [
+      4.0,
+      6.0
+    ],
+    "pattern_interrupt_every_sec": 28.0,
+    "packaging": {
+      "titles": [
+        "दादी की पायल: रात 2 बजे उस कमरे में कौन था?",
+        "मरी हुई दादी ने दरवाज़ा खोलने से क्यों रोका? | Full",
+        "माँ के पैरों में दादी की पायल कहाँ से आई?"
+      ],
+      "thumbnail_headline_hi": "माँ नहीं थी!",
+      "description": "दादी की पायल — पूरी कहानी (3-Act Original Hindi Horror Film).\nजब रात 2 बजे रिया ने छत की सीढ़ियों पर दादी की एक पायल देखी… तो दूसरी पायल किसके पैरों में थी?\n\nनोट: यह कहानी पूरी तरह काल्पनिक है और केवल मनोरंजन के लिए बनाई गई है।\n\n#hindihorror #horrorstory #bhootkikahani"
+    },
+    "acts": [
+      {
+        "act": 1,
+        "title": "तेरहवीं की रात और बंद छत का नियम (0:00 – 3:10)",
+        "hook_0_30s": "Cold open on Riya trapped between the iron kundi and the emerald saree behind her, then rewind 3 days to Dadi's terahvin when one silver payal vanished from the brass plate.",
+        "pattern_interrupts": [
+          "0:28 — Missing left payal from the puja thali",
+          "1:00 — Terrace iron door found unlocked from the inside",
+          "1:30 — Well water mirror reflection shows an extra shadow behind Maa",
+          "2:05 — First 2:00 AM chhan-chhan recorded on the stair landing",
+          "2:45 — Mid-act mini-reveal: Riya finds crimson alta footprints leading INTO Maa's room"
+        ]
+      },
+      {
+        "act": 2,
+        "title": "चौथी सीढ़ी और दो आवाज़ें (3:10 – 6:40)",
+        "pattern_interrupts": [
+          "3:40 — Power cut in the mohalla; only brass oil diyas lit",
+          "4:15 — Maa goes upstairs to shut the terrace door — payal stops mid-step",
+          "4:50 — Maa returns, refuses to cross the threshold tulsi line",
+          "5:25 — Mid-film payoff bump: Riya calls Bua's phone — Real Maa is still locked on the roof!",
+          "6:10 — Footsteps + single-anklet limp descend toward Riya's door"
+        ]
+      },
+      {
+        "act": 3,
+        "title": "कुंडी के दोनों तरफ़ (6:40 – 9:30)",
+        "pattern_interrupts": [
+          "7:05 — Dadi's tearful spirit manifests bare-footed on step 4 to guard the threshold",
+          "7:45 — Impostor Maa whispers behind Riya inside the bedroom; ankle reveal",
+          "8:20 — 0.3s silence drop -> Riya flings the kundi open & escapes past Dadi to the courtyard",
+          "9:00 — Morning twist: police open the roof door — Real Maa is unconscious, wearing NO payal, while both silver payals lie linked together around the neem tree outside Riya's window."
+        ]
+      }
+    ]
+  },
+  "render": {
+    "out_mp4": "output/horror_v2/ep01_v2_dadi_ki_payal/ep01_v2_dadi_ki_payal.mp4",
+    "duration_sec": 47.045,
+    "frames": 1411,
+    "shot_count": 17,
+    "hero_i2v_shots": [
+      "s01_hook_door_slit_eyes",
+      "s02_hook_dadi_warning_stairs",
+      "s15_maa_ankle_silver_payal",
+      "s16_climax_scream_and_lunge"
+    ]
+  },
+  "subtitles": [
+    {
+      "shot_id": "s01_hook_door_slit_eyes",
+      "start": 0.16,
+      "end": 0.53,
+      "word_count": 3,
+      "text": "रात दो बजे…"
+    },
+    {
+      "shot_id": "s01_hook_door_slit_eyes",
+      "start": 0.53,
+      "end": 1.55,
+      "word_count": 3,
+      "text": "मरी हुई दादी"
+    },
+    {
+      "shot_id": "s01_hook_door_slit_eyes",
+      "start": 1.55,
+      "end": 2.4,
+      "word_count": 3,
+      "text": "ने दरवाज़े के"
+    },
+    {
+      "shot_id": "s01_hook_door_slit_eyes",
+      "start": 2.4,
+      "end": 2.8,
+      "word_count": 3,
+      "text": "बाहर से कहा"
+    },
+    {
+      "shot_id": "s02_hook_dadi_warning_stairs",
+      "start": 3.1,
+      "end": 3.41,
+      "word_count": 2,
+      "text": "दरवाज़ा मत"
+    },
+    {
+      "shot_id": "s02_hook_dadi_warning_stairs",
+      "start": 3.41,
+      "end": 4.14,
+      "word_count": 2,
+      "text": "खोलना रिया!"
+    },
+    {
+      "shot_id": "s03_hook_maa_silhouette_behind",
+      "start": 4.28,
+      "end": 4.77,
+      "word_count": 3,
+      "text": "पर मेरे ठीक"
+    },
+    {
+      "shot_id": "s03_hook_maa_silhouette_behind",
+      "start": 4.77,
+      "end": 5.16,
+      "word_count": 2,
+      "text": "पीछे तो…"
+    },
+    {
+      "shot_id": "s03_hook_maa_silhouette_behind",
+      "start": 5.16,
+      "end": 5.65,
+      "word_count": 2,
+      "text": "मेरी माँ"
+    },
+    {
+      "shot_id": "s03_hook_maa_silhouette_behind",
+      "start": 5.65,
+      "end": 6.13,
+      "word_count": 2,
+      "text": "खड़ी थी।"
+    },
+    {
+      "shot_id": "s04_rewind_terrace_stairs",
+      "start": 6.32,
+      "end": 6.64,
+      "word_count": 3,
+      "text": "बस दो मिनट"
+    },
+    {
+      "shot_id": "s04_rewind_terrace_stairs",
+      "start": 6.64,
+      "end": 7.21,
+      "word_count": 3,
+      "text": "पहले, छत की"
+    },
+    {
+      "shot_id": "s04_rewind_terrace_stairs",
+      "start": 7.21,
+      "end": 7.85,
+      "word_count": 2,
+      "text": "सीढ़ियों से"
+    },
+    {
+      "shot_id": "s04_rewind_terrace_stairs",
+      "start": 7.85,
+      "end": 8.42,
+      "word_count": 2,
+      "text": "भारी पायल"
+    },
+    {
+      "shot_id": "s04_rewind_terrace_stairs",
+      "start": 8.42,
+      "end": 9.11,
+      "word_count": 2,
+      "text": "बजती हुई"
+    },
+    {
+      "shot_id": "s04_rewind_terrace_stairs",
+      "start": 9.11,
+      "end": 9.84,
+      "word_count": 3,
+      "text": "नीचे उतरी थी।"
+    },
+    {
+      "shot_id": "s05_riya_wakes_in_bed",
+      "start": 9.93,
+      "end": 10.41,
+      "word_count": 3,
+      "text": "माँ… सुनो ना!"
+    },
+    {
+      "shot_id": "s05_riya_wakes_in_bed",
+      "start": 10.41,
+      "end": 11.19,
+      "word_count": 3,
+      "text": "बाहर सीढ़ियों पर"
+    },
+    {
+      "shot_id": "s05_riya_wakes_in_bed",
+      "start": 11.19,
+      "end": 11.73,
+      "word_count": 3,
+      "text": "दादी की पायल"
+    },
+    {
+      "shot_id": "s05_riya_wakes_in_bed",
+      "start": 11.73,
+      "end": 12.07,
+      "word_count": 3,
+      "text": "बज रही है!"
+    },
+    {
+      "shot_id": "s06_maa_calms_riya",
+      "start": 12.34,
+      "end": 13.16,
+      "word_count": 2,
+      "text": "चुपचाप सो"
+    },
+    {
+      "shot_id": "s06_maa_calms_riya",
+      "start": 13.16,
+      "end": 13.55,
+      "word_count": 2,
+      "text": "जा रिया…"
+    },
+    {
+      "shot_id": "s06_maa_calms_riya",
+      "start": 13.55,
+      "end": 13.96,
+      "word_count": 3,
+      "text": "तेरा वहम है।"
+    },
+    {
+      "shot_id": "s06_maa_calms_riya",
+      "start": 13.96,
+      "end": 14.36,
+      "word_count": 3,
+      "text": "रात को कुंडी"
+    },
+    {
+      "shot_id": "s06_maa_calms_riya",
+      "start": 14.36,
+      "end": 14.98,
+      "word_count": 3,
+      "text": "कभी मत खोलना।"
+    },
+    {
+      "shot_id": "s07_shadow_under_door_gap",
+      "start": 15.23,
+      "end": 15.77,
+      "word_count": 3,
+      "text": "माँ सो गईं…"
+    },
+    {
+      "shot_id": "s07_shadow_under_door_gap",
+      "start": 15.77,
+      "end": 16.29,
+      "word_count": 3,
+      "text": "पर वो छन-छन"
+    },
+    {
+      "shot_id": "s07_shadow_under_door_gap",
+      "start": 16.29,
+      "end": 16.86,
+      "word_count": 2,
+      "text": "ठीक मेरे"
+    },
+    {
+      "shot_id": "s07_shadow_under_door_gap",
+      "start": 16.86,
+      "end": 17.58,
+      "word_count": 2,
+      "text": "दरवाज़े के"
+    },
+    {
+      "shot_id": "s07_shadow_under_door_gap",
+      "start": 17.58,
+      "end": 18.06,
+      "word_count": 2,
+      "text": "बाहर आकर"
+    },
+    {
+      "shot_id": "s07_shadow_under_door_gap",
+      "start": 18.06,
+      "end": 18.59,
+      "word_count": 2,
+      "text": "रुक गई।"
+    },
+    {
+      "shot_id": "s08_trembling_hand_kundi",
+      "start": 18.69,
+      "end": 19.57,
+      "word_count": 3,
+      "text": "काँपते हाथों से"
+    },
+    {
+      "shot_id": "s08_trembling_hand_kundi",
+      "start": 19.57,
+      "end": 20.23,
+      "word_count": 3,
+      "text": "मैंने लोहे की"
+    },
+    {
+      "shot_id": "s08_trembling_hand_kundi",
+      "start": 20.23,
+      "end": 20.77,
+      "word_count": 2,
+      "text": "कुंडी सरकाई…"
+    },
+    {
+      "shot_id": "s08_trembling_hand_kundi",
+      "start": 20.77,
+      "end": 21.61,
+      "word_count": 3,
+      "text": "और बाहर झाँका।"
+    },
+    {
+      "shot_id": "s09_single_payal_on_step",
+      "start": 21.71,
+      "end": 22.59,
+      "word_count": 3,
+      "text": "चौथी सीढ़ी पर"
+    },
+    {
+      "shot_id": "s09_single_payal_on_step",
+      "start": 22.59,
+      "end": 23.29,
+      "word_count": 3,
+      "text": "दादी की चाँदी"
+    },
+    {
+      "shot_id": "s09_single_payal_on_step",
+      "start": 23.29,
+      "end": 24.03,
+      "word_count": 3,
+      "text": "की पायल पड़ी"
+    },
+    {
+      "shot_id": "s09_single_payal_on_step",
+      "start": 24.03,
+      "end": 24.63,
+      "word_count": 3,
+      "text": "थी… बिल्कुल अकेली।"
+    },
+    {
+      "shot_id": "s10_dadi_tears_pleading",
+      "start": 24.82,
+      "end": 25.23,
+      "word_count": 2,
+      "text": "रिया… कुंडी"
+    },
+    {
+      "shot_id": "s10_dadi_tears_pleading",
+      "start": 25.23,
+      "end": 25.73,
+      "word_count": 3,
+      "text": "लगा ले मेरी"
+    },
+    {
+      "shot_id": "s10_dadi_tears_pleading",
+      "start": 25.73,
+      "end": 26.25,
+      "word_count": 2,
+      "text": "बच्ची! उसे"
+    },
+    {
+      "shot_id": "s10_dadi_tears_pleading",
+      "start": 26.25,
+      "end": 26.59,
+      "word_count": 2,
+      "text": "अंदर मत"
+    },
+    {
+      "shot_id": "s10_dadi_tears_pleading",
+      "start": 26.59,
+      "end": 27.11,
+      "word_count": 2,
+      "text": "आने देना!"
+    },
+    {
+      "shot_id": "s11_dadi_bare_feet_stone",
+      "start": 27.22,
+      "end": 27.78,
+      "word_count": 2,
+      "text": "दादी… आपके"
+    },
+    {
+      "shot_id": "s11_dadi_bare_feet_stone",
+      "start": 27.78,
+      "end": 28.4,
+      "word_count": 3,
+      "text": "दोनों पैरों में"
+    },
+    {
+      "shot_id": "s11_dadi_bare_feet_stone",
+      "start": 28.4,
+      "end": 28.86,
+      "word_count": 3,
+      "text": "तो पायल है"
+    },
+    {
+      "shot_id": "s11_dadi_bare_feet_stone",
+      "start": 28.86,
+      "end": 29.12,
+      "word_count": 2,
+      "text": "ही नहीं!"
+    },
+    {
+      "shot_id": "s12_dark_figure_behind_riya",
+      "start": 29.31,
+      "end": 29.7,
+      "word_count": 2,
+      "text": "तभी मेरे"
+    },
+    {
+      "shot_id": "s12_dark_figure_behind_riya",
+      "start": 29.7,
+      "end": 30.24,
+      "word_count": 2,
+      "text": "ठीक पीछे…"
+    },
+    {
+      "shot_id": "s12_dark_figure_behind_riya",
+      "start": 30.24,
+      "end": 31.09,
+      "word_count": 3,
+      "text": "कमरे के अंधेरे"
+    },
+    {
+      "shot_id": "s12_dark_figure_behind_riya",
+      "start": 31.09,
+      "end": 31.61,
+      "word_count": 3,
+      "text": "से माँ की"
+    },
+    {
+      "shot_id": "s12_dark_figure_behind_riya",
+      "start": 31.61,
+      "end": 32.47,
+      "word_count": 3,
+      "text": "ठंडी आवाज़ आई।"
+    },
+    {
+      "shot_id": "s13_evil_maa_whisper_shoulder",
+      "start": 32.67,
+      "end": 33.34,
+      "word_count": 2,
+      "text": "रिया… दरवाज़ा"
+    },
+    {
+      "shot_id": "s13_evil_maa_whisper_shoulder",
+      "start": 33.34,
+      "end": 33.83,
+      "word_count": 3,
+      "text": "पूरा खोल दो।"
+    },
+    {
+      "shot_id": "s13_evil_maa_whisper_shoulder",
+      "start": 33.83,
+      "end": 34.35,
+      "word_count": 3,
+      "text": "दादी को भी"
+    },
+    {
+      "shot_id": "s13_evil_maa_whisper_shoulder",
+      "start": 34.35,
+      "end": 35.07,
+      "word_count": 3,
+      "text": "अंदर बुला लो।"
+    },
+    {
+      "shot_id": "s14_riya_frozen_looks_down",
+      "start": 35.3,
+      "end": 35.77,
+      "word_count": 2,
+      "text": "मेरी साँस"
+    },
+    {
+      "shot_id": "s14_riya_frozen_looks_down",
+      "start": 35.77,
+      "end": 36.1,
+      "word_count": 2,
+      "text": "जम गई…"
+    },
+    {
+      "shot_id": "s14_riya_frozen_looks_down",
+      "start": 36.1,
+      "end": 36.94,
+      "word_count": 3,
+      "text": "क्योंकि छन की"
+    },
+    {
+      "shot_id": "s14_riya_frozen_looks_down",
+      "start": 36.94,
+      "end": 37.64,
+      "word_count": 2,
+      "text": "आवाज़ मेरे"
+    },
+    {
+      "shot_id": "s14_riya_frozen_looks_down",
+      "start": 37.64,
+      "end": 38.04,
+      "word_count": 3,
+      "text": "ठीक पीछे से"
+    },
+    {
+      "shot_id": "s14_riya_frozen_looks_down",
+      "start": 38.04,
+      "end": 38.35,
+      "word_count": 2,
+      "text": "आई थी।"
+    },
+    {
+      "shot_id": "s15_maa_ankle_silver_payal",
+      "start": 38.53,
+      "end": 39.15,
+      "word_count": 3,
+      "text": "माँ की साड़ी"
+    },
+    {
+      "shot_id": "s15_maa_ankle_silver_payal",
+      "start": 39.15,
+      "end": 39.72,
+      "word_count": 2,
+      "text": "के नीचे…"
+    },
+    {
+      "shot_id": "s15_maa_ankle_silver_payal",
+      "start": 39.72,
+      "end": 40.44,
+      "word_count": 2,
+      "text": "वही दूसरी"
+    },
+    {
+      "shot_id": "s15_maa_ankle_silver_payal",
+      "start": 40.44,
+      "end": 40.79,
+      "word_count": 2,
+      "text": "चाँदी की"
+    },
+    {
+      "shot_id": "s15_maa_ankle_silver_payal",
+      "start": 40.79,
+      "end": 41.17,
+      "word_count": 2,
+      "text": "पायल चमक"
+    },
+    {
+      "shot_id": "s15_maa_ankle_silver_payal",
+      "start": 41.17,
+      "end": 41.44,
+      "word_count": 2,
+      "text": "रही थी!"
+    },
+    {
+      "shot_id": "s16_climax_scream_and_lunge",
+      "start": 41.92,
+      "end": 42.41,
+      "word_count": 3,
+      "text": "वो तेरी माँ"
+    },
+    {
+      "shot_id": "s16_climax_scream_and_lunge",
+      "start": 42.41,
+      "end": 43.01,
+      "word_count": 3,
+      "text": "नहीं है रिया…"
+    },
+    {
+      "shot_id": "s16_climax_scream_and_lunge",
+      "start": 43.01,
+      "end": 43.56,
+      "word_count": 2,
+      "text": "दरवाज़ा खोल"
+    },
+    {
+      "shot_id": "s16_climax_scream_and_lunge",
+      "start": 43.56,
+      "end": 43.86,
+      "word_count": 2,
+      "text": "और भाग!"
+    },
+    {
+      "shot_id": "s17_loop_bridge_latch_trap",
+      "start": 44.08,
+      "end": 44.48,
+      "word_count": 3,
+      "text": "पीछे माँ का"
+    },
+    {
+      "shot_id": "s17_loop_bridge_latch_trap",
+      "start": 44.48,
+      "end": 44.94,
+      "word_count": 3,
+      "text": "हाथ था और"
+    },
+    {
+      "shot_id": "s17_loop_bridge_latch_trap",
+      "start": 44.94,
+      "end": 45.53,
+      "word_count": 3,
+      "text": "बाहर दादी की"
+    },
+    {
+      "shot_id": "s17_loop_bridge_latch_trap",
+      "start": 45.53,
+      "end": 46.04,
+      "word_count": 2,
+      "text": "आवाज़… ठीक"
+    },
+    {
+      "shot_id": "s17_loop_bridge_latch_trap",
+      "start": 46.04,
+      "end": 46.88,
+      "word_count": 3,
+      "text": "उसी वक़्त जब"
+    }
+  ],
+  "qa_gate": {
+    "passed": true,
+    "failures": [],
+    "metrics": {
+      "duration_sec": 47.03,
+      "opening_luma_0s": 35.39,
+      "mean_luma": 40.01,
+      "mean_motion_delta": 2.67,
+      "max_black_sec": 0.0,
+      "max_frozen_sec": 0.033,
+      "subtitle_phrase_count": 78,
+      "orphan_1word_subtitles": 0,
+      "integrated_lufs": -14.5,
+      "true_peak_dbtp": -1.1,
+      "unplanned_silences_over_500ms": [],
+      "visual_consistency": {
+        "passed": true,
+        "median_luma": 40.22,
+        "mean_contrast_std": 33.46,
+        "shot_count": 17,
+        "outliers": [],
+        "shots": [
+          {
+            "shot": "s01_hook_door_slit_eyes.jpg",
+            "mean_luma": 40.22,
+            "contrast_std": 29.32,
+            "white_clip_frac": 0.0001
+          },
+          {
+            "shot": "s02_hook_dadi_warning_stairs.jpg",
+            "mean_luma": 46.68,
+            "contrast_std": 37.73,
+            "white_clip_frac": 0.0
+          },
+          {
+            "shot": "s03_hook_maa_silhouette_behind.jpg",
+            "mean_luma": 31.02,
+            "contrast_std": 24.74,
+            "white_clip_frac": 0.0001
+          },
+          {
+            "shot": "s04_rewind_terrace_stairs.jpg",
+            "mean_luma": 54.62,
+            "contrast_std": 36.8,
+            "white_clip_frac": 0.0001
+          },
+          {
+            "shot": "s05_riya_wakes_in_bed.jpg",
+            "mean_luma": 51.97,
+            "contrast_std": 36.0,
+            "white_clip_frac": 0.0003
+          },
+          {
+            "shot": "s06_maa_calms_riya.jpg",
+            "mean_luma": 36.62,
+            "contrast_std": 30.05,
+            "white_clip_frac": 0.0
+          },
+          {
+            "shot": "s07_shadow_under_door_gap.jpg",
+            "mean_luma": 35.3,
+            "contrast_std": 28.24,
+            "white_clip_frac": 0.0
+          },
+          {
+            "shot": "s08_trembling_hand_kundi.jpg",
+            "mean_luma": 47.14,
+            "contrast_std": 34.34,
+            "white_clip_frac": 0.0
+          },
+          {
+            "shot": "s09_single_payal_on_step.jpg",
+            "mean_luma": 53.43,
+            "contrast_std": 46.84,
+            "white_clip_frac": 0.0001
+          },
+          {
+            "shot": "s10_dadi_tears_pleading.jpg",
+            "mean_luma": 62.93,
+            "contrast_std": 38.32,
+            "white_clip_frac": 0.0
+          },
+          {
+            "shot": "s11_dadi_bare_feet_stone.jpg",
+            "mean_luma": 49.1,
+            "contrast_std": 36.39,
+            "white_clip_frac": 0.0
+          },
+          {
+            "shot": "s12_dark_figure_behind_riya.jpg",
+            "mean_luma": 35.61,
+            "contrast_std": 28.0,
+            "white_clip_frac": 0.0001
+          },
+          {
+            "shot": "s13_evil_maa_whisper_shoulder.jpg",
+            "mean_luma": 37.03,
+            "contrast_std": 32.53,
+            "white_clip_frac": 0.0003
+          },
+          {
+            "shot": "s14_riya_frozen_looks_down.jpg",
+            "mean_luma": 47.52,
+            "contrast_std": 38.18,
+            "white_clip_frac": 0.0
+          },
+          {
+            "shot": "s15_maa_ankle_silver_payal.jpg",
+            "mean_luma": 37.0,
+            "contrast_std": 28.69,
+            "white_clip_frac": 0.0007
+          },
+          {
+            "shot": "s16_climax_scream_and_lunge.jpg",
+            "mean_luma": 37.97,
+            "contrast_std": 32.27,
+            "white_clip_frac": 0.0002
+          },
+          {
+            "shot": "s17_loop_bridge_latch_trap.jpg",
+            "mean_luma": 38.25,
+            "contrast_std": 30.43,
+            "white_clip_frac": 0.0
+          }
+        ]
+      }
+    }
+  }
+}
