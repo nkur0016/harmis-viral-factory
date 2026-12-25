@@ -1,0 +1,104 @@
+name: Cloud 10-Shard Parallel 3D PBR Studio Renderer (Zero Laptop)
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_dir:
+        description: "Relative path to 3D project inside repo"
+        required: true
+        default: "harmis/studio3d/scooter_dogs_3d"
+      output_name:
+        description: "Output MP4 filename pushed to horror3d-videos branch"
+        required: true
+        default: "scooter_dogs_india_3d.mp4"
+      cover_name:
+        description: "Output Cover JPG filename pushed to horror3d-videos branch"
+        required: true
+        default: "scooter_dogs_cover.jpg"
+
+permissions:
+  contents: write
+
+jobs:
+  render-shards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - name: Checkout harmis-viral-factory
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20 & install three + playwright-core
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --no-save --no-audit --no-fund three@0.170.0 playwright-core@1.49.1
+
+      - name: Render 3D PBR Shard ${{ matrix.shard }}/10 (3 Workers on 4-Core Runner)
+        run: |
+          mkdir -p /tmp/shards
+          node harmis/studio3d/render_shard.mjs \
+            "${{ inputs.project_dir }}" \
+            "${{ matrix.shard }}" \
+            10 \
+            "/tmp/shards/shard_${{ matrix.shard }}.mp4" \
+            30 \
+            3
+          ls -lh "/tmp/shards/shard_${{ matrix.shard }}.mp4"
+
+      - name: Upload Shard ${{ matrix.shard }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio3d-shard-${{ matrix.shard }}
+          path: /tmp/shards/shard_${{ matrix.shard }}.mp4
+          retention-days: 2
+
+  assemble-and-publish-asset:
+    needs: render-shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout harmis-viral-factory
+        uses: actions/checkout@v4
+
+      - name: Download all 10 rendered shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: studio3d-shard-*
+          path: /tmp/all_shards
+          merge-multiple: true
+
+      - name: Concatenate 10 shards + mux mastered 48kHz FLAC audio -> 1080x1920 MP4
+        run: |
+          ls -lh /tmp/all_shards
+          rm -f /tmp/concat_list.txt
+          for i in 0 1 2 3 4 5 6 7 8 9; do
+            echo "file '/tmp/all_shards/shard_${i}.mp4'" >> /tmp/concat_list.txt
+          done
+          cat /tmp/concat_list.txt
+          ffmpeg -y -loglevel error \
+            -f concat -safe 0 -i /tmp/concat_list.txt \
+            -i "${{ inputs.project_dir }}/build/audio.flac" \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v libx264 -preset medium -crf 18 -maxrate 10M -bufsize 20M -pix_fmt yuv420p \
+            -c:a aac -b:a 192k -ar 48000 \
+            -shortest -movflags +faststart \
+            "/tmp/${{ inputs.output_name }}"
+          ffmpeg -y -loglevel error -ss 0.01 -i "/tmp/${{ inputs.output_name }}" -frames:v 1 -q:v 2 "/tmp/${{ inputs.cover_name }}"
+          ls -lh "/tmp/${{ inputs.output_name }}" "/tmp/${{ inputs.cover_name }}"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of json "/tmp/${{ inputs.output_name }}"
+
+      - name: Push finished 3D MP4 & Cover to horror3d-videos branch
+        run: |
+          git config user.name "Harmis 3D Cloud Studio"
+          git config user.email "actions@github.com"
+          git fetch origin horror3d-videos
+          git checkout -B horror3d-videos origin/horror3d-videos
+          cp "/tmp/${{ inputs.output_name }}" "./${{ inputs.output_name }}"
+          cp "/tmp/${{ inputs.cover_name }}" "./${{ inputs.cover_name }}"
+          git add "${{ inputs.output_name }}" "${{ inputs.cover_name }}"
+          git commit -m "chore(studio3d): publish rendered ${{ inputs.output_name }}" || echo "No diff"
+          git push origin horror3d-videos
