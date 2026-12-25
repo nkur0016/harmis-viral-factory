@@ -35,6 +35,7 @@ const srv = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
   const safePath = path.resolve(repoRoot, "." + urlPath);
   if (!safePath.startsWith(repoRoot) || !fs.existsSync(safePath) || fs.statSync(safePath).isDirectory()) {
+    if (!urlPath.endsWith("favicon.ico")) console.error("[HTTP 404]", urlPath, "->", safePath);
     res.writeHead(404);
     res.end("Not found");
     return;
@@ -62,10 +63,13 @@ const browser = await chromium.launch({
   executablePath,
   args: [
     "--no-sandbox",
+    "--disable-setuid-sandbox",
     "--disable-dev-shm-usage",
     "--enable-webgl",
     "--ignore-gpu-blocklist",
     "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
     "--font-render-hinting=none",
     "--hide-scrollbars",
     "--mute-audio",
@@ -73,8 +77,11 @@ const browser = await chromium.launch({
 });
 
 const probe = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+probe.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.error(`[probe:${m.type()}]`, m.text()); });
+probe.on("pageerror", (e) => console.error("[probe:pageerror]", e.message));
+probe.on("requestfailed", (r) => console.error("[probe:404]", r.url(), r.failure()?.errorText));
 await probe.goto(pageUrl);
-await probe.waitForFunction(() => window.READY === true, null, { timeout: 180000 });
+await probe.waitForFunction(() => window.READY === true, null, { timeout: 25000 });
 const dur = await probe.evaluate(() => window.DUR);
 await probe.close();
 
