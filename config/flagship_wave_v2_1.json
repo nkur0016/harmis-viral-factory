@@ -32,7 +32,8 @@
       "release_mp4_url": "https://github.com/nkur0016/harmis-viral-factory/releases/download/v2.1-flagship-wave/flag_neuralvortex_local_ai.mp4",
       "release_cover_url": "https://github.com/nkur0016/harmis-viral-factory/releases/download/v2.1-flagship-wave/flag_neuralvortex_local_ai_cover.jpg",
       "local_mp4_path": "assets/flagship_wave_v2_1/flag_neuralvortex_local_ai.mp4",
-      "local_cover_path": "assets/flagship_wave_v2_1/flag_neuralvortex_local_ai_cover.jpg"
+      "local_cover_path": "assets/flagship_wave_v2_1/flag_neuralvortex_local_ai_cover.jpg",
+      "enabled": true
     },
     {
       "item_id": "flag_paisablueprint_dmart",
@@ -66,7 +67,9 @@
       "release_mp4_url": "https://github.com/nkur0016/harmis-viral-factory/releases/download/v2.1-flagship-wave/flag_paisablueprint_dmart.mp4",
       "release_cover_url": "https://github.com/nkur0016/harmis-viral-factory/releases/download/v2.1-flagship-wave/flag_paisablueprint_dmart_cover.jpg",
       "local_mp4_path": "assets/flagship_wave_v2_1/flag_paisablueprint_dmart.mp4",
-      "local_cover_path": "assets/flagship_wave_v2_1/flag_paisablueprint_dmart_cover.jpg"
+      "local_cover_path": "assets/flagship_wave_v2_1/flag_paisablueprint_dmart_cover.jpg",
+      "enabled": false,
+      "status": "PAUSED_DISABLED"
     },
     {
       "item_id": "flag_cybershield_sim_swap",
@@ -99,7 +102,9 @@
       "release_mp4_url": "https://github.com/nkur0016/harmis-viral-factory/releases/download/v2.1-flagship-wave/flag_cybershield_sim_swap.mp4",
       "release_cover_url": "https://github.com/nkur0016/harmis-viral-factory/releases/download/v2.1-flagship-wave/flag_cybershield_sim_swap_cover.jpg",
       "local_mp4_path": "assets/flagship_wave_v2_1/flag_cybershield_sim_swap.mp4",
-      "local_cover_path": "assets/flagship_wave_v2_1/flag_cybershield_sim_swap_cover.jpg"
+      "local_cover_path": "assets/flagship_wave_v2_1/flag_cybershield_sim_swap_cover.jpg",
+      "enabled": false,
+      "status": "PAUSED_DISABLED"
     },
     {
       "item_id": "flag_bharatihas_pns_ghazi",
@@ -133,7 +138,9 @@
       "release_mp4_url": "https://github.com/nkur0016/harmis-viral-factory/releases/download/v2.1-flagship-wave/flag_bharatihas_pns_ghazi.mp4",
       "release_cover_url": "https://github.com/nkur0016/harmis-viral-factory/releases/download/v2.1-flagship-wave/flag_bharatihas_pns_ghazi_cover.jpg",
       "local_mp4_path": "assets/flagship_wave_v2_1/flag_bharatihas_pns_ghazi.mp4",
-      "local_cover_path": "assets/flagship_wave_v2_1/flag_bharatihas_pns_ghazi_cover.jpg"
+      "local_cover_path": "assets/flagship_wave_v2_1/flag_bharatihas_pns_ghazi_cover.jpg",
+      "enabled": false,
+      "status": "PAUSED_DISABLED"
     },
     {
       "item_id": "flag_aisystemslab_caching",
@@ -165,7 +172,9 @@
       "release_mp4_url": "https://github.com/nkur0016/harmis-viral-factory/releases/download/v2.1-flagship-wave/flag_aisystemslab_caching.mp4",
       "release_cover_url": "https://github.com/nkur0016/harmis-viral-factory/releases/download/v2.1-flagship-wave/flag_aisystemslab_caching_cover.jpg",
       "local_mp4_path": "assets/flagship_wave_v2_1/flag_aisystemslab_caching.mp4",
-      "local_cover_path": "assets/flagship_wave_v2_1/flag_aisystemslab_caching_cover.jpg"
+      "local_cover_path": "assets/flagship_wave_v2_1/flag_aisystemslab_caching_cover.jpg",
+      "enabled": false,
+      "status": "PAUSED_DISABLED"
     },
     {
       "item_id": "flag_ancienthuman_knees",
@@ -198,7 +207,8 @@
       "release_mp4_url": "https://github.com/nkur0016/harmis-viral-factory/releases/download/v2.1-flagship-wave/flag_ancienthuman_knees.mp4",
       "release_cover_url": "https://github.com/nkur0016/harmis-viral-factory/releases/download/v2.1-flagship-wave/flag_ancienthuman_knees_cover.jpg",
       "local_mp4_path": "assets/flagship_wave_v2_1/flag_ancienthuman_knees.mp4",
-      "local_cover_path": "assets/flagship_wave_v2_1/flag_ancienthuman_knees_cover.jpg"
+      "local_cover_path": "assets/flagship_wave_v2_1/flag_ancienthuman_knees_cover.jpg",
+      "enabled": true
     }
   ]
 }

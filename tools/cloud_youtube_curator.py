@@ -249,6 +249,9 @@ def _apply_video_update(
     if "publicStatsViewable" in st:
         new_st["publicStatsViewable"] = bool(st["publicStatsViewable"])
 
+    from harmis.channel_lock import assert_channel_allowed
+
+    assert_channel_allowed(channel_id=str(sn.get("channelId") or ""))
     yt.videos().update(part="snippet,status", body={"id": video_obj["id"], "snippet": new_sn, "status": new_st}).execute()
     return True
 

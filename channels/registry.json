@@ -35,7 +35,9 @@
     "pdf_guide": false,
     "dm_keyword": "BODY",
     "token_file": "secrets/yt_ch1_ancient_body.json",
-    "ig_token_file": "secrets/ig_ch1_ancient_body.json"
+    "ig_token_file": "secrets/ig_ch1_ancient_body.json",
+    "enabled": true,
+    "status": "ACTIVE_PRIMARY"
   },
   {
     "id": "ch5_ai_saas_lab",
@@ -44,14 +46,10 @@
     "region": "US",
     "timezone": "America/New_York",
     "daily_format": "flagship_1long_2shorts",
-    "daily_videos": 3,
-    "long_per_day": 1,
-    "shorts_per_day": 2,
-    "publish_slots_local": [
-      "08:30",
-      "13:00",
-      "18:00"
-    ],
+    "daily_videos": 0,
+    "long_per_day": 0,
+    "shorts_per_day": 0,
+    "publish_slots_local": [],
     "name": "AI Systems Lab",
     "handles": [
       "@AISystemsLabHQ",
@@ -75,7 +73,9 @@
     "pdf_guide": true,
     "dm_keyword": "STACK",
     "token_file": "secrets/yt_ch5_ai_saas_lab.json",
-    "ig_token_file": "secrets/ig_ch5_ai_saas_lab.json"
+    "ig_token_file": "secrets/ig_ch5_ai_saas_lab.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   },
   {
     "id": "in4_bharat_itihas",
@@ -84,14 +84,10 @@
     "region": "IN",
     "timezone": "Asia/Kolkata",
     "daily_format": "flagship_1long_2shorts",
-    "daily_videos": 3,
-    "long_per_day": 1,
-    "shorts_per_day": 2,
-    "publish_slots_local": [
-      "09:30",
-      "14:00",
-      "19:30"
-    ],
+    "daily_videos": 0,
+    "long_per_day": 0,
+    "shorts_per_day": 0,
+    "publish_slots_local": [],
     "name": "Bharat Itihas Lab",
     "handles": [
       "@BharatItihasLab",
@@ -113,7 +109,9 @@
     "pdf_guide": true,
     "dm_keyword": "HISTORY",
     "token_file": "secrets/yt_in4_bharat_itihas.json",
-    "ig_token_file": "secrets/ig_in4_bharat_itihas.json"
+    "ig_token_file": "secrets/ig_in4_bharat_itihas.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   },
   {
     "id": "in2_cyber_shield",
@@ -122,14 +120,10 @@
     "region": "IN",
     "timezone": "Asia/Kolkata",
     "daily_format": "flagship_1long_2shorts",
-    "daily_videos": 3,
-    "long_per_day": 1,
-    "shorts_per_day": 2,
-    "publish_slots_local": [
-      "10:00",
-      "15:00",
-      "20:00"
-    ],
+    "daily_videos": 0,
+    "long_per_day": 0,
+    "shorts_per_day": 0,
+    "publish_slots_local": [],
     "name": "Cyber Shield India",
     "handles": [
       "@CyberShieldIN",
@@ -152,7 +146,9 @@
     "pdf_guide": true,
     "dm_keyword": "SAFE",
     "token_file": "secrets/yt_in2_cyber_shield.json",
-    "ig_token_file": "secrets/ig_in2_cyber_shield.json"
+    "ig_token_file": "secrets/ig_in2_cyber_shield.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   },
   {
     "id": "in1_neuralvortex_ai",
@@ -192,6 +188,8 @@
     "pdf_guide": true,
     "dm_keyword": "AI",
     "token_file": "secrets/yt_in1_neuralvortex_ai.json",
-    "ig_token_file": "secrets/ig_in1_neuralvortex_ai.json"
+    "ig_token_file": "secrets/ig_in1_neuralvortex_ai.json",
+    "enabled": true,
+    "status": "ACTIVE_PRIMARY"
   }
 ]

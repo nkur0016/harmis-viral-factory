@@ -1,6 +1,11 @@
 {
   "version": "2026.1",
-  "target_geos": ["US", "UK", "CA", "AU"],
+  "target_geos": [
+    "US",
+    "UK",
+    "CA",
+    "AU"
+  ],
   "currency": "USD ($)",
   "language": "en-US",
   "us_peak_window_est": "12:00-17:00",
@@ -11,11 +16,23 @@
       "name": "Apex Mechanism 3D",
       "handle": "@ApexMechanism3D",
       "benchmark_channel": "Zack D. Films / Zeck Felms",
-      "competitor_handles": ["@zackdfilms", "@Veritasium", "@InstituteOfHumanAnatomy", "@RealEngineering", "@CleoAbram"],
+      "competitor_handles": [
+        "@zackdfilms",
+        "@Veritasium",
+        "@InstituteOfHumanAnatomy",
+        "@RealEngineering",
+        "@CleoAbram"
+      ],
       "niche": "3D / Stylized Science, Human Body, Engineering & 'What Happens If...' Explainers",
       "hybrid_funnel": {
-        "short_target_sec": [46, 55],
-        "long_target_sec": [515, 660],
+        "short_target_sec": [
+          46,
+          55
+        ],
+        "long_target_sec": [
+          515,
+          660
+        ],
         "long_format": "10 Wild Mechanisms Deep-Dive & 3D Cutaway Breakdown"
       },
       "visual_style": {
@@ -31,7 +48,12 @@
         },
         "short_cut_cadence_sec": 2.4,
         "long_cut_cadence_sec": 8.5,
-        "mesh_archetypes": ["anatomical_cross_section", "pressure_vessel_3d", "neural_reflex_arc", "turbine_cutaway"]
+        "mesh_archetypes": [
+          "anatomical_cross_section",
+          "pressure_vessel_3d",
+          "neural_reflex_arc",
+          "turbine_cutaway"
+        ]
       },
       "voice_spec": {
         "persona": "Crisp, punchy American curiosity narrator (Zack D. Films / Veritasium energy)",
@@ -45,7 +67,10 @@
         "long_est": "13:00"
       },
       "ymyl_category": "science_anatomy_educational",
-      "oauth_token_candidates": ["yt_ch01_visual_curiosity.json", "yt_ch1_ancient_body.json"]
+      "oauth_token_candidates": [
+        "yt_ch1_ancient_body.json"
+      ],
+      "enabled": true
     },
     "ch02_dark_docs": {
       "id": "ch02_dark_docs",
@@ -53,11 +78,23 @@
       "name": "Cipher Room 3D",
       "handle": "@CipherRoomDocs",
       "benchmark_channel": "fern",
-      "competitor_handles": ["@fern-tv", "@lemmino", "@NeoExplains", "@ Hoog", "@RealLifeLore"],
+      "competitor_handles": [
+        "@fern-tv",
+        "@lemmino",
+        "@NeoExplains",
+        "@ Hoog",
+        "@RealLifeLore"
+      ],
       "niche": "Stylized 3D Dark Documentaries, Unsolved Mysteries, Geopolitics & True-Case Breakdowns",
       "hybrid_funnel": {
-        "short_target_sec": [50, 58],
-        "long_target_sec": [540, 900],
+        "short_target_sec": [
+          50,
+          58
+        ],
+        "long_target_sec": [
+          540,
+          900
+        ],
         "long_format": "Forensic Timeline & 3D Reconstructed Investigation"
       },
       "visual_style": {
@@ -73,7 +110,12 @@
         },
         "short_cut_cadence_sec": 2.6,
         "long_cut_cadence_sec": 9.0,
-        "mesh_archetypes": ["lowpoly_facility", "radar_topography", "evidence_red_thread", "vault_schematic"]
+        "mesh_archetypes": [
+          "lowpoly_facility",
+          "radar_topography",
+          "evidence_red_thread",
+          "vault_schematic"
+        ]
       },
       "voice_spec": {
         "persona": "Calm, suspenseful investigative documentary narrator (fern / LEMMiNO tone)",
@@ -87,7 +129,8 @@
         "long_est": "14:00"
       },
       "ymyl_category": "investigative_history",
-      "oauth_token_candidates": ["yt_ch02_dark_docs.json", "yt_ch2_evidence_wall.json"]
+      "oauth_token_candidates": [],
+      "enabled": false
     },
     "ch03_fast_tech_ai": {
       "id": "ch03_fast_tech_ai",
@@ -95,11 +138,23 @@
       "name": "StackShip AI",
       "handle": "@StackShipAI",
       "benchmark_channel": "Fireship",
-      "competitor_handles": ["@Fireship", "@t3dotgg", "@LiamOttley", "@GregIsenberg", "@AICodeKing"],
+      "competitor_handles": [
+        "@Fireship",
+        "@t3dotgg",
+        "@LiamOttley",
+        "@GregIsenberg",
+        "@AICodeKing"
+      ],
       "niche": "High-Density AI, Software Architecture, Cloud Economics & Developer Breakdowns ($15-$30 B2B CPM)",
       "hybrid_funnel": {
-        "short_target_sec": [46, 55],
-        "long_target_sec": [515, 630],
+        "short_target_sec": [
+          46,
+          55
+        ],
+        "long_target_sec": [
+          515,
+          630
+        ],
         "long_format": "Architecture Teardown & Zero-Bloat Production Workflow"
       },
       "visual_style": {
@@ -115,7 +170,12 @@
         },
         "short_cut_cadence_sec": 2.2,
         "long_cut_cadence_sec": 7.5,
-        "mesh_archetypes": ["code_terminal_zoom", "latency_bar_race", "system_graph_nodes", "gpu_cluster_3d"]
+        "mesh_archetypes": [
+          "code_terminal_zoom",
+          "latency_bar_race",
+          "system_graph_nodes",
+          "gpu_cluster_3d"
+        ]
       },
       "voice_spec": {
         "persona": "Witty, high-density senior engineer narrator (Fireship energy)",
@@ -129,7 +189,10 @@
         "long_est": "15:00"
       },
       "ymyl_category": "b2b_software_tech",
-      "oauth_token_candidates": ["yt_ch03_fast_tech_ai.json", "yt_ch5_ai_saas_lab.json", "yt_in1_neuralvortex_ai.json"]
+      "oauth_token_candidates": [
+        "yt_in1_neuralvortex_ai.json"
+      ],
+      "enabled": true
     },
     "ch04_money_economics": {
       "id": "ch04_money_economics",
@@ -137,11 +200,23 @@
       "name": "Capital Mechanics",
       "handle": "@CapitalMechanicsHQ",
       "benchmark_channel": "How Money Works / Practical Wisdom",
-      "competitor_handles": ["@HowMoneyWorks", "@EconomicsExplained", "@ColdFusion", "@Slidebean", "@CompanyMan"],
+      "competitor_handles": [
+        "@HowMoneyWorks",
+        "@EconomicsExplained",
+        "@ColdFusion",
+        "@Slidebean",
+        "@CompanyMan"
+      ],
       "niche": "Economics, Business Models, Corporate Unit Economics & Money Psychology ($15-$30+ RPM)",
       "hybrid_funnel": {
-        "short_target_sec": [46, 56],
-        "long_target_sec": [540, 720],
+        "short_target_sec": [
+          46,
+          56
+        ],
+        "long_target_sec": [
+          540,
+          720
+        ],
         "long_format": "Institutional Case Study & Margin Mechanics Documentary"
       },
       "visual_style": {
@@ -157,7 +232,12 @@
         },
         "short_cut_cadence_sec": 2.5,
         "long_cut_cadence_sec": 8.5,
-        "mesh_archetypes": ["yield_curve_chart", "balance_sheet_waterfall", "flywheel_diagram", "market_share_bars"]
+        "mesh_archetypes": [
+          "yield_curve_chart",
+          "balance_sheet_waterfall",
+          "flywheel_diagram",
+          "market_share_bars"
+        ]
       },
       "voice_spec": {
         "persona": "Sharp, authoritative financial historian & institutional analyst (How Money Works style)",
@@ -171,7 +251,8 @@
         "long_est": "16:00"
       },
       "ymyl_category": "economics_case_study_educational_only",
-      "oauth_token_candidates": ["yt_ch04_money_economics.json", "yt_in3_paisa_blueprint.json"]
+      "oauth_token_candidates": [],
+      "enabled": false
     },
     "ch05_animated_explainers": {
       "id": "ch05_animated_explainers",
@@ -179,11 +260,23 @@
       "name": "Vector Cosmos",
       "handle": "@VectorCosmosLab",
       "benchmark_channel": "Kurzgesagt / The Paint Explainer",
-      "competitor_handles": ["@kurzgesagt", "@ThePaintExplainer", "@MinutePhysics", "@BeSmart", "@RealScience"],
+      "competitor_handles": [
+        "@kurzgesagt",
+        "@ThePaintExplainer",
+        "@MinutePhysics",
+        "@BeSmart",
+        "@RealScience"
+      ],
       "niche": "Minimalist Flat-Vector Evergreen Science, Space, Paradoxes & How-The-World-Works Explainers",
       "hybrid_funnel": {
-        "short_target_sec": [46, 56],
-        "long_target_sec": [540, 780],
+        "short_target_sec": [
+          46,
+          56
+        ],
+        "long_target_sec": [
+          540,
+          780
+        ],
         "long_format": "Evergreen Flat-Vector Big-Question Explainer"
       },
       "visual_style": {
@@ -199,7 +292,12 @@
         },
         "short_cut_cadence_sec": 2.5,
         "long_cut_cadence_sec": 8.5,
-        "mesh_archetypes": ["orbital_scale_vector", "scale_comparison_planets", "entropy_grid", "civilization_meter"]
+        "mesh_archetypes": [
+          "orbital_scale_vector",
+          "scale_comparison_planets",
+          "entropy_grid",
+          "civilization_meter"
+        ]
       },
       "voice_spec": {
         "persona": "Warm, wonder-filled evergreen science storyteller (Kurzgesagt / Cleo Abram blend)",
@@ -213,7 +311,8 @@
         "long_est": "16:45"
       },
       "ymyl_category": "evergreen_science_education",
-      "oauth_token_candidates": ["yt_ch05_animated_explainers.json", "yt_ch4_abyss_cosmos.json"]
+      "oauth_token_candidates": [],
+      "enabled": false
     }
   }
 }

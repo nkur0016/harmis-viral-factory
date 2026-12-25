@@ -3,8 +3,7 @@
 # and pushes the Daily Closing Statement straight to your phone on Telegram!
 name: Daily Closing Statement (23:30 IST)
 on:
-  schedule:
-    - cron: "0 18 * * *"
+  # Schedule permanently disabled — hard 2-channel lock active.
   workflow_dispatch: {}
 jobs:
   closing-statement:

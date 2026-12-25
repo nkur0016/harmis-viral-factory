@@ -11,5 +11,7 @@
   "last_synced_at": "2026-12-06T10:34:49.060213+00:00",
   "trailer_video_id": "EDcQrF1gxOA",
   "settings_15_verified": true,
-  "paused_until_dedicated_channel": false
+  "paused_until_dedicated_channel": true,
+  "enabled": false,
+  "status": "PAUSED_DISABLED"
 }

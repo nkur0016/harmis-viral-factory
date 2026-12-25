@@ -37,19 +37,10 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.force-ssl",
 ]
 
-# Ordered cloud OAuth fallback chain: prefer dedicated/general entertainment channels before niche fallbacks
+# Hard-locked strictly to the 2 active channels only:
 CLOUD_TOKEN_CANDIDATES: list[tuple[str, str]] = [
-    ("YT_TOKEN_BEN10_LORE_HI", "yt_ben10_lore_hi.json"),
-    ("YT_TOKEN_IN6", "yt_darkpsych_hi.json"),
-    ("YT_TOKEN_IN3", "yt_in3_paisa_blueprint.json"),
-    ("YT_TOKEN_LIVECUT", "yt_livecut.json"),
-    ("YT_TOKEN_US6", "yt_darkpsych_en.json"),
-    ("YT_TOKEN_IN4", "yt_in4_bharat_itihas.json"),
-    ("YT_TOKEN_IN2", "yt_in2_cyber_shield.json"),
     ("YT_TOKEN_IN1", "yt_in1_neuralvortex_ai.json"),
     ("YT_TOKEN_US1", "yt_ch1_ancient_body.json"),
-    ("YT_TOKEN_US5", "yt_ch5_ai_saas_lab.json"),
-    ("YOUTUBE_TOKEN_JSON", "youtube_token.json"),
 ]
 
 
@@ -70,10 +61,11 @@ def _yt_oauth_client_config() -> dict[str, Any]:
 
 
 def _resolve_active_youtube_client(preferred_slot: str | None = None) -> tuple[Any, dict[str, Any], list[dict[str, str]]]:
-    """Finds the first healthy, refreshable YouTube OAuth token in `secrets/` without interactive login."""
+    """Finds a healthy, refreshable YouTube OAuth token strictly within the 2-channel hard lock."""
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
+    from harmis.channel_lock import ALLOWED_CHANNEL_IDS
 
     candidates = list(CLOUD_TOKEN_CANDIDATES)
     if preferred_slot:
@@ -104,6 +96,9 @@ def _resolve_active_youtube_client(preferred_slot: str | None = None) -> tuple[A
                 diag.append({"slot": env_key, "status": "NO_CHANNEL"})
                 continue
             item = items[0]
+            if item["id"] not in ALLOWED_CHANNEL_IDS:
+                diag.append({"slot": env_key, "status": f"BLOCKED_BY_CHANNEL_LOCK ({item['id']})"})
+                continue
             info = {
                 "token_slot": env_key,
                 "token_file": fname,

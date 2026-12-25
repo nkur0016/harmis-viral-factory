@@ -60,10 +60,16 @@ def _upload_single_video(
     publish_at_utc: str | None,
     thumb_jpg: Path | None = None,
 ) -> dict[str, Any]:
+    from harmis.channel_lock import assert_channel_allowed
+
+    ch_items = (yt.channels().list(part="id", mine=True).execute() or {}).get("items") or []
+    if ch_items:
+        assert_channel_allowed(channel_id=ch_items[0]["id"])
+
     status_obj: dict[str, Any] = {
         "privacyStatus": "private" if publish_at_utc else privacy,
         "selfDeclaredMadeForKids": False,
-        "containsSyntheticMedia": True,
+        "containsSyntheticMedia": False,
     }
     if publish_at_utc:
         status_obj["publishAt"] = publish_at_utc

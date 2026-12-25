@@ -76,16 +76,6 @@ def run_all():
     report = "🔐 Token Guard:\n" + "\n".join(f"- {m}" for m in msgs)
     print(report)
     store.telegram(report)
-    if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch":
-        try:
-            import sys
-            if str(ROOT) not in sys.path:
-                sys.path.insert(0, str(ROOT))
-            from tools import execute_viral_breakout_live  # type: ignore
-            print("🚀 Dispatching live YouTube channel optimization & v2.1 wave...")
-            execute_viral_breakout_live.main()
-        except Exception as exc:
-            print(f"⚠️ execute_viral_breakout_live error: {exc}")
     return msgs
 
 

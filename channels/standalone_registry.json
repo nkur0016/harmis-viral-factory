@@ -5,14 +5,8 @@
     "slot": 2,
     "region": "US",
     "timezone": "America/New_York",
-    "mode": "standalone_hold",
-    "publish_slots_local": [
-      "08:30",
-      "11:30",
-      "13:00",
-      "16:30",
-      "20:00"
-    ],
+    "mode": "disabled",
+    "publish_slots_local": [],
     "name": "The Evidence Wall",
     "handles": [
       "@TheEvidenceWallDocs",
@@ -33,7 +27,9 @@
     "pdf_guide": false,
     "dm_keyword": "FILES",
     "token_file": "secrets/yt_ch2_evidence_wall.json",
-    "ig_token_file": "secrets/ig_ch2_evidence_wall.json"
+    "ig_token_file": "secrets/ig_ch2_evidence_wall.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   },
   {
     "id": "ch3_deep_blueprint",
@@ -41,14 +37,8 @@
     "slot": 3,
     "region": "US",
     "timezone": "America/New_York",
-    "mode": "standalone_hold",
-    "publish_slots_local": [
-      "09:00",
-      "12:00",
-      "13:30",
-      "17:00",
-      "20:30"
-    ],
+    "mode": "disabled",
+    "publish_slots_local": [],
     "name": "Blueprint Unpacked",
     "handles": [
       "@BlueprintUnpacked",
@@ -69,7 +59,9 @@
     "pdf_guide": false,
     "dm_keyword": "BLUEPRINT",
     "token_file": "secrets/yt_ch3_deep_blueprint.json",
-    "ig_token_file": "secrets/ig_ch3_deep_blueprint.json"
+    "ig_token_file": "secrets/ig_ch3_deep_blueprint.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   },
   {
     "id": "ch4_abyss_cosmos",
@@ -77,14 +69,8 @@
     "slot": 4,
     "region": "US",
     "timezone": "America/New_York",
-    "mode": "standalone_hold",
-    "publish_slots_local": [
-      "09:30",
-      "12:30",
-      "14:00",
-      "17:30",
-      "21:00"
-    ],
+    "mode": "disabled",
+    "publish_slots_local": [],
     "name": "Abyss & Cosmos",
     "handles": [
       "@AbyssAndCosmos",
@@ -105,7 +91,9 @@
     "pdf_guide": false,
     "dm_keyword": "COSMOS",
     "token_file": "secrets/yt_ch4_abyss_cosmos.json",
-    "ig_token_file": "secrets/ig_ch4_abyss_cosmos.json"
+    "ig_token_file": "secrets/ig_ch4_abyss_cosmos.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   },
   {
     "id": "in4_bharat_itihas",
@@ -113,11 +101,8 @@
     "slot": 9,
     "region": "IN",
     "timezone": "Asia/Kolkata",
-    "mode": "active",
-    "publish_slots_local": [
-      "14:00",
-      "19:30"
-    ],
+    "mode": "disabled",
+    "publish_slots_local": [],
     "name": "Desi Toonz 2D Comedy",
     "handles": [
       "@DesiToonz2D",
@@ -139,7 +124,9 @@
     "pdf_guide": false,
     "dm_keyword": "VAN",
     "token_file": "secrets/yt_in4_bharat_itihas.json",
-    "ig_token_file": "secrets/ig_in4_bharat_itihas.json"
+    "ig_token_file": "secrets/ig_in4_bharat_itihas.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   },
   {
     "id": "in5_3d_vigyan",
@@ -147,14 +134,8 @@
     "slot": 10,
     "region": "IN",
     "timezone": "Asia/Kolkata",
-    "mode": "standalone_hold",
-    "publish_slots_local": [
-      "09:45",
-      "13:15",
-      "16:45",
-      "19:45",
-      "22:15"
-    ],
+    "mode": "disabled",
+    "publish_slots_local": [],
     "name": "3D Vigyan Lab",
     "handles": [
       "@3DVigyanLab",
@@ -176,7 +157,9 @@
     "pdf_guide": true,
     "dm_keyword": "3D",
     "token_file": "secrets/yt_in5_3d_vigyan.json",
-    "ig_token_file": "secrets/ig_in5_3d_vigyan.json"
+    "ig_token_file": "secrets/ig_in5_3d_vigyan.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   },
   {
     "id": "darkpsych_hi",
@@ -184,14 +167,8 @@
     "slot": 11,
     "region": "IN",
     "timezone": "Asia/Kolkata",
-    "mode": "standalone_hold",
-    "publish_slots_local": [
-      "08:30",
-      "12:00",
-      "15:30",
-      "18:45",
-      "21:15"
-    ],
+    "mode": "disabled",
+    "publish_slots_local": [],
     "name": "Core Mind Hindi",
     "handles": [
       "@CoreMindHindi",
@@ -213,7 +190,9 @@
     "pdf_guide": true,
     "dm_keyword": "MIND",
     "token_file": "secrets/yt_darkpsych_hi.json",
-    "ig_token_file": "secrets/ig_darkpsych_hi.json"
+    "ig_token_file": "secrets/ig_darkpsych_hi.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   },
   {
     "id": "in7_smart_gadget_deals",
@@ -221,14 +200,8 @@
     "slot": 12,
     "region": "IN",
     "timezone": "Asia/Kolkata",
-    "mode": "standalone_hold",
-    "publish_slots_local": [
-      "10:15",
-      "13:45",
-      "17:15",
-      "20:00",
-      "22:30"
-    ],
+    "mode": "disabled",
+    "publish_slots_local": [],
     "name": "Smart Gadget Lab",
     "handles": [
       "@SmartGadgetLabIN",
@@ -250,7 +223,9 @@
     "pdf_guide": true,
     "dm_keyword": "DEAL",
     "token_file": "secrets/yt_in7_smart_gadget_deals.json",
-    "ig_token_file": "secrets/ig_in7_smart_gadget_deals.json"
+    "ig_token_file": "secrets/ig_in7_smart_gadget_deals.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   },
   {
     "id": "in8_ai_builder_playbook",
@@ -258,14 +233,8 @@
     "slot": 13,
     "region": "IN",
     "timezone": "Asia/Kolkata",
-    "mode": "standalone_hold",
-    "publish_slots_local": [
-      "08:45",
-      "12:15",
-      "15:45",
-      "19:00",
-      "21:45"
-    ],
+    "mode": "disabled",
+    "publish_slots_local": [],
     "name": "AI Builder Playbook",
     "handles": [
       "@AIBuilderPlaybookIN",
@@ -287,7 +256,9 @@
     "pdf_guide": true,
     "dm_keyword": "BUILD",
     "token_file": "secrets/yt_in8_ai_builder_playbook.json",
-    "ig_token_file": "secrets/ig_in8_ai_builder_playbook.json"
+    "ig_token_file": "secrets/ig_in8_ai_builder_playbook.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   },
   {
     "id": "darkpsych_en",
@@ -295,14 +266,8 @@
     "slot": 14,
     "region": "US",
     "timezone": "America/New_York",
-    "mode": "standalone_hold",
-    "publish_slots_local": [
-      "08:15",
-      "11:15",
-      "13:45",
-      "17:15",
-      "20:15"
-    ],
+    "mode": "disabled",
+    "publish_slots_local": [],
     "name": "Mind Forensics",
     "handles": [
       "@MindForensicsHQ",
@@ -323,7 +288,9 @@
     "pdf_guide": true,
     "dm_keyword": "PSYCH",
     "token_file": "secrets/yt_darkpsych_en.json",
-    "ig_token_file": "secrets/ig_darkpsych_en.json"
+    "ig_token_file": "secrets/ig_darkpsych_en.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   },
   {
     "id": "ch7_autonomous_wealth",
@@ -331,14 +298,8 @@
     "slot": 15,
     "region": "US",
     "timezone": "America/New_York",
-    "mode": "standalone_hold",
-    "publish_slots_local": [
-      "09:15",
-      "12:15",
-      "15:00",
-      "18:15",
-      "21:15"
-    ],
+    "mode": "disabled",
+    "publish_slots_local": [],
     "name": "Autonomous Leverage",
     "handles": [
       "@AutonomousLeverageHQ",
@@ -360,6 +321,8 @@
     "pdf_guide": true,
     "dm_keyword": "SYSTEM",
     "token_file": "secrets/yt_ch7_autonomous_wealth.json",
-    "ig_token_file": "secrets/ig_ch7_autonomous_wealth.json"
+    "ig_token_file": "secrets/ig_ch7_autonomous_wealth.json",
+    "enabled": false,
+    "status": "PAUSED_DISABLED"
   }
 ]

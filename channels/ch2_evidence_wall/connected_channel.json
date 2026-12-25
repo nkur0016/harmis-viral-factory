@@ -8,5 +8,7 @@
   "videos": "3",
   "shared_account_mode": false,
   "playlist_id": "PLd_ny4zhf_4U",
-  "paused_until_dedicated_channel": true
+  "paused_until_dedicated_channel": true,
+  "enabled": false,
+  "status": "PAUSED_DISABLED"
 }

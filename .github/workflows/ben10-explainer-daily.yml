@@ -1,10 +1,7 @@
 name: Remote Movie & Cartoon Explainer Daily Uploader (Zero Laptop)
 
 on:
-  schedule:
-    # 2 Prime Daily IST Slots (7 hours apart -> safely obeys 6-hour anti-spam spacing guard!)
-    - cron: "30 7 * * *"    # 1:00 PM IST (07:30 UTC) — Lunch peak
-    - cron: "30 14 * * *"   # 8:00 PM IST (14:30 UTC) — Evening prime peak
+  # Schedule permanently disabled — paused channel lock active.
   workflow_dispatch:
     inputs:
       episode_id:

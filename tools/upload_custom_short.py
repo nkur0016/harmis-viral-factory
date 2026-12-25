@@ -30,9 +30,9 @@ def main() -> int:
     ap.add_argument("--description", required=True, help="Clean description (no 'AI')")
     ap.add_argument("--tags", default="kutte bike ke peeche kyu bhagte hai,dogs chase bike at night hindi,3d animation hindi,facts in hindi,science facts hindi,shorts")
     ap.add_argument("--comment", default="क्या आपके साथ भी रात को गली में ऐसा हुआ है? 😂 कमेंट में बताओ!")
-    ap.add_argument("--slot", default="IN4", help="Preferred YouTube token slot (e.g. IN4)")
+    ap.add_argument("--slot", default="US1", help="Preferred YouTube token slot (US1 or IN1 only)")
     ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
-    ap.add_argument("--category", default="27", help="YouTube categoryId (27=Education, 24=Entertainment)")
+    ap.add_argument("--category", default="28", help="YouTube categoryId (27=Education, 28=Science & Tech)")
     ap.add_argument("--bypass-spacing", action="store_true")
     ap.add_argument("--out-json", default="/tmp/custom_short_upload_receipt.json")
     args = ap.parse_args()
@@ -56,7 +56,10 @@ def main() -> int:
         print(json.dumps(receipt, ensure_ascii=False, indent=2))
         return 1
 
+    from harmis.channel_lock import assert_channel_allowed
+
     ch_id = info.get("youtube_channel_id", "")
+    assert_channel_allowed(channel_id=ch_id)
     if not args.bypass_spacing and ch_id:
         allowed, wait_s = _check_channel_spacing(ch_id)
         if not allowed:

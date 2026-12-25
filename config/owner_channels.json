@@ -22,13 +22,23 @@
         "en-US-AndrewMultilingualNeural",
         "en-IN-NeerjaNeural"
       ],
-      "prime_upload_slots_utc": ["07:30", "14:30"],
-      "prime_upload_slots_ist": ["13:00", "20:00"],
-      "prime_upload_slots_local": ["13:00", "20:00"],
+      "prime_upload_slots_utc": [
+        "07:30",
+        "14:30"
+      ],
+      "prime_upload_slots_ist": [
+        "13:00",
+        "20:00"
+      ],
+      "prime_upload_slots_local": [
+        "13:00",
+        "20:00"
+      ],
       "cta_keyword": "BUILD",
       "youtube_category_id": "28",
       "recommended_about": "Rozmarra smartphones, chargers, networks aur pocket gadgets ke peeche ki asli physics aur hardware engineering — NeuralVortex Tech deta hai crisp visual explainers official documentation ke saath.\n\n• Schedule (IST): 1:00 PM & 8:00 PM IST\n• Business & Tool Inquiries: contact.neuralvortex.tech@proton.me",
-      "recommended_channel_keywords": "\"tech explained hindi\" \"everyday physics\" \"smartphone secrets\" \"gadget hardware\" \"engineering explained hindi\" \"science shorts hindi\" \"charging tech\" \"network engineering\" \"neuralvortex tech\""
+      "recommended_channel_keywords": "\"tech explained hindi\" \"everyday physics\" \"smartphone secrets\" \"gadget hardware\" \"engineering explained hindi\" \"science shorts hindi\" \"charging tech\" \"network engineering\" \"neuralvortex tech\"",
+      "enabled": true
     },
     {
       "channel_id": "UC7i9vxGBOyjTYWTD1aSdJOA",
@@ -36,7 +46,7 @@
       "current_name": "Cyber Shield India",
       "recommended_name": "Cyber Shield India",
       "handle": "@CyberShieldIN",
-      "status": "ACTIVE_PRIMARY",
+      "status": "PAUSED_DISABLED",
       "niche": "ch02_dark_docs",
       "country": "IN",
       "language_mode": "hinglish_in",
@@ -50,13 +60,14 @@
         "en-US-AndrewMultilingualNeural",
         "en-IN-NeerjaNeural"
       ],
-      "prime_upload_slots_utc": ["08:00", "15:00"],
-      "prime_upload_slots_ist": ["13:30", "20:30"],
-      "prime_upload_slots_local": ["13:30", "20:30"],
+      "prime_upload_slots_utc": [],
+      "prime_upload_slots_ist": [],
+      "prime_upload_slots_local": [],
       "cta_keyword": "SAFE",
       "youtube_category_id": "28",
       "recommended_about": "Ek galat OTP call, SIM swap, ya fake APK aapke poore bank account ko minutes mein target kar sakta hai. Cyber Shield India (@CyberShieldIN) decode karta hai real Indian cyber frauds aur CERT-In / RBI safety protocols.\n\n• Helpline: National Cyber Crime 1930\n• Alerts (IST): 1:30 PM & 8:30 PM IST\n• Media & Safety Collaboration: contact.cybershieldin@proton.me",
-      "recommended_channel_keywords": "\"cyber safety india\" \"upi scam alert\" \"digital arrest scam\" \"ai voice clone scam\" \"whatsapp apk fraud\" \"sim swap fraud\" \"cert-in advisory\" \"1930 cyber helpline\" \"online fraud protection\" \"cyber shield india\""
+      "recommended_channel_keywords": "\"cyber safety india\" \"upi scam alert\" \"digital arrest scam\" \"ai voice clone scam\" \"whatsapp apk fraud\" \"sim swap fraud\" \"cert-in advisory\" \"1930 cyber helpline\" \"online fraud protection\" \"cyber shield india\"",
+      "enabled": false
     },
     {
       "channel_id": "UCBgkmSQxK17tZTCLJTXsChg",
@@ -64,7 +75,7 @@
       "current_name": "AI Systems Lab",
       "recommended_name": "AI Systems Lab",
       "handle": "@AISystemsLab-p5s",
-      "status": "ACTIVE_PRIMARY",
+      "status": "PAUSED_DISABLED",
       "niche": "ch03_fast_tech_ai",
       "country": "US",
       "language_mode": "english_us",
@@ -78,13 +89,14 @@
         "en-US-GuyNeural",
         "en-IN-PrabhatNeural"
       ],
-      "prime_upload_slots_utc": ["13:30", "21:30"],
-      "prime_upload_slots_ist": ["19:00", "03:00"],
-      "prime_upload_slots_local": ["08:30", "16:30"],
+      "prime_upload_slots_utc": [],
+      "prime_upload_slots_ist": [],
+      "prime_upload_slots_local": [],
       "cta_keyword": "STACK",
       "youtube_category_id": "28",
       "recommended_about": "AI Systems Lab (@AISystemsLab-p5s) analyzes production LLM architecture, prompt prefix caching, inference latency, and cost-efficient distributed systems backed by published engineering benchmarks and cloud documentation.\n\n• Release Cadence: 8:30 AM & 4:30 PM EST\n• Engineering & Sponsorship Inquiries: contact.aisystemslab@proton.me",
-      "recommended_channel_keywords": "\"ai engineering\" \"ai systems architecture\" \"context engineering\" \"prompt caching\" \"llm latency\" \"production ai agents\" \"cloudflare workers ai\" \"quantized models\" \"ai systems lab\""
+      "recommended_channel_keywords": "\"ai engineering\" \"ai systems architecture\" \"context engineering\" \"prompt caching\" \"llm latency\" \"production ai agents\" \"cloudflare workers ai\" \"quantized models\" \"ai systems lab\"",
+      "enabled": false
     },
     {
       "channel_id": "UC8PY0rkde8w2Ui7ksaW6o7w",
@@ -92,7 +104,7 @@
       "current_name": "AI Systems Lab",
       "recommended_name": "AI Systems Lab Archive (Migrate to @AISystemsLab-p5s)",
       "handle": "@aisystemslabhq",
-      "status": "CONSOLIDATE_REDIRECT",
+      "status": "PAUSED_DISABLED",
       "niche": "ch03_fast_tech_ai",
       "country": "US",
       "language_mode": "english_us",
@@ -110,7 +122,8 @@
       "cta_keyword": "STACK",
       "youtube_category_id": "28",
       "recommended_about": "Legacy handle consolidated into our primary engineering channel @AISystemsLab-p5s.\n\n• Main Channel: https://www.youtube.com/@AISystemsLab-p5s\n• Inquiries: contact.aisystemslab@proton.me",
-      "recommended_channel_keywords": "\"ai systems lab\" \"ai engineering\" \"rag architecture\" \"vector databases\" \"llm agents\" \"software architecture\""
+      "recommended_channel_keywords": "\"ai systems lab\" \"ai engineering\" \"rag architecture\" \"vector databases\" \"llm agents\" \"software architecture\"",
+      "enabled": false
     },
     {
       "channel_id": "UCiQ6RK9uI5G5elayucSsC4A",
@@ -118,7 +131,7 @@
       "current_name": "Bharat Itihas Lab",
       "recommended_name": "Bharat Itihas Lab",
       "handle": "@BharatItihasLab",
-      "status": "ACTIVE_PRIMARY",
+      "status": "PAUSED_DISABLED",
       "niche": "ch02_dark_docs",
       "country": "IN",
       "language_mode": "hinglish_in",
@@ -132,13 +145,14 @@
         "en-US-AndrewMultilingualNeural",
         "en-IN-NeerjaNeural"
       ],
-      "prime_upload_slots_utc": ["06:30", "14:00"],
-      "prime_upload_slots_ist": ["12:00", "19:30"],
-      "prime_upload_slots_local": ["12:00", "19:30"],
+      "prime_upload_slots_utc": [],
+      "prime_upload_slots_ist": [],
+      "prime_upload_slots_local": [],
       "cta_keyword": "HISTORY",
       "youtube_category_id": "27",
       "recommended_about": "4,500 saal purani Indus Valley engineering se lekar 1971 PNS Ghazi aur 1984 Siachen Operation Meghdoot ke declassified operations tak — Bharat Itihas Lab (@BharatItihasLab) present karta hai verified historical archives bina kisi fiction ke.\n\n• Citations: ASI, National Archives & Ministry of Defence\n• Drops (IST): 12:00 PM & 7:30 PM IST\n• Archival & Press Contact: contact.bharatitihas@proton.me",
-      "recommended_channel_keywords": "\"bharat itihas lab\" \"indian history hindi\" \"operation meghdoot\" \"ancient indian engineering\" \"indus valley civilization\" \"ellora kailasa temple\" \"indian military history\" \"pns ghazi mystery\" \"pokhran 1998\""
+      "recommended_channel_keywords": "\"bharat itihas lab\" \"indian history hindi\" \"operation meghdoot\" \"ancient indian engineering\" \"indus valley civilization\" \"ellora kailasa temple\" \"indian military history\" \"pns ghazi mystery\" \"pokhran 1998\"",
+      "enabled": false
     },
     {
       "channel_id": "UCoi1bx98YVMCo_UbAWRHKYA",
@@ -146,7 +160,7 @@
       "current_name": "Nehal Kurve",
       "recommended_name": "Paisa Blueprint",
       "handle": "@nehalkurve1559",
-      "status": "ACTIVE_PRIMARY",
+      "status": "PAUSED_DISABLED",
       "niche": "ch04_money_economics",
       "country": "IN",
       "language_mode": "hinglish_in",
@@ -160,13 +174,14 @@
         "en-US-AndrewMultilingualNeural",
         "en-IN-NeerjaNeural"
       ],
-      "prime_upload_slots_utc": ["07:00", "13:30"],
-      "prime_upload_slots_ist": ["12:30", "19:00"],
-      "prime_upload_slots_local": ["12:30", "19:00"],
+      "prime_upload_slots_utc": [],
+      "prime_upload_slots_ist": [],
+      "prime_upload_slots_local": [],
       "cta_keyword": "CASE",
       "youtube_category_id": "27",
       "recommended_about": "DMart bina heavy TV ads ke sasta kaise bechta hai? Paisa Blueprint (@nehalkurve1559) decodes Indian retail unit economics, supply-chain math, aur corporate balance sheets (BSE/NSE filings ke saath) — strictly educational, no stock tips.\n\n• Schedule (IST): 12:30 PM & 7:00 PM IST\n• Business Contact: contact.paisablueprint@proton.me",
-      "recommended_channel_keywords": "\"paisa blueprint\" \"indian business case study\" \"dmart business model\" \"amul case study\" \"quick commerce unit economics\" \"startup case study hindi\" \"business strategy hindi\" \"retail margins india\""
+      "recommended_channel_keywords": "\"paisa blueprint\" \"indian business case study\" \"dmart business model\" \"amul case study\" \"quick commerce unit economics\" \"startup case study hindi\" \"business strategy hindi\" \"retail margins india\"",
+      "enabled": false
     },
     {
       "channel_id": "UCxrDLzcim9lzFuFF_F3Bjbw",
@@ -188,20 +203,30 @@
         "en-US-GuyNeural",
         "en-IN-PrabhatNeural"
       ],
-      "prime_upload_slots_utc": ["13:00", "20:00"],
-      "prime_upload_slots_ist": ["18:30", "01:30"],
-      "prime_upload_slots_local": ["08:00", "15:00"],
+      "prime_upload_slots_utc": [
+        "13:00",
+        "20:00"
+      ],
+      "prime_upload_slots_ist": [
+        "18:30",
+        "01:30"
+      ],
+      "prime_upload_slots_local": [
+        "08:00",
+        "15:00"
+      ],
       "cta_keyword": "ANATOMY",
-      "youtube_category_id": "27",
-      "recommended_about": "Why do human knees absorb 4x more shear stress than any primate joint? Ancient Human Lab (@AncientHumanLab-d6r) unpacks evolutionary biomechanics, prehistoric anatomy, and peer-reviewed paleoanthropology grounded in Nature, PNAS, and Smithsonian studies.\n\n• Educational Anatomy & Evolutionary Science (Not Medical Advice)\n• US Release Schedule: 8:00 AM & 3:00 PM EST\n• Business & Academic Inquiries: contact.ancienthumanlab@proton.me",
-      "recommended_channel_keywords": "\"ancient human lab\" \"human evolution\" \"evolutionary biology\" \"obstetric dilemma\" \"mammalian dive reflex\" \"prehistoric humans\" \"paleoanthropology\" \"human biomechanics\" \"science shorts\""
+      "youtube_category_id": "28",
+      "recommended_about": "Ancient Human Lab (@AncientHumanLab-d6r) — Human biology, survival physiology, and evolutionary anatomy.",
+      "recommended_channel_keywords": "\"ancient human lab\" \"human evolution\" \"evolutionary biology\" \"obstetric dilemma\" \"mammalian dive reflex\" \"prehistoric humans\" \"paleoanthropology\" \"human biomechanics\" \"science shorts\"",
+      "enabled": true
     }
   ],
   "channel_blueprints_by_name": {
     "3d vigyan lab": {
       "slug": "3d_vigyan_lab",
       "recommended_name": "3D Vigyan Lab",
-      "status": "ACTIVE_PRIMARY",
+      "status": "PAUSED_DISABLED",
       "niche": "ch01_visual_curiosity",
       "country": "IN",
       "language_mode": "hinglish_in",
@@ -209,18 +234,24 @@
       "title_description_language": "hi",
       "contains_synthetic_media": false,
       "business_contact_alias": "contact.3dvigyan@proton.me",
-      "preferred_voices": ["en-IN-PrabhatNeural", "hi-IN-MadhurNeural", "en-US-AndrewMultilingualNeural"],
-      "prime_upload_slots_utc": ["07:45", "14:15"],
-      "prime_upload_slots_ist": ["13:15", "19:45"],
+      "preferred_voices": [
+        "en-IN-PrabhatNeural",
+        "hi-IN-MadhurNeural",
+        "en-US-AndrewMultilingualNeural"
+      ],
+      "prime_upload_slots_utc": [],
+      "prime_upload_slots_ist": [],
       "cta_keyword": "3D",
       "youtube_category_id": "28",
       "recommended_about": "Bullet Train 320 km/h par patari par kaise tiki rehti hai? 3D Vigyan Lab deta hai crisp 3D physics aur engineering cutaways real scientific data ke saath.\n\n• Inquiries: contact.3dvigyan@proton.me",
-      "recommended_channel_keywords": "\"3d vigyan lab\" \"3d science hindi\" \"physics explained hindi\" \"engineering cutaway\" \"bullet train physics\" \"jet engine 3d\" \"science shorts hindi\" \"how it works 3d\""
+      "recommended_channel_keywords": "\"3d vigyan lab\" \"3d science hindi\" \"physics explained hindi\" \"engineering cutaway\" \"bullet train physics\" \"jet engine 3d\" \"science shorts hindi\" \"how it works 3d\"",
+      "enabled": false,
+      "prime_upload_slots_local": []
     },
     "evidence wall": {
       "slug": "evidence_wall",
       "recommended_name": "The Evidence Wall",
-      "status": "ACTIVE_PRIMARY",
+      "status": "PAUSED_DISABLED",
       "niche": "ch02_dark_docs",
       "country": "US",
       "language_mode": "english_us",
@@ -228,18 +259,23 @@
       "title_description_language": "en-US",
       "contains_synthetic_media": true,
       "business_contact_alias": "contact.evidencewall@proton.me",
-      "preferred_voices": ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"],
-      "prime_upload_slots_utc": ["14:00", "21:00"],
-      "prime_upload_slots_ist": ["19:30", "02:30"],
+      "preferred_voices": [
+        "en-US-AndrewMultilingualNeural",
+        "en-US-BrianMultilingualNeural"
+      ],
+      "prime_upload_slots_utc": [],
+      "prime_upload_slots_ist": [],
       "cta_keyword": "FILES",
       "youtube_category_id": "27",
       "recommended_about": "The Evidence Wall investigates archival engineering disasters, forensic timelines, and historic turning points backed by primary official records.\n\n• Case Inquiries: contact.evidencewall@proton.me",
-      "recommended_channel_keywords": "\"evidence wall\" \"the evidence wall\" \"investigative documentary\" \"historical forensics\" \"engineering disasters\" \"archival mystery\" \"case file documentary\""
+      "recommended_channel_keywords": "\"evidence wall\" \"the evidence wall\" \"investigative documentary\" \"historical forensics\" \"engineering disasters\" \"archival mystery\" \"case file documentary\"",
+      "enabled": false,
+      "prime_upload_slots_local": []
     },
     "the evidence wall": {
       "slug": "evidence_wall",
       "recommended_name": "The Evidence Wall",
-      "status": "ACTIVE_PRIMARY",
+      "status": "PAUSED_DISABLED",
       "niche": "ch02_dark_docs",
       "country": "US",
       "language_mode": "english_us",
@@ -247,18 +283,23 @@
       "title_description_language": "en-US",
       "contains_synthetic_media": true,
       "business_contact_alias": "contact.evidencewall@proton.me",
-      "preferred_voices": ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"],
-      "prime_upload_slots_utc": ["14:00", "21:00"],
-      "prime_upload_slots_ist": ["19:30", "02:30"],
+      "preferred_voices": [
+        "en-US-AndrewMultilingualNeural",
+        "en-US-BrianMultilingualNeural"
+      ],
+      "prime_upload_slots_utc": [],
+      "prime_upload_slots_ist": [],
       "cta_keyword": "FILES",
       "youtube_category_id": "27",
       "recommended_about": "The Evidence Wall investigates archival engineering disasters, forensic timelines, and historic turning points backed by primary official records.\n\n• Case Inquiries: contact.evidencewall@proton.me",
-      "recommended_channel_keywords": "\"evidence wall\" \"the evidence wall\" \"investigative documentary\" \"historical forensics\" \"engineering disasters\" \"archival mystery\" \"case file documentary\""
+      "recommended_channel_keywords": "\"evidence wall\" \"the evidence wall\" \"investigative documentary\" \"historical forensics\" \"engineering disasters\" \"archival mystery\" \"case file documentary\"",
+      "enabled": false,
+      "prime_upload_slots_local": []
     },
     "deep blueprint": {
       "slug": "deep_blueprint",
       "recommended_name": "Deep Blueprint",
-      "status": "ACTIVE_PRIMARY",
+      "status": "PAUSED_DISABLED",
       "niche": "ch01_visual_curiosity",
       "country": "US",
       "language_mode": "english_us",
@@ -266,18 +307,23 @@
       "title_description_language": "en-US",
       "contains_synthetic_media": false,
       "business_contact_alias": "contact.deepblueprint@proton.me",
-      "preferred_voices": ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"],
-      "prime_upload_slots_utc": ["14:30", "22:00"],
-      "prime_upload_slots_ist": ["20:00", "03:30"],
+      "preferred_voices": [
+        "en-US-AndrewMultilingualNeural",
+        "en-US-BrianMultilingualNeural"
+      ],
+      "prime_upload_slots_utc": [],
+      "prime_upload_slots_ist": [],
       "cta_keyword": "BLUEPRINT",
       "youtube_category_id": "28",
       "recommended_about": "Deep Blueprint explores megastructures, extreme physics, and precision semiconductor engineering backed by published materials science.\n\n• Inquiries: contact.deepblueprint@proton.me",
-      "recommended_channel_keywords": "\"deep blueprint\" \"engineering explained\" \"megastructures\" \"roman concrete\" \"semiconductors explained\" \"materials science\" \"how machines work\""
+      "recommended_channel_keywords": "\"deep blueprint\" \"engineering explained\" \"megastructures\" \"roman concrete\" \"semiconductors explained\" \"materials science\" \"how machines work\"",
+      "enabled": false,
+      "prime_upload_slots_local": []
     },
     "ai saas lab": {
       "slug": "ai_saas_lab",
       "recommended_name": "AI SaaS Lab",
-      "status": "ACTIVE_PRIMARY",
+      "status": "PAUSED_DISABLED",
       "niche": "ch03_fast_tech_ai",
       "country": "US",
       "language_mode": "english_us",
@@ -285,13 +331,18 @@
       "title_description_language": "en-US",
       "contains_synthetic_media": false,
       "business_contact_alias": "contact.aisaaslab@proton.me",
-      "preferred_voices": ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"],
-      "prime_upload_slots_utc": ["15:00", "22:30"],
-      "prime_upload_slots_ist": ["20:30", "04:00"],
+      "preferred_voices": [
+        "en-US-AndrewMultilingualNeural",
+        "en-US-BrianMultilingualNeural"
+      ],
+      "prime_upload_slots_utc": [],
+      "prime_upload_slots_ist": [],
       "cta_keyword": "SAAS",
       "youtube_category_id": "28",
       "recommended_about": "AI SaaS Lab breaks down lean AI tool stacks, unit economics, and solo founder software architecture using published API benchmarks.\n\n• Inquiries: contact.aisaaslab@proton.me",
-      "recommended_channel_keywords": "\"ai saas lab\" \"free ai tools\" \"saas stack\" \"solo founder automation\" \"ai workflows\" \"no code ai\" \"llm cost optimization\""
+      "recommended_channel_keywords": "\"ai saas lab\" \"free ai tools\" \"saas stack\" \"solo founder automation\" \"ai workflows\" \"no code ai\" \"llm cost optimization\"",
+      "enabled": false,
+      "prime_upload_slots_local": []
     }
   }
 }

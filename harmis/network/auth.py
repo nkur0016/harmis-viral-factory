@@ -226,7 +226,10 @@ def authorize_channel(ch_id: str, force: bool = False) -> dict:
 
 def get_channel_service(ch_id: str, interactive: bool = False):
     """Return an authenticated YouTube Data API v3 client for `ch_id`."""
+    from ..channel_lock import assert_channel_allowed
+
     ch = get_channel(ch_id)
+    assert_channel_allowed(alias=ch.get("alias", ""))
     tok = token_path_for(ch["id"])
     if not tok.exists():
         if interactive:
@@ -246,7 +249,11 @@ def get_channel_service(ch_id: str, interactive: bool = False):
             creds = Credentials.from_authorized_user_file(str(tok), SCOPES)
         else:
             raise RuntimeError(f"Token invalid for {ch['id']}; re-run: python -m harmis.network auth {ch['alias']} --force")
-    return build("youtube", "v3", credentials=creds)
+    yt = build("youtube", "v3", credentials=creds)
+    ch_items = (yt.channels().list(part="id", mine=True).execute() or {}).get("items") or []
+    if ch_items:
+        assert_channel_allowed(channel_id=ch_items[0]["id"], alias=ch.get("alias", ""))
+    return yt
 
 
 # =========================================================================

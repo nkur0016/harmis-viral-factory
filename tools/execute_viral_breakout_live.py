@@ -37,10 +37,10 @@ CONFIG_DIR = ROOT / "config"
 REPORT_PATH = ROOT / "output" / "viral_breakout_live_report.json"
 
 PRIORITY_FOCUS_CHANNELS = [
-    "UCxrDLzcim9lzFuFF_F3Bjbw",  # 1. Ancient Human Lab (@AncientHumanLab-d6r - US High RPM)
-    "UCiQ6RK9uI5G5elayucSsC4A",  # 2. Bharat Itihas Lab (@BharatItihasLab - Active India Hinglish via YT_TOKEN_IN4)
+    "UCxrDLzcim9lzFuFF_F3Bjbw",  # 1. Ancient Human Lab (@AncientHumanLab-d6r - US English)
+    "UC1KiVEq_2by7V091FpUNBbA",  # 2. NeuralVortex AI (@neuralvortex_ai - Hinglish)
 ]
-FOCUS_ONLY_MODE = os.getenv("HARMIS_FOCUS_2_ONLY", "1").strip().lower() not in ("0", "false", "no")
+FOCUS_ONLY_MODE = True
 RETIRE_V1_SLIDESHOW_DRAFT_IDS = {
     "GeQNbWsifkg",
     "mMNrzK5-o0o",
@@ -200,6 +200,15 @@ def _discover_unique_channels() -> tuple[dict[str, dict[str, Any]], list[dict[st
                 continue
             ch = items[0]
             cid = ch["id"]
+            if cid not in PRIORITY_FOCUS_CHANNELS:
+                token_inventory.append({
+                    "token": tok_fp.stem,
+                    "gcp_proj": proj_tag,
+                    "channel_id": cid,
+                    "channel_title": (ch.get("snippet") or {}).get("title", ""),
+                    "status": "BLOCKED_PAUSED_CHANNEL",
+                })
+                continue
             token_inventory.append({
                 "token": tok_fp.stem,
                 "gcp_proj": proj_tag,
@@ -851,7 +860,7 @@ def main() -> int:
             if vf.get("video_id"):
                 fix_by_vid[vf["video_id"]] = vf
 
-    wave_items = wave_cfg.get("items", [])
+    wave_items = []  # Hard-locked: legacy flagship auto-uploads disabled
 
     # WAVE 0: refresh_token deduplicated discovery + 50-video listing per channel
     channels_by_id, token_inventory, token_errors = _discover_unique_channels()

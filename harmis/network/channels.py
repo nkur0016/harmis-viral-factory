@@ -970,13 +970,9 @@ _ALL_CHANNEL_SPECS: list[dict] = [
 
 CHANNELS_BY_ID_ALL: dict[str, dict] = {c["id"]: c for c in _ALL_CHANNEL_SPECS}
 
-# Strictly lock active portfolio to 5 LIVE Connected High-RPM Flagship Channels (`us1`, `us5`, `in4`, `in2`, `in1`):
-# Every channel publishes EXACTLY 3 Videos/Day (1 Flagship Long-Form + 2 Distinct 3D Viral Shorts = 15 Videos/Day).
+# Hard-locked to ONLY 2 active channels (`us1` / @AncientHumanLab-d6r, `in1` / @neuralvortex_ai):
 ACTIVE_FIVE_IDS: tuple[str, ...] = (
     "ch1_ancient_body",
-    "ch5_ai_saas_lab",
-    "in4_bharat_itihas",
-    "in2_cyber_shield",
     "in1_neuralvortex_ai",
 )
 
@@ -984,13 +980,10 @@ STANDALONE_HOLD_IDS: tuple[str, ...] = tuple(
     c["id"] for c in _ALL_CHANNEL_SPECS if c["id"] not in ACTIVE_FIVE_IDS
 )
 
-# 3 staggered regional peak slots per channel: [Short #1, Flagship Long-Form, Short #2]
+# Staggered regional peak slots for the 2 active channels only
 _FIVE_SLOTS_LOCAL: dict[str, list[str]] = {
-    "ch1_ancient_body": ["08:00", "12:00", "17:30"],      # EST peaks ($14-$24 RPM)
-    "ch5_ai_saas_lab": ["08:30", "13:00", "18:00"],       # EST peaks ($18-$32 RPM)
-    "in4_bharat_itihas": ["09:30", "14:00", "19:30"],     # IST peaks (High-CTR 3D-Noir Military & History)
-    "in2_cyber_shield": ["10:00", "15:00", "20:00"],      # IST peaks (3D Cyber Heist & Scam Thrillers)
-    "in1_neuralvortex_ai": ["11:00", "16:00", "20:30"],   # IST peaks (3D Future-Tech & Free AI Systems)
+    "ch1_ancient_body": ["08:00", "12:00", "17:30"],      # EST peaks
+    "in1_neuralvortex_ai": ["11:00", "16:00", "20:30"],   # IST peaks
 }
 
 _HIGH_RPM_PROFILES: dict[str, dict[str, str]] = {

@@ -44,7 +44,12 @@ def get_service(interactive: bool | None = None):
 def upload(mp4: Path, title: str, description: str, tags: list, privacy="unlisted",
            thumbnail: Path | None = None, made_for_kids=False, publish_at=None,
            category_id="28", language="hi") -> str:
+    from .channel_lock import assert_channel_allowed
+
     yt = get_service()
+    ch_items = (yt.channels().list(part="id", mine=True).execute() or {}).get("items") or []
+    if ch_items:
+        assert_channel_allowed(channel_id=ch_items[0]["id"])
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": made_for_kids}
     if publish_at is not None:   # scheduled premiere of a private video at a peak time
         status["privacyStatus"] = "private"
