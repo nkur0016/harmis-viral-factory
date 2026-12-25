@@ -31,11 +31,11 @@ jobs:
       - name: Checkout harmis-viral-factory
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20 & install three + playwright-core
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - run: npm install --no-save --no-audit --no-fund three@0.170.0 playwright-core@1.49.1
+      - name: Install FFmpeg & Three.js / Playwright-Core
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          node -v
+          npm install --no-save --no-audit --no-fund three@0.170.0 playwright-core@1.49.1
 
       - name: Render 3D PBR Shard ${{ matrix.shard }}/10 (3 Workers on 4-Core Runner)
         run: |
@@ -63,6 +63,9 @@ jobs:
     steps:
       - name: Checkout harmis-viral-factory
         uses: actions/checkout@v4
+
+      - name: Ensure FFmpeg installed
+        run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
       - name: Download all 10 rendered shards
         uses: actions/download-artifact@v4
