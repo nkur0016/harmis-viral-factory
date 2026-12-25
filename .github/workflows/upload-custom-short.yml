@@ -1,0 +1,102 @@
+name: Upload Custom 3D Studio Short to YouTube (Zero Laptop)
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_file:
+        description: "MP4 filename on horror3d-videos branch"
+        required: true
+        default: "scooter_dogs_india_3d.mp4"
+      cover_file:
+        description: "Optional cover JPG filename on horror3d-videos branch"
+        required: false
+        default: "scooter_dogs_cover.jpg"
+      title:
+        description: "YouTube Short Title (no 'AI', < 55 chars recommended)"
+        required: true
+        default: "रात को कुत्ते बाइक और स्कूटर के पीछे क्यों भागते हैं?"
+      yt_slot:
+        description: "Preferred YouTube token slot (IN4 = Bharat Itihas Lab)"
+        required: false
+        default: "IN4"
+      privacy:
+        description: "YouTube privacy (public, unlisted, private)"
+        required: false
+        default: "public"
+
+permissions:
+  contents: read
+
+jobs:
+  upload-3d-short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout harmis-viral-factory (main)
+        uses: actions/checkout@v4
+
+      - name: Fetch rendered 3D MP4 & cover from horror3d-videos branch
+        run: |
+          git fetch origin horror3d-videos
+          git checkout origin/horror3d-videos -- "${{ inputs.video_file }}"
+          if [ -n "${{ inputs.cover_file }}" ]; then
+            git checkout origin/horror3d-videos -- "${{ inputs.cover_file }}" || true
+          fi
+          ls -lh "${{ inputs.video_file }}"
+
+      - name: Setup Python 3.12 & YouTube API client
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests google-api-python-client google-auth-oauthlib
+
+      - name: Restore YouTube OAuth tokens from GitHub Secrets
+        env:
+          YT_TOKEN_IN4: ${{ secrets.YT_TOKEN_IN4 }}
+          YT_TOKEN_IN2: ${{ secrets.YT_TOKEN_IN2 }}
+          YT_TOKEN_BEN10_LORE_HI: ${{ secrets.YT_TOKEN_BEN10_LORE_HI }}
+          YT_TOKEN_IN6: ${{ secrets.YT_TOKEN_IN6 }}
+          YT_TOKEN_IN3: ${{ secrets.YT_TOKEN_IN3 }}
+          YT_TOKEN_LIVECUT: ${{ secrets.YT_TOKEN_LIVECUT }}
+          YT_TOKEN_US1: ${{ secrets.YT_TOKEN_US1 }}
+          YT_TOKEN_US5: ${{ secrets.YT_TOKEN_US5 }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          mkdir -p secrets
+          [ -n "$YT_TOKEN_IN4" ] && printf '%s' "$YT_TOKEN_IN4" > secrets/yt_in4_bharat_itihas.json || true
+          [ -n "$YT_TOKEN_IN2" ] && printf '%s' "$YT_TOKEN_IN2" > secrets/yt_in2_cyber_shield.json || true
+          [ -n "$YT_TOKEN_BEN10_LORE_HI" ] && printf '%s' "$YT_TOKEN_BEN10_LORE_HI" > secrets/yt_ben10_lore_hi.json || true
+          [ -n "$YT_TOKEN_IN6" ] && printf '%s' "$YT_TOKEN_IN6" > secrets/yt_darkpsych_hi.json || true
+          [ -n "$YT_TOKEN_IN3" ] && printf '%s' "$YT_TOKEN_IN3" > secrets/yt_in3_paisa_blueprint.json || true
+          [ -n "$YT_TOKEN_LIVECUT" ] && printf '%s' "$YT_TOKEN_LIVECUT" > secrets/yt_livecut.json || true
+          [ -n "$YT_TOKEN_US1" ] && printf '%s' "$YT_TOKEN_US1" > secrets/yt_ch1_ancient_body.json || true
+          [ -n "$YT_TOKEN_US5" ] && printf '%s' "$YT_TOKEN_US5" > secrets/yt_ch5_ai_saas_lab.json || true
+          [ -n "$YOUTUBE_TOKEN_JSON" ] && printf '%s' "$YOUTUBE_TOKEN_JSON" > secrets/youtube_token.json || true
+
+      - name: Upload 3D Studio Short Live to YouTube Shorts
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+        run: |
+          DESC=$(cat <<'EOF'
+          रात को गली में स्कूटर या बाइक देखते ही शांत सोया कुत्ता अचानक पीछे क्यों दौड़ पड़ता है — और ब्रेक लगाते ही क्यों रुक जाता है? अस्ली साइंस जानिए!
+
+          अगला 3D वीडियो किस चीज़ के पीछे के राज़ पर चाहिए? कमेंट में बताइए 👇
+
+          #shorts #factsinhindi #3danimation
+          EOF
+          )
+          python3 -u tools/upload_custom_short.py \
+            --mp4 "${{ inputs.video_file }}" \
+            --thumb "${{ inputs.cover_file }}" \
+            --title "${{ inputs.title }}" \
+            --description "$DESC" \
+            --slot "${{ inputs.yt_slot }}" \
+            --privacy "${{ inputs.privacy }}"
+
+      - name: Upload Receipt Artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: custom-3d-short-receipt
+          path: /tmp/custom_short_upload_receipt.json
