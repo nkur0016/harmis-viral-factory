@@ -38,9 +38,9 @@ jobs:
       - name: Fetch rendered 3D MP4 & cover from horror3d-videos branch
         run: |
           git fetch origin horror3d-videos
-          git checkout origin/horror3d-videos -- "${{ inputs.video_file }}"
+          git checkout FETCH_HEAD -- "${{ inputs.video_file }}"
           if [ -n "${{ inputs.cover_file }}" ]; then
-            git checkout origin/horror3d-videos -- "${{ inputs.cover_file }}" || true
+            git checkout FETCH_HEAD -- "${{ inputs.cover_file }}" || true
           fi
           ls -lh "${{ inputs.video_file }}"
 
