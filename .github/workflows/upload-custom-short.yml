@@ -23,6 +23,22 @@ on:
         description: "YouTube privacy (public, unlisted, private)"
         required: false
         default: "public"
+      description:
+        description: "Optional description (no 'AI'). Empty = legacy scooter description"
+        required: false
+        default: ""
+      tags:
+        description: "Optional comma-separated tags (empty = uploader default)"
+        required: false
+        default: ""
+      comment:
+        description: "Optional first comment (empty = uploader default)"
+        required: false
+        default: ""
+      category:
+        description: "YouTube categoryId (27=Education, 28=Science & Tech)"
+        required: false
+        default: "27"
 
 permissions:
   contents: read
@@ -77,6 +93,10 @@ jobs:
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          IN_DESC: ${{ inputs.description }}
+          IN_TAGS: ${{ inputs.tags }}
+          IN_COMMENT: ${{ inputs.comment }}
+          IN_TITLE: ${{ inputs.title }}
         run: |
           DESC=$(cat <<'EOF'
           रात को गली में स्कूटर या बाइक देखते ही शांत सोया कुत्ता अचानक पीछे क्यों दौड़ पड़ता है — और ब्रेक लगाते ही क्यों रुक जाता है? अस्ली साइंस जानिए!
@@ -86,13 +106,19 @@ jobs:
           #shorts #factsinhindi #3danimation
           EOF
           )
+          if [ -n "$IN_DESC" ]; then DESC=$(printf '%b' "$IN_DESC"); fi
+          EXTRA=()
+          [ -n "$IN_TAGS" ] && EXTRA+=(--tags "$IN_TAGS")
+          [ -n "$IN_COMMENT" ] && EXTRA+=(--comment "$IN_COMMENT")
           python3 -u tools/upload_custom_short.py \
             --mp4 "${{ inputs.video_file }}" \
             --thumb "${{ inputs.cover_file }}" \
-            --title "${{ inputs.title }}" \
+            --title "$IN_TITLE" \
             --description "$DESC" \
             --slot "${{ inputs.yt_slot }}" \
-            --privacy "${{ inputs.privacy }}"
+            --privacy "${{ inputs.privacy }}" \
+            --category "${{ inputs.category }}" \
+            "${EXTRA[@]}"
 
       - name: Upload Receipt Artifact
         uses: actions/upload-artifact@v4
